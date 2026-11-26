@@ -135,6 +135,12 @@ def main():
     if gsc:
         pt = gsc.get("page_totals") or {}
         pages = gsc.get("pages") or []
+        try:  # 2026-11-26：剔除已 301 的旧 URL，避免残留展示把位次拖坏
+            import kpi_hygiene as _kh
+            pages, _excluded = _kh.split_redirected(pages)
+            pt = _kh.totals(pages) if pages else pt
+        except Exception:  # noqa: BLE001
+            _excluded = []
         zero_click = [p for p in pages
                       if (p.get("impressions") or 0) >= 40 and (p.get("clicks") or 0) == 0]
         ns["sections"]["organic"] = {
@@ -247,6 +253,20 @@ def main():
     except Exception as e:  # noqa: BLE001
         ns["sections"]["inquiries_d1"] = {"available": False, "error": str(e)[:160]}
 
+    # 4b3) 第一方漏斗事件（2026-11-26）—— 同意门禁/GTM 之外的自有计数
+    try:
+        sys.path.insert(0, os.path.join(WS, "scripts", "metrics"))
+        import d1_query as _d1
+        rows = _d1.query(
+            "SELECT name, COUNT(*) AS n FROM site_events"
+            " WHERE created_at >= datetime('now','-7 days') GROUP BY name")
+        ns["sections"]["first_party"] = {
+            "available": True, "window_days": 7,
+            "by_name": {r["name"]: r["n"] for r in (rows or [])},
+        }
+    except Exception as e:  # noqa: BLE001
+        ns["sections"]["first_party"] = {"available": False, "error": str(e)[:160]}
+
     # 4b2) 询盘生命周期（Growth OS 计划的北极星：SAQO）
     # 数据源是本地账本（08-execution/inquiry/lifecycle.jsonl），由
     # scripts/metrics/lead_lifecycle.py 维护；CRM 未上线前这是最接近
@@ -343,11 +363,24 @@ def main():
     rd_sec = ns["sections"].get("referring_domains") or {}
     ob = (ns["sections"].get("marketing_outbound") or {})
     sent = sum((c.get("sent") or 0) for c in (ob.get("campaigns") or []))
+    # 2026-11-25 用户批准重定义：M1 外联 KPI 由「冷邮件实发」改为「外联有效动作」
+    # （冷邮件 + 媒体首触 + 客稿投递 + 表单提交 + 伙伴首触，逐条须有证据；账本 ops/outreach-ledger.jsonl）
+    try:
+        sys.path.insert(0, os.path.join(WS, "scripts", "metrics"))
+        import outreach_actions as oa  # noqa: E402
+        oa_data = oa.summarize(oa.load_rows())
+        actions_total = oa_data["total"]
+        actions_by = oa_data["by_channel"]
+    except Exception:  # noqa: BLE001
+        actions_total, actions_by = None, {}
     rows = [
         {"kpi": "A.indexable_pages", "value": idx_sec.get("sitemap_urls"), "target": val("A.indexable_pages")},
         {"kpi": "A.index_coverage_pct", "value": idx_sec.get("indexed_pct"), "target": val("A.index_coverage_pct")},
         {"kpi": "B.inquiries", "value": d1_sec.get("total"), "target": val("B.inquiries")},
-        {"kpi": "C.outreach_sent", "value": sent, "target": val("C.outreach_sent")},
+        {"kpi": "C.outreach_actions", "value": actions_total,
+         "target": val("C.outreach_actions") or 40,
+         "note": "含冷邮件 %s / 媒体首触 %s / 客稿投递 %s；冷邮件已暂停" % (
+             actions_by.get("cold_email"), actions_by.get("media_pitch"), actions_by.get("guest_post_submission"))},
         {"kpi": "C.referring_domains", "value": rd_sec.get("domains"), "target": val("C.referring_domains")},
     ]
     def status(v, tg):
@@ -394,6 +427,12 @@ def main():
     d1 = ns["sections"].get("inquiries_d1") or {}
     print("D1 询盘   total %s（consent1 %s / consent0 %s）" %
           (d1.get("total"), d1.get("consent_1"), d1.get("consent_0")))
+    fp = ns["sections"].get("first_party") or {}
+    if fp.get("available"):
+        b = fp.get("by_name") or {}
+        print("第一方事件 page_view %s | form_start %s | submit_attempt %s | fallback %s（7 天）" % (
+            b.get("page_view", 0), b.get("form_start", 0),
+            b.get("submit_attempt", 0), b.get("fallback_sent", 0)))
     rd = ns["sections"].get("referring_domains") or {}
     print("引用域    %s 个（dofollow %s）：%s" %
           (rd.get("domains"), rd.get("follow_domains"), ", ".join(rd.get("list") or []) or "—"))
