@@ -28,6 +28,9 @@ WS = "/Users/kerrychu/anari-charge-website"
 DEFAULT_ACC = "db81cefbae3613ca45f2211620ba6477"
 DEFAULT_DB = "8af713d2-a27b-45f7-b5ba-75467600d427"
 TOKEN_PATHS = [
+    # 2026-11-27：D1 专用 token 单独一个文件，避免与 deploy-site.sh 用的 cf_token 混用
+    # （只给 D1 Read 的 token 会让 wrangler deploy 失败；两个用途分开最省心）。
+    os.path.join(WS, ".secrets", "cf_d1_token"),
     os.path.join(WS, ".secrets", "cf_token"),
     "/Users/kerrychu/Documents/kimi/workspace/.cf_token",
 ]
@@ -152,6 +155,50 @@ def cache_put(key, rows):
         pass
 
 
+def _has_api_token():
+    """有可用长度的 API token 吗（不验证 scope——scope 只能靠实际查询验证）。"""
+    if len((os.environ.get("CF_API_TOKEN") or "").strip()) >= 40:
+        return True
+    for _p in TOKEN_PATHS:
+        try:
+            if os.path.exists(_p) and len(open(_p).read().strip()) >= 40:
+                return True
+        except Exception:  # noqa: BLE001
+            continue
+    return False
+
+
+def _query_via_api(sql, acc=DEFAULT_ACC, db=DEFAULT_DB):
+    body = json.dumps({"sql": sql}).encode()
+    req = urllib.request.Request(
+        "https://api.cloudflare.com/client/v4/accounts/%s/d1/database/%s/query" % (acc, db),
+        data=body,
+        headers={"Authorization": "Bearer " + token(), "Content-Type": "application/json"},
+        method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=45) as r:
+            d = json.loads(r.read().decode())
+    except urllib.error.HTTPError as e:
+        raw = e.read()[:400].decode("utf-8", "replace")
+        hint = ""
+        if "7403" in raw:
+            hint = ("\n→ 该 token 无 D1 权限（code 7403）。需要 Cloudflare 建 `Account > D1 > Read` 的 token，"
+                    "覆盖 %s" % os.path.join(WS, ".secrets", "cf_token"))
+        raise SystemExit("HTTP %s: %s%s" % (e.code, raw[:300], hint))
+    if not d.get("success"):
+        errs = d.get("errors") or []
+        code = (errs[0] or {}).get("code") if errs else None
+        hint = ""
+        if code == 7403:
+            hint = ("\n→ 该 token 无 D1 权限。需要在 Cloudflare 建一个带 "
+                    "`Account > D1 > Read` 的 token，放到 .secrets/cf_d1_token（优先）或 .secrets/cf_token。")
+        raise SystemExit("查询失败: %s%s" % (json.dumps(errs, ensure_ascii=False)[:300], hint))
+    out = []
+    for blk in d.get("result") or []:
+        out.extend(blk.get("results") or [])
+    return out
+
+
 def query(sql, acc=DEFAULT_ACC, db=DEFAULT_DB, via=None):
     if via is None:
         # 优先 wrangler OAuth：它一次授权就覆盖 d1:write，且不受 token scope 限制。
@@ -168,40 +215,19 @@ def query(sql, acc=DEFAULT_ACC, db=DEFAULT_DB, via=None):
                     break
             via = via or "wrangler"
     if via == "wrangler":
-        return query_via_wrangler(sql)
-    body = json.dumps({"sql": sql}).encode()
-    req = urllib.request.Request(
-        "https://api.cloudflare.com/client/v4/accounts/%s/d1/database/%s/query" % (acc, db),
-        data=body,
-        headers={"Authorization": "Bearer " + token(), "Content-Type": "application/json"},
-        method="POST")
-    try:
-        with urllib.request.urlopen(req, timeout=45) as r:
-            d = json.loads(r.read().decode())
-    except urllib.error.HTTPError as e:
-        raw = e.read()[:400].decode("utf-8", "replace")
-        hint = ""
-        if "7403" in raw:
-            hint = ("\n→ 该 token 无 D1 权限（code 7403）。两个解法："
-                    "\n   ① Cloudflare → My Profile → API Tokens → 新建 token，权限含 "
-                    "`Account > D1 > Read`，存到 %s"
-                    "\n   ② 或在本机 `npx wrangler login` 后改用 "
-                    "`npx wrangler d1 execute anari-leads --remote --command \"...\"`"
-                    % os.path.join(WS, ".secrets", "cf_token"))
-        raise SystemExit("HTTP %s: %s%s" % (e.code, raw[:300], hint))
-    if not d.get("success"):
-        errs = d.get("errors") or []
-        code = (errs[0] or {}).get("code") if errs else None
-        hint = ""
-        if code == 7403:
-            hint = ("\n→ 该 token 无 D1 权限。需要在 Cloudflare 建一个带 "
-                    "`Account > D1 > Read` 的 token，放到 .secrets/cf_token；"
-                    "或用 `wrangler login` 后改用 wrangler d1 execute。")
-        raise SystemExit("查询失败: %s%s" % (json.dumps(errs, ensure_ascii=False)[:300], hint))
-    out = []
-    for blk in d.get("result") or []:
-        out.extend(blk.get("results") or [])
-    return out
+        try:
+            return query_via_wrangler(sql)
+        except SystemExit as e:
+            # 2026-11-27：OAuth 过期时不再直接失败——若存在 API token，就降级重试一次。
+            # 两个都失败时把两条原因都带出去（不要只留下 API 的 7403，掩盖真正的 OAuth 过期）。
+            if not _has_api_token():
+                raise
+            print("  ⚠ wrangler/OAuth 失败，改用 API token 重试：%s" % str(e)[:160], file=sys.stderr)
+            try:
+                return _query_via_api(sql, acc, db)
+            except SystemExit as e2:
+                raise SystemExit("%s\n（OAuth 也失败：%s）" % (str(e2)[:300], str(e)[:160]))
+    return _query_via_api(sql, acc, db)
 
 
 def show(rows):
