@@ -49,6 +49,18 @@ WRANGLER = os.path.join(WS, ".tools", "node_modules", ".bin", "wrangler")
 WRANGLER_HOME = os.path.join(WS, ".tools", "home")
 
 
+
+def _oauth_expiry_str():
+    """读 wrangler OAuth 的 expiration_time（不打印 token），用于把失败原因说清楚。"""
+    cfg = os.path.join(WRANGLER_HOME, "Library", "Preferences", ".wrangler", "config", "default.toml")
+    try:
+        for line in open(cfg, encoding="utf-8"):
+            if line.strip().startswith("expiration_time"):
+                return line.split("=", 1)[1].strip().strip('"')
+    except Exception:  # noqa: BLE001
+        return None
+    return None
+
 def query_via_wrangler(sql, db_name="anari-leads", timeout=45):
     """走 wrangler 的 OAuth 凭证（不需要 API token）。
 
@@ -100,7 +112,11 @@ def query_via_wrangler(sql, db_name="anari-leads", timeout=45):
             data, found = obj, j
         idx = end
     if data is None:
-        raise SystemExit("wrangler 无 JSON 输出：%s" % (out.stderr or raw)[:300])
+        exp = _oauth_expiry_str()
+        hint = ""
+        if exp:
+            hint = "｜OAuth expiration_time=%s（过期就在工作区跑：cd .tools && HOME=$PWD/home ./node_modules/.bin/wrangler login）" % exp
+        raise SystemExit("wrangler 无 JSON 输出：%s%s" % ((out.stderr or raw)[:300], hint))
     return data[0].get("results") or []
 
 
