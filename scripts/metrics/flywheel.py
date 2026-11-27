@@ -65,8 +65,22 @@ def save(p, obj):
 
 # ---------------------------------------------------------------- 数据抓取
 def gsc_latest():
-    fs = sorted(glob.glob(os.path.join(WS, "08-execution", "gsc-*.json")))
-    return json.load(open(fs[-1], encoding="utf-8")) if fs else None
+    """取**日期最新**的 GSC 拉数文件。
+
+    2026-11-22 修复（真实事故）：旧实现用 `sorted(glob(...))[-1]` 按文件名字母序取，
+    而 `gsc-cannibal-20261110.json` 里 "c" > "2"，于是从 11-10 起一直被当成"最新"，
+    A.org_impressions_28d / A.org_clicks_28d 冻在 3502 / 30 整整 12 天（真实值 6223 / 44）。
+    现在只认文件名里的 8 位日期，取最大；没有日期的文件（如 cannibal 分析）直接排除。
+    """
+    import re as _re
+    best, best_d = None, ""
+    for f in glob.glob(os.path.join(WS, "08-execution", "gsc-*.json")):
+        m = _re.search(r"gsc-(\d{8})\.json$", os.path.basename(f))
+        if not m:
+            continue
+        if m.group(1) > best_d:
+            best, best_d = f, m.group(1)
+    return json.load(open(best, encoding="utf-8")) if best else None
 
 
 def sitemap_count():
@@ -197,7 +211,9 @@ def d1_inquiries():
                 "sent": r.get("sent") or 0,
                 "dead": r.get("dead") or 0,
                 "source": "D1 submissions（wrangler OAuth）"}
-    except Exception as e:  # noqa: BLE001  —— 含 subprocess.TimeoutExpired：wrangler 卡住不能拖垮看板
+    except (Exception, SystemExit) as e:  # noqa: BLE001  —— 含 subprocess.TimeoutExpired：wrangler 卡住不能拖垮看板；
+        # 2026-11-27：d1_query 的凭证失败是 raise SystemExit（BaseException），原先接不住 → 软门禁直接崩。
+        # 这里按「D1 不可用」降级：能用缓存就用缓存并标 stale，否则 available=False，让 evaluate 继续跑。
         # 降级：用上一次成功的缓存（标明时间，不假装是实时值）
         try:
             import d1_query as _d1q
@@ -425,7 +441,7 @@ def inquiry_alert_latency():
             t = _p(r.get("o_sent")) or _p(r.get("o_created"))
             if t and (r.get("o_status") in (None, "sent", "pending", "retry")):
                 chans.setdefault(sid, []).append(("outbox_notify", t))
-    except Exception:  # noqa: BLE001
+    except (Exception, SystemExit):  # noqa: BLE001 —— d1_query 凭证失败是 SystemExit，接不住会崩整个 evaluate
         pass
 
     # ② 兜底：4×/天巡检日志
@@ -496,8 +512,18 @@ def index_coverage():
     def is_full(path):
         d = load(path, None) or {}
         scope = d.get("scope")
+        if scope == "full":
+            return True
+        # 2026-11-26：index_coverage.py 的 --scope 默认值是 partial，而 R2 档位的提示词
+        # 不带 --scope → R2 真正跑的全站审计被这里判为"样本"丢掉，KPI 于是停在上一份手工
+        # full 文件（11-23 的数字冻了 3 天，sitemap 却从 293 涨到 312）。
+        # 判定改为看**实际覆盖**：检查了站点 ≥90% 的 URL 就是实质全量。
         if scope:
-            return scope == "full"
+            try:
+                insp, total = int(d.get("inspected") or 0), int(d.get("sitemap_urls") or 0)
+                return total > 0 and insp >= 0.9 * total
+            except Exception:  # noqa: BLE001
+                return False
         return "full" in os.path.basename(path)
 
     full = [f for f in cand if is_full(f)] or sorted(cand, key=lambda f: os.path.getmtime(f))[-1:]
@@ -546,8 +572,38 @@ def geo_ai_stats():
     if not d:
         return {"available": False, "reason": "尚无 geo-citations-ai.json"}
     rows = d.get("rows") or []
+    cited_now = sum(1 for r in rows if r.get("cited"))
+
+    # 2026-11-22 修复：AI 引用是**单次采样**，波动极大（11-16 记 4，11-20 记 0）。
+    # 旧实现直接取最近一次 → KPI 在 4 和 0 之间跳，H-08 因此被误判为"确认后又崩"。
+    # 现在维护 run 历史，KPI 取最近 3 次采样的**中位数**；不足 2 次只报观测值。
+    hist_p = os.path.join(WS, "08-execution", "geo", "geo-citations-ai-history.jsonl")
+    run = {"checked_at": d.get("checked_at"), "engine": d.get("engine"),
+           "checked": len(rows), "cited": cited_now}
+    runs = []
+    try:
+        if os.path.exists(hist_p):
+            for line in open(hist_p, encoding="utf-8"):
+                line = line.strip()
+                if line:
+                    try:
+                        runs.append(json.loads(line))
+                    except Exception:  # noqa: BLE001
+                        continue
+        if not runs or runs[-1].get("checked_at") != run["checked_at"]:
+            runs.append(run)
+            with open(hist_p, "a", encoding="utf-8") as f:
+                f.write(json.dumps(run, ensure_ascii=False) + "\n")
+    except Exception:  # noqa: BLE001
+        pass
+
+    tail = runs[-3:]
+    vals = sorted(r.get("cited") or 0 for r in tail)
+    cited = vals[len(vals) // 2] if len(vals) >= 2 else cited_now
     return {"available": bool(rows), "engine": d.get("engine"),
-            "checked": len(rows), "cited": sum(1 for r in rows if r.get("cited")),
+            "checked": len(rows), "cited": cited, "cited_last": cited_now,
+            "runs_used": len(tail), "recent_runs": [r.get("cited") for r in tail],
+            "method": "median of last 3 runs" if len(vals) >= 2 else "single run",
             "checked_at": d.get("checked_at")}
 
 
@@ -866,6 +922,16 @@ def snapshot():
 
 
 # ---------------------------------------------------------------- KPI
+def _outreach_actions_total():
+    """外联有效动作数（ops/outreach-ledger.jsonl，逐条须有证据）。取不到返回 None。"""
+    try:
+        sys.path.insert(0, os.path.join(WS, "scripts", "metrics"))
+        import outreach_actions as oa  # noqa: E402
+        return oa.summarize(oa.load_rows()).get("total")
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def compute_kpis(snap, state):
     """把快照映射成 KPI 现值 + 达成判定。"""
     kpis = state["kpis"]
@@ -898,6 +964,8 @@ def compute_kpis(snap, state):
             if (d1.get("available") and d1_count) else None),
         # Pod C 权威
         "C.outreach_sent": ob.get("sent"),
+        # 2026-11-25 用户批准 M1 重定义：外联看「有效动作」而不是冷邮件封数
+        "C.outreach_actions": _outreach_actions_total(),
         "C.outreach_reply_rate_pct": ob.get("reply_rate_pct"),
         "C.prospect_pool_ready": (snap.get("pool") or {}).get("ready"),
         "C.geo_cited": ((snap.get("geo_ai") or {}).get("cited")
@@ -929,6 +997,14 @@ def compute_kpis(snap, state):
         else:
             status = "on_track" if v <= target else "behind"
             detail = "目标 ≤%s" % target
+        # 2026-11-22：GEO 被引改为"最近 3 次中位数"后，采样不足 3 次只作观测，不判达标
+        # （单次采样的 4→0 波动不能当趋势；与告警延迟/同意率同一纪律）
+        if key == "C.geo_cited":
+            gi = snap.get("geo_ai") or {}
+            if gi.get("available") and (gi.get("runs_used") or 1) < 3:
+                status = "tracking"
+                detail = "采样 %s 次（%s），不足 3 次不判达标" % (
+                    gi.get("runs_used") or 1, gi.get("recent_runs"))
         # 2026-11-13：同意率样本 n<5 时只作观测，不判达标（0/2 这种比率毫无统计意义）
         if key == "B.consent_optin_pct" and d1_count is not None and d1_count < 5:
             status = "tracking"
@@ -1099,16 +1175,79 @@ FIX = {
     "B.inquiries": ("observe", "P0 修复已上线（main 0168d8a，线上已无 consent 门）⇒ 询盘现在会真的落库。"
                               "当前 D1 仍 0 行。下一步：① 等第一条真实询盘并核对 D1+audit_log；"
                               "② 中期建议把 Worker 变主后端（现在主后端是 Web3Forms 第三方，Worker 只是 sendBeacon 副发）"),
-    "C.prospect_pool_ready": ("build", "目标池 ready 为 0 → 跑每周三发现任务，并换路径补抓（/editorial 等）"),
+    "C.prospect_pool_ready": ("build", "目标池 ready 未达标 → 继续每周三发现并换路径补抓（/editorial 等）；"
+                                       "同时检查 ready 是否卡在『已就绪但没发首触』"),
+    "A.index_coverage_pct": ("strengthen", "收录未达标 → 每日把 GSC 请求索引配额打满（8–10 条/次），"
+                                          "优先 unknown to Google，再重提 sitemap；不靠继续堆页"),
+    "C.referring_domains": ("method", "引用域卡死 → 停『以量换链』（Quora 回链连续被过滤），"
+                                     "改用数据资产换编辑性引用（/data 数据表 + DOI）"),
+    "B.high_intent_conversations": ("build", "高意向对话恒 0/不可测 → 给 WhatsApp/来电一条进 CRM 的入口，"
+                                             "让自动源能看见，而不是继续要求人工填台账"),
+    "C.social_drafts_ready": ("build", "待确认草稿恒 0 是结构性的（Quora 已授权直发）→ "
+                                       "只有未授权渠道（Reddit 等）才有意义，排 1 条真草稿而不是刷数"),
     "C.outreach_sent": ("strengthen", "活动已 armed 但没发出去 → 检查 start_date 与发送窗口，不是加名单"),
     "C.outreach_reply_rate_pct": ("measure", "发了但回复率无数据 → 等首批发出后统计 unique reply"),
     "C.geo_cited": ("build", "GEO 基线 20 条查询 0 露出 → 不做泛化内容，先抢出现最多的位置："
                              "给 cost/grid 两簇各做一个可被引用的数据页（带可核对数字与日期）"),
 }
 
+# ---------------------------------------------------------------- 指派路由（2026-11-23）
+# 铁律（2026-11-21）：每条进化判定必须指派到具体档位，没有指派 = 判定无效。
+# 为什么写进代码：规则只写在提示词里时，11-21 的 3 条动作 0 条带 assignee、
+# 105 条进化记录 0 条带 assignee —— 判定写了没人执行，飞轮看起来就是空转。
+# 路由值 = (schedule id, 档位名, due 天数, 下次复盘怎么验证它做了)。
+ROUTE = {
+    "A.index_coverage_pct": (
+        "schedule-74e5b711-4869-4674-83eb-ce4c2f2280e6", "技术 SEO 巡检 + 收录覆盖（R2）", 3,
+        "index-coverage-*.json indexed_pct ≥90，或 unknown to Google ≤10"),
+    "A.impressions_per_page_month": (
+        "schedule-c445c15d-3d89-45e9-9740-2ec5c3806004", "存量刷新与内链加固（Pod A）", 7,
+        "下期 status 页均展示 ≥24，且『展示增长 vs 页面扩张』两个分量可查"),
+    "A.org_impressions_28d": (
+        "schedule-74e5b711-4869-4674-83eb-ce4c2f2280e6", "技术 SEO 巡检 + 收录覆盖（R2）", 7,
+        "GSC 28d 展示环比上升，且未收录页继续下降"),
+    "A.org_clicks_28d": (
+        "schedule-0f15afe7-a637-4b40-b932-1e459c3e850d", "CRO 转化优化与询盘链路诊断（P5）", 7,
+        "GSC 28d 点击环比上升，或有 A/B 前后对照记录"),
+    "B.inquiries": (
+        "schedule-48b5bcf4-027a-45e2-93aa-109be6be2558", "表单询盘守夜（R6，L2）", 7,
+        "D1 submissions 增加且账本 sync 后 SAQO 口径未放宽"),
+    "B.high_intent_conversations": (
+        "schedule-48b5bcf4-027a-45e2-93aa-109be6be2558", "表单询盘守夜（R6，L2）", 3,
+        "brevo_deals_30d ≥1（带 whatsapp/phone 渠道标记）且 B.high_intent ≥1"),
+    "C.outreach_sent": (
+        "schedule-0fc0c28c-1ec4-4419-90d1-a1476a55dbbb", "营销外联（Pod C）", 7,
+        "外联台账有 5 个首触决策 + 每条回复 24h 处置记录；『发 60 封』改为机会目标并留改判记录"),
+    "C.outreach_reply_rate_pct": (
+        "schedule-0fc0c28c-1ec4-4419-90d1-a1476a55dbbb", "营销外联（Pod C）", 7,
+        "回复台账按 unique 回复统计，样本 <10 只作观测"),
+    "C.prospect_pool_ready": (
+        "schedule-43caec01-5ddd-4c33-9612-d75ffb67e115", "外链资产化推进（Pod C，每周）", 7,
+        "prospect-pool.jsonl ready ≥8，且 loaded 有推进记录（不是只增不发）"),
+    "C.referring_domains": (
+        "schedule-43caec01-5ddd-4c33-9612-d75ffb67e115", "外链资产化推进（Pod C，每周）", 7,
+        "referring-domain 台账新增 ≥1 条 dofollow（逐页抓取验证），或 3 家媒体的数据引用请求已排队"),
+    "C.geo_cited": (
+        "schedule-3c4c14ea-e317-4301-b7bc-13fb8a5ae514", "GEO / AI 可见度（P4，两层测量）", 7,
+        "11-27 复测同 4 条查询，sources 出现 anaricharge.com；仍 0 则按 12-04 预案停专项"),
+    "C.social_drafts_ready": (
+        "schedule-fc8a1568-c149-4f0e-9097-ba3e5cf585d6", "社媒分发（P6）", 7,
+        "community/pending/ 出现 ≥1 条未授权渠道（非 Quora）草稿，带 approval.py 约定的首行 meta"),
+}
+ROUTE_DEFAULT = ("schedule-64b5e246-e09c-401f-8219-e5e20906f41a", "数据飞轮复盘（L3）", 7,
+                 "下轮复盘可见该 KPI 的处置记录，否则算未执行")
 
-def propose(kpis, gap_rows, snap):
-    """按依赖链找根因，每个 Pod 只给 1–2 条可执行动作。"""
+# 判定类进化条目：从 2026-11-21 起必须带 assignee（度量/修复类不算判定）
+JUDGMENT_TYPES = ("method", "build", "strengthen", "capability", "stop", "retire", "expand", "redefine")
+ASSIGNEE_RULE_SINCE = "2026-11-21"
+
+
+def propose(kpis, gap_rows, snap, only=None):
+    """按依赖链找根因，每个 Pod 只给 1–2 条可执行动作。
+
+    每条动作必须带 assignee / due / evidence_expected（铁律 1）：
+    没有指派的动作下次复盘无法核对，等于没写。
+    """
     sug = []
     seen = set()
 
@@ -1118,10 +1257,22 @@ def propose(kpis, gap_rows, snap):
         seen.add(kpi)
         kind, action = FIX.get(kpi, ("strengthen", "未达标，需要加强"))
         k = kpis.get(kpi, {})
+        aid, atitle, days, evidence_expected = ROUTE.get(kpi) or ROUTE_DEFAULT
         sug.append({"type": kind, "pod": pod, "kpi": kpi,
                     "action": action,
+                    "assignee": aid, "assignee_title": atitle,
+                    "due": (dt.date.today() + dt.timedelta(days=days)).isoformat(),
+                    "evidence_expected": evidence_expected,
                     "evidence": "现值 %s / 目标 %s（%s）" % (
                         k.get("value"), k.get("target"), k.get("status"))})
+
+    if only:
+        # 复盘时人工挑定的本周动作：按给定顺序生成，仍然用实时 KPI 值做依据
+        for kpi in only:
+            k = kpis.get(kpi)
+            if k:
+                add(k.get("pod") or "Pod ?", kpi)
+        return sug
 
     # 1) 每条依赖链只报第一个断点
     for pod, chain in CHAINS.items():
@@ -1153,22 +1304,122 @@ def propose(kpis, gap_rows, snap):
     return sug
 
 
+def lint_assignments():
+    """检查「判定 → 指派」是否合规（铁律 1，2026-11-21 起）。
+
+    返回 (broken, history_gaps)：
+    - broken：**当前** next-actions.json 的动作缺 assignee/due/evidence_expected，
+      或 due 超过 7 天 → 这是本轮就没做对，必须修，lint 退出码 1。
+    - history_gaps：规则生效后已写入、但没有 assignee 的历史判定条目。
+      只报告不阻断（不能改写历史），但必须在复盘里出现，否则这条规则又会腐烂。
+    """
+    broken, history_gaps = [], []
+    na = load(os.path.join(FW, "next-actions.json"), {}) or {}
+    acts = na.get("actions") or []
+    base = None
+    try:
+        base = dt.date.fromisoformat(str(na.get("generated_at") or "")[:10])
+    except Exception:  # noqa: BLE001
+        pass
+    for i, a in enumerate(acts):
+        label = a.get("kpi") or ("action[%d]" % i)
+        for f in ("action", "assignee", "due", "evidence_expected"):
+            if not a.get(f):
+                broken.append("next-actions[%d] %s 缺 %s" % (i, label, f))
+        if base and a.get("due"):
+            try:
+                if (dt.date.fromisoformat(str(a["due"])[:10]) - base).days > 7:
+                    broken.append("next-actions[%d] %s 的 due 超过 7 天（%s）"
+                                  % (i, label, a["due"]))
+            except Exception:  # noqa: BLE001
+                broken.append("next-actions[%d] %s 的 due 不是日期（%s）"
+                              % (i, label, a.get("due")))
+    if os.path.exists(EVO):
+        for line in open(EVO, encoding="utf-8"):
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                r = json.loads(line)
+            except Exception:  # noqa: BLE001
+                continue
+            if str(r.get("date") or "") < ASSIGNEE_RULE_SINCE:
+                continue
+            if r.get("type") in JUDGMENT_TYPES and not r.get("assignee"):
+                history_gaps.append("%s「%s」%s" % (
+                    r.get("date"), r.get("type"), str(r.get("change"))[:50]))
+    return broken, history_gaps
+
+
+def cmd_evolve(a):
+    """写一条带指派的进化判定 —— 没有 assignee 直接拒绝（铁律 1）。"""
+    if not (a.assignee or "").strip():
+        print("❌ 拒绝写入：每条进化判定必须指派到具体档位（--assignee）。"
+              "没有指派的判定 = 无效判定。")
+        return 2
+    rec = {"date": today(), "type": a.type, "change": a.change,
+           "because": a.because, "evidence": a.evidence,
+           "assignee": a.assignee, "generated_by": "flywheel.py evolve"}
+    try:
+        with open(EVO, "a", encoding="utf-8") as f:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    except Exception as e:  # noqa: BLE001
+        print("❌ 写入失败：%s" % e)
+        return 1
+    print("✅ 已记录判定 type=%s assignee=%s" % (a.type, a.assignee))
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["snapshot", "evaluate", "gaps", "propose", "status"])
+    ap.add_argument("cmd", choices=["snapshot", "evaluate", "gaps", "propose", "status",
+                                    "lint", "evolve"],
+                    help="lint=指派合规检查（非零=本轮动作不合规）；evolve=写一条带指派的判定")
+    ap.add_argument("--only", default="", help="propose 用：只生成这些 KPI 的动作（逗号分隔，按给定顺序）")
+    ap.add_argument("--write", action="store_true",
+                    help="propose 用：强制覆盖 next-actions.json（否则非周一只写候选文件）")
+    ap.add_argument("--type", default="strengthen",
+                    choices=list(JUDGMENT_TYPES) + ["measurement", "correction", "fix"],
+                    help="evolve 用：判定类型")
+    ap.add_argument("--change", default="", help="evolve 用：改了什么")
+    ap.add_argument("--because", default="", help="evolve 用：为什么（根因）")
+    ap.add_argument("--evidence", default="", help="evolve 用：证据路径/读数")
+    ap.add_argument("--assignee", default="", help="evolve 用：指派到的档位或 schedule id（必填）")
     a = ap.parse_args()
     state = load(STATE, None)
     if not state:
         raise SystemExit("缺 state.json（KPI 定义），先建。")
+
+    if a.cmd == "evolve":
+        return cmd_evolve(a)
+    if a.cmd == "lint":
+        broken, hist = lint_assignments()
+        for b in broken:
+            print("❌ " + b)
+        print("历史欠账（%s 起判定类条目无 assignee）：%d 条" % (ASSIGNEE_RULE_SINCE, len(hist)))
+        for h in hist[:10]:
+            print("   · " + h)
+        if broken:
+            print("❌ 指派合规：%d 条不合规" % len(broken))
+            return 1
+        print("✅ 指派合规：next-actions 每条都有 action/assignee/due/evidence_expected")
+        return 0
 
     if a.cmd == "snapshot":
         snap = snapshot()
         kpis = compute_kpis(snap, state)
         _prev_hist = (state.get("history") or [None])[-1]
         state["kpis_latest"] = {"date": today(), "values": kpis}
-        state.setdefault("history", []).append({"date": today(),
-            "kpis": {k: v["value"] for k, v in kpis.items()},
-            "statuses": {k: v["status"] for k, v in kpis.items()}})
+        # 同一天多次快照只留最后一条：否则「连续 N 轮 behind」会被同日重复灌水
+        # （2026-11-23 实测：17 天的历史里有 43 条，看似连续 43 轮，实际是天数）
+        _row = {"date": today(),
+                "kpis": {k: v["value"] for k, v in kpis.items()},
+                "statuses": {k: v["status"] for k, v in kpis.items()}}
+        _hist = state.setdefault("history", [])
+        if _hist and _hist[-1].get("date") == today():
+            _hist[-1] = _row
+        else:
+            _hist.append(_row)
         save(STATE, state)
         # 自进化的闭环出口：KPI 状态迁移 → 自动写进化条目（此前只能手写）
         if _prev_hist:
@@ -1176,7 +1427,8 @@ def main():
                         "value": (_prev_hist.get("kpis") or {}).get(k),
                         "source": (state["kpis"].get(k) or {}).get("source")}
                     for k, s in (_prev_hist.get("statuses") or {}).items()}
-            _moved = evolution_from_kpi_delta({"kpis": _old}, kpis)
+            _moved = evolution_from_kpi_delta(
+                {"date": _prev_hist.get("date"), "kpis": _old}, kpis)
             if _moved:
                 print("→ 自动记录 %d 条 KPI 状态迁移到 evolutions.jsonl" % len(_moved))
         print(json.dumps(snap, ensure_ascii=False, indent=1))
@@ -1187,6 +1439,18 @@ def main():
         kpis = compute_kpis(snap, state)
         ch = evaluate(snap, kpis)
         print("本次裁决变化的假设:", ch or "无")
+        # 2026-11-27：D1 凭证过期时不再崩溃，但必须把「降级」说出来——否则软门禁看着绿、询盘口径其实是旧数。
+        _d1 = (snap or {}).get("d1") or {}
+        if _d1.get("stale"):
+            print("⚠️ D1 询盘口径降级（缓存）：%s" % str(_d1.get("source"))[:160])
+        elif _d1.get("available") is False:
+            print("⚠️ D1 询盘口径不可用：%s" % str(_d1.get("reason"))[:160])
+        # 软门禁输出：判定没指派就不算判定（铁律 1），这里只告警不阻断发布
+        _broken, _hist = lint_assignments()
+        if _broken:
+            print("⚠️ 指派合规：%d 条 next-actions 不合规（跑 flywheel.py lint 看明细）" % len(_broken))
+        if _hist:
+            print("⚠️ 历史无指派判定：%d 条（规则生效后累计）" % len(_hist))
         return 0
 
     snap = snapshot()
@@ -1196,18 +1460,34 @@ def main():
             print("  [%s] %-22s %-6s %s" % (g["status"], g["kpi"], g["pod"], g["name"]))
         return 0
     if a.cmd == "propose":
-        rows = propose(kpis, gaps(kpis), snap)
+        _only = [x.strip() for x in (a.only or "").split(",") if x.strip()]
+        rows = propose(kpis, gaps(kpis), snap, only=_only or None)
         for s in rows:
-            print("  → [%-10s|%s] %s\n      依据: %s" % (
-                s["type"], s["pod"], s["action"], s.get("evidence", "")))
-        print("\n共 %d 条动作（按依赖链根因给，不是把所有未达标都列一遍）" % len(rows))
+            print("  → [%-10s|%s] %s\n      依据: %s\n      指派: %s（%s）· due %s\n      验收: %s" % (
+                s["type"], s["pod"], s["action"], s.get("evidence", ""),
+                s.get("assignee_title"), s.get("assignee"), s.get("due"),
+                s.get("evidence_expected")))
+        print("\n共 %d 条动作（%s）" % (
+            len(rows), "复盘挑定，按给定顺序" if _only else "按依赖链根因给，不是把所有未达标都列一遍"))
         # 落盘：让每日/每周档位能消费"下一步该做什么"，而不是只停留在屏幕上
+        # 归属规则（2026-11-26 修）：next-actions.json 是**周一复盘的契约**，只有
+        #   ① 周一跑 propose ② 复盘挑定（--only）③ 显式 --write ④ 文件不存在
+        # 才允许覆盖；其余日子只写 next-actions-candidates.json。
+        # 起因：11-25 09:28 某日更跑了 propose，把 11-23 周一复盘的 3 条动作整份覆盖，
+        # 导致周四中间裁决想核对"上轮完成率"时，上轮动作已经不存在了。
         try:
             import datetime as _dt
             _out = os.path.join(FW, "next-actions.json")
+            _is_owner = (a.write or bool(_only) or _dt.date.today().weekday() == 0
+                         or not os.path.exists(_out))
+            if not _is_owner:
+                _out = os.path.join(FW, "next-actions-candidates.json")
+                print("（非周一日更：只写候选文件 %s；next-actions.json 归周一复盘）"
+                      % os.path.basename(_out))
             _prev = load(_out, {}) or {}
             save(_out, {"generated_at": _dt.datetime.now().isoformat(timespec="seconds"),
-                        "actions": rows, "acked": _prev.get("acked") or []})
+                        "actions": rows, "acked": _prev.get("acked") or [],
+                        "selected_by": "flywheel review" if _only else "propose chain"})
             print("（已落盘 %s，日报/周报复用）" % os.path.basename(_out))
         except Exception as e:  # noqa: BLE001
             print("（落盘失败：%s）" % str(e)[:80])
