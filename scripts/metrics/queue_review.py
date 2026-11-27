@@ -50,10 +50,13 @@ SITEMAP_URL = BASE + "/sitemap.xml"
 
 
 def latest_queue():
-    files = sorted(glob.glob(os.path.join(CONTENT, "content-queue-*.json")))
+    """最新队列：content/ 与 weekly/ 都扫，按 mtime 取最新（11-23 起队列改放 weekly/，
+    按文件名字典序会误取 content/ 下的旧副本）。"""
+    files = (glob.glob(os.path.join(CONTENT, "content-queue-*.json"))
+             + glob.glob(os.path.join(WS, "08-execution", "weekly", "content-queue-*.json")))
     if not files:
         raise SystemExit("找不到队列文件 content-queue-*.json")
-    return files[-1]
+    return max(files, key=os.path.getmtime)
 
 
 def load_json(path):
@@ -72,9 +75,14 @@ def parse_targets(queue_item, ledger_entry):
         (ledger_entry or {}).get("target_pos", ""),
     ])
     pos = None
-    m = re.search(r"p\s*(\d+(?:\.\d+)?)", text, re.I)
-    if m:
-        pos = float(m.group(1))
+    # 当前队列用数值 target_position（如 10）；早期队列写在 target_pos 文本里（如 "p15"）
+    tp = (queue_item or {}).get("target_position")
+    if isinstance(tp, (int, float)):
+        pos = float(tp)
+    if pos is None:
+        m = re.search(r"p\s*(\d+(?:\.\d+)?)", text, re.I)
+        if m:
+            pos = float(m.group(1))
     ctr = None
     m = re.search(r"CTR\s*[≥>=]+\s*(\d+(?:\.\d+)?)\s*%", text, re.I)
     if m:
@@ -107,11 +115,19 @@ def fetch_sitemap_urls():
 
 
 def page_row(pages, slug):
-    target = BASE + slug
+    """slug 可能是裸 slug（当前队列/台账）或带路径；按 URL 后缀匹配，避免 0 展示误判。"""
+    if not slug:
+        return None
+    suffix = "/" + slug.strip("/")
+    best = None
     for p in pages:
-        if p["page"].rstrip("/") == target.rstrip("/"):
-            return p
-    return None
+        path = p["page"].split("://", 1)[-1]
+        path = "/" + path.split("/", 1)[1] if "/" in path else "/"
+        path = path.rstrip("/") or "/"
+        if path == suffix or path.endswith(suffix):
+            if best is None or path == suffix:
+                best = p
+    return best
 
 
 def query_row(queries, kw):
@@ -148,8 +164,10 @@ def main():
     queue_path = a.queue or latest_queue()
     queue = load_json(queue_path)
     ledger = load_json(os.path.join(CONTENT, "content-ledger.json"))
+    # 台账格式兼容：2026-11 起 content-ledger.json 是裸 list（早期是 {"entries": [...]}）
+    entries = ledger if isinstance(ledger, list) else ledger.get("entries", [])
     led_by_slug = {}
-    for e in ledger.get("entries", []):
+    for e in entries:
         led_by_slug.setdefault(e.get("slug"), []).append(e)
 
     print(f"队列：{queue_path}")
@@ -170,7 +188,8 @@ def main():
     for q in queue.get("items", []):
         slug = q.get("slug", "")
         led = (led_by_slug.get(slug) or [None])[-1]
-        publish = (parse_date(led.get("published_at")) if led else None) or parse_date(q.get("publish_date"))
+        publish = ((parse_date(led.get("published_at")) or parse_date(led.get("date"))) if led else None) \
+            or parse_date(q.get("publish_date"))
         observe_until = parse_date(led.get("observe_until")) if led else None
         if observe_until is None and publish:
             observe_until = publish + dt.timedelta(days=28)
@@ -183,11 +202,39 @@ def main():
             "ctr_pct": (now_row or {}).get("ctr", 0.0),
             "position": (now_row or {}).get("position"),
         }
-        qr = query_row(queries, q.get("main_kw")) if gsc_ok else None
+        main_kw = q.get("main_kw") or q.get("primary")
+        qr = query_row(queries, main_kw) if gsc_ok else None
         targets = parse_targets(q, led)
 
         days_since = (asof - publish).days if publish else None
         days_left = (observe_until - asof).days if observe_until else None
+
+        # 队列自带结项状态（done/merged/folded/deferred_*）：直接沿用，避免把「已并入别页」误判成 no_data
+        q_status = (q.get("status") or "").strip().lower()
+        if q_status in ("done", "merged", "folded", "deferred", "deferred_no_demand", "superseded"):
+            items.append({
+                "id": q.get("id") or slug, "slug": slug, "priority": q.get("priority"),
+                "task_type": q.get("task_type") or "new_page", "main_kw": q.get("main_kw") or q.get("primary"),
+                "published_at": publish.isoformat() if publish else None,
+                "observe_until": observe_until.isoformat() if observe_until else None,
+                "days_since_publish": days_since, "days_left": days_left,
+                "targets": parse_targets(q, led), "status": q_status, "low_sample": False,
+                "before": None,
+                "now": (lambda r: {"impressions": (r or {}).get("impressions", 0),
+                                   "clicks": (r or {}).get("clicks", 0),
+                                   "ctr_pct": (r or {}).get("ctr", 0.0),
+                                   "position": (r or {}).get("position")})(page_row(pages, slug) if gsc_ok else None),
+                "delta": {"impressions": None, "clicks": None, "position": None},
+                "query_check": None, "goals": {"ctr_ok": False, "position_ok": False},
+                "next_action": {"done": "已上线：观察窗到期复跑本脚本",
+                                "merged": "已并入存量页（不占新 URL）：复核并入页面是否覆盖该意图",
+                                "folded": "已折叠进存量页：复核并入小节是否可被检索到",
+                                "deferred_no_demand": "无需求证据，暂缓：等 GSC 出现展示再排期",
+                                "deferred": "暂缓：条件满足后再排",
+                                "superseded": "被新队列取代：不再跟踪"}.get(q_status, "已结项"),
+                "evidence": {},
+            })
+            continue
 
         ctr_ok = targets["ctr_pct"] is not None and now["ctr_pct"] >= targets["ctr_pct"]
         pos_ok = targets["position"] is not None and now["position"] is not None and now["position"] <= targets["position"]
@@ -227,7 +274,7 @@ def main():
 
         items.append({
             "id": q.get("id"), "slug": slug, "priority": q.get("priority"),
-            "task_type": q.get("task_type"), "main_kw": q.get("main_kw"),
+            "task_type": q.get("task_type") or "new_page", "main_kw": main_kw,
             "published_at": publish.isoformat() if publish else None,
             "observe_until": observe_until.isoformat() if observe_until else None,
             "days_since_publish": days_since, "days_left": days_left,
@@ -250,7 +297,7 @@ def main():
     checkpoints = {}
     for i in items:
         if i.get("observe_until"):
-            checkpoints.setdefault(i["observe_until"], []).append(i["id"])
+            checkpoints.setdefault(i["observe_until"], []).append(i.get("id") or i.get("slug"))
 
     summary = {
         "items": len(items),
