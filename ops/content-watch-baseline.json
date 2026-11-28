@@ -1,0 +1,70 @@
+{
+ "seeded": "2026-11-28",
+ "gsc": "gsc-20261128.json",
+ "window": {
+  "start": "2026-11-01",
+  "end": "2026-11-28"
+ },
+ "pages": {
+  "/blog/apartment-condo-ev-charging-roi": {
+   "imp": 264,
+   "clk": 0,
+   "pos": 54.4
+  },
+  "/blog/bess-operations-maintenance": {
+   "imp": 33,
+   "clk": 0,
+   "pos": 33.0
+  },
+  "/blog/bess-valuation-software": {
+   "imp": 140,
+   "clk": 1,
+   "pos": 33.7
+  },
+  "/blog/ccs1-vs-ccs2-nacs-connector-guide": {
+   "imp": 37,
+   "clk": 0,
+   "pos": 18.5
+  },
+  "/blog/condo-ev-charging-guide": {
+   "imp": 24,
+   "clk": 0,
+   "pos": 35.2
+  },
+  "/blog/dc-fast-charger-maintenance-cost": {
+   "imp": 59,
+   "clk": 4,
+   "pos": 12.6
+  },
+  "/blog/ev-charger-maintenance-contracts": {
+   "imp": 290,
+   "clk": 0,
+   "pos": 14.9
+  },
+  "/blog/ev-charging-station-franchise-profit": {
+   "imp": 278,
+   "clk": 2,
+   "pos": 32.4
+  },
+  "/blog/ev-charging-station-maintenance": {
+   "imp": 592,
+   "clk": 4,
+   "pos": 18.4
+  },
+  "/cases/cold-climate": {
+   "imp": 1,
+   "clk": 0,
+   "pos": 3.0
+  },
+  "/markets/georgia": {
+   "imp": 2,
+   "clk": 0,
+   "pos": 8.5
+  },
+  "/markets/kazakhstan": {
+   "imp": 48,
+   "clk": 1,
+   "pos": 16.0
+  }
+ }
+}
