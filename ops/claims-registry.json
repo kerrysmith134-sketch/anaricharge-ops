@@ -1,0 +1,201 @@
+{
+ "_note": "对外宣称登记表（claims-registry）。任何对外文案里的数字/认证/产品/市场口径，必须能在本表找到 approved 条目；prohibited 条目一旦出现即为违规。规则来源：AGENTS.md R1/R2 + ops/fact-library.json。插件 anari_claims_check / anari_claim_lookup 读这张表。",
+ "updated_at": "2026-11-28",
+ "owner": "R0-platform（维护）/ 所有对外岗位（遵守）",
+ "claims": [
+  {
+   "id": "C-Countries",
+   "kind": "number",
+   "statement": "服务 22 个国家",
+   "value": 22,
+   "allowed_wording": [
+    "22 countries",
+    "22 国"
+   ],
+   "evidence": [
+    "AGENTS.md R1（2026-10-20 用户拍板）",
+    "ops/fact-library.json"
+   ],
+   "verified_at": "2026-11-20",
+   "status": "approved"
+  },
+  {
+   "id": "C-Customers",
+   "kind": "number",
+   "statement": "100+ 客户",
+   "value": 100,
+   "allowed_wording": [
+    "100+ customers",
+    "100+ 客户"
+   ],
+   "evidence": [
+    "AGENTS.md R1",
+    "ops/fact-library.json"
+   ],
+   "verified_at": "2026-11-20",
+   "status": "approved"
+  },
+  {
+   "id": "C-Founded",
+   "kind": "fact",
+   "statement": "2021 年成立 / 独立运营",
+   "value": 2021,
+   "allowed_wording": [
+    "founded in 2021",
+    "2021 年起独立运营"
+   ],
+   "evidence": [
+    "ops/fact-library.json company.founded_year"
+   ],
+   "verified_at": "2026-11-20",
+   "status": "approved"
+  },
+  {
+   "id": "C-Certs",
+   "kind": "certification",
+   "statement": "CE · TÜV（含 48 小时盐雾、半灌封电子件）；ISO 15118-3",
+   "value": [
+    "CE",
+    "TÜV",
+    "ISO 15118-3"
+   ],
+   "allowed_wording": [
+    "CE/TÜV certified",
+    "ISO 15118-3 (Plug & Charge)"
+   ],
+   "evidence": [
+    "ops/fact-library.json facts.certifications"
+   ],
+   "verified_at": "2026-11-20",
+   "status": "approved"
+  },
+  {
+   "id": "C-Products",
+   "kind": "product",
+   "statement": "在售：Fora 360–960 kW 分体 DC · Vulco 60–480 kW · Pales 60–240 kW · Castor 20–40 kW 壁挂 · Aquila DC+广告屏 · 液冷 BESS 120/261/418 kWh · ANARI OS",
+   "value": [
+    "Fora",
+    "Vulco",
+    "Pales",
+    "Castor",
+    "Aquila",
+    "BESS",
+    "ANARI OS"
+   ],
+   "evidence": [
+    "AGENTS.md §2（2026-11-08 起只做直流+储能）"
+   ],
+   "verified_at": "2026-11-20",
+   "status": "approved"
+  },
+  {
+   "id": "C-ProhibitedProducts",
+   "kind": "product",
+   "statement": "已下架，不得出现：AC（Gaia / Vesta）、便携（Sena）",
+   "value": [
+    "Gaia",
+    "Vesta",
+    "Sena"
+   ],
+   "evidence": [
+    "AGENTS.md §2（2026-11-08 下架）"
+   ],
+   "verified_at": "2026-11-20",
+   "status": "prohibited"
+  },
+  {
+   "id": "C-DatasetDoi",
+   "kind": "asset",
+   "statement": "公开数据集 DOI",
+   "value": "10.5281/zenodo.24039549",
+   "allowed_wording": [
+    "DOI 10.5281/zenodo.24039549"
+   ],
+   "evidence": [
+    "08-execution/backlink/zenodo-record.json"
+   ],
+   "verified_at": "2026-11-20",
+   "status": "approved"
+  },
+  {
+   "id": "C-NineSites",
+   "kind": "evidence",
+   "statement": "九站点投运后复核（内部运营复核，非统计研究）",
+   "value": 9,
+   "allowed_wording": [
+    "nine commissioned sites",
+    "9 sites"
+   ],
+   "evidence": [
+    "site/blog/ev-charging-commissioning-timeline（已发布表述）",
+    "08-execution/materials"
+   ],
+   "verified_at": "2026-11-23",
+   "status": "approved"
+  },
+  {
+   "id": "C-CostRanges",
+   "kind": "number",
+   "statement": "并网工程 $10k–$100k；触发变压器升级时 $40k–$150k+",
+   "value": {
+    "grid_low": 10000,
+    "grid_high": 100000,
+    "transformer_low": 40000,
+    "transformer_high": 150000
+   },
+   "allowed_wording": [
+    "$10k–$100k for connection work",
+    "$40k–$150k+ when a transformer upgrade"
+   ],
+   "evidence": [
+    "site/blog/multi-bay-ev-charging-hub-cost（已发布）"
+   ],
+   "verified_at": "2026-11-14",
+   "status": "approved"
+  },
+  {
+   "id": "C-AFIRPayment",
+   "kind": "date",
+   "statement": "AFIR（EU 2023/1804）自 2024-04-13 直接适用；2027-01-01 起 ≥50 kW 公共桩须支持卡/非接触支付，新装直流桩须支持 Plug & Charge（ISO 15118）",
+   "value": {
+    "applies_from": "2024-04-13",
+    "card_payment_deadline": "2027-01-01",
+    "min_power_kw": 50
+   },
+   "allowed_wording": [
+    "card payment from 2027-01-01",
+    "2027 年起 ≥50 kW 须刷卡",
+    "Plug & Charge on new DC from 2027"
+   ],
+   "evidence": [
+    "ops/fact-library.json reg.afir.payment_2027（verified 2026-11-22）",
+    "Regulation (EU) 2023/1804（EUR-Lex）"
+   ],
+   "verified_at": "2026-11-28",
+   "status": "approved"
+  },
+  {
+   "id": "C-NEVIStandards",
+   "kind": "standard",
+   "statement": "NEVI 技术标准：单站 ≥4 口 × 150 kW、站距 ≤50 miles、年化可用率 ≥97%、免会员刷卡；联邦最高承担 80%",
+   "value": {
+    "ports": 4,
+    "kw_per_port": 150,
+    "spacing_miles": 50,
+    "uptime_pct": 97,
+    "federal_share_pct": 80
+   },
+   "allowed_wording": [
+    "4 × 150 kW",
+    "97% uptime",
+    "up to 80% federal share"
+   ],
+   "evidence": [
+    "ops/fact-library.json reg.nevi.station_standard / reg.nevi.uptime / reg.nevi.federal_share（verified 2026-11-22）",
+    "23 CFR Part 680；FHWA NEVI guidance"
+   ],
+   "verified_at": "2026-11-28",
+   "status": "approved"
+  }
+ ]
+}
