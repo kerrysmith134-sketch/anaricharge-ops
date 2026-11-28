@@ -48,6 +48,7 @@ cost costs price prices per year month day start first new
 market markets industry sector trend trends forecast analysis overview
 opportunity opportunities priority priorities plan plans strategy
 bess storage battery batteries system systems solution solutions
+power energy market-side grid-side
 project projects site sites need needs require requires
 """.split())
 
