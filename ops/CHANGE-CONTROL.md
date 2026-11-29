@@ -61,3 +61,34 @@ python3 scripts/tools/churn_check.py --days 7       # 本周内容级变更预�
 1. 线上 5xx / 站点打不开 —— 先修再报
 2. 门禁红导致无法发布 —— 修门禁优先
 3. 用户明确要求某天必须上线某内容 —— 上线后在台账标注「协议例外 + 原因」
+
+
+---
+
+## 冻结期（已批准，2026-11-29 ~ 2026-12-12）
+
+用户批准执行 **14 天冻结**。状态机在 `ops/FREEZE.json`，检查脚本 `scripts/tools/freeze_check.py`。
+
+### 冻结期只允许做这四类
+1. 修门禁红（tests / validate / facts / 入链 / ci-static）
+2. 修部署失败、断链、5xx
+3. 修事实错误（改后必跑 `check-facts`）
+4. 修外部提交带上来的执行位/资源问题（只修不改内容）
+
+### 冻结期禁止
+- 批量 title/meta 改写（>2 页/天 即算批量）
+- 新增内容页（含 pSEO 批量页）
+- 合并 / 删除 / 301 迁移
+- 全站资源哈希或模板级改动（会重写全部页面）
+- 首页任何改动（紧急 bug 除外）
+
+### 冻结预算（`freeze_check.py` 执行，超线 exit 2）
+内容改动 ≤ 5 页 · **title 改动 = 0** · **首页改动 = 0**
+
+### 解冻判据（2026-12-13）
+```bash
+python3 scripts/metrics/growth_trend.py --weeks 4
+python3 scripts/tools/freeze_check.py --json
+```
+- 曝光/日与加权位次**停止恶化** → 解冻，按 R1 逐周实验
+- 继续恶化 → 扩大诊断范围（索引覆盖 / 抓取统计 / 外链），不再靠改标题硬拉

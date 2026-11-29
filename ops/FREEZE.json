@@ -1,0 +1,36 @@
+{
+ "active": true,
+ "start": "2026-11-29",
+ "end": "2026-12-12",
+ "days": 14,
+ "approved_by": "user",
+ "approved_at": "2026-11-30",
+ "reason": "2026-11-29 诊断：单周 336 页改动 / 168 个 title 重写 → 趋势无法归因；先冻结再观察",
+ "allow_during_freeze": [
+  "修复门禁红（tests/validate/facts/入链/ci-static）",
+  "修复部署失败、断链、5xx",
+  "修复事实错误（改后必须跑 check-facts）",
+  "外部工作流提交带上来的执行位/资源问题（只修不改内容）"
+ ],
+ "blocked_during_freeze": [
+  "批量 title/meta 改写（>2 页/天即算批量）",
+  "新增内容页（含 pSEO 批量页）",
+  "合并/删除/301 迁移",
+  "全站资源哈希或模板级改动（会重写全部页面）",
+  "首页任何改动（除紧急 bug）"
+ ],
+ "measurement": {
+  "window": "2026-11-29 ~ 2026-12-12",
+  "review_on": "2026-12-13",
+  "watch": [
+   "日均曝光",
+   "加权位次",
+   "CTR",
+   "日均点击",
+   "分组份额"
+  ],
+  "decision": "12-14 用 growth_trend.py --weeks 4 对比冻结前后；若曝光/日与位次停止恶化 → 解冻并按 R1 逐周实验；若继续恶化 → 扩大诊断范围（索引覆盖/抓取/外链）"
+ },
+ "baseline_commit": "5ae8e5ec",
+ "baseline_note": "冻结生效时的 HEAD；freeze_check 从该提交起算，避免把生效前当天的改动算进预算"
+}

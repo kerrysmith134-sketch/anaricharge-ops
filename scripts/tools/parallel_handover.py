@@ -74,7 +74,7 @@ def main():
 
     md += ["## 一、你们今天推上来的", ""]
     md += [f"- `{h}` {s}" for h, s in theirs] or ["- （今天没有你们的提交）"]
-    fixes = [(h, s) for h, s in ours if s.startswith("fix(") or "执行位" in s or "修 " in s]
+    fixes = [(h, s) for h, s in ours if s.startswith("fix(") or s.startswith("revert") or "执行位" in s or "修 " in s]
     rest = [(h, s) for h, s in ours if (h, s) not in fixes]
     md += ["", "## 二、我们替你们修的", ""]
     md += [f"- `{h}` {s}" for h, s in fixes] or ["- （今天无需代修）"]
@@ -100,7 +100,22 @@ def main():
                "```",
                "改了前端 css/js 的话，记得同步 `404.html` 与 `apps/*/index.html` 里的 hashed 引用（它们不由生成器覆盖）。"]
 
-    md += ["", "## 四、常用判据", "",
+    # 冻结期状态（若 ops/FREEZE.json 生效）
+    try:
+        import json as _json, datetime as _dt
+        fz = _json.load(open(os.path.join(WS, "ops", "FREEZE.json"), encoding="utf-8"))
+        today = _dt.date.today().isoformat()
+        if fz.get("active") and fz["start"] <= today <= fz["end"]:
+            freeze_lines = ["", f"## 四、🧊 当前处于冻结期（{fz['start']} ~ {fz['end']}）", "",
+                            "只允许：修门禁红 / 修部署失败 / 修事实错误 / 修执行位资源问题。", "",
+                            "**禁止**：批量 title/meta（>2 页/天）· 新增内容页 · 合并迁移 · 全站资源或模板改动 · 首页改动。", "",
+                            "自检：`python3 scripts/tools/freeze_check.py`（预算：内容改动 ≤5 页 · title 0 · 首页 0）"]
+        else:
+            freeze_lines = []
+    except Exception:
+        freeze_lines = []
+    md += freeze_lines
+    md += ["", "## 五、常用判据" if freeze_lines else "## 四、常用判据", "",
            "| 判据 | 命令 | 期望 |", "|---|---|---|",
            "| 执行位 | `git ls-files -s scripts/hooks/pre-push` | `100755` |",
            "| 测试 | `node --test tests/site.test.js` | `fail 0` |",
