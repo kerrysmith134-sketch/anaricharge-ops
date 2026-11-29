@@ -27,12 +27,9 @@ export BEHIND
 before="$(cd "$SITE" && bash scripts/tools/deploy-sync-check.sh 2>&1)"
 if echo "$before" | grep -q "线上已同步"; then
   # 一致：静默（L1 档位不该刷屏），只在台账留痕
-  python3 - "$before" <<'PY' >/dev/null 2>&1
-import json,sys,datetime as dt
-rec={"ts":dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-     "action":"noop","detail":sys.argv[1].strip()[:200]}
-open("/Users/kerrychu/anari-charge-website/08-execution/tech/deploy-guard.jsonl","a",encoding="utf-8").write(json.dumps(rec,ensure_ascii=False)+"\n")
-PY
+  STATE_HINT=$([ "${BEHIND:-0}" -gt 0 ] 2>/dev/null && echo synced_remote_ahead || echo synced)
+  STATE="$STATE_HINT" SYNCED=true BEHIND="${BEHIND:-0}" DETAIL="$before" \
+    python3 /Users/kerrychu/anari-charge-website/scripts/tools/gl_log.py >/dev/null 2>&1
   if [ "${BEHIND:-0}" -gt 0 ] 2>/dev/null; then
     echo "⚠️ 线上与本地已同步，但远端领先本地 ${BEHIND} 个提交（有人 push 未拉取）"
     echo "   处理：cd 06-site/anari-new-site && git pull --ff-only origin main && bash scripts/tools/deploy-site.sh"
@@ -43,6 +40,7 @@ fi
 if [ "$MODE" = "--check" ]; then
   echo "⚠️ 线上与仓库不一致（--check 模式不部署）"
   echo "$before" | tail -3
+  STATE=behind_not_deployed SYNCED=false DETAIL="$before" python3 /Users/kerrychu/anari-charge-website/scripts/tools/gl_log.py >/dev/null 2>&1
   exit 1
 fi
 
@@ -52,14 +50,10 @@ deploy_out="$(bash scripts/tools/deploy-site.sh 2>&1 | tail -4)"
 after="$(bash scripts/tools/deploy-sync-check.sh 2>&1)"
 ok="no"; echo "$after" | grep -q "线上已同步" && ok="yes"
 
-python3 - "$ok" "$before" "$after" "$deploy_out" <<'PY'
-import json,sys,datetime as dt
-ok,before,after,deploy=sys.argv[1:5]
-rec={"ts":dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-     "action":"deploy" if ok=="yes" else "deploy_failed",
-     "before":before.strip()[:200],"after":after.strip()[:200],"deploy_tail":deploy.strip()[:300]}
-open("/Users/kerrychu/anari-charge-website/08-execution/tech/deploy-guard.jsonl","a",encoding="utf-8").write(json.dumps(rec,ensure_ascii=False)+"\n")
-PY
+STATE_HINT=$([ "$ok" = "yes" ] && echo deployed || echo deploy_failed)
+STATE="$STATE_HINT" SYNCED="$([ "$ok" = "yes" ] && echo true || echo false)" \
+  BEHIND="${BEHIND:-0}" DETAIL="$after" BEFORE="$before" AFTER="$after" DEPLOY_TAIL="$deploy_out" \
+  python3 /Users/kerrychu/anari-charge-website/scripts/tools/gl_log.py >/dev/null 2>&1
 
 if [ "$ok" = "yes" ]; then
   echo "✅ 部署守卫：线上已补齐（原落后 → 现已同步）"
