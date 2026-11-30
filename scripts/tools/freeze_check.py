@@ -80,7 +80,13 @@ def main():
             cp += 1
         if f == "site/index.html" and ch:
             home += 1
+    # 冻结期禁止新增内容页：用 diff 状态 A（新增）判定
+    added = [l.split("\t")[-1] for l in sh(["git", "diff", "--name-status", "--diff-filter=A", base, cur]).split("\n")
+             if "\tsite/" in "\t" + l and l.strip().endswith(".html")]
+    new_pages = len([f for f in added if f.startswith("site/") and f.endswith(".html")])
     over = []
+    if new_pages > 0:
+        over.append(f"新增内容页 {new_pages} 个（冻结期禁止，见 ops/CHANGE-CONTROL.md）")
     if cp > LIMITS["content_pages"]:
         over.append(f"内容改动 {cp} 页 > 冻结上限 {LIMITS['content_pages']}")
     if tc > LIMITS["title"]:
@@ -89,12 +95,12 @@ def main():
         over.append(f"首页改动 {home} > 冻结上限 {LIMITS['home']}")
     rec = {"active": True, "start": fz["start"], "end": fz["end"], "today": today,
            "base": (base or "")[:8], "content_pages": cp, "title_changes": tc,
-           "main_changes": mc, "home_changes": home, "limits": LIMITS, "over": over}
+           "main_changes": mc, "home_changes": home, "new_pages": new_pages, "limits": LIMITS, "over": over}
     if as_json:
         print(json.dumps(rec, ensure_ascii=False, indent=1))
     else:
         print(f"🧊 冻结期 {fz['start']} ~ {fz['end']}（今天 {today}，base {rec['base']}）")
-        print(f"   内容改动 {cp} 页 · title {tc} · 正文 {mc} · 首页 {home}"
+        print(f"   内容改动 {cp} 页 · title {tc} · 正文 {mc} · 首页 {home} · 新增页 {new_pages}"
               f"（上限：{LIMITS['content_pages']} 页 / title {LIMITS['title']} / 首页 {LIMITS['home']}）")
         for o in over:
             print(f"   ⚠️ {o}")
