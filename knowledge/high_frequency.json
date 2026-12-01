@@ -1,0 +1,23 @@
+{
+ "version": 1,
+ "updated_at": "2026-12-01",
+ "note": "只登记**实证可用**的 RSS（403/404 的已剔除或在 notes 标注需替代方式）",
+ "feeds": [
+  {"id":"hf01","name":"Google Search Central Blog","domain":"seo_geo","tier":"A","feed":"https://developers.google.com/search/blog/feed.xml","cadence":"weekly"},
+  {"id":"hf02","name":"web.dev","domain":"site_building","tier":"A","feed":"https://web.dev/feed.xml","cadence":"weekly"},
+  {"id":"hf03","name":"Ahrefs Blog","domain":"seo_geo","tier":"B","feed":"https://ahrefs.com/blog/feed/","cadence":"weekly"},
+  {"id":"hf04","name":"Search Engine Journal","domain":"seo_geo","tier":"B","feed":"https://www.searchenginejournal.com/feed/","cadence":"weekly"},
+  {"id":"hf05","name":"Growth Memo (Kevin Indig)","domain":"seo_geo","tier":"B","feed":"https://www.growth-memo.com/feed","cadence":"weekly"},
+  {"id":"hf06","name":"SparkToro Blog","domain":"social","tier":"B","feed":"https://sparktoro.com/blog/feed/","cadence":"weekly"},
+  {"id":"hf07","name":"HubSpot Marketing Blog","domain":"online_marketing","tier":"B","feed":"https://blog.hubspot.com/marketing/rss.xml","cadence":"weekly"},
+  {"id":"hf08","name":"Social Media Examiner","domain":"social","tier":"B","feed":"https://www.socialmediaexaminer.com/feed/","cadence":"weekly"},
+  {"id":"hf09","name":"Cloudflare Blog","domain":"site_building","tier":"A","feed":"https://blog.cloudflare.com/rss/","cadence":"weekly"}
+ ],
+ "no_feed": [
+  {"name":"Search Engine Land","reason":"RSS 403（WAF），改为每周用浏览器或按标题搜"},
+  {"name":"CXL Blog","reason":"RSS 403，改按需检索"},
+  {"name":"Buffer Blog","reason":"RSS 404，改按需检索"},
+  {"name":"Search Off the Record (podcast)","reason":"播客无文本流，按月人工看"},
+  {"name":"arXiv cs.IR / cs.CL","reason":"用 arXiv API 按关键词拉，不走 RSS"}
+ ]
+}

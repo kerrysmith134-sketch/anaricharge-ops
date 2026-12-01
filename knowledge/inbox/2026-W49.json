@@ -1,0 +1,331 @@
+{
+ "week": "2026-W49",
+ "count": 36,
+ "generated_at": "2026-12-01T08:14:25+00:00",
+ "items": [
+  {
+   "title": "New filtering and reporting capabilities in the Search Analytics API",
+   "url": "https://developers.google.com/search/blog/2026/11/search-analytics-api-update",
+   "published": "Mon, 16 Nov 2026 00:00:00 +0000",
+   "summary": "Over the past year, we introduced several updates to the Search Console Performance report to help\n  you better slice and understand your traffic, including the\n  branded queries filter,\n  web multimodal search reporting, and\n  multi-country and multi-device filtering.\n       ]]>",
+   "source": "Google Search Central Blog",
+   "domain": "seo_geo",
+   "tier": "A"
+  },
+  {
+   "title": "Moving to a CDN without overwhelming your origin (or blocking Googlebot)",
+   "url": "https://developers.google.com/search/blog/2026/11/crawling-cdn",
+   "published": "Wed, 11 Nov 2026 00:00:00 +0000",
+   "summary": "Deploying a Content Delivery Network (CDN) to distribute your site's assets across fast, globally\n  distributed edge servers closer to users can be a major upgrade for any growing site: it lowers\n  visitor latency and shields your origin server (the backend source of truth holding your original\n  content) from heavy traffic.\n       ]]>",
+   "source": "Google Search Central Blog",
+   "domain": "seo_geo",
+   "tier": "A"
+  },
+  {
+   "title": "Search Central Live in Zurich is back!",
+   "url": "https://developers.google.com/search/blog/2026/11/search-central-live-zurich-2026",
+   "published": "Wed, 04 Nov 2026 00:00:00 +0000",
+   "summary": "Search Central Live is coming to Zurich on December 4, 2026!\n       ]]>",
+   "source": "Google Search Central Blog",
+   "domain": "seo_geo",
+   "tier": "A"
+  },
+  {
+   "title": "Supporting a shared AI training control for websites",
+   "url": "https://developers.google.com/search/blog/2026/10/ai-training-control",
+   "published": "Fri, 30 Oct 2026 00:00:00 +0000",
+   "summary": "Today, we're announcing our plans to support\n  a shared AI training control\n  in robots.txt. This will help websites express their AI training preferences across multiple AI\n  providers in a single step and is based on work from the AIPREF working group at the Internet\n  Engineering Task Force (IETF). This builds on our long history of providing website owners with\n  clear controls, including thro",
+   "source": "Google Search Central Blog",
+   "domain": "seo_geo",
+   "tier": "A"
+  },
+  {
+   "title": "New to the web platform in September",
+   "url": "https://web.dev/blog/web-platform-09-2026?hl=en",
+   "published": "Fri, 02 Oct 2026 07:00:00 GMT",
+   "summary": "Discover some of the interesting features that have landed in stable and beta web browsers during September 2026.",
+   "source": "web.dev",
+   "domain": "site_building",
+   "tier": "A"
+  },
+  {
+   "title": "August 2026 Baseline monthly digest",
+   "url": "https://web.dev/blog/baseline-digest-aug-2026?hl=en",
+   "published": "Mon, 28 Sep 2026 07:00:00 GMT",
+   "summary": "Read about various happenings with Baseline during August 2026.",
+   "source": "web.dev",
+   "domain": "site_building",
+   "tier": "A"
+  },
+  {
+   "title": "Find features to support for Interop 2027 with your coding agent",
+   "url": "https://web.dev/blog/coding-agents-interop-proposals?hl=en",
+   "published": "Fri, 18 Sep 2026 07:00:00 GMT",
+   "summary": "Learn how you can use your coding agent to find Interop 2027 proposals to upvote, or find features to propose.",
+   "source": "web.dev",
+   "domain": "site_building",
+   "tier": "A"
+  },
+  {
+   "title": "Submit your proposals for Interop 2027",
+   "url": "https://web.dev/blog/interop-2027-proposals?hl=en",
+   "published": "Thu, 03 Sep 2026 07:00:00 GMT",
+   "summary": "It's time to let us know which web platform features should be part of Interop 2027.",
+   "source": "web.dev",
+   "domain": "site_building",
+   "tier": "A"
+  },
+  {
+   "title": "AI Overviews Cut CTR by −24.4% in France (3 Month Update)",
+   "url": "https://ahrefs.com/blog/ai-overviews-ctr-france/",
+   "published": "Thu, 26 Nov 2026 11:04:41 +0000",
+   "summary": "In our first study (August 2026), the sites most exposed to AI Overviews had lost 23.1% of their click-through rate (CTR) in 9 days. As the share of AI Overviews kept growing in France, and their impact with it, it …  Read more ›",
+   "source": "Ahrefs Blog",
+   "domain": "seo_geo",
+   "tier": "B"
+  },
+  {
+   "title": "AI Sentiment Analysis for Brands: How to Track and Improve What AI Says About You",
+   "url": "https://ahrefs.com/blog/ai-sentiment-analysis/",
+   "published": "Wed, 25 Nov 2026 08:18:04 +0000",
+   "summary": "It can help you spot recurring objections, see what competitors get praised for, and find ways to improve your products and how you explain them. After all, AI visibility isn’t just about whether your brand appears in AI answers. What …  Read more ›",
+   "source": "Ahrefs Blog",
+   "domain": "seo_geo",
+   "tier": "B"
+  },
+  {
+   "title": "How Does Google Get Its Information? 7 Ways (2026)",
+   "url": "https://ahrefs.com/blog/how-google-gets-information/",
+   "published": "Tue, 24 Nov 2026 14:28:11 +0000",
+   "summary": "That’s true, but it’s only part of the answer. Google search gets its information in seven main ways: Below, I’ll show you how each one works, with proof, and what you can do (if anything) to influence it. Back in …  Read more ›",
+   "source": "Ahrefs Blog",
+   "domain": "seo_geo",
+   "tier": "B"
+  },
+  {
+   "title": "Barnacle SEO: Spam Risk or Smart Marketing?",
+   "url": "https://ahrefs.com/blog/barnacle-seo/",
+   "published": "Wed, 18 Nov 2026 14:38:24 +0000",
+   "summary": "Directories, review sites and big publishers often own page one, and it’s unlikely you’ll be able to outrank them any time soon. But you can get your brand onto the pages that do rank. That’s barnacle SEO, a tactic named …  Read more ›",
+   "source": "Ahrefs Blog",
+   "domain": "seo_geo",
+   "tier": "B"
+  },
+  {
+   "title": "Negative Search Result Removal: DIY, Lawyer, Or Reputation Firm? via @sejournal, @EraseDotCom",
+   "url": "https://www.searchenginejournal.com/remove-negative-search-results-erase-spa/594582/",
+   "published": "Tue, 01 Dec 2026 06:00:14 +0000",
+   "summary": "A client just sent you a link they want gone. Here's when to handle it yourself, when to call a lawyer, and more. \n The post  Negative Search Result Removal: DIY, Lawyer, Or Reputation Firm?  appeared first on  Search Engine Journal .",
+   "source": "Search Engine Journal",
+   "domain": "seo_geo",
+   "tier": "B"
+  },
+  {
+   "title": "Google’s 10-Q Says CPCs Rose 4% – One Advertiser Says Costs Tripled via @sejournal, @gregjarboe",
+   "url": "https://www.searchenginejournal.com/googles-10-q-says-cpcs-rose-4-one-advertiser-says-costs-tripled/598148/",
+   "published": "Mon, 30 Nov 2026 20:00:19 +0000",
+   "summary": "Check whether higher click prices or slipping ad positions are driving up your Google Ads costs before you move your budget. \n The post  Google’s 10-Q Says CPCs Rose 4% – One Advertiser Says Costs Tripled  appeared first on  Search Engine Journal .",
+   "source": "Search Engine Journal",
+   "domain": "seo_geo",
+   "tier": "B"
+  },
+  {
+   "title": "Google Wants Discover To Cover Topics No One Has Written About via @sejournal, @MattGSouthern",
+   "url": "https://www.searchenginejournal.com/google-ai-discover-roadmap/599487/",
+   "published": "Mon, 30 Nov 2026 18:57:17 +0000",
+   "summary": "An internal Google Search roadmap describes an AI-driven Discover feed that could catch people up on events even when no one has written about them. \n The post  Google Wants Discover To Cover Topics No One Has Written About  appeared first on  Search Engine Journal .",
+   "source": "Search Engine Journal",
+   "domain": "seo_geo",
+   "tier": "B"
+  },
+  {
+   "title": "Google To Turn On PMax Image Extraction By Default Starting Dec. 4 via @sejournal, @MattGSouthern",
+   "url": "https://www.searchenginejournal.com/google-pmax-image-extraction-default/599475/",
+   "published": "Mon, 30 Nov 2026 17:30:50 +0000",
+   "summary": "Google will turn on landing page image extraction by default for new Performance Max campaigns, even when the account-level Dynamic images setting is off. \n The post  Google To Turn On PMax Image Extraction By Default Starting Dec. 4  appeared first on  Search Engine Journal .",
+   "source": "Search Engine Journal",
+   "domain": "seo_geo",
+   "tier": "B"
+  },
+  {
+   "title": "The impact of blocking AI training bots",
+   "url": "https://www.growth-memo.com/p/the-impact-of-blocking-ai-training",
+   "published": "Mon, 30 Nov 2026 18:34:19 GMT",
+   "summary": "New AirOps data shows that blocking AI training bots does indeed hurt AI visibilit",
+   "source": "Growth Memo (Kevin Indig)",
+   "domain": "seo_geo",
+   "tier": "B"
+  },
+  {
+   "title": "Premium email: Algo Scorer",
+   "url": "https://www.growth-memo.com/p/premium-email-algo-scorer",
+   "published": "Wed, 25 Nov 2026 12:54:22 GMT",
+   "summary": "Did an algo update hit you, or just feel like it?",
+   "source": "Growth Memo (Kevin Indig)",
+   "domain": "seo_geo",
+   "tier": "B"
+  },
+  {
+   "title": "DenominAItor",
+   "url": "https://www.growth-memo.com/p/denominaitor",
+   "published": "Mon, 23 Nov 2026 11:18:32 GMT",
+   "summary": "New Hubspot data reveals how mentions and citations relate on the AI engine level.",
+   "source": "Growth Memo (Kevin Indig)",
+   "domain": "seo_geo",
+   "tier": "B"
+  },
+  {
+   "title": "AI Search Meta Analysis - Q4 2026",
+   "url": "https://www.growth-memo.com/p/ai-search-meta-analysis-q4-2026",
+   "published": "Mon, 16 Nov 2026 10:00:32 GMT",
+   "summary": "A dense review of progress in our understanding of AI Search.",
+   "source": "Growth Memo (Kevin Indig)",
+   "domain": "seo_geo",
+   "tier": "B"
+  },
+  {
+   "title": "The Best Damn Fashion Gift Guide 2026",
+   "url": "https://sparktoro.com/blog/the-best-damn-fashion-gift-guide-2026/",
+   "published": "Wed, 25 Nov 2026 05:53:26 +0000",
+   "summary": "I can’t believe it. This is our SIXTH YEAR publishing SparkToro’s best damn gift guide (here’s 2025, 2024, 2023, 2022, and 2021). After a delicious half-decade sharing our favorite food and drink recommendations, we’ve decided to try something new: fashion and wearable recommendations.\n\n\n\nWe stand by all of our past recommendations, and we still recommend and buy them. Heck, I…",
+   "source": "SparkToro Blog",
+   "domain": "social",
+   "tier": "B"
+  },
+  {
+   "title": "NEW Feature: Share of Influence Lets You Calculate which Channels Contribute to any Buyer Journey",
+   "url": "https://sparktoro.com/blog/new-feature-share-of-influence-lets-you-calculate-which-channels-contribute-to-any-buyer-journey/",
+   "published": "Tue, 24 Nov 2026 07:58:03 +0000",
+   "summary": "For years, SparkToro’s had data on which individual sources of influence audiences pay attention to, but there’s been a glaring hole at the strategic level above that: the channels of influence level. No more.\n\n\n\nStarting today, SparkToro’s newest feature: Share of Influence uses the immense quantity of data we’ve got about online journeys, does a lot of fancy math &…",
+   "source": "SparkToro Blog",
+   "domain": "social",
+   "tier": "B"
+  },
+  {
+   "title": "We Analyzed 118,000 ChatGPT Prompts from 12,000+ Users to Answer: How Do Americans Use AI Tools in 2026?",
+   "url": "https://sparktoro.com/blog/we-analyzed-11800-chatgpt-prompts-from-12000-users-to-answer-how-do-americans-use-ai-tools-in-2026/",
+   "published": "Tue, 17 Nov 2026 07:21:09 +0000",
+   "summary": "For the last 4 years, the practice of AI visibility optimization has been in the dark about how many AI assistant conversations are relevant to digital marketers. Today, thanks to the panel of data provided by Verso, who makes opt-in, anonymized connections to OpenAI, we’re considerably closer to an answer.\n\n\n\nWhile search engines like Google and Bing give data (through…",
+   "source": "SparkToro Blog",
+   "domain": "social",
+   "tier": "B"
+  },
+  {
+   "title": "New Research: Traffic to the Open Web Has Fallen 12% in 5 years; Visits/web User Are Down 30%",
+   "url": "https://sparktoro.com/blog/new-research-traffic-to-the-open-web-has-fallen-24-in-5-years/",
+   "published": "Tue, 10 Nov 2026 07:56:43 +0000",
+   "summary": "Today, with the help of Similarweb‘s excellent research team, we’re publishing some new data analyzing where and how much traffic to the open web has evolved from 2021 to 2026. This quest started on a theory I had that the top few websites, dominated by the Big Tech players, was hoarding more of the web’s traffic, while fewer visits were…",
+   "source": "SparkToro Blog",
+   "domain": "social",
+   "tier": "B"
+  },
+  {
+   "title": "AEO content strategy: How we brief writers differently",
+   "url": "https://blog.hubspot.com/marketing/aeo-content-strategy",
+   "published": "Mon, 30 Nov 2026 14:30:02 GMT",
+   "summary": "<div class=\"hs-featured-image-wrapper\"> \n <a href=\"https://blog.hubspot.com/marketing/aeo-content-strategy\" title=\"\" class=\"hs-featured-image-link\"> <img src=\"https://blog.hubspot.com/hubfs/Copy%20of%20Featured%20Images_Blog%20Title%20Templates%20(18).png\" alt=\"A writer sips coffee in front of his laptop, symbolizing AEO Content Strategy and using AEO data to inform writers\" class=\"hs-featured-ima",
+   "source": "HubSpot Marketing Blog",
+   "domain": "online_marketing",
+   "tier": "B"
+  },
+  {
+   "title": "CRM for political campaigns: Key terms and FAQs answered",
+   "url": "https://blog.hubspot.com/marketing/crm-for-political-campaigns",
+   "published": "Tue, 24 Nov 2026 19:40:04 GMT",
+   "summary": "<div class=\"hs-featured-image-wrapper\"> \n <a href=\"https://blog.hubspot.com/marketing/crm-for-political-campaigns\" title=\"\" class=\"hs-featured-image-link\"> <img src=\"https://blog.hubspot.com/hubfs/blogbot/crm-for-political-campaigns-featured-7289827.webp\" alt=\"crm for political campaigns\" class=\"hs-featured-image\" style=\"width:auto !important; max-width:50%; float:left; margin:0 15px 15px 0;\"> </a",
+   "source": "HubSpot Marketing Blog",
+   "domain": "online_marketing",
+   "tier": "B"
+  },
+  {
+   "title": "AI search volatility: What it means for your traffic",
+   "url": "https://blog.hubspot.com/marketing/ai-search-volatility",
+   "published": "Fri, 20 Nov 2026 13:30:06 GMT",
+   "summary": "<div class=\"hs-featured-image-wrapper\"> \n <a href=\"https://blog.hubspot.com/marketing/ai-search-volatility\" title=\"\" class=\"hs-featured-image-link\"> <img src=\"https://blog.hubspot.com/hubfs/blogbot/ai-search-volatility-featured-4253512.webp\" alt=\"AI search volatility: A computer monitor displaying an upward trending orange line graph with a pie chart, illustrating search volatility metrics\" class=",
+   "source": "HubSpot Marketing Blog",
+   "domain": "online_marketing",
+   "tier": "B"
+  },
+  {
+   "title": "Claude Cowork skills: How they work and what to build",
+   "url": "https://blog.hubspot.com/marketing/claude-cowork-skills",
+   "published": "Thu, 19 Nov 2026 13:30:03 GMT",
+   "summary": "<div class=\"hs-featured-image-wrapper\"> \n <a href=\"https://blog.hubspot.com/marketing/claude-cowork-skills\" title=\"\" class=\"hs-featured-image-link\"> <img src=\"https://blog.hubspot.com/hubfs/blogbot/claude-cowork-skills-featured-7780910.webp\" alt=\"Illustration of a white file organizer box with orange folders and documents, with a small icon in the top left showing hands organizing files, against a",
+   "source": "HubSpot Marketing Blog",
+   "domain": "online_marketing",
+   "tier": "B"
+  },
+  {
+   "title": "How To Use New TikTok Comment Features To Speed Up Conversion",
+   "url": "https://www.socialmediaexaminer.com/how-to-use-new-tiktok-comment-features-to-speed-up-conversion/",
+   "published": "Thu, 26 Nov 2026 11:00:00 +0000",
+   "summary": "Wondering how to turn TikTok comments into leads and sales when you can’t post links in comments or use a chatbot? Want to know how to use TikTok voice comments, comment polls, carousel comments, and Keyword Amplifier to move viewers closer to buying? ​In this article, you’ll discover how to use TikTok’s new comment features […] \n The post  How To Use New TikTok Comment Features To Speed Up Conver",
+   "source": "Social Media Examiner",
+   "domain": "social",
+   "tier": "B"
+  },
+  {
+   "title": "Fixing AI Output, Centralized AI Workspaces, and Industry News",
+   "url": "https://www.socialmediaexaminer.com/fixing-ai-output-centralized-ai-workspaces-and-industry-news/",
+   "published": "Thu, 26 Nov 2026 10:30:00 +0000",
+   "summary": "Friday is almost here! Before you unplug, here’s one last round of insights and updates. Whether you read them now or save them for later, you won’t want to miss these. In today’s edition: Quick fix for generic AI output The AI office workspace that manages your work 🗞️ Industry news from Gemini, Muse, and […] \n The post  Fixing AI Output, Centralized AI Workspaces, and Industry News  appeared fir",
+   "source": "Social Media Examiner",
+   "domain": "social",
+   "tier": "B"
+  },
+  {
+   "title": "How to Build an AI Chief of Staff With Grok Bot",
+   "url": "https://www.socialmediaexaminer.com/how-to-build-an-ai-chief-of-staff-with-grok-bot/",
+   "published": "Tue, 24 Nov 2026 11:00:00 +0000",
+   "summary": "Wondering how to use AI agents to handle your email, follow-ups, and other tasks that eat up your workday? Want to know how to set up Grok Bot as an AI chief of staff that runs a team of AI bots for you? ​In this article, you’ll discover how to set up Grok Bot, build […] \n The post  How to Build an AI Chief of Staff With Grok Bot  appeared first on  Social Media Examiner .",
+   "source": "Social Media Examiner",
+   "domain": "social",
+   "tier": "B"
+  },
+  {
+   "title": "Meta Ads Cost Optimization, Short-Form Video Production, and Industry News",
+   "url": "https://www.socialmediaexaminer.com/meta-ads-cost-optimization-short-form-video-production-and-industry-news/",
+   "published": "Tue, 24 Nov 2026 10:30:00 +0000",
+   "summary": "New Social Media Marketing World speaker: Elizabeth Marberry joins Shannon McKinstrie, Brock Johnson, and Michelle Gifford to help marketers and creators grow on Instagram. See the Instagram speakers. Here’s a recap of the most important insights, trends, and updates you need to know about today! Catch up in minutes and go into the rest of […] \n The post  Meta Ads Cost Optimization, Short-Form Vid",
+   "source": "Social Media Examiner",
+   "domain": "social",
+   "tier": "B"
+  },
+  {
+   "title": "Post-quantum cryptography is still safe",
+   "url": "https://blog.cloudflare.com/pq-is-still-safe/",
+   "published": "Tue, 01 Dec 2026 01:04:14 GMT",
+   "summary": "Anthropic published new math on the lattice problems behind post-quantum cryptography. The attacks need quantum computers that don't exist, and runtimes longer than the life of the galaxy. Your encrypted data and Internet connections are still safe. Here's what the research shows.",
+   "source": "Cloudflare Blog",
+   "domain": "site_building",
+   "tier": "A"
+  },
+  {
+   "title": "Introducing Search for Agents",
+   "url": "https://blog.cloudflare.com/search-for-agents/",
+   "published": "Wed, 25 Nov 2026 14:00:00 GMT",
+   "summary": "Flip one toggle to make your site searchable by AI agents — complete with automatic content indexing, a discoverable search API, and native HTTP QUERY support.",
+   "source": "Cloudflare Blog",
+   "domain": "site_building",
+   "tier": "A"
+  },
+  {
+   "title": "Probing DNS at Cloudflare",
+   "url": "https://blog.cloudflare.com/probing-dns-at-cloudflare/",
+   "published": "Mon, 23 Nov 2026 14:00:00 GMT",
+   "summary": "At Cloudflare we’ve built tools to enable teams to extend our internal testing framework and build test tooling for networking protocols. This is the story of how this was used for DNS.",
+   "source": "Cloudflare Blog",
+   "domain": "site_building",
+   "tier": "A"
+  },
+  {
+   "title": "How Cloudflare WAF protects against ruby2shell (CVE-2026-132825)",
+   "url": "https://blog.cloudflare.com/ruby2shell-waf-protection/",
+   "published": "Fri, 20 Nov 2026 20:24:38 GMT",
+   "summary": "ruby2shell lets attackers corrupt memory in default Rails and Sinatra apps without logging in. Cloudflare WAF blocks it for every customer, including Free plans. Upgrade Ruby now, and use the WAF to cover the gap.",
+   "source": "Cloudflare Blog",
+   "domain": "site_building",
+   "tier": "A"
+  }
+ ]
+}
