@@ -34,6 +34,7 @@
   "site_reputation_abuse"
  ],
  "legacy/seo-content-brief": [
+  "ai_mode_long_queries",
   "answer_first_brief",
   "keyword_stuffing",
   "one_guiding_sentence",
@@ -98,6 +99,7 @@
  "team/geo-ai-visibility": [
   "aeo_multi_source_trust",
   "ai_known_findable_trusted",
+  "ai_mode_long_queries",
   "ai_overviews_unique_value",
   "ai_summary_click_collapse",
   "answer_first_brief",
@@ -121,6 +123,7 @@
  "team/internal-linking": [
   "anchor_text_precision",
   "crawlable_anchors",
+  "digital_pr_not_link_building",
   "link_relevance_over_volume",
   "wiki_link_editorial_rules"
  ],
@@ -136,6 +139,7 @@
   "north_star_quantifies_value",
   "omtm_single_metric",
   "paid_search_causal_lift",
+  "platform_properties_in_search",
   "query_dims_unusable",
   "rankings_are_vanity",
   "trend_not_single_week"
@@ -150,6 +154,7 @@
  ],
  "team/press-release": [
   "aeo_multi_source_trust",
+  "digital_pr_not_link_building",
   "link_relevance_over_volume",
   "links_from_assets"
  ],
@@ -172,6 +177,7 @@
  "team/social-distribution": [
   "audience_first_research",
   "mining_audience_conversations",
+  "platform_properties_in_search",
   "social_b2b_linkedin_primary",
   "social_consistency_over_volume",
   "social_repurpose_one_asset",

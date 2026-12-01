@@ -1,7 +1,7 @@
 {
  "week": "2026-W49",
- "count": 36,
- "generated_at": "2026-12-01T08:14:25+00:00",
+ "count": 45,
+ "generated_at": "2026-12-01T21:48:19+00:00",
  "items": [
   {
    "title": "New filtering and reporting capabilities in the Search Analytics API",
@@ -326,6 +326,87 @@
    "source": "Cloudflare Blog",
    "domain": "site_building",
    "tier": "A"
+  },
+  {
+   "title": "How to be heard within the AI search conversation",
+   "url": "https://developers.google.com/search/blog/2026/12/the-ai-search-conversation",
+   "published": "Tue, 01 Dec 2026 00:00:00 +0000",
+   "summary": "As the way people are searching changes, we know website owners, businesses, creators and others\n  are wondering what new things they should be doing to succeed in Google Search and its AI\n  features. Our generative AI search features (such as AI Overviews and AI Mode) are built on our\n  core Search ranking and quality systems, so the SEO guidance we've given over the years remains\n  valid.\n      ",
+   "source": "Google Search Central Blog",
+   "domain": "seo_geo",
+   "tier": "A"
+  },
+  {
+   "title": "Deeper insights into your Search generative AI and property group performance in Search Console",
+   "url": "https://developers.google.com/search/blog/2026/12/search-generative-ai-insights",
+   "published": "Tue, 01 Dec 2026 00:00:00 +0000",
+   "summary": "With AI in Search, people are bringing more nuanced and specific questions to Google, while\n  increasingly seeking out content across a range of media formats and from sources they trust. To\n  help publishers, brands, and creators get discovered, we have been building new reporting tools\n  in Search Console that provide clearer visibility into how people find their content on Google\n  Search.\n    ",
+   "source": "Google Search Central Blog",
+   "domain": "seo_geo",
+   "tier": "A"
+  },
+  {
+   "title": "Google AI CTR Was Less Than Half Of Web CTR In 10-Site Check via @sejournal, @MattGSouthern",
+   "url": "https://www.searchenginejournal.com/google-ai-ctr-vs-web-search-10-site-check/599708/",
+   "published": "Tue, 01 Dec 2026 21:12:15 +0000",
+   "summary": "An early 10-site check put the combined click-through rate from AI Overviews and AI Mode well below web search. \n The post  Google AI CTR Was Less Than Half Of Web CTR In 10-Site Check  appeared first on  Search Engine Journal .",
+   "source": "Search Engine Journal",
+   "domain": "seo_geo",
+   "tier": "B"
+  },
+  {
+   "title": "Complete Crawler List For AI User-Agents (Nov 2026) via @sejournal, @vahandev",
+   "url": "https://www.searchenginejournal.com/complete-crawler-list-for-ai-user-agents-nov-2026/588766/",
+   "published": "Tue, 01 Dec 2026 20:00:22 +0000",
+   "summary": "Control AI visibility and server strain with a log-validated index of bots, complete with user-agent strings, official IP ranges, crawl rates, and allowlist/block best practices. \n The post  Complete Crawler List For AI User-Agents (Nov 2026)  appeared first on  Search Engine Journal .",
+   "source": "Search Engine Journal",
+   "domain": "seo_geo",
+   "tier": "B"
+  },
+  {
+   "title": "Digital PR Is Not Link Building – 6 Habits To Drop",
+   "url": "https://www.searchenginejournal.com/digital-pr-is-not-link-building-6-habits-to-drop/596210/",
+   "published": "Tue, 01 Dec 2026 18:00:32 +0000",
+   "summary": "Earn stronger digital PR coverage by replacing link-building habits with relevant pitches, timely stories, and goals that go beyond backlink counts. \n The post  Digital PR Is Not Link Building – 6 Habits To Drop  appeared first on  Search Engine Journal .",
+   "source": "Search Engine Journal",
+   "domain": "seo_geo",
+   "tier": "B"
+  },
+  {
+   "title": "Be Careful What You Prompt For: The Risks Of AI-Driven SEO via @sejournal, @cshel",
+   "url": "https://www.searchenginejournal.com/be-careful-what-you-prompt-for-the-risks-of-ai-driven-seo/597885/",
+   "published": "Tue, 01 Dec 2026 15:00:58 +0000",
+   "summary": "AI agents can optimize your website, but without clear business objectives, they may perfectly \"optimize\" while delivering results that do nothing for your business. \n The post  Be Careful What You Prompt For: The Risks Of AI-Driven SEO  appeared first on  Search Engine Journal .",
+   "source": "Search Engine Journal",
+   "domain": "seo_geo",
+   "tier": "B"
+  },
+  {
+   "title": "The best way I use AI as a writer isn’t to write: My year of testing AI-assisted fact-checking",
+   "url": "https://blog.hubspot.com/marketing/ai-fact-checking-for-writers",
+   "published": "Tue, 01 Dec 2026 13:30:02 GMT",
+   "summary": "<div class=\"hs-featured-image-wrapper\"> \n <a href=\"https://blog.hubspot.com/marketing/ai-fact-checking-for-writers\" title=\"\" class=\"hs-featured-image-link\"> <img src=\"https://blog.hubspot.com/hubfs/how%20to%20(18).webp\" alt=\"AI fact checking for writers illustration with a workspace with a cup of coffee, glasses, notebook with red pen, and a head icon with gears\" class=\"hs-featured-image\" style=\"w",
+   "source": "HubSpot Marketing Blog",
+   "domain": "online_marketing",
+   "tier": "B"
+  },
+  {
+   "title": "How to Build an AI Brain: Never Re-Explain, Repeat, or Re-Upload Again",
+   "url": "https://www.socialmediaexaminer.com/how-to-build-an-ai-brain-never-re-explain-repeat-or-re-upload-again/",
+   "published": "Tue, 01 Dec 2026 11:00:00 +0000",
+   "summary": "Tired of re-explaining your business to Claude or ChatGPT every time you start a new chat? Wondering how to build a central AI knowledge base that your team, your skills, and any AI tool can use? In this article, you’ll discover how to build an AI business brain with Claude in Notion so your AI […] \n The post  How to Build an AI Brain: Never Re-Explain, Repeat, or Re-Upload Again  appeared first o",
+   "source": "Social Media Examiner",
+   "domain": "social",
+   "tier": "B"
+  },
+  {
+   "title": "Reels Edits, TikTok Conversion Features, and Industry News",
+   "url": "https://www.socialmediaexaminer.com/reels-edits-tiktok-conversion-features-and-industry-news/",
+   "published": "Tue, 01 Dec 2026 10:30:00 +0000",
+   "summary": "Cyber Week: save $800 on All-Access tickets to Social Media Marketing World, and get 90 days of AI training free. Ends Friday. Save $800 on tickets Here’s a recap of the most important insights, trends, and updates you need to know about today! Catch up in minutes and go into the rest of the week […] \n The post  Reels Edits, TikTok Conversion Features, and Industry News  appeared first on  Social ",
+   "source": "Social Media Examiner",
+   "domain": "social",
+   "tier": "B"
   }
  ]
 }

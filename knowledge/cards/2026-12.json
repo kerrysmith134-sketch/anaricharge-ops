@@ -1881,7 +1881,85 @@
    "reviewed_at": "2026-12-02",
    "review_note": "复核：商业/非商业意图分层是检索基本框架（非算法细节），保留并升为 foundational。",
    "review_support": "https://developers.google.com/search/docs/appearance/page-experience"
+  },
+  {
+   "id": "ai_mode_long_queries",
+   "domain": "seo_geo",
+   "claim": "AI Mode 的搜索平均长度是传统查询的约 3 倍，用户用完整句子提问；因此内容要按「完整问题的答案」组织，而不是按关键词片段拼接。",
+   "conditions": "AI 搜索(GEO/AEO)内容结构设计",
+   "falsifier": "若用户仍以 2–3 词短查询为主（部分新兴市场或本地化搜索习惯不同），长问题结构收益有限",
+   "source": {
+    "tier": "A",
+    "publisher": "Google Search Central Blog《How to be heard within the AI search conversation》(2026-12)",
+    "url": "https://developers.google.com/search/blog/2026/12/the-ai-search-conversation",
+    "published": "2026-12",
+    "role": "tactical_supplement",
+    "accessed": "2026-12-02"
+   },
+   "action": "重点页 H2/FAQ 改为客户真实问句（从询盘 payload 与论坛提问抓原话），答案段控制在 3–5 句、可独立摘取",
+   "metric": "被引次数 + 长问题页 CTR",
+   "skill_target": [
+    "geo-ai-visibility",
+    "seo-content-brief"
+   ],
+   "risk": "low",
+   "durability": "time_sensitive",
+   "review_due": "2027-12-02",
+   "needs_review": false,
+   "added_at": "2026-12-02"
+  },
+  {
+   "id": "platform_properties_in_search",
+   "domain": "social",
+   "claim": "第一方在社媒/视频平台的内容可被带入 AI 回答；Search Console 已支持关联社交与视频账号（platform properties）以查看其搜索表现。",
+   "conditions": "社媒投入的度量与 GEO 联动",
+   "falsifier": "若账号为个人号而非公司实体、或平台未开放关联，则该能力不可用",
+   "source": {
+    "tier": "A",
+    "publisher": "Google Search Central Blog《How to be heard within the AI search conversation》(2026-12)",
+    "url": "https://developers.google.com/search/blog/2026/12/the-ai-search-conversation",
+    "published": "2026-12",
+    "role": "tactical_supplement",
+    "accessed": "2026-12-02"
+   },
+   "action": "把公司 LinkedIn/YouTube 账号接入 Search Console 的 platform properties，社媒 KPI 增加「在 Search 中的表现」一项",
+   "metric": "平台属性的 Search 曝光/点击",
+   "skill_target": [
+    "social-distribution",
+    "marketing-measurement"
+   ],
+   "risk": "low",
+   "durability": "time_sensitive",
+   "review_due": "2027-12-02",
+   "needs_review": false,
+   "added_at": "2026-12-02"
+  },
+  {
+   "id": "digital_pr_not_link_building",
+   "domain": "link_building",
+   "claim": "数字公关不等同于外链建设：链接插入、客座投稿、资源页、断链重建这类传统手法在数字公关场景下效果差；应以记者选题、时效性故事与更宽的成果指标衡量。",
+   "conditions": "PR 与外链的预算与 KPI 划分",
+   "falsifier": "若目标市场媒体生态极小、且只认编辑投稿（无记者主动选题），传统投稿仍是唯一可行路径",
+   "source": {
+    "tier": "B",
+    "publisher": "Search Engine Journal《Digital PR Is Not Link Building – 6 Habits To Drop》(2026-12)",
+    "url": "https://www.searchenginejournal.com/digital-pr-is-not-link-building-6-habits-to-drop/596210/",
+    "published": "2026-12",
+    "role": "tactical_supplement",
+    "accessed": "2026-12-02"
+   },
+   "action": "外联 KPI 从「拿到链接数」改为「被报道数 + 报道带来的品牌搜索」；停止批量资源页/断链外联",
+   "metric": "被报道数 + 品牌搜索量",
+   "skill_target": [
+    "press-release",
+    "internal-linking"
+   ],
+   "risk": "medium",
+   "durability": "time_sensitive",
+   "review_due": "2027-12-02",
+   "needs_review": false,
+   "added_at": "2026-12-02"
   }
  ],
- "updated_at": "2026-12-01"
+ "updated_at": "2026-12-02"
 }
