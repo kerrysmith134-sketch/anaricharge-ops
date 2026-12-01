@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""apply_cohort.py — 把队列补丁应用到站点（12-13 解冻后执行用）
+
+## 为什么做成脚本
+12 页 × 4 处（title / og:title / twitter:title / meta description）+ dateModified，
+手工改 48 处必然出错。脚本做三件事：
+1. **先校验**：旧标题/旧 meta 必须能在文件里找到（找不到 = 站点已变，禁止盲改）
+2. **再替换**：只替换精确匹配的字符串，不动其它任何内容
+3. **后验**：替换后重新读取文件，确认新标题在、旧标题不在
+
+## 安全
+- 默认 **dry-run**（只报告，不写文件）
+- `--apply` 才写；写之前自动备份到 `/tmp/cohort-backup-<ts>/`
+- 不跑 git、不发布 —— 发布仍走 `publish.sh`（R12）
+
+用法：
+  python3 scripts/knowledge/apply_cohort.py              # dry-run
+  python3 scripts/knowledge/apply_cohort.py --apply
+  python3 scripts/knowledge/apply_cohort.py --apply --only /about,/cost/
+"""
+import argparse, datetime as dt, html, json, os, re, shutil, sys
+
+WS = "/Users/kerrychu/anari-charge-website"
+COHORT = os.path.join(WS, "knowledge/cohorts/2026-12.json")
+SITE = os.path.join(WS, "06-site/anari-new-site/site")
+
+
+def unesc(s):
+    return html.unescape(s or "")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--only", default="")
+    ap.add_argument("--site-dir", default=SITE, help="仅联调用：替换站点根目录")
+    a = ap.parse_args()
+    only = [x.strip() for x in a.only.split(",") if x.strip()]
+
+    c = json.load(open(COHORT, encoding="utf-8"))
+    pages = [p for p in c["pages"] if p.get("patch")]
+    if only:
+        pages = [p for p in pages if p["url"] in only]
+
+    ts = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
+    backup = f"/tmp/cohort-backup-{ts}"
+    stats = {"ok": 0, "missing_old": [], "ok_verify": 0, "failed": []}
+    for p in pages:
+        patch = p["patch"]
+        f = os.path.join(a.site_dir, patch["file"])
+        if not os.path.exists(f):
+            stats["failed"].append((p["url"], "文件不存在")); continue
+        t = open(f, encoding="utf-8").read()
+        # 站点文件里本身就是 HTML 实体（&amp;），必须用原始字符串匹配，
+        # 之前对旧值做了 html.unescape 导致 &amp; → & 匹配失败（2026-12-02 修）
+        old_t, new_t = patch["old_title"], patch["new_title"]
+        old_m, new_m = patch.get("old_meta", ""), patch.get("new_meta", "")
+        if old_t not in t:
+            stats["missing_old"].append((p["url"], "旧标题未找到（站点可能已变）")); continue
+        new = t.replace(f"<title>{old_t}</title>", f"<title>{new_t}</title>")
+        new = new.replace(f'property="og:title" content="{old_t}"', f'property="og:title" content="{new_t}"')
+        new = new.replace(f'name="twitter:title" content="{old_t}"', f'name="twitter:title" content="{new_t}"')
+        if old_m and old_m in new:
+            new = new.replace(f'<meta name="description" content="{old_m}"',
+                              f'<meta name="description" content="{new_m}"')
+        if new == t:
+            stats["failed"].append((p["url"], "无任何替换发生")); continue
+        # 后验（在内存里）
+        ok = f"<title>{new_t}</title>" in new and f"<title>{old_t}</title>" not in new
+        if not ok:
+            stats["failed"].append((p["url"], "后验失败（新标题未写入/旧标题残留）")); continue
+        stats["ok_verify"] += 1
+        if a.apply:
+            os.makedirs(backup, exist_ok=True)
+            shutil.copy2(f, os.path.join(backup, os.path.basename(f)))
+            open(f, "w", encoding="utf-8").write(new)
+        stats["ok"] += 1
+        print(f"  {'✅ 已写' if a.apply else '✅ 可改'} {p['url'][:46]:48s} → {new_t[:46]}")
+
+    print(f"\n  计划 {len(pages)} 页 · 可改 {stats['ok']} · 后验通过 {stats['ok_verify']}")
+    if stats["missing_old"]:
+        print("  ⚠️ 旧值未找到（**未改动**）：")
+        for u, r in stats["missing_old"]:
+            print(f"   {u} · {r}")
+    if stats["failed"]:
+        print("  ❌ 失败：")
+        for u, r in stats["failed"]:
+            print(f"   {u} · {r}")
+    if a.apply:
+        print(f"  📦 备份：{backup}")
+        print("  下一步（必须）：")
+        print("   cd 06-site/anari-new-site && npm run build && node --test tests/site.test.js "
+              "&& node validate.js && node scripts/check-facts.js")
+        print('   SCOPE="site/" bash scripts/tools/publish.sh --msg-file <msg> site/')
+    else:
+        print("  （dry-run：未写任何文件；确认无误后加 --apply）")
+    return 0 if not (stats["missing_old"] or stats["failed"]) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

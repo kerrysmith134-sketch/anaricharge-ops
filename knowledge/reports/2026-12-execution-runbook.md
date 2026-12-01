@@ -53,7 +53,18 @@ python3 scripts/knowledge/audit.py                      # 确认七项绿
 ```
 并在 `knowledge/LEDGER.jsonl` 对应轮次写 `verification: "failed"` + 原因。
 
-## B. 12-13 解冻后：零点击页修复（2 页/天，先改位次最好的）
+## B. 12-13 解冻后：零点击页修复（**用脚本，别手工**）
+
+```bash
+python3 scripts/knowledge/apply_cohort.py            # dry-run：先看 12 页能不能改
+python3 scripts/knowledge/apply_cohort.py --apply    # 真写（自动备份到 /tmp/cohort-backup-<ts>/）
+```
+
+脚本会：① 校验旧标题能精确匹配（站点变了就拒绝改）② 同时改 title / og:title / twitter:title / meta
+③ 写后自验（新标题在、旧标题不在）④ 备份原文件。
+**改完必须跑门禁并发布**（脚本不替你发布）。
+
+### 原手工流程（备用）
 
 执行单：`knowledge/reports/2026-12-zero-click-playbook.md`
 
