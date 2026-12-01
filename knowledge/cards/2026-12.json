@@ -1959,6 +1959,83 @@
    "review_due": "2027-12-02",
    "needs_review": false,
    "added_at": "2026-12-02"
+  },
+  {
+   "id": "ai_overview_pos1_ctr_gap",
+   "domain": "seo_geo",
+   "claim": "Ahrefs 分析 30 万个桌面关键词：出现 AI Overview 的关键词，第 1 位 CTR 为 1.6%（2025-12），而建模无 Overview 时为 3.7%——相对差距约 58%。",
+   "conditions": "用 GSC 第 1 位 CTR 下降判断「被惩罚」之前",
+   "falsifier": "该对比含建模估计（无 Overview 组是模型推算而非实测）；若后续有随机对照实验推翻，本卡作废",
+   "source": {
+    "tier": "B",
+    "publisher": "Growth Memo Q4 2026 AI Search Meta Analysis（转述 Ahrefs 30 万关键词研究）",
+    "url": "https://www.growth-memo.com/p/ai-search-meta-analysis-q4-2026",
+    "published": "2026-12",
+    "role": "tactical_supplement",
+    "accessed": "2026-12-02"
+   },
+   "action": "位次 1–3 但 CTR 明显低于历史时，先归类为「AI 摘要挤压」而不是「标题写坏」；不要急着改标题",
+   "metric": "第 1 位 CTR 与历史对比",
+   "skill_target": [
+    "marketing-measurement",
+    "seo-geo"
+   ],
+   "risk": "low",
+   "durability": "time_sensitive",
+   "review_due": "2027-12-02",
+   "needs_review": false,
+   "added_at": "2026-12-02"
+  },
+  {
+   "id": "ai_mode_reduces_clicks_18pp",
+   "domain": "seo_geo",
+   "claim": "AI Mode 相比普通 Google 搜索，外部点击率下降约 18.8 个百分点；作者自身研究中 77.6% 的任务会话没有产生任何外部访问。",
+   "conditions": "AI 搜索渗透率高的市场与品类",
+   "falsifier": "该结论来自作者自有埋点样本与二手转述，非平台官方数据；不同市场的 AI Mode 渗透率差异会显著改变绝对幅度",
+   "source": {
+    "tier": "B",
+    "publisher": "Growth Memo Q4 2026 AI Search Meta Analysis（Kevin Indig）",
+    "url": "https://www.growth-memo.com/p/ai-search-meta-analysis-q4-2026",
+    "published": "2026-12",
+    "role": "tactical_supplement",
+    "accessed": "2026-12-02"
+   },
+   "action": "把「AI 摘要导致点击减少」作为计划基线（而非异常）；内容目标转向「进入答案 + 品牌提及」，点击目标只对未被摘要覆盖的查询设定",
+   "metric": "被引率 / 品牌搜索",
+   "skill_target": [
+    "geo-ai-visibility",
+    "marketing-measurement"
+   ],
+   "risk": "low",
+   "durability": "time_sensitive",
+   "review_due": "2027-12-02",
+   "needs_review": false,
+   "added_at": "2026-12-02"
+  },
+  {
+   "id": "wikipedia_did_5_45",
+   "domain": "seo_geo",
+   "claim": "以德语维基为对照、英语维基为处理组做的双重差分显示：AI Overviews 出现后，英语维基外部搜索推荐下降约 5.45%。",
+   "conditions": "评估 AI 摘要对整站外部流量的因果影响",
+   "falsifier": "维基是极特殊的公共知识站（AI 大量直接引用其文本），结论不能直接外推到商业站",
+   "source": {
+    "tier": "B",
+    "publisher": "Khosravi & Yoganarasimhan（经 Growth Memo Q4 2026 综述转述）",
+    "url": "https://www.growth-memo.com/p/ai-search-meta-analysis-q4-2026",
+    "published": "2026-12",
+    "role": "tactical_supplement",
+    "accessed": "2026-12-02"
+   },
+   "action": "不要用维基的 -5.45% 当自己的预期降幅；我们的站级影响必须用自己的对照（如分市场/分页面组）测",
+   "metric": "自身对照实验",
+   "skill_target": [
+    "marketing-measurement"
+   ],
+   "risk": "low",
+   "durability": "time_sensitive",
+   "review_due": "2027-12-02",
+   "needs_review": false,
+   "added_at": "2026-12-02"
   }
  ],
  "updated_at": "2026-12-02"

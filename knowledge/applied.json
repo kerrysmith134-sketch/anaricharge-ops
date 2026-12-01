@@ -42,6 +42,7 @@
   "question_title_match"
  ],
  "legacy/seo-geo": [
+  "ai_overview_pos1_ctr_gap",
   "ai_overviews_unique_value",
   "cloaking_prohibition",
   "four_jobs_of_seo",
@@ -100,6 +101,7 @@
   "aeo_multi_source_trust",
   "ai_known_findable_trusted",
   "ai_mode_long_queries",
+  "ai_mode_reduces_clicks_18pp",
   "ai_overviews_unique_value",
   "ai_summary_click_collapse",
   "answer_first_brief",
@@ -128,6 +130,8 @@
   "wiki_link_editorial_rules"
  ],
  "team/marketing-measurement": [
+  "ai_mode_reduces_clicks_18pp",
+  "ai_overview_pos1_ctr_gap",
   "ai_summary_click_collapse",
   "beachhead_and_references",
   "bullseye_channel_testing",
@@ -142,7 +146,8 @@
   "platform_properties_in_search",
   "query_dims_unusable",
   "rankings_are_vanity",
-  "trend_not_single_week"
+  "trend_not_single_week",
+  "wikipedia_did_5_45"
  ],
  "team/paid-ads-ops": [
   "ad_rank_components",
