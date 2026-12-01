@@ -1,0 +1,24 @@
+{
+ "version": 1,
+ "note": "同名时也走收敛：legacy/programmatic-seo 的卡统一并入 team/programmatic-seo",
+ "legacy_to_team": {
+  "ads": "paid-ads-ops",
+  "analytics": "marketing-measurement",
+  "core-web-vitals": "web-perf",
+  "social": "social-distribution",
+  "seo-sitemap": "programmatic-seo",
+  "programmatic-seo": "programmatic-seo"
+ },
+ "keep_legacy": [
+  "seo-geo",
+  "keywords",
+  "seo-audit",
+  "seo-content-brief",
+  "seo-backlinks-profile",
+  "seo-plan",
+  "content-strategy",
+  "ad-creative",
+  "case-study-builder"
+ ],
+ "why_keep": "这些在团队库没有对应目录；强行迁移会丢能力，保留 02-skills 作为该能力的唯一落点"
+}

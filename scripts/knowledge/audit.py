@@ -21,6 +21,14 @@ ROOTS = [(".agents/skills", "team"), ("02-skills", "legacy")]
 DOMAINS = ["site_building","seo_geo","online_marketing","keyword_strategy","ads","link_building","social"]
 
 
+def card_ids(path):
+    if not os.path.exists(path):
+        return []
+    tt = open(path, encoding="utf-8").read()
+    i = tt.find("## 2026-12 知识更新")
+    return [] if i < 0 else re.findall(r"^### ([a-z0-9_]+)", tt[i:], re.M)
+
+
 def load(p):
     return json.load(open(p, encoding="utf-8"))
 
@@ -92,6 +100,14 @@ def main():
     for k in set(applied) | set(actual):
         if sorted(set(applied.get(k, []))) != actual.get(k, []):
             issues.append(f"台账漂移: {k} 台账 {len(applied.get(k, []))} 条 / 文件 {len(actual.get(k, []))} 条")
+
+    # 5b) 双写检测：同名技能在团队库与遗留库都写了同一张卡
+    for name in set(os.listdir(os.path.join(WS, TEAM := ".agents/skills"))) & set(os.listdir(os.path.join(WS, "02-skills"))):
+        a = card_ids(os.path.join(WS, ".agents/skills", name, "SKILL.md"))
+        b = card_ids(os.path.join(WS, "02-skills", name, "SKILL.md"))
+        dup = set(a) & set(b)
+        if dup:
+            issues.append(f"双写: {name} 同一张卡出现在两个库 → {sorted(dup)}")
 
     # 6) 书本状态 vs claims 文件
     books = load(os.path.join(KB, "books.json"))["books"]

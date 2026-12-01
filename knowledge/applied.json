@@ -1,46 +1,69 @@
 {
+ "team/case-study-builder": [
+  "beachhead_and_references",
+  "incomparable_offer"
+ ],
+ "team/copy-anatomy": [
+  "awareness_levels",
+  "headline_five_times",
+  "one_guiding_sentence"
+ ],
  "team/cro-inquiry": [
-  "keyword_stuffing",
-  "people_first_content",
-  "objection_mapping_content",
-  "krug_cognitive_load",
-  "storybrand_two_cta",
-  "visual_hierarchy_three_levers",
   "form_fields_over_steps",
-  "submit_failure_before_cro"
+  "keyword_stuffing",
+  "krug_cognitive_load",
+  "objection_mapping_content",
+  "people_first_content",
+  "storybrand_two_cta",
+  "submit_failure_before_cro",
+  "visual_hierarchy_three_levers"
+ ],
+ "team/customer-segments": [
+  "jtbd_over_persona"
+ ],
+ "team/email-enrichment": [
+  "permission_three_tests"
+ ],
+ "team/experimentation": [
+  "caples_three_headline_classes",
+  "measure_every_ad"
  ],
  "team/geo-ai-visibility": [
-  "ai_overviews_unique_value",
-  "search_intent_three_cs",
-  "long_tail_volume_threshold",
-  "objection_mapping_content",
-  "ai_known_findable_trusted",
-  "content_chunking_for_ai",
-  "ai_summary_click_collapse",
-  "geo_methods_domain_specific",
   "aeo_multi_source_trust",
-  "retrieval_beats_schema",
+  "ai_known_findable_trusted",
+  "ai_overviews_unique_value",
+  "ai_summary_click_collapse",
   "answer_first_brief",
   "citation_without_brand",
-  "links_from_assets"
+  "content_chunking_for_ai",
+  "geo_methods_domain_specific",
+  "links_from_assets",
+  "long_tail_volume_threshold",
+  "objection_mapping_content",
+  "retrieval_beats_schema",
+  "search_intent_three_cs"
+ ],
+ "team/icp-persona": [
+  "jtbd_over_persona",
+  "smallest_viable_audience"
  ],
  "team/internal-linking": [
   "crawlable_anchors",
   "link_relevance_over_volume"
  ],
  "team/marketing-measurement": [
+  "ai_summary_click_collapse",
+  "beachhead_and_references",
+  "bullseye_channel_testing",
+  "citation_without_brand",
   "consent_denied_default",
   "consent_mode_wait",
-  "rankings_are_vanity",
-  "bullseye_channel_testing",
-  "omtm_single_metric",
-  "trend_not_single_week",
+  "gsc_topic_coverage_gap",
   "north_star_quantifies_value",
-  "beachhead_and_references",
-  "ai_summary_click_collapse",
+  "omtm_single_metric",
   "query_dims_unusable",
-  "citation_without_brand",
-  "gsc_topic_coverage_gap"
+  "rankings_are_vanity",
+  "trend_not_single_week"
  ],
  "team/paid-ads-ops": [
   "ad_rank_components",
@@ -49,12 +72,21 @@
   "measure_every_ad",
   "permission_three_tests"
  ],
+ "team/press-release": [
+  "aeo_multi_source_trust",
+  "link_relevance_over_volume",
+  "links_from_assets"
+ ],
+ "team/product-messaging": [
+  "incomparable_offer",
+  "storybrand_two_cta"
+ ],
  "team/programmatic-seo": [
   "doorway_abuse",
-  "programmatic_index_bloat",
-  "scaled_content_abuse",
+  "keyword_worksheet_mapping",
   "long_tail_precondition",
-  "keyword_worksheet_mapping"
+  "programmatic_index_bloat",
+  "scaled_content_abuse"
  ],
  "team/site-page-factory": [
   "doorway_abuse",
@@ -64,11 +96,11 @@
  "team/social-distribution": [
   "audience_first_research",
   "mining_audience_conversations",
-  "social_consistency_over_volume",
-  "stepps_shareability",
   "social_b2b_linkedin_primary",
+  "social_consistency_over_volume",
   "social_repurpose_one_asset",
-  "social_trust_before_conversion"
+  "social_trust_before_conversion",
+  "stepps_shareability"
  ],
  "team/web-perf": [
   "cwr_field_data_75",
@@ -76,25 +108,16 @@
  ],
  "legacy/ad-creative": [
   "ad_rank_quality_levers",
-  "headline_five_times",
-  "caples_three_headline_classes"
+  "caples_three_headline_classes",
+  "headline_five_times"
  ],
- "legacy/ads": [
-  "ad_rank_components"
- ],
- "legacy/analytics": [
-  "consent_mode_wait"
- ],
- "legacy/core-web-vitals": [
-  "cwv_thresholds"
+ "legacy/content-strategy": [
+  "smallest_viable_audience"
  ],
  "legacy/keywords": [
-  "search_intent_three_cs",
   "long_tail_volume_threshold",
-  "mining_audience_conversations"
- ],
- "legacy/programmatic-seo": [
-  "scaled_content_abuse"
+  "mining_audience_conversations",
+  "search_intent_three_cs"
  ],
  "legacy/seo-audit": [
   "cloaking_prohibition",
@@ -108,66 +131,25 @@
   "site_reputation_abuse"
  ],
  "legacy/seo-content-brief": [
+  "answer_first_brief",
   "keyword_stuffing",
-  "people_first_content",
   "one_guiding_sentence",
-  "answer_first_brief"
+  "people_first_content"
  ],
  "legacy/seo-geo": [
   "ai_overviews_unique_value",
   "cloaking_prohibition",
-  "rankings_are_vanity",
-  "tech_priority_by_impact",
-  "trend_not_single_week",
-  "tech_priority_formula",
   "four_jobs_of_seo",
-  "seo_four_jobs_order"
- ],
- "legacy/seo-sitemap": [
-  "programmatic_index_bloat"
- ],
- "legacy/social": [
-  "audience_first_research"
- ],
- "team/copy-anatomy": [
-  "awareness_levels",
-  "one_guiding_sentence",
-  "headline_five_times"
- ],
- "team/customer-segments": [
-  "jtbd_over_persona"
- ],
- "team/icp-persona": [
-  "jtbd_over_persona",
-  "smallest_viable_audience"
- ],
- "team/product-messaging": [
-  "storybrand_two_cta",
-  "incomparable_offer"
- ],
- "team/case-study-builder": [
-  "beachhead_and_references",
-  "incomparable_offer"
- ],
- "legacy/content-strategy": [
-  "smallest_viable_audience"
- ],
- "team/experimentation": [
-  "measure_every_ad",
-  "caples_three_headline_classes"
+  "rankings_are_vanity",
+  "seo_four_jobs_order",
+  "tech_priority_by_impact",
+  "tech_priority_formula",
+  "trend_not_single_week"
  ],
  "legacy/seo-keyword-cluster": [
-  "long_tail_precondition",
+  "gsc_topic_coverage_gap",
   "keyword_worksheet_mapping",
-  "gsc_topic_coverage_gap"
- ],
- "team/email-enrichment": [
-  "permission_three_tests"
- ],
- "team/press-release": [
-  "aeo_multi_source_trust",
-  "link_relevance_over_volume",
-  "links_from_assets"
+  "long_tail_precondition"
  ],
  "legacy/seo-plan": [
   "four_jobs_of_seo",
