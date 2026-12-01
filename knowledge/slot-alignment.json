@@ -1,0 +1,20 @@
+{
+ "audited_at": "2026-12-01",
+ "source": "schedule_list (54 tasks)",
+ "findings": [
+  {"severity": "high", "issue": "title 30–60 与站点测试 47–60 冲突", "count": 7,
+   "schedule_ids": ["schedule-25763395-e753-4fea-b45b-3dbb3f6c3f7c","schedule-d2f9d3f9-e151-4d91-91bf-21ca221a501b",
+                    "schedule-52b0d084-96f0-4c40-b900-0a33d7e2d03d","schedule-6d16da44-8308-40f6-9d2e-8f3d7b0e6a1c",
+                    "schedule-c445c15d-3d21-4b65-9d5f-4d0f5e0d8a11","schedule-ef731484-8631-4a29-9d7b-2f1c8b6e4a02",
+                    "schedule-ddab4c70-052a-4e59-b652-b4dd2a4cd0d9"],
+   "fix": "title 30–60 → title 47–60（tests/site.test.js 强约束）", "needs_user_approval": true},
+  {"severity": "medium", "issue": "知识循环档的验证口径落后于机制（缺 execution_audit / cohort_verify / 三态判定）",
+   "schedule_ids": ["schedule-bdfef363-aef0-46ad-9e5f-c90f9d521915"], "needs_user_approval": true},
+  {"severity": "medium", "issue": "内容类档位写 11-30 恢复生产，与 11-29~12-12 冻结冲突（用户未裁决 A/B）",
+   "schedule_ids": ["schedule-25763395-e753-4fea-b45b-3dbb3f6c3f7c","schedule-d2f9d3f9-e151-4d91-91bf-21ca221a501b",
+                    "schedule-6d16da44-8308-40f6-9d2e-8f3d7b0e6a1c","schedule-9cf9ed74-5ad4-4ab2-b80d-ab659fd574e8",
+                    "schedule-86b1c05d-514d-44d1-9ef9-97bec446a673"],
+   "needs_user_approval": true}
+ ],
+ "clean": ["批量改标题类指令 0 处", "多堆 schema 0 处", "表单字段越多越好 0 处", "外链数量导向 1 处（误报：平台配额）"]
+}
