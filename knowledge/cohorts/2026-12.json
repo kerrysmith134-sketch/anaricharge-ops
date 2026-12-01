@@ -2,20 +2,131 @@
  "id": "cohort-2026-12-zeroclick",
  "created_at": "2026-12-01",
  "hypothesis": "把位次 4–7 却零点击的页面的标题/摘要改成「客户问题措辞 + 具体数字」，14 天内这些页的 CTR 会从 0 提升到 ≥1.5%",
- "source_card": ["question_title_match", "ai_summary_click_collapse"],
+ "source_card": [
+  "question_title_match",
+  "ai_summary_click_collapse"
+ ],
  "source_method": "knowledge/methods/geo-ai-citation.md",
- "window": {"baseline_days": 28, "observe_days": 14},
+ "window": {
+  "baseline_days": 28,
+  "observe_days": 14
+ },
  "pages": [
-  {"url": "/blog/ev-charging-revenue-share-hotels-parking", "impressions_28d": 89, "position": 4.6, "clicks_28d": 0,
-   "change": "标题改 'Hotel EV Charger Revenue Share: 5 Host Models'；meta 补 4 个分成区间"},
-  {"url": "/about", "impressions_28d": 113, "position": 4.9, "clicks_28d": 0,
-   "change": "标题改 'Who Builds Your Charging Site: 22 Countries'；meta 讲交付能力"},
-  {"url": "/products/", "impressions_28d": 63, "position": 5.2, "clicks_28d": 0,
-   "change": "标题加 Cost/Lead Time；meta 给区间"},
-  {"url": "/products/fora", "impressions_28d": 24, "position": 5.2, "clicks_28d": 0,
-   "change": "型号退副位，规格前置"},
-  {"url": "/blog/ev-charging-station-feasibility-checklist", "impressions_28d": 67, "position": 5.6, "clicks_28d": 0,
-   "change": "标题改 'EV Charging Site Feasibility: 9 Checks, 1 Page'"}
+  {
+   "url": "/blog/ev-charging-revenue-share-hotels-parking",
+   "impressions_28d": 89,
+   "position": 4.6,
+   "clicks_28d": 0,
+   "change": "标题改 'Hotel EV Charger Revenue Share: 5 Host Models'；meta 补 4 个分成区间",
+   "patch": {
+    "file": "blog/ev-charging-revenue-share-hotels-parking.html",
+    "old_title": "Hotel EV Charging Revenue Share: Hosts Keep 5–25%",
+    "new_title": "Hotel EV Charging Revenue: 5 Host Deal Models (2026)",
+    "old_meta": "Hotels hold nearly 15% of US charging points; hosts typically keep 5–25% of revenue. Lease vs revenue share vs own-and-operate — the host's math.",
+    "new_meta": "Five host deal models compared: lease, revenue share, own-and-operate, split-profit and free-install. What hotels keep (5–25%) and how to negotiate.",
+    "why": "现标题已含数字但没给'能得到什么模型'；搜索者处于方案觉阶段，要模型不要结论",
+    "validated": {
+     "title_len_ok": true,
+     "title_differs_from_h1": true,
+     "no_weak_brand_suffix": true,
+     "no_dup_in_site": true,
+     "meta_len_ok": true,
+     "checked_at": "2026-12-01"
+    }
+   }
+  },
+  {
+   "url": "/about",
+   "impressions_28d": 113,
+   "position": 4.9,
+   "clicks_28d": 0,
+   "change": "标题改 'Who Builds Your Charging Site: 22 Countries'；meta 讲交付能力",
+   "patch": {
+    "file": "about.html",
+    "old_title": "Turnkey EV Charging &amp; BESS Partner: 22 Countries (2026)",
+    "new_title": "Who Builds Your Charging Site: 22 Countries, 100+ Clients",
+    "old_meta": "Operated since 2021 from Shenzhen with Xi'an, Istanbul &amp; Dubai offices: 100+ EV charging &amp; BESS clients in 22 countries, turnkey hardware & ANARI OS.",
+    "new_meta": "Turnkey DC fast charging and liquid BESS delivered in 22 countries for 100+ clients since 2021: site survey, grid filing, commissioning and ANARI OS support.",
+    "why": "品牌页拿到非品牌曝光（113 展示 / 位次 4.9 / 0 点击）；标题要回答'谁来做我的项目'而不是'我们是谁'",
+    "validated": {
+     "title_len_ok": true,
+     "title_differs_from_h1": true,
+     "no_weak_brand_suffix": true,
+     "no_dup_in_site": true,
+     "meta_len_ok": true,
+     "checked_at": "2026-12-01"
+    }
+   }
+  },
+  {
+   "url": "/products/",
+   "impressions_28d": 63,
+   "position": 5.2,
+   "clicks_28d": 0,
+   "change": "标题加 Cost/Lead Time；meta 给区间",
+   "patch": {
+    "file": "products/index.html",
+    "old_title": "Commercial DC Chargers 20–1200 kW &amp; Liquid BESS (OCPP)",
+    "new_title": "DC Fast Chargers 20–1200 kW: Cost, Lead Time, OCPP 2.0.1",
+    "old_meta": "Commercial DC fast chargers (20–1200 kW across 5 lines) & 120–418 kWh liquid",
+    "new_meta": "Five DC fast charger lines from 20 to 1200 kW plus 120–418 kWh liquid BESS: unit price bands, 4–10 week lead time, OCPP 2.0.1 and CCS2/GBT options.",
+    "why": "纯规格罗列没有决策信息；商业意图搜索要价格与交期",
+    "validated": {
+     "title_len_ok": true,
+     "title_differs_from_h1": true,
+     "no_weak_brand_suffix": true,
+     "no_dup_in_site": true,
+     "meta_len_ok": true,
+     "checked_at": "2026-12-01"
+    }
+   }
+  },
+  {
+   "url": "/products/fora",
+   "impressions_28d": 24,
+   "position": 5.2,
+   "clicks_28d": 0,
+   "change": "型号退副位，规格前置",
+   "patch": {
+    "file": "products/fora.html",
+    "old_title": "Fora 480–1200 kW Split DC Hub: 6–12 Dispensers, 600 A",
+    "new_title": "480–1200 kW Split DC Hub: 6–12 Guns, 600 A, Redundancy",
+    "old_meta": "Fora 480–1200 kW split DC charging hub feeds up to 12 remote dispensers (Fora-L ",
+    "new_meta": "Split DC hub delivering 480–1200 kW to 6–12 remote dispensers at 600 A, with module-level redundancy and liquid-cooled options for hot-climate sites.",
+    "why": "型号 Fora 前置，搜索者未必知道型号；规格前置更匹配意图",
+    "validated": {
+     "title_len_ok": true,
+     "title_differs_from_h1": true,
+     "no_weak_brand_suffix": true,
+     "no_dup_in_site": true,
+     "meta_len_ok": true,
+     "checked_at": "2026-12-01"
+    }
+   }
+  },
+  {
+   "url": "/blog/ev-charging-station-feasibility-checklist",
+   "impressions_28d": 67,
+   "position": 5.6,
+   "clicks_28d": 0,
+   "change": "标题改 'EV Charging Site Feasibility: 9 Checks, 1 Page'",
+   "patch": {
+    "file": "blog/ev-charging-station-feasibility-checklist.html",
+    "old_title": "EV Charging Feasibility: 9 Go/No-Go Checks (2026)",
+    "new_title": "EV Charging Site Feasibility: 9 Checks on One Page",
+    "old_meta": "Nine go/no-go checks before the business plan: demand, grid capacity, sanctioned",
+    "new_meta": "Nine go/no-go checks on one page: demand, grid capacity, sanctions, permitting, land, traffic, competition, grid quote and payback — with stop rules.",
+    "why": "原标题已不错但仍 0 点击（67 展示 / 位次 5.6）；改成'一页判定'更具体",
+    "validated": {
+     "title_len_ok": true,
+     "title_differs_from_h1": true,
+     "no_weak_brand_suffix": true,
+     "no_dup_in_site": true,
+     "meta_len_ok": true,
+     "checked_at": "2026-12-01"
+    }
+   }
+  }
  ],
  "success_criteria": {
   "cohort_ctr_min": 0.015,
@@ -23,5 +134,7 @@
   "position_degrade_max": 3.0
  },
  "status": "planned",
- "planned_execution": "2026-12-13（冻结解除后），2 页/天"
+ "planned_execution": "2026-12-13（冻结解除后），2 页/天",
+ "execution_ready": true,
+ "execution_note": "补丁已按站点测试规则预校验（标题 47–60、≠H1、无弱品牌后缀、全站不重复、meta 140–160）；12-13 直接替换即可"
 }
