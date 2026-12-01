@@ -147,6 +147,19 @@ def main():
     if legacy_kb:
         issues.append(f"知识写在运行时加载不到的技能里（02-skills）: {legacy_kb}")
 
+    # 5e) 技能内不得有重复知识段 / 残留旧卡片块（2026-12-02 曾累积出 10 个方法论段）
+    for name in os.listdir(os.path.join(WS, ".agents/skills")):
+        sp = os.path.join(WS, ".agents/skills", name, "SKILL.md")
+        if not os.path.exists(sp):
+            continue
+        tt = open(sp, encoding="utf-8").read()
+        if tt.count("## 2026-12 知识更新") > 1:
+            issues.append(f"重复知识段: {name}")
+        if tt.count("## 方法论索引") > 1:
+            issues.append(f"重复方法论段: {name}")
+        if "- **主张**：" in tt:
+            issues.append(f"残留旧卡片块: {name}")
+
     # 6) 书本状态 vs claims 文件
     books = load(os.path.join(KB, "books.json"))["books"]
     for b in books:

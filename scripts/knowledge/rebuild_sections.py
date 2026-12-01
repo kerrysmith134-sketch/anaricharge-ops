@@ -49,23 +49,16 @@ def main():
         if not os.path.exists(p):
             continue
         t = io.open(p, encoding="utf-8").read()
-        # 去掉旧索引段（含方法论索引之前的部分），保留方法论索引
-        idx = t.find("## 2026-12 知识更新")
-        head = t[:idx] if idx >= 0 else t
-        tail = ""
+        # 1) 抽出「方法论索引」段（唯一需要原样保留的尾段）
+        m_method = re.search(r"^## 方法论索引[\s\S]*$", t, re.M)
+        method_block = m_method.group(0).rstrip() if m_method else ""
+        # 2) 去掉旧的知识更新段（含旧格式卡片块），得到纯净正文
+        base = t[:m_method.start()] if m_method else t
+        idx = base.find("## 2026-12 知识更新")
         if idx >= 0:
-            # 保留索引段之后的正文（曾在 2026-12-02 因忽略这段而丢过内容）
-            rest = t[idx:]
-            m_next = re.search(r"^## (?!2026-12 知识更新)", rest[4:], re.M)
-            if m_next:
-                tail = "\n\n" + rest[4 + m_next.start():].strip()
-            m_method = re.search(r"(## 方法论索引[\s\S]*)$", rest)
-        else:
-            m_method = re.search(r"(## 方法论索引[\s\S]*)$", t)
-            if m_method:
-                head, tail = t[:m_method.start()], "\n\n" + m_method.group(1).strip()
-        body = head.rstrip() + tail
-        # 索引只保留前 3 条动作，其余仅列 id —— 技能是操作指令，不该被知识淹没
+            base = base[:idx]
+        base = base.rstrip()
+        # 3) 生成新索引段
         keep_n = min(3, len(cs))
         lines = [HEADER, ""]
         for c in cs[:keep_n]:
@@ -74,9 +67,9 @@ def main():
         rest = cs[keep_n:]
         if rest:
             lines.append("- 其余：" + " / ".join(f"**{c['id']}**" for c in rest))
-        new = body + "\n\n" + "\n".join(lines) + "\n"
-        if m_method:
-            new += "\n" + m_method.group(1).strip() + "\n"
+        new = base + "\n\n" + "\n".join(lines) + "\n"
+        if method_block:
+            new += "\n" + method_block + "\n"
         if new != t:
             changed += 1
             if not dry:
