@@ -1557,6 +1557,96 @@
    ],
    "risk": "high",
    "added_at": "2026-12-01"
+  },
+  {
+   "id": "paid_search_causal_lift",
+   "domain": "ads",
+   "claim": "付费搜索的因果效果远低于非实验估计：eBay 大规模田野实验发现品牌词广告没有可测的短期收益，非品牌词只有新/低频用户受正向影响，而高频用户（不受广告影响）占了大部分花费，导致平均回报为负。",
+   "conditions": "任何以「归因转化」为证据的付费搜索决策",
+   "falsifier": "若产品处在新市场、用户全为首次触达（无既有品牌需求），品牌词/非品牌词的因果效果都会显著高于 eBay 的成熟品牌场景",
+   "source": {
+    "tier": "A",
+    "publisher": "Blake, Nosko & Tadelis《Consumer Heterogeneity and Paid Search Effectiveness: A Large Scale Field Experiment》(NBER WP 20171)",
+    "url": "https://www.nber.org/papers/w20171",
+    "published": "2014-2021",
+    "role": "tactical_supplement",
+    "accessed": "2026-12-01"
+   },
+   "action": "广告验证必须做对照（不同区域/不同时段关闭），不看广告平台自报转化；以「增量询盘」而不是「归因询盘」判断",
+   "metric": "增量询盘（对照法）",
+   "skill_target": [
+    "paid-ads-ops",
+    "marketing-measurement"
+   ],
+   "risk": "high",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "anchor_text_precision",
+   "domain": "link_building",
+   "claim": "锚文本对检索早期精确率贡献显著，且与正文检索结合可提升整体精确率；但站内链接的锚文本多为导航性（home/next/here），本身信息量低。",
+   "conditions": "内链锚文本优化",
+   "falsifier": "若页面结构本身已高度语义化（标题/摘要清晰），锚文本的边际贡献下降",
+   "source": {
+    "tier": "A",
+    "publisher": "The Importance of Anchor Text for Ad Hoc Search Revisited (2019) + Metzler et al. 2009",
+    "url": "https://www2.kbs.uni-hannover.de/fileadmin/institut/pdf/webscience/2019/The_Importance_of_Anchor_Text_for_Ad_Hoc_Search_Revisited.pdf",
+    "published": "2014-2021",
+    "role": "tactical_supplement",
+    "accessed": "2026-12-01"
+   },
+   "action": "内链锚文本必须描述目标页主题（禁止「了解更多/点击这里」）；每页 ≥3 条入链时，锚文本各异且语义具体",
+   "metric": "内链锚文本合格率",
+   "skill_target": [
+    "internal-linking"
+   ],
+   "risk": "low",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "wiki_link_editorial_rules",
+   "domain": "link_building",
+   "claim": "链接既怕欠链也怕过链：维基百科的编辑规则要求只在读者理解需要时才加链接，锚文本是判断链接相关性的强信号。",
+   "conditions": "站内链接密度与结构设计",
+   "falsifier": "商业站点的读者路径与百科不同（转化导向），可接受更高链接密度",
+   "source": {
+    "tier": "A",
+    "publisher": "Predicting Links on Wikipedia with Anchor Text Information (SIGIR 2021, arXiv 2105.11734)",
+    "url": "https://arxiv.org/abs/2105.11734",
+    "published": "2014-2021",
+    "role": "tactical_supplement",
+    "accessed": "2026-12-01"
+   },
+   "action": "内链审计增加上限：单页正文内链 >12 条即检查是否过链（稀释每条链接的价值）",
+   "metric": "单页内链数与点击分布",
+   "skill_target": [
+    "internal-linking"
+   ],
+   "risk": "low",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "query_intent_commercial_split",
+   "domain": "keyword_strategy",
+   "claim": "查询意图可分为商业与非商业两类，且意图层级可从查询日志中学习；把两类混在同一内容策略里会同时做不好。",
+   "conditions": "选题的商业意图分层",
+   "falsifier": "若品类检索量极小（每词每月个位数），意图分层没有统计意义，只能靠人工判断",
+   "source": {
+    "tier": "A",
+    "publisher": "JointMap: Joint Query Intent Understanding (SIGIR 2020, arXiv 2005.13783)",
+    "url": "https://arxiv.org/abs/2005.13783",
+    "published": "2014-2021",
+    "role": "tactical_supplement",
+    "accessed": "2026-12-01"
+   },
+   "action": "选题队列强制标注「商业/非商业」；商业页配报价与交期，非商业页配教育与工具，不混写",
+   "metric": "商业页的询盘转化",
+   "skill_target": [
+    "keywords",
+    "cro-inquiry"
+   ],
+   "risk": "low",
+   "added_at": "2026-12-01"
   }
  ],
  "updated_at": "2026-12-01"

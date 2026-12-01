@@ -1,0 +1,80 @@
+# 执行手册（12-13 解冻 / 12-15 验证）
+
+> 用途：任何会话接手时，不必重新推导，照这个跑。
+> 前提：先看 `ops/FREEZE.json` 确认冻结状态。
+
+## A. 12-15：验证这批 skill 升级是否有效（唯一剩余硬指标）
+
+```bash
+cd /Users/kerrychu/anari-charge-website
+python3 scripts/knowledge/verify.py --baseline knowledge/baselines/2026-12-01.json
+```
+
+**判定规则（已修正过，别再改回"任一达标即 pass"）**
+| 项 | 作用 |
+|---|---|
+| GSC 28d 点击 +15% | **授予 PASS**（二者之一） |
+| SAQO ≥ 1 | **授予 PASS**（二者之一） |
+| 加权位次变差 ≤2 | 护栏（不能单独授予 PASS） |
+| submit_failure = 0（7天） | 护栏 |
+
+**如果 FAIL**：
+```bash
+python3 scripts/knowledge/verify.py --rollback          # 生成逐卡回滚清单
+# 按 knowledge/reports/rollback-plan.md 删除各技能的对应卡片行
+python3 scripts/knowledge/rebuild_sections.py           # 重建索引
+python3 scripts/knowledge/audit.py                      # 确认七项绿
+```
+并在 `knowledge/LEDGER.jsonl` 对应轮次写 `verification: "failed"` + 原因。
+
+## B. 12-13 解冻后：零点击页修复（2 页/天，先改位次最好的）
+
+执行单：`knowledge/reports/2026-12-zero-click-playbook.md`
+
+顺序（按位次优先，收益最大）：
+1. `/blog/ev-charging-revenue-share-hotels-parking`（89 展示，位次 4.6）
+2. `/about`（113 展示，位次 4.9）
+3. `/products/`（63 展示，位次 5.2）
+4. `/products/fora`（24 展示，位次 5.2）
+5. `/blog/ev-charging-station-feasibility-checklist`（67 展示，位次 5.6）
+6. `/markets/thailand`（20 展示，位次 6.8）
+7. `/regulations/saudi-arabia`（42 展示，位次 7.0）
+
+**每页门禁（缺一不可）**
+```bash
+cd 06-site/anari-new-site
+npm run build && node --test tests/site.test.js && node validate.js && node scripts/check-facts.js
+SCOPE="site/" bash scripts/tools/publish.sh --msg-file /tmp/msg.txt site/
+bash scripts/tools/deploy-sync-check.sh
+```
+改完必须记录 before（展示/位次/CTR）到 `knowledge/reports/`，14 天后只看这 7 页。
+
+## C. 每月 1 日：知识循环（自动档位会喊你，也可手动）
+
+```bash
+python3 scripts/knowledge/cycle.py --month YYYY-MM --domains <本月域>
+# 滚动顺序：seo_geo → link_building → keyword_strategy → ads → online_marketing → social → site_building
+```
+硬要求：**本月至少读 1 篇一手论文**（arXiv/官方研究），不能只看综述。
+
+## D. 每周（10 分钟）
+```bash
+python3 scripts/knowledge/weekly_ingest.py --top 4     # 收 9 个 RSS
+python3 scripts/knowledge/weekly_distill.py --top 6    # 出候选清单 → 深读 1-2 篇 → 写卡
+```
+
+## E. 改卡片后的标准动作（顺序不能乱）
+```bash
+python3 scripts/knowledge/cards.py validate knowledge/cards/2026-12.json --layers
+python3 scripts/knowledge/rebuild_sections.py     # 以卡片库为准重建技能索引
+python3 scripts/knowledge/selftest.py             # 故障注入 7 用例
+python3 scripts/knowledge/conflict_scan.py --strict
+python3 scripts/knowledge/audit.py                # 七项
+```
+
+## F. 常见坑（都踩过）
+1. **事件名 ≠ 原因**：`submit_failure` 实际是前端校验（detail=project_type），不是链路故障
+2. **别改判定规则放宽**：PASS 必须来自改善，否则机制变成"永远成功"
+3. **别批量改标题**：11-29 一周改 168 个标题 → 位次恶化且无法归因
+4. **技能不是知识库**：卡片全文留 `knowledge/cards/`，技能只放一行动作 + id
+5. **只看综述会被误导**：FAQ/schema 那条结论就是这么错的

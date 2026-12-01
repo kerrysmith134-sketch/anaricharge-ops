@@ -19,6 +19,7 @@
  "legacy/keywords": [
   "long_tail_volume_threshold",
   "mining_audience_conversations",
+  "query_intent_commercial_split",
   "search_intent_three_cs"
  ],
  "legacy/seo-audit": [
@@ -79,6 +80,7 @@
   "krug_cognitive_load",
   "objection_mapping_content",
   "people_first_content",
+  "query_intent_commercial_split",
   "storybrand_two_cta",
   "submit_failure_before_cro",
   "visual_hierarchy_three_levers"
@@ -117,8 +119,10 @@
   "smallest_viable_audience"
  ],
  "team/internal-linking": [
+  "anchor_text_precision",
   "crawlable_anchors",
-  "link_relevance_over_volume"
+  "link_relevance_over_volume",
+  "wiki_link_editorial_rules"
  ],
  "team/marketing-measurement": [
   "ai_summary_click_collapse",
@@ -131,6 +135,7 @@
   "gsc_topic_coverage_gap",
   "north_star_quantifies_value",
   "omtm_single_metric",
+  "paid_search_causal_lift",
   "query_dims_unusable",
   "rankings_are_vanity",
   "trend_not_single_week"
@@ -140,6 +145,7 @@
   "ad_rank_quality_levers",
   "awareness_levels",
   "measure_every_ad",
+  "paid_search_causal_lift",
   "permission_three_tests"
  ],
  "team/press-release": [
