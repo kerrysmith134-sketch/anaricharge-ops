@@ -1,5 +1,5 @@
 <!-- 提案：marketing-measurement · 2026-12-01 · 由 knowledge/propose.py 生成 -->
-<!-- 依据卡片：consent_mode_wait, consent_denied_default, rankings_are_vanity, bullseye_channel_testing, omtm_single_metric, trend_not_single_week, north_star_quantifies_value, beachhead_and_references, ai_summary_click_collapse, query_dims_unusable, citation_without_brand, gsc_topic_coverage_gap -->
+<!-- 依据卡片：consent_mode_wait, consent_denied_default, rankings_are_vanity, bullseye_channel_testing, omtm_single_metric, trend_not_single_week, north_star_quantifies_value, beachhead_and_references, ai_summary_click_collapse, query_dims_unusable, citation_without_brand, gsc_topic_coverage_gap, citation_absorption -->
 
 ## 2026-12 知识更新（由 knowledge/propose.py 提案）
 
@@ -86,3 +86,10 @@
 - **反例条件**：若站点日点击 >1000，查询词维度可用，应优先用查询词
 - **对 ANARI 的动作**：选题会先看「有展示零点击」清单（当前 21 页），优先修这些页的标题与首段，而不是新增内容
 - **出处**：我们的 GSC 实测（2026-11-24：查询词仅覆盖 41% 曝光） · https://www.anaricharge.com/（tier A）
+
+### citation_absorption · seo_geo
+- **主张**：被引不等于被采用：GEO 应分两阶段测量——引用选择（进入答案来源）与引用吸收（页面内容真正支撑答案）。高吸收页通常更长、更结构化、语义更贴合，且含定义/数字/对比/步骤等可提取证据。
+- **适用条件**：GEO 度量与内容优化
+- **反例条件**：若目标只是品牌曝光（不要求答案使用我们的数据），吸收层测量可省略
+- **对 ANARI 的动作**：geo_audit 增加「吸收」判定：被引时答案里是否出现我们的数字/定义/步骤；只有被引但没被采用，算无效引用
+- **出处**：From Citation Selection to Citation Absorption (arXiv 2604.25707)，602 prompts / 21,143 引用 · https://arxiv.org/abs/2604.25707（tier A）

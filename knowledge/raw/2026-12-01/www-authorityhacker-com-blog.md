@@ -3,7 +3,7 @@
 - url: https://www.authorityhacker.com/blog/
 - domain: link_building
 - tier: B
-- fetched_at: 2026-12-01T08:03:23+00:00
+- fetched_at: 2026-12-01T20:14:58+00:00
 - chars: 1534
 - content_hash: 0a7289f6a9e26503
 

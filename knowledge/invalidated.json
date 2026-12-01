@@ -1,0 +1,32 @@
+{
+ "version": 1,
+ "updated_at": "2026-12-01",
+ "note": "已被一手证据推翻的旧信念。conflict_scan.py 会扫技能正文，发现仍在教这些做法就报警。",
+ "invalidated": [
+  {"id": "iv_schema_boosts_citation",
+   "belief": "多堆 schema / FAQ 块 / 摘要框能提升 AI 引用",
+   "status": "站内对比中几乎无效（Chen & Koudas 2026, arXiv 2610.15033：页面属性仅解释 2.8% 引用差异）",
+   "patterns": ["schema 越多", "多堆 schema", "schema.*提升.*引用", "FAQ.*提升.*引用", "堆.*FAQ.*引用"],
+   "correct": "先把标题/首段措辞对齐客户原话；schema 只做门禁最小集"},
+  {"id": "iv_geo_rewrite_all_effective",
+   "belief": "GEO 改写方法普遍有效（引用来源/加数字/权威口吻一起上）",
+   "status": "真实流水线中多数改写反而降低检索与重排表现（SAGEO Arena, KDD 2026, arXiv 2602.12187）",
+   "patterns": ["GEO.*全面改写", "批量改写.*引用", "一次改.*全部.*GEO"],
+   "correct": "一次只动一处，同时看检索层与被引层，检索掉就回滚"},
+  {"id": "iv_batch_title_rewrite",
+   "belief": "批量改标题能提升 CTR",
+   "status": "11-29 实测：168 个标题一周内被改，位次 17.45→19.95→23.31，趋势无法归因",
+   "patterns": ["批量改.*标题", "一次性.*改.*title", "全站.*改.*标题"],
+   "correct": "一次 1 条假设、14 天窗口、按 R2 预算（≤20 title/周）"},
+  {"id": "iv_link_volume",
+   "belief": "外链看数量，能发多少发多少",
+   "status": "相关性优先；模板化群发效率低且伤品牌（Link Building Mastery + Google 垃圾政策）",
+   "patterns": ["每月.*发.*\\d+.*外链", "外链.*数量.*越多", "群发.*外链"],
+   "correct": "相关性 > 可信度 > 数量；靠可被引用的资产"},
+  {"id": "iv_form_fields_more_qualification",
+   "belief": "表单字段越多，线索质量越高",
+   "status": "Baymard 2024：平均 11.3 字段、17% 因复杂放弃；字段数比步骤数更关键",
+   "patterns": ["字段.*越多.*质量", "表单.*要求填写.*更多"],
+   "correct": "首封只留 4 项；资格判定放到首封之后的六条件流程"}
+ ]
+}

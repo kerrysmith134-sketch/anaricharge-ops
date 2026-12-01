@@ -83,6 +83,11 @@ def main():
     rec["steps"]["selftest_ok"] = (code_st == 0)
     print(f"  护栏自检：{'通过' if code_st == 0 else '失败'}")
 
+    # 旧信念冲突扫描：技能里是否还在教已被推翻的做法
+    code_cf, out_cf = run(["python3", "scripts/knowledge/conflict_scan.py"])
+    rec["steps"]["conflict_ok"] = (code_cf == 0)
+    print(f"  旧信念冲突扫描：{'通过' if code_cf == 0 else '有冲突'}")
+
     # 收尾审计：七项一致性（卡片/域/方法论/技能/双写/台账/书本）
     code_au, out_au = run(["python3", "scripts/knowledge/audit.py"])
     rec["steps"]["audit_ok"] = (code_au == 0)

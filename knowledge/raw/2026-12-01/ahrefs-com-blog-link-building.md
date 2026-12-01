@@ -3,7 +3,7 @@
 - url: https://ahrefs.com/blog/link-building/
 - domain: link_building
 - tier: B
-- fetched_at: 2026-12-01T08:03:22+00:00
+- fetched_at: 2026-12-01T20:14:58+00:00
 - chars: 38559
 - content_hash: 96a03ffdc88ea52a
 

@@ -1,5 +1,5 @@
 <!-- 提案：geo-ai-visibility · 2026-12-01 · 由 knowledge/propose.py 生成 -->
-<!-- 依据卡片：ai_overviews_unique_value, search_intent_three_cs, long_tail_volume_threshold, objection_mapping_content, ai_known_findable_trusted, content_chunking_for_ai, ai_summary_click_collapse, geo_methods_domain_specific, aeo_multi_source_trust, retrieval_beats_schema, answer_first_brief, citation_without_brand, links_from_assets -->
+<!-- 依据卡片：ai_overviews_unique_value, search_intent_three_cs, long_tail_volume_threshold, objection_mapping_content, ai_known_findable_trusted, content_chunking_for_ai, ai_summary_click_collapse, geo_methods_domain_specific, aeo_multi_source_trust, retrieval_beats_schema, answer_first_brief, citation_without_brand, links_from_assets, question_title_match, retrieval_dominates_citation, citation_absorption, geo_rewrites_can_degrade -->
 
 ## 2026-12 知识更新（由 knowledge/propose.py 提案）
 
@@ -67,11 +67,11 @@
 - **出处**：Rodrigo Stockebrand《Answer Engine Optimization》公开解读 · https://www.twosetai.com/blogs/what-ai-engines-hear-when-a-founder-speaks/（tier B）
 
 ### retrieval_beats_schema · seo_geo
-- **主张**：在 AI 引用预测中，检索可及性与主题相关性比 FAQ 块、schema 这类结构化特征更有解释力（Chen & Koudas 研究，经 Growth Memo Q4 2026 综述）。
+- **主张**：页面属性只能解释站内引用差异的 2.8%，而「是否被该引擎检索召回」解释 32%；在跨站对比中 FAQ/schema 看似有效，在站内对比里几乎无效。
 - **适用条件**：AI 引用优化投入排序
 - **反例条件**：该研究用 API 回放而非完整消费者界面，结论可能不完全等同真实 AI 产品；若后续一手实验推翻则作废
 - **对 ANARI 的动作**：GEO 预算先投“可被抓取 + 主题深度”，schema 只做门禁要求的最小集，不再加码结构化
-- **出处**：Growth Memo（Kevin Indig）Q4 2026 AI Search Meta Analysis · https://www.growth-memo.com/p/ai-search-meta-analysis-q4-2026（tier B）
+- **出处**：Chen & Koudas《What Drives AI Citations?》(arXiv 2610.15033) · https://arxiv.org/abs/2610.15033（tier A）
 
 ### answer_first_brief · seo_geo
 - **主张**：AEO 内容 brief 应包含逐节大纲、明确定义的实体与“答案先行”结构，而不是先写背景再给结论。
@@ -93,3 +93,31 @@
 - **反例条件**：若已有强势媒体关系（记者主动采访），模板化问题不适用
 - **对 ANARI 的动作**：外链动作改为「生产 1 个可被引用的数据/工具 → 定向告知 10 个相关媒体」，而不是群发投稿信
 - **出处**：Ross Hudgens《Generative Engine Optimization》公开访谈 · https://podcast.fm/search-with-llm-visibility（tier B）
+
+### question_title_match · seo_geo
+- **主张**：站内对比显示：标题与段落「贴近用户实际提问措辞」的页面更容易被 AI 引用；FAQ 块、结构化数据、摘要框、页面速度的效应只在跨站对比时出现，站内几乎看不出。
+- **适用条件**：同一站点内的页面优化（我们 318 页的处境）
+- **反例条件**：若站点很小（<10 页）或内容高度同质，站内对比样本不足，该结论无法复现
+- **对 ANARI 的动作**：标题与首段改用客户原话措辞（从 Quora/Reddit/询盘 payload 抓真实提问），而不是内部术语；schema 保持门禁最小集
+- **出处**：Chen & Koudas《What Drives AI Citations?》(arXiv 2610.15033)，158,099 条回答 / 468,037 次引用 · https://arxiv.org/abs/2610.15033（tier A）
+
+### retrieval_dominates_citation · seo_geo
+- **主张**：页面属性只能解释站内引用差异的 2.8%，而「是否被该引擎自己的检索召回」解释 32%——ChatGPT 引用的每一页都是它自己检索到的页面。
+- **适用条件**：GEO 投入排序（先保可被检索，再谈表达优化）
+- **反例条件**：若站点已被主流引擎高频召回（检索不是瓶颈），表达优化的相对收益会上升
+- **对 ANARI 的动作**：GEO 预算优先保证「能被检索」：可抓取、结构化字段（title/H 标签）、内容主题与查询语义对齐；表达类优化排在后面
+- **出处**：Chen & Koudas《What Drives AI Citations?》(arXiv 2610.15033) · https://arxiv.org/abs/2610.15033（tier A）
+
+### citation_absorption · seo_geo
+- **主张**：被引不等于被采用：GEO 应分两阶段测量——引用选择（进入答案来源）与引用吸收（页面内容真正支撑答案）。高吸收页通常更长、更结构化、语义更贴合，且含定义/数字/对比/步骤等可提取证据。
+- **适用条件**：GEO 度量与内容优化
+- **反例条件**：若目标只是品牌曝光（不要求答案使用我们的数据），吸收层测量可省略
+- **对 ANARI 的动作**：geo_audit 增加「吸收」判定：被引时答案里是否出现我们的数字/定义/步骤；只有被引但没被采用，算无效引用
+- **出处**：From Citation Selection to Citation Absorption (arXiv 2604.25707)，602 prompts / 21,143 引用 · https://arxiv.org/abs/2604.25707（tier A）
+
+### geo_rewrites_can_degrade · seo_geo
+- **主张**：在真实检索-重排-生成流水线里，现有 GEO 改写策略大多不实用，甚至会降低检索与重排表现；结构化信息能缓解，但优化必须按流水线阶段分别做。
+- **适用条件**：任何 GEO 内容改写实验
+- **反例条件**：若引擎流水线不透明且无法测到改写后的检索变化，则只能用小样本 A/B 逐步验证，不能断定会降级
+- **对 ANARI 的动作**：GEO 改写一次只动一处（如只改标题措辞），并同时观察 GSC 展示（检索层）与被引（生成层）；检索层掉就回滚
+- **出处**：SAGEO Arena (arXiv 2602.12187, KDD 2026) · https://arxiv.org/abs/2602.12187（tier A）

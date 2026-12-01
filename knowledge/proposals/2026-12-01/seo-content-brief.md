@@ -1,5 +1,5 @@
 <!-- 提案：seo-content-brief · 2026-12-01 · 由 knowledge/propose.py 生成 -->
-<!-- 依据卡片：people_first_content, keyword_stuffing, one_guiding_sentence, answer_first_brief -->
+<!-- 依据卡片：people_first_content, keyword_stuffing, one_guiding_sentence, answer_first_brief, question_title_match -->
 
 ## 2026-12 知识更新（由 knowledge/propose.py 提案）
 
@@ -30,3 +30,10 @@
 - **反例条件**：深度技术长文（如并网计算）需要前置假设，答案先行会失真
 - **对 ANARI 的动作**：内容 brief 增加三字段：逐节大纲、必须定义的实体、答案先行段（H1 后 200 字内）
 - **出处**：HubSpot Marketing Blog（2026-11-30，AEO content strategy） · https://blog.hubspot.com/marketing/aeo-content-strategy（tier B）
+
+### question_title_match · seo_geo
+- **主张**：站内对比显示：标题与段落「贴近用户实际提问措辞」的页面更容易被 AI 引用；FAQ 块、结构化数据、摘要框、页面速度的效应只在跨站对比时出现，站内几乎看不出。
+- **适用条件**：同一站点内的页面优化（我们 318 页的处境）
+- **反例条件**：若站点很小（<10 页）或内容高度同质，站内对比样本不足，该结论无法复现
+- **对 ANARI 的动作**：标题与首段改用客户原话措辞（从 Quora/Reddit/询盘 payload 抓真实提问），而不是内部术语；schema 保持门禁最小集
+- **出处**：Chen & Koudas《What Drives AI Citations?》(arXiv 2610.15033)，158,099 条回答 / 468,037 次引用 · https://arxiv.org/abs/2610.15033（tier A）

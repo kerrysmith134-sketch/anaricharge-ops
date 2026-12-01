@@ -8,10 +8,10 @@
   "ctr": 0.7,
   "position": 20.2
  },
- "inquiries": null,
+ "inquiries": 2,
  "d1_raw": [
-  "    raise URLError(err)",
-  "urllib.error.URLError: <urlopen error [Errno 54] Connection reset by peer>"
+  "=== status 分布 ===",
+  "  {\"status\": \"stored\", \"n\": 2}"
  ],
  "sal": "2",
  "saqo": "0",
