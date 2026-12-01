@@ -5,7 +5,9 @@
   "objection_mapping_content",
   "krug_cognitive_load",
   "storybrand_two_cta",
-  "visual_hierarchy_three_levers"
+  "visual_hierarchy_three_levers",
+  "form_fields_over_steps",
+  "submit_failure_before_cro"
  ],
  "team/geo-ai-visibility": [
   "ai_overviews_unique_value",
@@ -13,7 +15,9 @@
   "long_tail_volume_threshold",
   "objection_mapping_content",
   "ai_known_findable_trusted",
-  "content_chunking_for_ai"
+  "content_chunking_for_ai",
+  "ai_summary_click_collapse",
+  "geo_methods_domain_specific"
  ],
  "team/internal-linking": [
   "crawlable_anchors"
@@ -26,7 +30,9 @@
   "omtm_single_metric",
   "trend_not_single_week",
   "north_star_quantifies_value",
-  "beachhead_and_references"
+  "beachhead_and_references",
+  "ai_summary_click_collapse",
+  "query_dims_unusable"
  ],
  "team/paid-ads-ops": [
   "ad_rank_components",
@@ -78,7 +84,8 @@
  "legacy/seo-audit": [
   "cloaking_prohibition",
   "crawlable_anchors",
-  "tech_priority_by_impact"
+  "tech_priority_by_impact",
+  "tech_priority_formula"
  ],
  "legacy/seo-backlinks-profile": [
   "link_spam_definition",
@@ -95,7 +102,8 @@
   "cloaking_prohibition",
   "rankings_are_vanity",
   "tech_priority_by_impact",
-  "trend_not_single_week"
+  "trend_not_single_week",
+  "tech_priority_formula"
  ],
  "legacy/seo-sitemap": [
   "programmatic_index_bloat"

@@ -1,5 +1,5 @@
 <!-- 提案：cro-inquiry · 2026-12-01 · 由 knowledge/propose.py 生成 -->
-<!-- 依据卡片：people_first_content, keyword_stuffing, objection_mapping_content, krug_cognitive_load, storybrand_two_cta, visual_hierarchy_three_levers -->
+<!-- 依据卡片：people_first_content, keyword_stuffing, objection_mapping_content, krug_cognitive_load, storybrand_two_cta, visual_hierarchy_three_levers, form_fields_over_steps, submit_failure_before_cro -->
 
 ## 2026-12 知识更新（由 knowledge/propose.py 提案）
 
@@ -44,3 +44,17 @@
 - **反例条件**：数据密集型工具界面压缩层级会降低可读性
 - **对 ANARI 的动作**：对询盘页做一次层级审查：主标题/CTA/表单三段必须一眼分层；表单标签降为弱色
 - **出处**：Adam Wathan & Steve Schoger《Refactoring UI》官方目录 · https://refactoringui.com/（tier B）
+
+### form_fields_over_steps · site_building
+- **主张**：结账流程步骤数对整体表现的影响小于用户需管理的表单字段总数；平均 11.3 个字段、17% 用户因复杂而放弃。
+- **适用条件**：询盘表单与选型器设计
+- **反例条件**：若表单是合规要求（招标必须提交完整资质），字段无法精简，此时应改分步与暂存
+- **对 ANARI 的动作**：询盘表单先减字段到 4 项（邮箱/国家/需求类型/一句话需求），而不是做分步向导
+- **出处**：Baymard Institute（2024-06 结账字段研究） · https://baymard.com/blog/checkout-flow-average-form-fields（tier A）
+
+### submit_failure_before_cro · online_marketing
+- **主张**：提交失败率高于成功率时，任何转化率优化都无效；必须先修链路再优化表单。
+- **适用条件**：CRO 排期决策
+- **反例条件**：若失败集中在极少数用户且不影响成功路径，可先做 CRO 再修边缘失败
+- **对 ANARI 的动作**：CRO 排期第一项固定为 submit_failure 归零，未归零前不做任何表单改版
+- **出处**：我们的 GA4 实测（2026-11：submit_failure 6 vs form_submit 3） · https://www.anaricharge.com/inquiry（tier A）

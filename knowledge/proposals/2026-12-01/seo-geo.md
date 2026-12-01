@@ -1,5 +1,5 @@
 <!-- 提案：seo-geo · 2026-12-01 · 由 knowledge/propose.py 生成 -->
-<!-- 依据卡片：ai_overviews_unique_value, cloaking_prohibition, rankings_are_vanity, tech_priority_by_impact, trend_not_single_week -->
+<!-- 依据卡片：ai_overviews_unique_value, cloaking_prohibition, rankings_are_vanity, tech_priority_by_impact, trend_not_single_week, tech_priority_formula -->
 
 ## 2026-12 知识更新（由 knowledge/propose.py 提案）
 
@@ -37,3 +37,10 @@
 - **反例条件**：若站点流量极大（日均点击>1000），单周波动缩小，可在周级下结论
 - **对 ANARI 的动作**：周报统一用 4 周移动窗口 + 分组份额，单周数字只作参考并标注样本量
 - **出处**：Eric Enge《The Art of SEO》出版方简介 · https://www.managementboek.nl/boek/9781098102616（tier B）
+
+### tech_priority_formula · seo_geo
+- **主张**：技术 SEO 优先级 = 影响页数 × 这些页曝光 × 问题确定性；只做前 3 项，其余进 backlog。
+- **适用条件**：技术审计与修复排期
+- **反例条件**：站点少于 50 页或存在人工处置时，先修处置项与明显阻断项
+- **对 ANARI 的动作**：把审计项按公式重排，12 月只做前 3 项；其余不并行
+- **出处**：HTTP Archive Web Almanac 2024 SEO + Google Search Central · https://almanac.httparchive.org/en/2024/seo（tier B）

@@ -1,5 +1,5 @@
 <!-- 提案：marketing-measurement · 2026-12-01 · 由 knowledge/propose.py 生成 -->
-<!-- 依据卡片：consent_mode_wait, consent_denied_default, rankings_are_vanity, bullseye_channel_testing, omtm_single_metric, trend_not_single_week, north_star_quantifies_value, beachhead_and_references -->
+<!-- 依据卡片：consent_mode_wait, consent_denied_default, rankings_are_vanity, bullseye_channel_testing, omtm_single_metric, trend_not_single_week, north_star_quantifies_value, beachhead_and_references, ai_summary_click_collapse, query_dims_unusable -->
 
 ## 2026-12 知识更新（由 knowledge/propose.py 提案）
 
@@ -58,3 +58,17 @@
 - **反例条件**：若产品已通过标准认证与招标进入主流采购（无自主选择），鸿沟模型解释力下降
 - **对 ANARI 的动作**：每个首攻市场先锁定 1 个标杆客户做参考案例，再谈规模；案例页优先级高于新增长尾
 - **出处**：Geoffrey Moore《Crossing the Chasm》公开摘要 · http://www.siliconvalley.um.dk/NR/rdonlyres/1CC71BB2-9E99-41B9-965E-1142A3C3907A/0/CrossingtheChasm.pdf（tier B）
+
+### ai_summary_click_collapse · seo_geo
+- **主张**：出现 AI 摘要的搜索页，用户点击结果链接的比例为 8%（无摘要时 15%，摘要内引用点击仅 1%）。
+- **适用条件**：所有自然搜索 KPI 解读与 GEO 目标设定
+- **反例条件**：若目标市场 AI 摘要渗透率低，点击衰减幅度会小得多
+- **对 ANARI 的动作**：周报把曝光涨而点击不涨列为可解释状态而非事故；GEO 的 KPI 改为被引次数与被正确归因
+- **出处**：Pew Research Center（900 人浏览数据，2025-07） · https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/（tier A）
+
+### query_dims_unusable · online_marketing
+- **主张**：低流量站的 GSC 查询词维度被匿名化到不可用于 KPI（实测可见查询仅覆盖约 41% 曝光、97% 点击不可见）。
+- **适用条件**：所有 KPI 口径设计
+- **反例条件**：若站点日点击超过 1000，查询词可见度显著提高，可部分使用
+- **对 ANARI 的动作**：KPI 只用页面维度或无维度总量；查询词仅作选题参考，报数必须写区间+拉取时点+dataState
+- **出处**：我们的 GSC 实测（2026-11-24） · https://www.anaricharge.com/（tier A）

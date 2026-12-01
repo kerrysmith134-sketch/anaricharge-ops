@@ -1,5 +1,5 @@
 <!-- 提案：seo-audit · 2026-12-01 · 由 knowledge/propose.py 生成 -->
-<!-- 依据卡片：crawlable_anchors, cloaking_prohibition, tech_priority_by_impact -->
+<!-- 依据卡片：crawlable_anchors, cloaking_prohibition, tech_priority_by_impact, tech_priority_formula -->
 
 ## 2026-12 知识更新（由 knowledge/propose.py 提案）
 
@@ -23,3 +23,10 @@
 - **反例条件**：小站（少于 30 页）逐条修即可，排序收益不明显
 - **对 ANARI 的动作**：把现有审计项按”影响页数 × 曝光“重排，取前 3 项作为 12 月唯一技术工作
 - **出处**：技术 SEO 实战手册 + Google Search Central · https://developers.google.com/search/docs（tier B）
+
+### tech_priority_formula · seo_geo
+- **主张**：技术 SEO 优先级 = 影响页数 × 这些页曝光 × 问题确定性；只做前 3 项，其余进 backlog。
+- **适用条件**：技术审计与修复排期
+- **反例条件**：站点少于 50 页或存在人工处置时，先修处置项与明显阻断项
+- **对 ANARI 的动作**：把审计项按公式重排，12 月只做前 3 项；其余不并行
+- **出处**：HTTP Archive Web Almanac 2024 SEO + Google Search Central · https://almanac.httparchive.org/en/2024/seo（tier B）

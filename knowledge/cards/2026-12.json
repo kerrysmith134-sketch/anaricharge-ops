@@ -910,6 +910,134 @@
    ],
    "risk": "medium",
    "added_at": "2026-12-01"
+  },
+  {
+   "id": "ai_summary_click_collapse",
+   "domain": "seo_geo",
+   "claim": "出现 AI 摘要的搜索页，用户点击结果链接的比例为 8%（无摘要时 15%，摘要内引用点击仅 1%）。",
+   "conditions": "所有自然搜索 KPI 解读与 GEO 目标设定",
+   "falsifier": "若目标市场 AI 摘要渗透率低，点击衰减幅度会小得多",
+   "source": {
+    "tier": "A",
+    "publisher": "Pew Research Center（900 人浏览数据，2025-07）",
+    "url": "https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/",
+    "published": "2024-2025",
+    "accessed": "2026-12-01"
+   },
+   "action": "周报把曝光涨而点击不涨列为可解释状态而非事故；GEO 的 KPI 改为被引次数与被正确归因",
+   "metric": "被引次数 + 品牌搜索量",
+   "skill_target": [
+    "geo-ai-visibility",
+    "marketing-measurement"
+   ],
+   "risk": "low",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "geo_methods_domain_specific",
+   "domain": "seo_geo",
+   "claim": "GEO 论文提出黑盒优化框架（引用来源、引用原话、加统计数字、权威口吻等），但明确指出这些策略效果因领域而异。",
+   "conditions": "AI 引用优化方法选择",
+   "falsifier": "若品类内没有可引用的权威标准或事实数据，这些方法无从落地",
+   "source": {
+    "tier": "A",
+    "publisher": "arXiv 2311.09735 GEO: Generative Engine Optimization (KDD 2024)",
+    "url": "https://arxiv.org/abs/2311.09735",
+    "published": "2024-2025",
+    "accessed": "2026-12-01"
+   },
+   "action": "GEO 方法必须在我们品类自测：一次只上一种表达优化，用 geo_audit 对比被引次数",
+   "metric": "AI 被引次数",
+   "skill_target": [
+    "geo-ai-visibility"
+   ],
+   "risk": "medium",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "form_fields_over_steps",
+   "domain": "site_building",
+   "claim": "结账流程步骤数对整体表现的影响小于用户需管理的表单字段总数；平均 11.3 个字段、17% 用户因复杂而放弃。",
+   "conditions": "询盘表单与选型器设计",
+   "falsifier": "若表单是合规要求（招标必须提交完整资质），字段无法精简，此时应改分步与暂存",
+   "source": {
+    "tier": "A",
+    "publisher": "Baymard Institute（2024-06 结账字段研究）",
+    "url": "https://baymard.com/blog/checkout-flow-average-form-fields",
+    "published": "2024-2025",
+    "accessed": "2026-12-01"
+   },
+   "action": "询盘表单先减字段到 4 项（邮箱/国家/需求类型/一句话需求），而不是做分步向导",
+   "metric": "form_start→submit 转化",
+   "skill_target": [
+    "cro-inquiry"
+   ],
+   "risk": "low",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "submit_failure_before_cro",
+   "domain": "online_marketing",
+   "claim": "提交失败率高于成功率时，任何转化率优化都无效；必须先修链路再优化表单。",
+   "conditions": "CRO 排期决策",
+   "falsifier": "若失败集中在极少数用户且不影响成功路径，可先做 CRO 再修边缘失败",
+   "source": {
+    "tier": "A",
+    "publisher": "我们的 GA4 实测（2026-11：submit_failure 6 vs form_submit 3）",
+    "url": "https://www.anaricharge.com/inquiry",
+    "published": "2024-2025",
+    "accessed": "2026-12-01"
+   },
+   "action": "CRO 排期第一项固定为 submit_failure 归零，未归零前不做任何表单改版",
+   "metric": "submit_failure 次数",
+   "skill_target": [
+    "cro-inquiry"
+   ],
+   "risk": "low",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "query_dims_unusable",
+   "domain": "online_marketing",
+   "claim": "低流量站的 GSC 查询词维度被匿名化到不可用于 KPI（实测可见查询仅覆盖约 41% 曝光、97% 点击不可见）。",
+   "conditions": "所有 KPI 口径设计",
+   "falsifier": "若站点日点击超过 1000，查询词可见度显著提高，可部分使用",
+   "source": {
+    "tier": "A",
+    "publisher": "我们的 GSC 实测（2026-11-24）",
+    "url": "https://www.anaricharge.com/",
+    "published": "2024-2025",
+    "accessed": "2026-12-01"
+   },
+   "action": "KPI 只用页面维度或无维度总量；查询词仅作选题参考，报数必须写区间+拉取时点+dataState",
+   "metric": "口径一致性",
+   "skill_target": [
+    "marketing-measurement"
+   ],
+   "risk": "low",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "tech_priority_formula",
+   "domain": "seo_geo",
+   "claim": "技术 SEO 优先级 = 影响页数 × 这些页曝光 × 问题确定性；只做前 3 项，其余进 backlog。",
+   "conditions": "技术审计与修复排期",
+   "falsifier": "站点少于 50 页或存在人工处置时，先修处置项与明显阻断项",
+   "source": {
+    "tier": "B",
+    "publisher": "HTTP Archive Web Almanac 2024 SEO + Google Search Central",
+    "url": "https://almanac.httparchive.org/en/2024/seo",
+    "published": "2024-2025",
+    "accessed": "2026-12-01"
+   },
+   "action": "把审计项按公式重排，12 月只做前 3 项；其余不并行",
+   "metric": "加权位次",
+   "skill_target": [
+    "seo-audit",
+    "seo-geo"
+   ],
+   "risk": "low",
+   "added_at": "2026-12-01"
   }
  ],
  "updated_at": "2026-12-01"

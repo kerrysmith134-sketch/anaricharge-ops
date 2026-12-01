@@ -1,5 +1,5 @@
 <!-- 提案：geo-ai-visibility · 2026-12-01 · 由 knowledge/propose.py 生成 -->
-<!-- 依据卡片：ai_overviews_unique_value, search_intent_three_cs, long_tail_volume_threshold, objection_mapping_content, ai_known_findable_trusted, content_chunking_for_ai -->
+<!-- 依据卡片：ai_overviews_unique_value, search_intent_three_cs, long_tail_volume_threshold, objection_mapping_content, ai_known_findable_trusted, content_chunking_for_ai, ai_summary_click_collapse, geo_methods_domain_specific -->
 
 ## 2026-12 知识更新（由 knowledge/propose.py 提案）
 
@@ -44,3 +44,17 @@
 - **反例条件**：若页面是深度报告（需要上下文才能理解），强行切片会失真
 - **对 ANARI 的动作**：重点页加”直接回答“块：3–5 句独立成段 + 一张决策表，便于被 AI 摘取
 - **出处**：Chris McCarron《CITED》公开书评 · https://www.gogochimp.com/blog/best-ai-seo-books-2026（tier B）
+
+### ai_summary_click_collapse · seo_geo
+- **主张**：出现 AI 摘要的搜索页，用户点击结果链接的比例为 8%（无摘要时 15%，摘要内引用点击仅 1%）。
+- **适用条件**：所有自然搜索 KPI 解读与 GEO 目标设定
+- **反例条件**：若目标市场 AI 摘要渗透率低，点击衰减幅度会小得多
+- **对 ANARI 的动作**：周报把曝光涨而点击不涨列为可解释状态而非事故；GEO 的 KPI 改为被引次数与被正确归因
+- **出处**：Pew Research Center（900 人浏览数据，2025-07） · https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/（tier A）
+
+### geo_methods_domain_specific · seo_geo
+- **主张**：GEO 论文提出黑盒优化框架（引用来源、引用原话、加统计数字、权威口吻等），但明确指出这些策略效果因领域而异。
+- **适用条件**：AI 引用优化方法选择
+- **反例条件**：若品类内没有可引用的权威标准或事实数据，这些方法无从落地
+- **对 ANARI 的动作**：GEO 方法必须在我们品类自测：一次只上一种表达优化，用 geo_audit 对比被引次数
+- **出处**：arXiv 2311.09735 GEO: Generative Engine Optimization (KDD 2024) · https://arxiv.org/abs/2311.09735（tier A）
