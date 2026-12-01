@@ -52,6 +52,12 @@
 - **复核逾期（overdue）的卡不得继续指导动作**，必须先复核并写 `review_note` + `review_support`
 - 复核不等于改主张：确认有效就延后 `review_due`，无效才升级来源或作废
 
+## 知识落点规则（2026-12-02）
+- 知识只能写进 **团队库 `.agents/skills/`** —— 运行时只加载这里的技能；`02-skills/` 是遗留库，**不再承载新知识**
+- 2026-12-02 已把 40 张卡从遗留库迁到团队库，新建 3 个团队技能承载：
+  `search-keywords`（关键词）/ `technical-seo-audit`（技术审计）/ `content-brief`（内容 brief）
+- 遗留库现仅作历史参考，若需要在遗留库里找知识，先确认它已迁移
+
 ## 硬规则（违反就别提交）
 1. 卡片必须有 `falsifier`（写不出反例 = 没读懂）
 2. 每个域必须同时有 `core_frame`（书）与 `tactical_supplement/own_data`（`cards.py` 已强制）

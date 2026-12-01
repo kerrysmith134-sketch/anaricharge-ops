@@ -17,7 +17,7 @@
    "action": "在本站与外联流程中禁止付费链接/PBN/代理跳转；对外链供应商要求逐条披露付费与否",
    "metric": "referring_domains（质量加权）",
    "skill_target": [
-    "seo-backlinks-profile"
+    "internal-linking"
    ],
    "risk": "high",
    "added_at": "2026-12-01",
@@ -68,7 +68,7 @@
    "action": "每篇内容写作前在 brief 里写死：目标读者、读者带着什么问题来、读完能做什么；三者缺一不写",
    "metric": "内容页 CTR + 平均位次",
    "skill_target": [
-    "seo-content-brief",
+    "content-brief",
     "cro-inquiry"
    ],
    "risk": "medium",
@@ -94,7 +94,6 @@
    "action": "GEO 投入优先做“只有我们能产出”的资产（实测数据集/DOI/原始测量），而不是改写别人的综述",
    "metric": "AI 引用次数（geo_audit）",
    "skill_target": [
-    "seo-geo",
     "geo-ai-visibility"
    ],
    "risk": "medium",
@@ -120,7 +119,6 @@
    "action": "把三条阈值写进发布门禁：新增/改版页在 CI 或本地测量中不得低于“良好”档",
    "metric": "CWV 三指标",
    "skill_target": [
-    "core-web-vitals",
     "web-perf"
    ],
    "risk": "low",
@@ -146,7 +144,7 @@
    "action": "内链审计增加一条：所有内链必须是 <a href>；锚文本禁用“click here/了解更多”这类无描述文本",
    "metric": "入链数（≥3/页）",
    "skill_target": [
-    "seo-audit",
+    "technical-seo-audit",
     "internal-linking"
    ],
    "risk": "low",
@@ -172,7 +170,7 @@
    "action": "媒体投稿/合作获得的正常编辑链接保持 dofollow；只在付费与 UGC 场景使用 nofollow/sponsored",
    "metric": "dofollow 引用域数",
    "skill_target": [
-    "seo-backlinks-profile"
+    "internal-linking"
    ],
    "risk": "medium",
    "added_at": "2026-12-01",
@@ -197,7 +195,6 @@
    "action": "广告验证期优先修“质量”（落地页相关性与预期点击率），而不是先抬价；质量差时抬价只会更贵",
    "metric": "CPC / CPL",
    "skill_target": [
-    "ads",
     "paid-ads-ops"
    ],
    "risk": "medium",
@@ -223,7 +220,7 @@
    "action": "每个选题必须写清：SERP 现有内容类型/格式/角度，以及我们凭什么做得更好；写不出就换词",
    "metric": "页面 CTR + 位次",
    "skill_target": [
-    "keywords",
+    "search-keywords",
     "geo-ai-visibility"
    ],
    "risk": "medium",
@@ -249,7 +246,6 @@
    "action": "把 consent 实现固化为：默认全部 denied → wait_for_update → CMP 回调更新；并在 E2E 里验证事件不早发",
    "metric": "GA4 事件完整性",
    "skill_target": [
-    "analytics",
     "marketing-measurement"
    ],
    "risk": "medium",
@@ -275,7 +271,6 @@
    "action": "社媒档位每月产出一次“受众信息源清单”（他们读什么媒体/听谁），再决定在哪个渠道发什么",
    "metric": "社媒带来的会话/询盘",
    "skill_target": [
-    "social",
     "social-distribution"
    ],
    "risk": "low",
@@ -301,7 +296,7 @@
    "action": "每季度审 sitemap：把零点击、无独立价值的归档页移出 sitemap 或改 noindex,follow；记录移出前后的索引数",
    "metric": "index_coverage 与有效页曝光占比",
    "skill_target": [
-    "seo-sitemap",
+    "technical-seo-audit",
     "programmatic-seo"
    ],
    "risk": "medium",
@@ -327,8 +322,8 @@
    "action": "上线任何 UA/IP 分流、A/B 隐藏内容前，检查两种视角的内容是否等价；FAQ 隐藏式折叠不算 cloaking",
    "metric": "手动处置记录（Search Console）",
    "skill_target": [
-    "seo-audit",
-    "seo-geo"
+    "technical-seo-audit",
+    "geo-ai-visibility"
    ],
    "risk": "medium",
    "added_at": "2026-12-01",
@@ -379,7 +374,7 @@
    "action": "内容门禁增加”关键词密度与重复检查“：同一主词在一页出现次数超过合理问答需要即报警",
    "metric": "页面 CTR/位次",
    "skill_target": [
-    "seo-content-brief",
+    "content-brief",
     "cro-inquiry"
    ],
    "risk": "medium",
@@ -405,7 +400,7 @@
    "action": "拒绝任何”付费代发到别人站“与”收钱发到我们站“的合作；投稿只接受编辑价值明确的",
    "metric": "引用域质量",
    "skill_target": [
-    "seo-backlinks-profile"
+    "internal-linking"
    ],
    "risk": "high",
    "added_at": "2026-12-01",
@@ -480,8 +475,7 @@
    "action": "广告验证期先改三条：标题含主关键词（预期点击率）、广告组主题单一（相关性）、落地页首屏呼应承诺（体验）",
    "metric": "CPC/CPL",
    "skill_target": [
-    "paid-ads-ops",
-    "ad-creative"
+    "paid-ads-ops"
    ],
    "risk": "medium",
    "added_at": "2026-12-01",
@@ -506,7 +500,7 @@
    "action": "选题评审时不再以单月搜索量为淘汰依据；改为”该词对应的决策问题是否真实存在 + 我们能否给出唯一答案“",
    "metric": "非品牌词点击/月",
    "skill_target": [
-    "keywords",
+    "search-keywords",
     "geo-ai-visibility"
    ],
    "risk": "medium",
@@ -532,7 +526,7 @@
    "action": "每月从 Quora/Reddit/行业论坛抓 20 条真实提问，沉淀成”客户原话词表“，与工具词表合并",
    "metric": "新增选题命中率",
    "skill_target": [
-    "keywords",
+    "search-keywords",
     "social-distribution"
    ],
    "risk": "low",
@@ -635,7 +629,7 @@
    "metric": "询盘/会话",
    "skill_target": [
     "marketing-measurement",
-    "seo-geo"
+    "geo-ai-visibility"
    ],
    "risk": "low",
    "added_at": "2026-12-01",
@@ -838,8 +832,8 @@
    "action": "把现有审计项按”影响页数 × 曝光“重排，取前 3 项作为 12 月唯一技术工作",
    "metric": "加权位次",
    "skill_target": [
-    "seo-audit",
-    "seo-geo"
+    "technical-seo-audit",
+    "geo-ai-visibility"
    ],
    "risk": "low",
    "added_at": "2026-12-01",
@@ -865,7 +859,7 @@
    "metric": "趋势一致性",
    "skill_target": [
     "marketing-measurement",
-    "seo-geo"
+    "geo-ai-visibility"
    ],
    "risk": "low",
    "added_at": "2026-12-01",
@@ -917,7 +911,7 @@
    "metric": "长尾页 0 点击占比",
    "skill_target": [
     "programmatic-seo",
-    "seo-keyword-cluster"
+    "search-keywords"
    ],
    "risk": "medium",
    "added_at": "2026-12-01",
@@ -994,7 +988,7 @@
    "metric": "目标国家询盘占比",
    "skill_target": [
     "icp-persona",
-    "content-strategy"
+    "content-brief"
    ],
    "risk": "medium",
    "added_at": "2026-12-01",
@@ -1019,7 +1013,7 @@
    "action": "内容 brief 增加必填字段：一句话核心观点；空着不许开工",
    "metric": "内容页 CTR",
    "skill_target": [
-    "seo-content-brief",
+    "content-brief",
     "copy-anatomy"
    ],
    "risk": "low",
@@ -1225,8 +1219,8 @@
    "action": "把审计项按公式重排，12 月只做前 3 项；其余不并行",
    "metric": "加权位次",
    "skill_target": [
-    "seo-audit",
-    "seo-geo"
+    "technical-seo-audit",
+    "geo-ai-visibility"
    ],
    "risk": "low",
    "added_at": "2026-12-01",
@@ -1251,7 +1245,7 @@
    "action": "把标题当作独立交付物：每篇内容/每条广告先写 5 个标题再选，且必须能被事实支撑",
    "metric": "CTR",
    "skill_target": [
-    "ad-creative",
+    "paid-ads-ops",
     "copy-anatomy"
    ],
    "risk": "low",
@@ -1277,7 +1271,7 @@
    "action": "标题台账按三类打标，统计哪类在我们品类 CTR 最高（当前全部无分类，等于无法学习）",
    "metric": "标题类别的 CTR 对比",
    "skill_target": [
-    "ad-creative",
+    "paid-ads-ops",
     "experimentation"
    ],
    "risk": "low",
@@ -1329,8 +1323,8 @@
    "action": "把现有 7 道门禁映射到这四件事，标出哪件事没有对应动作（预计“外部引用”最弱）",
    "metric": "四件事各有可执行动作",
    "skill_target": [
-    "seo-plan",
-    "seo-geo"
+    "technical-seo-audit",
+    "geo-ai-visibility"
    ],
    "risk": "low",
    "added_at": "2026-12-01",
@@ -1433,7 +1427,7 @@
    "metric": "被引次数 + 页面 CTR",
    "skill_target": [
     "geo-ai-visibility",
-    "seo-content-brief"
+    "content-brief"
    ],
    "risk": "low",
    "added_at": "2026-12-01",
@@ -1536,7 +1530,7 @@
    "action": "建立 keyword→URL 单值映射表并纳入门禁：同一主词出现两个页面即报错",
    "metric": "蚕食页数（自查）",
    "skill_target": [
-    "seo-keyword-cluster",
+    "search-keywords",
     "programmatic-seo"
    ],
    "risk": "low",
@@ -1562,8 +1556,8 @@
    "action": "把四件事映射到现有门禁，标出无对应动作的一件（预计是外部引用），作为下季度唯一缺口",
    "metric": "四件事各有可执行动作",
    "skill_target": [
-    "seo-plan",
-    "seo-geo"
+    "technical-seo-audit",
+    "geo-ai-visibility"
    ],
    "risk": "low",
    "added_at": "2026-12-01",
@@ -1588,7 +1582,7 @@
    "action": "选题会先看「有展示零点击」清单（当前 21 页），优先修这些页的标题与首段，而不是新增内容",
    "metric": "零点击页数下降",
    "skill_target": [
-    "seo-keyword-cluster",
+    "search-keywords",
     "marketing-measurement"
    ],
    "risk": "low",
@@ -1613,7 +1607,9 @@
    },
    "action": "社媒档位只保留 2 个平台：LinkedIn（决策人）+ 行业社群（Quora/Reddit 特定板块）；其余不做",
    "metric": "社媒带来会话/询盘",
-   "skill_target": "social-distribution",
+   "skill_target": [
+    "social-distribution"
+   ],
    "risk": "low",
    "added_at": "2026-12-01",
    "durability": "time_sensitive",
@@ -1636,7 +1632,9 @@
    },
    "action": "每篇长文产出后强制派生：1 条 LinkedIn 长贴 + 1 条短文 + 1 个 Quora 回答，写进发布清单",
    "metric": "单资产触点数",
-   "skill_target": "social-distribution",
+   "skill_target": [
+    "social-distribution"
+   ],
    "risk": "low",
    "added_at": "2026-12-01",
    "durability": "time_sensitive",
@@ -1659,7 +1657,9 @@
    },
    "action": "社媒 KPI 从“带来询盘”改为“带来决策人互动与主页访问”，转化交给案例与落地页",
    "metric": "主页访问/互动率",
-   "skill_target": "social-distribution",
+   "skill_target": [
+    "social-distribution"
+   ],
    "risk": "low",
    "added_at": "2026-12-01",
    "durability": "foundational",
@@ -1684,7 +1684,7 @@
    "metric": "AI 被引次数（geo_audit）",
    "skill_target": [
     "geo-ai-visibility",
-    "seo-content-brief"
+    "content-brief"
    ],
    "risk": "medium",
    "added_at": "2026-12-01",
@@ -1870,7 +1870,7 @@
    "action": "选题队列强制标注「商业/非商业」；商业页配报价与交期，非商业页配教育与工具，不混写",
    "metric": "商业页的询盘转化",
    "skill_target": [
-    "keywords",
+    "search-keywords",
     "cro-inquiry"
    ],
    "risk": "low",
@@ -1900,7 +1900,7 @@
    "metric": "被引次数 + 长问题页 CTR",
    "skill_target": [
     "geo-ai-visibility",
-    "seo-content-brief"
+    "content-brief"
    ],
    "risk": "low",
    "durability": "time_sensitive",
@@ -1978,7 +1978,7 @@
    "metric": "第 1 位 CTR 与历史对比",
    "skill_target": [
     "marketing-measurement",
-    "seo-geo"
+    "geo-ai-visibility"
    ],
    "risk": "low",
    "durability": "time_sensitive",

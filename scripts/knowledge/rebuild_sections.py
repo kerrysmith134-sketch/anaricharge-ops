@@ -53,7 +53,8 @@ def main():
         idx = t.find("## 2026-12 知识更新")
         m_method = re.search(r"(## 方法论索引[\s\S]*)$", t)
         body = (t[:idx] if idx >= 0 else (t[:m_method.start()] if m_method else t)).rstrip()
-        keep_n = 3 if len(cs) >= 10 else min(6, len(cs))
+        # 索引只保留前 3 条动作，其余仅列 id —— 技能是操作指令，不该被知识淹没
+        keep_n = min(3, len(cs))
         lines = [HEADER, ""]
         for c in cs[:keep_n]:
             act = re.sub(r"\s+", " ", str(c.get("action", ""))).strip()[:100]
