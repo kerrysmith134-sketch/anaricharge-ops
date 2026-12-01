@@ -15,7 +15,9 @@
    },
    "action": "在本站与外联流程中禁止付费链接/PBN/代理跳转；对外链供应商要求逐条披露付费与否",
    "metric": "referring_domains（质量加权）",
-   "skill_target": "seo-backlinks-profile",
+   "skill_target": [
+    "seo-backlinks-profile"
+   ],
    "risk": "high",
    "added_at": "2026-12-01"
   },
@@ -34,7 +36,10 @@
    },
    "action": "页面工厂上线前必须逐页回答：这页给谁解决什么问题、有什么别处没有的可核对事实；答不出不发",
    "metric": "index_coverage + 非品牌词点击",
-   "skill_target": "programmatic-seo",
+   "skill_target": [
+    "programmatic-seo",
+    "site-page-factory"
+   ],
    "risk": "high",
    "added_at": "2026-12-01"
   },
@@ -53,7 +58,10 @@
    },
    "action": "每篇内容写作前在 brief 里写死：目标读者、读者带着什么问题来、读完能做什么；三者缺一不写",
    "metric": "内容页 CTR + 平均位次",
-   "skill_target": "seo-content-brief",
+   "skill_target": [
+    "seo-content-brief",
+    "cro-inquiry"
+   ],
    "risk": "medium",
    "added_at": "2026-12-01"
   },
@@ -72,7 +80,10 @@
    },
    "action": "GEO 投入优先做“只有我们能产出”的资产（实测数据集/DOI/原始测量），而不是改写别人的综述",
    "metric": "AI 引用次数（geo_audit）",
-   "skill_target": "seo-geo",
+   "skill_target": [
+    "seo-geo",
+    "geo-ai-visibility"
+   ],
    "risk": "medium",
    "added_at": "2026-12-01"
   },
@@ -91,7 +102,10 @@
    },
    "action": "把三条阈值写进发布门禁：新增/改版页在 CI 或本地测量中不得低于“良好”档",
    "metric": "CWV 三指标",
-   "skill_target": "core-web-vitals",
+   "skill_target": [
+    "core-web-vitals",
+    "web-perf"
+   ],
    "risk": "low",
    "added_at": "2026-12-01"
   },
@@ -110,7 +124,10 @@
    },
    "action": "内链审计增加一条：所有内链必须是 <a href>；锚文本禁用“click here/了解更多”这类无描述文本",
    "metric": "入链数（≥3/页）",
-   "skill_target": "seo-audit",
+   "skill_target": [
+    "seo-audit",
+    "internal-linking"
+   ],
    "risk": "low",
    "added_at": "2026-12-01"
   },
@@ -129,7 +146,9 @@
    },
    "action": "媒体投稿/合作获得的正常编辑链接保持 dofollow；只在付费与 UGC 场景使用 nofollow/sponsored",
    "metric": "dofollow 引用域数",
-   "skill_target": "seo-backlinks-profile",
+   "skill_target": [
+    "seo-backlinks-profile"
+   ],
    "risk": "medium",
    "added_at": "2026-12-01"
   },
@@ -148,7 +167,10 @@
    },
    "action": "广告验证期优先修“质量”（落地页相关性与预期点击率），而不是先抬价；质量差时抬价只会更贵",
    "metric": "CPC / CPL",
-   "skill_target": "ads",
+   "skill_target": [
+    "ads",
+    "paid-ads-ops"
+   ],
    "risk": "medium",
    "added_at": "2026-12-01"
   },
@@ -167,7 +189,10 @@
    },
    "action": "每个选题必须写清：SERP 现有内容类型/格式/角度，以及我们凭什么做得更好；写不出就换词",
    "metric": "页面 CTR + 位次",
-   "skill_target": "keywords",
+   "skill_target": [
+    "keywords",
+    "geo-ai-visibility"
+   ],
    "risk": "medium",
    "added_at": "2026-12-01"
   },
@@ -186,7 +211,10 @@
    },
    "action": "把 consent 实现固化为：默认全部 denied → wait_for_update → CMP 回调更新；并在 E2E 里验证事件不早发",
    "metric": "GA4 事件完整性",
-   "skill_target": "analytics",
+   "skill_target": [
+    "analytics",
+    "marketing-measurement"
+   ],
    "risk": "medium",
    "added_at": "2026-12-01"
   },
@@ -205,7 +233,10 @@
    },
    "action": "社媒档位每月产出一次“受众信息源清单”（他们读什么媒体/听谁），再决定在哪个渠道发什么",
    "metric": "社媒带来的会话/询盘",
-   "skill_target": "social",
+   "skill_target": [
+    "social",
+    "social-distribution"
+   ],
    "risk": "low",
    "added_at": "2026-12-01"
   },
@@ -224,7 +255,10 @@
    },
    "action": "每季度审 sitemap：把零点击、无独立价值的归档页移出 sitemap 或改 noindex,follow；记录移出前后的索引数",
    "metric": "index_coverage 与有效页曝光占比",
-   "skill_target": "seo-sitemap",
+   "skill_target": [
+    "seo-sitemap",
+    "programmatic-seo"
+   ],
    "risk": "medium",
    "added_at": "2026-12-01"
   }

@@ -1,0 +1,500 @@
+{
+ "books": [
+  {
+   "id": "b01",
+   "title": "Don't Make Me Think, Revisited",
+   "author": "Steve Krug",
+   "domain": "site_building",
+   "priority": "core",
+   "why": "官网信息架构与导航：B2B 询盘页面的第一性检查",
+   "status": "to_read"
+  },
+  {
+   "id": "b02",
+   "title": "Designing Data-Intensive Applications",
+   "author": "Martin Kleppmann",
+   "domain": "site_building",
+   "priority": "skip",
+   "why": "偏后端数据存储，与当前静态站+Worker 架构关系弱",
+   "status": "to_read"
+  },
+  {
+   "id": "b03",
+   "title": "Web Performance in Action",
+   "author": "Jeremy Wagner",
+   "domain": "site_building",
+   "priority": "extended",
+   "why": "性能优化实战；我们已有 CWV 阈值卡，书用于手段清单",
+   "status": "to_read"
+  },
+  {
+   "id": "b04",
+   "title": "High Performance Browser Networking",
+   "author": "Ilya Grigorik",
+   "domain": "site_building",
+   "priority": "skip",
+   "why": "网络协议层；除非做全球边缘优化，否则优先级低",
+   "status": "to_read"
+  },
+  {
+   "id": "b05",
+   "title": "Sprint",
+   "author": "Jake Knapp",
+   "domain": "site_building",
+   "priority": "extended",
+   "why": "5 天验证法，可用于落地页/询盘流程改版验证",
+   "status": "to_read"
+  },
+  {
+   "id": "b06",
+   "title": "Hooked",
+   "author": "Nir Eyal",
+   "domain": "site_building",
+   "priority": "skip",
+   "why": "B2C 留存模型；B2B 工业品复购逻辑不同",
+   "status": "to_read"
+  },
+  {
+   "id": "b07",
+   "title": "Indistractable",
+   "author": "Nir Eyal",
+   "domain": "site_building",
+   "priority": "skip",
+   "why": "注意力管理，非建站核心",
+   "status": "to_read"
+  },
+  {
+   "id": "b08",
+   "title": "Refactoring UI",
+   "author": "Adam Wathan & Steve Schoger",
+   "domain": "site_building",
+   "priority": "core",
+   "why": "视觉层级与排版：直接改善 B2B 页面可信度",
+   "status": "to_read"
+  },
+  {
+   "id": "b09",
+   "title": "The Art of SEO (4th ed.)",
+   "author": "Eric Enge, Stephan Spencer, Jessie Stricchiola",
+   "domain": "seo_geo",
+   "priority": "core",
+   "why": "唯一需要通读的 SEO 全景工具书，做我们的检查表基线",
+   "status": "to_read"
+  },
+  {
+   "id": "b10",
+   "title": "Product-Led SEO",
+   "author": "Eli Schwartz",
+   "domain": "seo_geo",
+   "priority": "core",
+   "why": "把搜索增长做成产品资产（工具页/数据页/programmatic），与我们 pSEO 路线直接对应",
+   "status": "to_read"
+  },
+  {
+   "id": "b11",
+   "title": "SEO 2026",
+   "author": "Adam Clarke",
+   "domain": "seo_geo",
+   "priority": "extended",
+   "why": "年度入门全景，用于校准基础概念",
+   "status": "to_read"
+  },
+  {
+   "id": "b12",
+   "title": "SEO Workbook",
+   "author": "Jason McDonald",
+   "domain": "seo_geo",
+   "priority": "extended",
+   "why": "清单化练习，适合给新档位做 SOP 模板",
+   "status": "to_read"
+  },
+  {
+   "id": "b13",
+   "title": "Using Generative AI for SEO",
+   "author": "Eric Enge & Adrián Ridner",
+   "domain": "seo_geo",
+   "priority": "extended",
+   "why": "AI 工作流；需警惕与官方指南冲突处",
+   "status": "to_read"
+  },
+  {
+   "id": "b14",
+   "title": "SEO in 2026",
+   "author": "David Bain et al.",
+   "domain": "seo_geo",
+   "priority": "skip",
+   "why": "与 SEO 2026 重叠",
+   "status": "to_read"
+  },
+  {
+   "id": "b15",
+   "title": "3 Months to No. 1",
+   "author": "Will Coombe",
+   "domain": "seo_geo",
+   "priority": "extended",
+   "why": "新站起量路径，可对照我们 3 个月窗口",
+   "status": "to_read"
+  },
+  {
+   "id": "b16",
+   "title": "Link Building Mastery",
+   "author": "Julien Coquet et al.",
+   "domain": "link_building",
+   "priority": "extended",
+   "why": "外链获取逻辑；需用官方 spam 政策过滤其激进做法",
+   "status": "to_read"
+  },
+  {
+   "id": "b17",
+   "title": "Technical SEO (实战手册)",
+   "author": "—",
+   "domain": "seo_geo",
+   "priority": "core",
+   "why": "配合 Google Search Central 读，做技术审计清单",
+   "status": "to_read"
+  },
+  {
+   "id": "b18",
+   "title": "The Long Tail",
+   "author": "Chris Anderson",
+   "domain": "seo_geo",
+   "priority": "core",
+   "why": "长尾矩阵经济学：解释我们为何做 300+ 长尾页",
+   "status": "to_read"
+  },
+  {
+   "id": "b19",
+   "title": "CITED",
+   "author": "Chris McCarron",
+   "domain": "seo_geo",
+   "priority": "core",
+   "why": "AI 引用获取是当前 GEO 主战场，与我们数据集+DOI 策略直接相关",
+   "status": "to_read"
+  },
+  {
+   "id": "b20",
+   "title": "Answer Engine Optimization",
+   "author": "Rodrigo Stockebrand",
+   "domain": "seo_geo",
+   "priority": "extended",
+   "why": "AEO 结构化表达",
+   "status": "to_read"
+  },
+  {
+   "id": "b21",
+   "title": "Generative Engine Optimization (Rose)",
+   "author": "Emanuel Rose",
+   "domain": "seo_geo",
+   "priority": "skip",
+   "why": "与 CITED 重叠且更偏品牌叙事",
+   "status": "to_read"
+  },
+  {
+   "id": "b22",
+   "title": "Generative Engine Optimization (Hudgens)",
+   "author": "Ross Hudgens",
+   "domain": "seo_geo",
+   "priority": "extended",
+   "why": "AI 可见性策略补充",
+   "status": "to_read"
+  },
+  {
+   "id": "b23",
+   "title": "AI SEO For Dummies",
+   "author": "—",
+   "domain": "seo_geo",
+   "priority": "skip",
+   "why": "入门读物，我们已过此阶段",
+   "status": "to_read"
+  },
+  {
+   "id": "b24",
+   "title": "Advanced Google AdWords",
+   "author": "Brad Geddes",
+   "domain": "ads",
+   "priority": "core",
+   "why": "账户结构/出价/质量得分；我们广告验证期唯一需要的硬参考",
+   "status": "to_read"
+  },
+  {
+   "id": "b25",
+   "title": "Sell Like Crazy",
+   "author": "Sabri Suby",
+   "domain": "ads",
+   "priority": "extended",
+   "why": "直效漏斗与钩子，可用于落地页文案",
+   "status": "to_read"
+  },
+  {
+   "id": "b26",
+   "title": "The AI Playbook For PPC Pros",
+   "author": "—",
+   "domain": "ads",
+   "priority": "skip",
+   "why": "自动化出价；我们预算太小用不上",
+   "status": "to_read"
+  },
+  {
+   "id": "b27",
+   "title": "Scientific Advertising",
+   "author": "Claude C. Hopkins",
+   "domain": "ads",
+   "priority": "core",
+   "why": "可测试文案的基石；标题/承诺写法直接可用",
+   "status": "to_read"
+  },
+  {
+   "id": "b28",
+   "title": "Tested Advertising Methods",
+   "author": "John Caples",
+   "domain": "ads",
+   "priority": "extended",
+   "why": "标题 A/B 历史实证",
+   "status": "to_read"
+  },
+  {
+   "id": "b29",
+   "title": "Ogilvy on Advertising",
+   "author": "David Ogilvy",
+   "domain": "ads",
+   "priority": "extended",
+   "why": "品牌与洞察原则",
+   "status": "to_read"
+  },
+  {
+   "id": "b30",
+   "title": "Breakthrough Advertising",
+   "author": "Eugene M. Schwartz",
+   "domain": "ads",
+   "priority": "core",
+   "why": "市场成熟度分级：决定我们对新兴市场该讲什么",
+   "status": "to_read"
+  },
+  {
+   "id": "b31",
+   "title": "$100M Offers",
+   "author": "Alex Hormozi",
+   "domain": "ads",
+   "priority": "extended",
+   "why": "报价设计；可用于询盘首封的价值包设计",
+   "status": "to_read"
+  },
+  {
+   "id": "b32",
+   "title": "Contagious",
+   "author": "Jonah Berger",
+   "domain": "social",
+   "priority": "core",
+   "why": "六要素模型，可直接用于内容选题与分发检查",
+   "status": "to_read"
+  },
+  {
+   "id": "b33",
+   "title": "Invisible Influence",
+   "author": "Jonah Berger",
+   "domain": "social",
+   "priority": "skip",
+   "why": "社会影响研究，转化路径不直接",
+   "status": "to_read"
+  },
+  {
+   "id": "b34",
+   "title": "This Is Marketing",
+   "author": "Seth Godin",
+   "domain": "online_marketing",
+   "priority": "core",
+   "why": "最小可行受众：修正我们“广撒长尾”的偏差",
+   "status": "to_read"
+  },
+  {
+   "id": "b35",
+   "title": "Permission Marketing",
+   "author": "Seth Godin",
+   "domain": "online_marketing",
+   "priority": "extended",
+   "why": "订阅资产逻辑，对应我们的培育序列",
+   "status": "to_read"
+  },
+  {
+   "id": "b36",
+   "title": "Jab, Jab, Jab, Right Hook",
+   "author": "Gary Vaynerchuk",
+   "domain": "social",
+   "priority": "extended",
+   "why": "平台原生内容节奏",
+   "status": "to_read"
+  },
+  {
+   "id": "b37",
+   "title": "Everybody Writes",
+   "author": "Ann Handley",
+   "domain": "online_marketing",
+   "priority": "core",
+   "why": "品牌声音与写作规范，直接用于内容档",
+   "status": "to_read"
+  },
+  {
+   "id": "b38",
+   "title": "Building a StoryBrand",
+   "author": "Donald Miller",
+   "domain": "online_marketing",
+   "priority": "core",
+   "why": "首屏故事框架，直接改官网首页与落地页",
+   "status": "to_read"
+  },
+  {
+   "id": "b39",
+   "title": "Influence",
+   "author": "Robert B. Cialdini",
+   "domain": "online_marketing",
+   "priority": "extended",
+   "why": "六大说服原理",
+   "status": "to_read"
+  },
+  {
+   "id": "b40",
+   "title": "Pre-Suasion",
+   "author": "Robert B. Cialdini",
+   "domain": "online_marketing",
+   "priority": "skip",
+   "why": "注意力前置，转化路径间接",
+   "status": "to_read"
+  },
+  {
+   "id": "b41",
+   "title": "Hacking Growth",
+   "author": "Sean Ellis & Morgan Brown",
+   "domain": "online_marketing",
+   "priority": "core",
+   "why": "北极星+实验闭环；与我们飞轮规则同源",
+   "status": "to_read"
+  },
+  {
+   "id": "b42",
+   "title": "Traction",
+   "author": "Gabriel Weinberg & Justin Mares",
+   "domain": "online_marketing",
+   "priority": "core",
+   "why": "19 渠道牛眼法：用于渠道取舍而不是全做",
+   "status": "to_read"
+  },
+  {
+   "id": "b43",
+   "title": "Lean Analytics",
+   "author": "Alistair Croll & Benjamin Yoskovitz",
+   "domain": "online_marketing",
+   "priority": "core",
+   "why": "按阶段挑指标：解决我们“看流量不看结果”的毛病",
+   "status": "to_read"
+  },
+  {
+   "id": "b44",
+   "title": "The Lean Startup",
+   "author": "Eric Ries",
+   "domain": "online_marketing",
+   "priority": "extended",
+   "why": "MVP 与验证性学习",
+   "status": "to_read"
+  },
+  {
+   "id": "b45",
+   "title": "Product-Led Growth",
+   "author": "Wes Bush",
+   "domain": "online_marketing",
+   "priority": "skip",
+   "why": "SaaS 自助激活，B2B 工业品不适用",
+   "status": "to_read"
+  },
+  {
+   "id": "b46",
+   "title": "Growth Hacker Marketing",
+   "author": "Ryan Holiday",
+   "domain": "online_marketing",
+   "priority": "skip",
+   "why": "早期 PR 小册",
+   "status": "to_read"
+  },
+  {
+   "id": "b47",
+   "title": "100 Days of Growth",
+   "author": "Sujan Patel & Rob Wormley",
+   "domain": "online_marketing",
+   "priority": "skip",
+   "why": "战术碎片库",
+   "status": "to_read"
+  },
+  {
+   "id": "b48",
+   "title": "Crossing the Chasm",
+   "author": "Geoffrey A. Moore",
+   "domain": "online_marketing",
+   "priority": "core",
+   "why": "早期尝鲜者→主流：解释我们为何在部分市场先拿标杆客户",
+   "status": "to_read"
+  },
+  {
+   "id": "b49",
+   "title": "Zero to One",
+   "author": "Peter Thiel",
+   "domain": "online_marketing",
+   "priority": "extended",
+   "why": "差异化与壁垒",
+   "status": "to_read"
+  },
+  {
+   "id": "b50",
+   "title": "Thinking, Fast and Slow",
+   "author": "Daniel Kahneman",
+   "domain": "online_marketing",
+   "priority": "extended",
+   "why": "点击/下单决策偏差，用于标题与表单设计",
+   "status": "to_read"
+  },
+  {
+   "id": "b51",
+   "title": "Nudge",
+   "author": "Richard H. Thaler & Cass R. Sunstein",
+   "domain": "online_marketing",
+   "priority": "extended",
+   "why": "默认选项与选择架构，直接用于表单与 CTA",
+   "status": "to_read"
+  },
+  {
+   "id": "b52",
+   "title": "Predictably Irrational",
+   "author": "Dan Ariely",
+   "domain": "online_marketing",
+   "priority": "skip",
+   "why": "锚定实验，参考即可",
+   "status": "to_read"
+  },
+  {
+   "id": "b53",
+   "title": "Competing Against Luck",
+   "author": "Clayton M. Christensen et al.",
+   "domain": "online_marketing",
+   "priority": "core",
+   "why": "JTBD：决定客户到底“雇”我们做什么",
+   "status": "to_read"
+  },
+  {
+   "id": "b54",
+   "title": "Play Bigger",
+   "author": "Al Ramadan et al.",
+   "domain": "online_marketing",
+   "priority": "extended",
+   "why": "品类设计",
+   "status": "to_read"
+  },
+  {
+   "id": "b55",
+   "title": "Measure What Matters",
+   "author": "John Doerr",
+   "domain": "online_marketing",
+   "priority": "extended",
+   "why": "OKR 对齐",
+   "status": "to_read"
+  }
+ ],
+ "updated_at": "2026-12-01"
+}

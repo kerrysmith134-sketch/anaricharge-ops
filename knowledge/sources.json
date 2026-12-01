@@ -9,98 +9,286 @@
  "domains": {
   "site_building": {
    "A": [
-    {"name": "Google Search Central Docs", "url": "https://developers.google.com/search/docs", "feed": "https://developers.google.com/search/blog", "cadence": "monthly"},
-    {"name": "web.dev (Core Web Vitals)", "url": "https://web.dev/articles/vitals", "cadence": "quarterly"},
-    {"name": "Cloudflare Workers Docs", "url": "https://developers.cloudflare.com/workers/", "cadence": "quarterly"}
+    {
+     "name": "Google Search Central Docs",
+     "url": "https://developers.google.com/search/docs",
+     "feed": "https://developers.google.com/search/blog",
+     "cadence": "monthly"
+    },
+    {
+     "name": "web.dev (Core Web Vitals)",
+     "url": "https://web.dev/articles/vitals",
+     "cadence": "quarterly"
+    },
+    {
+     "name": "Cloudflare Workers Docs",
+     "url": "https://developers.cloudflare.com/workers/",
+     "cadence": "quarterly"
+    }
    ],
    "B": [
-    {"name": "web.dev Blog", "url": "https://web.dev/blog", "cadence": "monthly"},
-    {"name": "Smashing Magazine", "url": "https://www.smashingmagazine.com/", "cadence": "monthly"}
+    {
+     "name": "web.dev Blog",
+     "url": "https://web.dev/blog",
+     "cadence": "monthly"
+    },
+    {
+     "name": "Smashing Magazine",
+     "url": "https://www.smashingmagazine.com/",
+     "cadence": "monthly"
+    }
    ]
   },
   "seo_geo": {
    "A": [
-    {"name": "Google Search Quality Rater Guidelines (PDF)", "url": "https://guidelines.raterhub.com/searchqualityevaluatorguidelines.pdf", "cadence": "quarterly"},
-    {"name": "Google Search Central: Helpful Content", "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content", "cadence": "monthly"},
-    {"name": "Google AI Features & Search", "url": "https://developers.google.com/search/blog", "cadence": "monthly"}
+    {
+     "name": "Google Search Quality Rater Guidelines (PDF)",
+     "url": "https://guidelines.raterhub.com/searchqualityevaluatorguidelines.pdf",
+     "cadence": "quarterly"
+    },
+    {
+     "name": "Google Search Central: Helpful Content",
+     "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+     "cadence": "monthly"
+    },
+    {
+     "name": "Google AI Features & Search",
+     "url": "https://developers.google.com/search/blog",
+     "cadence": "monthly"
+    }
    ],
    "B": [
-    {"name": "Ahrefs Blog", "url": "https://ahrefs.com/blog/", "cadence": "monthly"},
-    {"name": "Moz Blog", "url": "https://moz.com/blog", "cadence": "monthly"},
-    {"name": "Search Engine Land", "url": "https://searchengineland.com/", "cadence": "monthly"},
-    {"name": "SparkToro Blog", "url": "https://sparktoro.com/blog/", "cadence": "monthly"}
+    {
+     "name": "Ahrefs Blog",
+     "url": "https://ahrefs.com/blog/",
+     "cadence": "monthly"
+    },
+    {
+     "name": "Moz Blog",
+     "url": "https://moz.com/blog",
+     "cadence": "monthly"
+    },
+    {
+     "name": "Search Engine Land",
+     "url": "https://searchengineland.com/",
+     "cadence": "monthly"
+    },
+    {
+     "name": "SparkToro Blog",
+     "url": "https://sparktoro.com/blog/",
+     "cadence": "monthly"
+    }
    ]
   },
   "online_marketing": {
    "A": [
-    {"name": "GA4 Documentation", "url": "https://support.google.com/analytics/", "cadence": "quarterly"},
-    {"name": "Google Tag / Consent Mode v2", "url": "https://developers.google.com/tag-platform/security/guides/consent", "cadence": "quarterly"}
+    {
+     "name": "GA4 Documentation",
+     "url": "https://support.google.com/analytics/",
+     "cadence": "quarterly"
+    },
+    {
+     "name": "Google Tag / Consent Mode v2",
+     "url": "https://developers.google.com/tag-platform/security/guides/consent",
+     "cadence": "quarterly"
+    }
    ],
    "B": [
-    {"name": "HubSpot Blog (Marketing)", "url": "https://blog.hubspot.com/marketing", "cadence": "monthly"},
-    {"name": "Salesforce Blog (Marketing Cloud)", "url": "https://www.salesforce.com/blog/", "cadence": "monthly"},
-    {"name": "Snov.io Blog", "url": "https://snov.io/blog/", "cadence": "monthly"},
-    {"name": "MarketingSherpa / MECLABS", "url": "https://www.marketingsherpa.com/", "cadence": "monthly"}
+    {
+     "name": "HubSpot Blog (Marketing)",
+     "url": "https://blog.hubspot.com/marketing",
+     "cadence": "monthly"
+    },
+    {
+     "name": "Salesforce Blog (Marketing Cloud)",
+     "url": "https://www.salesforce.com/blog/",
+     "cadence": "monthly"
+    },
+    {
+     "name": "Snov.io Blog",
+     "url": "https://snov.io/blog/",
+     "cadence": "monthly"
+    },
+    {
+     "name": "MarketingSherpa / MECLABS",
+     "url": "https://www.marketingsherpa.com/",
+     "cadence": "monthly"
+    }
    ]
   },
   "keyword_strategy": {
    "A": [
-    {"name": "Google Keyword Planner docs / Search Console API", "url": "https://developers.google.com/webmaster-tools", "cadence": "quarterly"},
-    {"name": "Google: Search intent & helpful content", "url": "https://developers.google.com/search/docs/appearance/page-experience", "cadence": "quarterly"}
+    {
+     "name": "Google Keyword Planner docs / Search Console API",
+     "url": "https://developers.google.com/webmaster-tools",
+     "cadence": "quarterly"
+    },
+    {
+     "name": "Google: Search intent & helpful content",
+     "url": "https://developers.google.com/search/docs/appearance/page-experience",
+     "cadence": "quarterly"
+    }
    ],
    "B": [
-    {"name": "Ahrefs Keyword Research Guides", "url": "https://ahrefs.com/blog/keyword-research/", "cadence": "monthly"},
-    {"name": "Backlinko", "url": "https://backlinko.com/blog", "cadence": "monthly"}
+    {
+     "name": "Ahrefs Keyword Research Guides",
+     "url": "https://ahrefs.com/blog/keyword-research/",
+     "cadence": "monthly"
+    },
+    {
+     "name": "Backlinko",
+     "url": "https://backlinko.com/blog",
+     "cadence": "monthly"
+    }
    ]
   },
   "ads": {
    "A": [
-    {"name": "Google Ads Help: Policy & Quality Score", "url": "https://support.google.com/adspolicy/", "cadence": "monthly"},
-    {"name": "Google Ads: Performance Max / Search best practices", "url": "https://support.google.com/google-ads/", "cadence": "monthly"}
+    {
+     "name": "Google Ads Help: Policy & Quality Score",
+     "url": "https://support.google.com/adspolicy/",
+     "cadence": "monthly"
+    },
+    {
+     "name": "Google Ads: Performance Max / Search best practices",
+     "url": "https://support.google.com/google-ads/",
+     "cadence": "monthly"
+    }
    ],
    "B": [
-    {"name": "WordStream / LocaliQ Blog", "url": "https://www.wordstream.com/blog", "cadence": "monthly"},
-    {"name": "PPC Hero (Hanapin)", "url": "https://www.ppchero.com/", "cadence": "monthly"}
+    {
+     "name": "WordStream / LocaliQ Blog",
+     "url": "https://www.wordstream.com/blog",
+     "cadence": "monthly"
+    },
+    {
+     "name": "PPC Hero (Hanapin)",
+     "url": "https://www.ppchero.com/",
+     "cadence": "monthly"
+    }
    ]
   },
   "link_building": {
    "A": [
-    {"name": "Google Spam Policies (link spam)", "url": "https://developers.google.com/search/docs/essentials/spam-policies", "cadence": "quarterly"},
-    {"name": "Google Link Best Practices", "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable", "cadence": "quarterly"}
+    {
+     "name": "Google Spam Policies (link spam)",
+     "url": "https://developers.google.com/search/docs/essentials/spam-policies",
+     "cadence": "quarterly"
+    },
+    {
+     "name": "Google Link Best Practices",
+     "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable",
+     "cadence": "quarterly"
+    }
    ],
    "B": [
-    {"name": "Ahrefs Link Building Guides", "url": "https://ahrefs.com/blog/link-building/", "cadence": "monthly"},
-    {"name": "Authority Hacker", "url": "https://www.authorityhacker.com/blog/", "cadence": "monthly"}
+    {
+     "name": "Ahrefs Link Building Guides",
+     "url": "https://ahrefs.com/blog/link-building/",
+     "cadence": "monthly"
+    },
+    {
+     "name": "Authority Hacker",
+     "url": "https://www.authorityhacker.com/blog/",
+     "cadence": "monthly"
+    }
    ]
   },
   "social": {
    "A": [
-    {"name": "LinkedIn Marketing Solutions Blog", "url": "https://business.linkedin.com/marketing-solutions/blog", "cadence": "monthly"},
-    {"name": "Reddit: self-promotion rules (per sub)", "url": "https://support.reddithelp.com/", "cadence": "quarterly"}
+    {
+     "name": "LinkedIn Marketing Solutions Blog",
+     "url": "https://business.linkedin.com/marketing-solutions/blog",
+     "cadence": "monthly"
+    },
+    {
+     "name": "Reddit: self-promotion rules (per sub)",
+     "url": "https://support.reddithelp.com/",
+     "cadence": "quarterly"
+    }
    ],
    "B": [
-    {"name": "Social Media Examiner", "url": "https://www.socialmediaexaminer.com/", "cadence": "monthly"},
-    {"name": "Buffer Blog", "url": "https://buffer.com/resources/", "cadence": "monthly"},
-    {"name": "HubSpot Social Blog", "url": "https://blog.hubspot.com/sales", "cadence": "monthly"}
+    {
+     "name": "Social Media Examiner",
+     "url": "https://www.socialmediaexaminer.com/",
+     "cadence": "monthly"
+    },
+    {
+     "name": "Buffer Blog",
+     "url": "https://buffer.com/resources/",
+     "cadence": "monthly"
+    },
+    {
+     "name": "HubSpot Social Blog",
+     "url": "https://blog.hubspot.com/sales",
+     "cadence": "monthly"
+    }
    ]
   }
  },
  "papers": [
-  {"name": "arXiv cs.IR / cs.CL (search & ranking)", "url": "https://arxiv.org/list/cs.IR/recent", "cadence": "quarterly"},
-  {"name": "Google Research Blog", "url": "https://research.google/blog/", "cadence": "quarterly"},
-  {"name": "MSR / Meta AI Research", "url": "https://www.microsoft.com/en-us/research/blog/", "cadence": "quarterly"}
+  {
+   "name": "arXiv cs.IR / cs.CL (search & ranking)",
+   "url": "https://arxiv.org/list/cs.IR/recent",
+   "cadence": "quarterly"
+  },
+  {
+   "name": "Google Research Blog",
+   "url": "https://research.google/blog/",
+   "cadence": "quarterly"
+  },
+  {
+   "name": "MSR / Meta AI Research",
+   "url": "https://www.microsoft.com/en-us/research/blog/",
+   "cadence": "quarterly"
+  }
  ],
  "books": {
   "note": "书本不入库原文（版权）；只记书单与'待验证主张'，主张必须用可公开引用的二手材料交叉验证",
   "shelf": [
-   {"domain": "seo_geo", "title": "Google Search Quality Rater Guidelines（官方，等效一本手册）", "status": "to_read"},
-   {"domain": "site_building", "title": "web.dev Learn Performance", "status": "to_read"},
-   {"domain": "online_marketing", "title": "Obviously Awesome（定位）", "status": "to_read"},
-   {"domain": "online_marketing", "title": "This Is Marketing（Seth Godin）", "status": "to_read"},
-   {"domain": "keyword_strategy", "title": "The Keyword Research Master Guide（Ahrefs）", "status": "to_read"},
-   {"domain": "ads", "title": "Google Ads Search Certification 学习材料", "status": "to_read"},
-   {"domain": "link_building", "title": "Google Spam Policies 全文精读", "status": "to_read"},
-   {"domain": "social", "title": "Contagious（Jonah Berger）", "status": "to_read"}
+   {
+    "domain": "seo_geo",
+    "title": "Google Search Quality Rater Guidelines（官方，等效一本手册）",
+    "status": "to_read"
+   },
+   {
+    "domain": "site_building",
+    "title": "web.dev Learn Performance",
+    "status": "to_read"
+   },
+   {
+    "domain": "online_marketing",
+    "title": "Obviously Awesome（定位）",
+    "status": "to_read"
+   },
+   {
+    "domain": "online_marketing",
+    "title": "This Is Marketing（Seth Godin）",
+    "status": "to_read"
+   },
+   {
+    "domain": "keyword_strategy",
+    "title": "The Keyword Research Master Guide（Ahrefs）",
+    "status": "to_read"
+   },
+   {
+    "domain": "ads",
+    "title": "Google Ads Search Certification 学习材料",
+    "status": "to_read"
+   },
+   {
+    "domain": "link_building",
+    "title": "Google Spam Policies 全文精读",
+    "status": "to_read"
+   },
+   {
+    "domain": "social",
+    "title": "Contagious（Jonah Berger）",
+    "status": "to_read"
+   }
   ]
- }
+ },
+ "expanded_110_file": "knowledge/sources_110.json",
+ "expanded_count": 114,
+ "expanded_note": "2026-12-01 用户提供的 110 源清单 + 4 条补齐（link_building/keyword 官方 A 级）"
 }

@@ -16,7 +16,7 @@
 import json, os, re, sys
 
 WS = "/Users/kerrychu/anari-charge-website"
-SKILLS = os.path.join(WS, "02-skills")
+SKILL_ROOTS = [os.path.join(WS, ".agents/skills"), os.path.join(WS, "02-skills")]
 DOMAINS = {"site_building","seo_geo","online_marketing","keyword_strategy","ads","link_building","social"}
 
 
@@ -42,8 +42,8 @@ def validate_card(c, existing_skills):
     if len(str(c.get("falsifier",""))) < 10:
         errs.append("falsifier 太短（写不出反例 = 没读懂）")
     for t in c.get("skill_target") or []:
-        if not os.path.isdir(os.path.join(SKILLS, t)):
-            errs.append(f"skill_target 不存在: 02-skills/{t}")
+        if not any(os.path.isdir(os.path.join(r, t)) for r in SKILL_ROOTS):
+            errs.append(f"skill_target 不存在: .agents/skills/{t} 或 02-skills/{t}")
     return errs
 
 
@@ -54,7 +54,7 @@ def main():
     cards = json.load(open(path, encoding="utf-8"))
     if isinstance(cards, dict):
         cards = cards.get("cards", [])
-    existing_skills = set(os.listdir(SKILLS))
+    existing_skills = {}
     bad, ids = [], {}
     for c in cards:
         e = validate_card(c, existing_skills)

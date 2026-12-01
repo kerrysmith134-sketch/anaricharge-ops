@@ -7,7 +7,7 @@
   "http": 599,
   "chars": 0,
   "content_hash": "e3b0c44298fc1c14",
-  "fetched_at": "2026-12-01T07:47:41+00:00",
+  "fetched_at": "2026-12-01T07:53:21+00:00",
   "status": "failed",
   "dup": false
  },
@@ -19,10 +19,9 @@
   "http": 200,
   "chars": 23481,
   "content_hash": "e1c16cda2ee56ef9",
-  "fetched_at": "2026-12-01T07:47:43+00:00",
+  "fetched_at": "2026-12-01T07:53:23+00:00",
   "status": "ok",
-  "dup": false,
-  "path": "knowledge/raw/2026-12-01/developers-google-com-search-docs-fundamentals-creating-helpful-content.md"
+  "dup": true
  },
  {
   "domain": "seo_geo",
@@ -32,10 +31,9 @@
   "http": 200,
   "chars": 84369,
   "content_hash": "86ce589028b2dcec",
-  "fetched_at": "2026-12-01T07:47:44+00:00",
+  "fetched_at": "2026-12-01T07:53:25+00:00",
   "status": "ok",
-  "dup": false,
-  "path": "knowledge/raw/2026-12-01/developers-google-com-search-blog.md"
+  "dup": true
  },
  {
   "domain": "seo_geo",
@@ -45,10 +43,9 @@
   "http": 200,
   "chars": 6494,
   "content_hash": "a52a2ec27571e4fa",
-  "fetched_at": "2026-12-01T07:47:45+00:00",
+  "fetched_at": "2026-12-01T07:53:26+00:00",
   "status": "ok",
-  "dup": false,
-  "path": "knowledge/raw/2026-12-01/ahrefs-com-blog.md"
+  "dup": true
  },
  {
   "domain": "seo_geo",
@@ -58,7 +55,7 @@
   "http": 403,
   "chars": 129,
   "content_hash": "0ea144a4ff575d8b",
-  "fetched_at": "2026-12-01T07:47:45+00:00",
+  "fetched_at": "2026-12-01T07:53:27+00:00",
   "status": "failed",
   "dup": false
  },
@@ -69,8 +66,8 @@
   "url": "https://searchengineland.com/",
   "http": 403,
   "chars": 778,
-  "content_hash": "d807dda09abce770",
-  "fetched_at": "2026-12-01T07:47:46+00:00",
+  "content_hash": "dc07e27cb30b78b3",
+  "fetched_at": "2026-12-01T07:53:27+00:00",
   "status": "failed",
   "dup": false
  },
@@ -82,9 +79,8 @@
   "http": 200,
   "chars": 4595,
   "content_hash": "66a951caf430ef6d",
-  "fetched_at": "2026-12-01T07:47:46+00:00",
+  "fetched_at": "2026-12-01T07:53:27+00:00",
   "status": "ok",
-  "dup": false,
-  "path": "knowledge/raw/2026-12-01/sparktoro-com-blog.md"
+  "dup": true
  }
 ]

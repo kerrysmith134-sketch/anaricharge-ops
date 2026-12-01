@@ -1,0 +1,1147 @@
+{
+ "version": 2,
+ "updated_at": "2026-12-01",
+ "count": 114,
+ "sources": [
+  {
+   "id": "s001",
+   "name": "Google Search Central Blog",
+   "kind": "blog",
+   "domain": "seo_geo",
+   "tier": "A",
+   "url": "https://developers.google.com/search/blog",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s002",
+   "name": "Google Ads & Analytics Help / Updates",
+   "kind": "docs",
+   "domain": "ads",
+   "tier": "A",
+   "url": "https://support.google.com/google-ads/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s003",
+   "name": "Ahrefs Blog",
+   "kind": "blog",
+   "domain": "seo_geo",
+   "tier": "B",
+   "url": "https://ahrefs.com/blog/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s004",
+   "name": "Semrush Blog",
+   "kind": "blog",
+   "domain": "seo_geo",
+   "tier": "B",
+   "url": "https://www.semrush.com/blog/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s005",
+   "name": "Search Engine Land",
+   "kind": "blog",
+   "domain": "seo_geo",
+   "tier": "B",
+   "url": "https://searchengineland.com/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s006",
+   "name": "Search Engine Journal",
+   "kind": "blog",
+   "domain": "seo_geo",
+   "tier": "B",
+   "url": "https://www.searchenginejournal.com/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s007",
+   "name": "Search Engine Watch",
+   "kind": "blog",
+   "domain": "seo_geo",
+   "tier": "C",
+   "url": "https://www.searchenginewatch.com/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s008",
+   "name": "Moz Blog",
+   "kind": "blog",
+   "domain": "seo_geo",
+   "tier": "B",
+   "url": "https://moz.com/blog",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s009",
+   "name": "Backlinko",
+   "kind": "blog",
+   "domain": "seo_geo",
+   "tier": "B",
+   "url": "https://backlinko.com/blog",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s010",
+   "name": "Growth Memo (Kevin Indig)",
+   "kind": "blog",
+   "domain": "seo_geo",
+   "tier": "B",
+   "url": "https://www.growth-memo.com/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s011",
+   "name": "SparkToro Blog",
+   "kind": "blog",
+   "domain": "social",
+   "tier": "B",
+   "url": "https://sparktoro.com/blog/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s012",
+   "name": "OptimizeGEO Blog",
+   "kind": "blog",
+   "domain": "seo_geo",
+   "tier": "B",
+   "url": "",
+   "url_status": "needs_resolve",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s013",
+   "name": "Seer Interactive Blog",
+   "kind": "blog",
+   "domain": "seo_geo",
+   "tier": "B",
+   "url": "https://www.seerinteractive.com/insights",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s014",
+   "name": "Writesonic GEO / AI Search",
+   "kind": "blog",
+   "domain": "seo_geo",
+   "tier": "C",
+   "url": "",
+   "url_status": "needs_resolve",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s015",
+   "name": "WordStream Blog",
+   "kind": "blog",
+   "domain": "ads",
+   "tier": "B",
+   "url": "https://www.wordstream.com/blog",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s016",
+   "name": "PPC Hero",
+   "kind": "blog",
+   "domain": "ads",
+   "tier": "B",
+   "url": "https://www.ppchero.com/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s017",
+   "name": "Optmyzr Blog",
+   "kind": "blog",
+   "domain": "ads",
+   "tier": "B",
+   "url": "https://www.optmyzr.com/blog/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s018",
+   "name": "CXL Blog",
+   "kind": "blog",
+   "domain": "online_marketing",
+   "tier": "B",
+   "url": "https://cxl.com/blog/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s019",
+   "name": "ConversionXL / Experimentation",
+   "kind": "blog",
+   "domain": "online_marketing",
+   "tier": "B",
+   "url": "https://cxl.com/blog/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s020",
+   "name": "HubSpot Marketing Blog",
+   "kind": "blog",
+   "domain": "online_marketing",
+   "tier": "B",
+   "url": "https://blog.hubspot.com/marketing",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s021",
+   "name": "Social Media Examiner",
+   "kind": "blog",
+   "domain": "social",
+   "tier": "B",
+   "url": "https://www.socialmediaexaminer.com/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s022",
+   "name": "Buffer Blog",
+   "kind": "blog",
+   "domain": "social",
+   "tier": "B",
+   "url": "https://buffer.com/resources/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s023",
+   "name": "Later Blog",
+   "kind": "blog",
+   "domain": "social",
+   "tier": "B",
+   "url": "https://later.com/blog/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s024",
+   "name": "Hootsuite Blog",
+   "kind": "blog",
+   "domain": "social",
+   "tier": "B",
+   "url": "https://blog.hootsuite.com/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s025",
+   "name": "Lenny's Newsletter",
+   "kind": "newsletter",
+   "domain": "online_marketing",
+   "tier": "B",
+   "url": "https://www.lennysnewsletter.com/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s026",
+   "name": "First Round Review",
+   "kind": "blog",
+   "domain": "online_marketing",
+   "tier": "B",
+   "url": "https://review.firstround.com/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s027",
+   "name": "Reforge Blog",
+   "kind": "blog",
+   "domain": "online_marketing",
+   "tier": "B",
+   "url": "https://www.reforge.com/blog",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s028",
+   "name": "ProfitWell / Paddle",
+   "kind": "blog",
+   "domain": "online_marketing",
+   "tier": "C",
+   "url": "https://www.paddle.com/resources",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s029",
+   "name": "Shopify Enterprise / Ecommerce Blog",
+   "kind": "blog",
+   "domain": "online_marketing",
+   "tier": "C",
+   "url": "https://www.shopify.com/blog",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s030",
+   "name": "Stripe Press / 增长与支付",
+   "kind": "blog",
+   "domain": "online_marketing",
+   "tier": "C",
+   "url": "https://press.stripe.com/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s031",
+   "name": "Cloudflare Blog",
+   "kind": "blog",
+   "domain": "site_building",
+   "tier": "A",
+   "url": "https://blog.cloudflare.com/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s032",
+   "name": "web.dev",
+   "kind": "docs",
+   "domain": "site_building",
+   "tier": "A",
+   "url": "https://web.dev/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s033",
+   "name": "GEO: Generative Engine Optimization (Aggarwal et al., KDD 2024)",
+   "kind": "paper",
+   "domain": "seo_geo",
+   "tier": "A",
+   "url": "https://arxiv.org/abs/2311.09735",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s034",
+   "name": "GEO: Mechanics, Strategy and Economic Impact",
+   "kind": "paper",
+   "domain": "seo_geo",
+   "tier": "B",
+   "url": "",
+   "url_status": "needs_resolve",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s035",
+   "name": "arXiv cs.IR",
+   "kind": "paper",
+   "domain": "seo_geo",
+   "tier": "A",
+   "url": "https://arxiv.org/list/cs.IR/recent",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s036",
+   "name": "arXiv cs.CL",
+   "kind": "paper",
+   "domain": "seo_geo",
+   "tier": "A",
+   "url": "https://arxiv.org/list/cs.CL/recent",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s037",
+   "name": "ACM SIGIR",
+   "kind": "paper",
+   "domain": "seo_geo",
+   "tier": "A",
+   "url": "https://dl.acm.org/conference/sigir",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s038",
+   "name": "ACM KDD",
+   "kind": "paper",
+   "domain": "seo_geo",
+   "tier": "A",
+   "url": "https://dl.acm.org/conference/kdd",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s039",
+   "name": "ACL / EMNLP",
+   "kind": "paper",
+   "domain": "seo_geo",
+   "tier": "A",
+   "url": "https://aclanthology.org/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s040",
+   "name": "WSDM",
+   "kind": "paper",
+   "domain": "seo_geo",
+   "tier": "A",
+   "url": "https://dl.acm.org/conference/wsdm",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s041",
+   "name": "WWW (The Web Conference)",
+   "kind": "paper",
+   "domain": "seo_geo",
+   "tier": "A",
+   "url": "https://www2025.thewebconf.org/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s042",
+   "name": "Google Research Blog",
+   "kind": "paper",
+   "domain": "seo_geo",
+   "tier": "A",
+   "url": "https://research.google/blog/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s043",
+   "name": "Microsoft Research (Bing/Search & RAG)",
+   "kind": "paper",
+   "domain": "seo_geo",
+   "tier": "A",
+   "url": "https://www.microsoft.com/en-us/research/blog/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s044",
+   "name": "Stanford HAI",
+   "kind": "paper",
+   "domain": "seo_geo",
+   "tier": "B",
+   "url": "https://hai.stanford.edu/news",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s045",
+   "name": "Pew Research Center (Internet & Search)",
+   "kind": "paper",
+   "domain": "online_marketing",
+   "tier": "B",
+   "url": "https://www.pewresearch.org/topic/internet-technology/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s046",
+   "name": "Gartner 搜索与营销技术研究",
+   "kind": "paper",
+   "domain": "online_marketing",
+   "tier": "B",
+   "url": "https://www.gartner.com/en/marketing",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s047",
+   "name": "Semrush 行业研究报告",
+   "kind": "paper",
+   "domain": "seo_geo",
+   "tier": "B",
+   "url": "https://www.semrush.com/blog/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s048",
+   "name": "Ahrefs Data Studies",
+   "kind": "paper",
+   "domain": "seo_geo",
+   "tier": "B",
+   "url": "https://ahrefs.com/blog/category/data-studies/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s049",
+   "name": "Similarweb 市场洞察",
+   "kind": "paper",
+   "domain": "online_marketing",
+   "tier": "C",
+   "url": "https://www.similarweb.com/blog/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s050",
+   "name": "StatCounter Global Stats",
+   "kind": "paper",
+   "domain": "seo_geo",
+   "tier": "A",
+   "url": "https://gs.statcounter.com/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s051",
+   "name": "Think with Google",
+   "kind": "blog",
+   "domain": "online_marketing",
+   "tier": "A",
+   "url": "https://www.thinkwithgoogle.com/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s052",
+   "name": "Meta Business Research / IQ",
+   "kind": "paper",
+   "domain": "social",
+   "tier": "B",
+   "url": "https://www.facebook.com/business/news/insights",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s053",
+   "name": "TikTok Creative Center",
+   "kind": "paper",
+   "domain": "social",
+   "tier": "B",
+   "url": "https://ads.tiktok.com/business/creativecenter/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s054",
+   "name": "Nielsen 广告与品牌效果研究",
+   "kind": "paper",
+   "domain": "online_marketing",
+   "tier": "C",
+   "url": "https://www.nielsen.com/insights/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s055",
+   "name": "Baymard Institute",
+   "kind": "paper",
+   "domain": "online_marketing",
+   "tier": "A",
+   "url": "https://baymard.com/blog",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s056",
+   "name": "HTTP Archive / Web Almanac",
+   "kind": "paper",
+   "domain": "site_building",
+   "tier": "A",
+   "url": "https://almanac.httparchive.org/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s057",
+   "name": "哥飞 @gefei55",
+   "kind": "person",
+   "domain": "seo_geo",
+   "tier": "B",
+   "url": "https://x.com/gefei55",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s058",
+   "name": "Lily Ray @lilyraynyc",
+   "kind": "person",
+   "domain": "seo_geo",
+   "tier": "B",
+   "url": "https://x.com/lilyraynyc",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s059",
+   "name": "Rand Fishkin @randfish",
+   "kind": "person",
+   "domain": "seo_geo",
+   "tier": "B",
+   "url": "https://x.com/randfish",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s060",
+   "name": "Aleyda Solís @aleyda",
+   "kind": "person",
+   "domain": "seo_geo",
+   "tier": "B",
+   "url": "https://x.com/aleyda",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s061",
+   "name": "Barry Schwartz @rustbrick",
+   "kind": "person",
+   "domain": "seo_geo",
+   "tier": "B",
+   "url": "https://x.com/rustbrick",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s062",
+   "name": "Marie Haynes @Marie_Haynes",
+   "kind": "person",
+   "domain": "seo_geo",
+   "tier": "B",
+   "url": "https://x.com/Marie_Haynes",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s063",
+   "name": "Glenn Gabe @glenngabe",
+   "kind": "person",
+   "domain": "seo_geo",
+   "tier": "B",
+   "url": "https://x.com/glenngabe",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s064",
+   "name": "Kevin Indig @KevinIndig",
+   "kind": "person",
+   "domain": "seo_geo",
+   "tier": "B",
+   "url": "https://x.com/KevinIndig",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s065",
+   "name": "Wes Bush @wesbush",
+   "kind": "person",
+   "domain": "online_marketing",
+   "tier": "B",
+   "url": "https://x.com/wesbush",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s066",
+   "name": "Alex Hormozi @AlexHormozi",
+   "kind": "person",
+   "domain": "ads",
+   "tier": "B",
+   "url": "https://x.com/AlexHormozi",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s067",
+   "name": "Reddit r/SEO",
+   "kind": "community",
+   "domain": "seo_geo",
+   "tier": "C",
+   "url": "https://www.reddit.com/r/SEO/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s068",
+   "name": "Reddit r/PPC",
+   "kind": "community",
+   "domain": "ads",
+   "tier": "C",
+   "url": "https://www.reddit.com/r/PPC/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s069",
+   "name": "Reddit r/bigseo",
+   "kind": "community",
+   "domain": "seo_geo",
+   "tier": "C",
+   "url": "https://www.reddit.com/r/bigseo/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s070",
+   "name": "Reddit r/marketing",
+   "kind": "community",
+   "domain": "online_marketing",
+   "tier": "C",
+   "url": "https://www.reddit.com/r/marketing/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s071",
+   "name": "Reddit r/Entrepreneur",
+   "kind": "community",
+   "domain": "online_marketing",
+   "tier": "C",
+   "url": "https://www.reddit.com/r/Entrepreneur/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s072",
+   "name": "Reddit r/GrowthHacking",
+   "kind": "community",
+   "domain": "online_marketing",
+   "tier": "C",
+   "url": "https://www.reddit.com/r/GrowthHacking/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s073",
+   "name": "Reddit r/socialmedia",
+   "kind": "community",
+   "domain": "social",
+   "tier": "C",
+   "url": "https://www.reddit.com/r/socialmedia/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s074",
+   "name": "Indie Hackers",
+   "kind": "community",
+   "domain": "online_marketing",
+   "tier": "C",
+   "url": "https://www.indiehackers.com/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s075",
+   "name": "Hacker News",
+   "kind": "community",
+   "domain": "site_building",
+   "tier": "C",
+   "url": "https://news.ycombinator.com/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s076",
+   "name": "Product Hunt",
+   "kind": "community",
+   "domain": "online_marketing",
+   "tier": "C",
+   "url": "https://www.producthunt.com/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s077",
+   "name": "X 搜索与增长圈",
+   "kind": "community",
+   "domain": "social",
+   "tier": "C",
+   "url": "https://x.com/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s078",
+   "name": "LinkedIn 营销与 B2B 增长圈",
+   "kind": "community",
+   "domain": "social",
+   "tier": "B",
+   "url": "https://www.linkedin.com/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s079",
+   "name": "Google Search Central 社区与 YouTube",
+   "kind": "community",
+   "domain": "seo_geo",
+   "tier": "A",
+   "url": "https://www.youtube.com/@GoogleSearchCentral",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s080",
+   "name": "Google Ads 官方 YouTube",
+   "kind": "community",
+   "domain": "ads",
+   "tier": "A",
+   "url": "https://www.youtube.com/@GoogleAds",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s081",
+   "name": "Lenny's Podcast",
+   "kind": "podcast",
+   "domain": "online_marketing",
+   "tier": "B",
+   "url": "https://www.lennysnewsletter.com/podcast",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s082",
+   "name": "Marketing Against the Grain",
+   "kind": "podcast",
+   "domain": "online_marketing",
+   "tier": "B",
+   "url": "https://www.hubspot.com/marketing-against-the-grain",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s083",
+   "name": "Perpetual Traffic",
+   "kind": "podcast",
+   "domain": "ads",
+   "tier": "B",
+   "url": "https://www.digitalmarketer.com/podcast/perpetual-traffic/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s084",
+   "name": "The Recipe for SEO Success",
+   "kind": "podcast",
+   "domain": "seo_geo",
+   "tier": "B",
+   "url": "",
+   "url_status": "needs_resolve",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s085",
+   "name": "Edge of the Web",
+   "kind": "podcast",
+   "domain": "seo_geo",
+   "tier": "B",
+   "url": "",
+   "url_status": "needs_resolve",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s086",
+   "name": "My First Million",
+   "kind": "podcast",
+   "domain": "online_marketing",
+   "tier": "C",
+   "url": "https://www.mfmpod.com/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s087",
+   "name": "Growth Marketing Toolbox",
+   "kind": "podcast",
+   "domain": "online_marketing",
+   "tier": "C",
+   "url": "",
+   "url_status": "needs_resolve",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s088",
+   "name": "Search Off the Record (Google)",
+   "kind": "podcast",
+   "domain": "seo_geo",
+   "tier": "A",
+   "url": "https://developers.google.com/search/podcasts/search-off-the-record",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s089",
+   "name": "W3C / Schema.org",
+   "kind": "docs",
+   "domain": "site_building",
+   "tier": "A",
+   "url": "https://schema.org/docs/documents.html",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s090",
+   "name": "GitHub 开源 SEO/爬虫/性能工具生态",
+   "kind": "docs",
+   "domain": "site_building",
+   "tier": "B",
+   "url": "https://github.com/topics/seo",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s091",
+   "name": "Google Search Central 完整文档",
+   "kind": "docs",
+   "domain": "seo_geo",
+   "tier": "A",
+   "url": "https://developers.google.com/search/docs",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s092",
+   "name": "Google Search Console 帮助中心",
+   "kind": "docs",
+   "domain": "seo_geo",
+   "tier": "A",
+   "url": "https://support.google.com/webmasters/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s093",
+   "name": "GA4 帮助中心",
+   "kind": "docs",
+   "domain": "online_marketing",
+   "tier": "A",
+   "url": "https://support.google.com/analytics/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s094",
+   "name": "GTM 文档与实战",
+   "kind": "docs",
+   "domain": "online_marketing",
+   "tier": "A",
+   "url": "https://developers.google.com/tag-platform/tag-manager",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s095",
+   "name": "Google Ads 帮助中心",
+   "kind": "docs",
+   "domain": "ads",
+   "tier": "A",
+   "url": "https://support.google.com/google-ads/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s096",
+   "name": "Google Merchant Center 帮助",
+   "kind": "docs",
+   "domain": "ads",
+   "tier": "A",
+   "url": "https://support.google.com/merchants/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s097",
+   "name": "Bing Webmaster Tools",
+   "kind": "docs",
+   "domain": "seo_geo",
+   "tier": "B",
+   "url": "https://www.bing.com/webmasters/help/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s098",
+   "name": "Meta Business 帮助中心",
+   "kind": "docs",
+   "domain": "social",
+   "tier": "A",
+   "url": "https://www.facebook.com/business/help",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s099",
+   "name": "TikTok for Business 帮助中心",
+   "kind": "docs",
+   "domain": "social",
+   "tier": "A",
+   "url": "https://ads.tiktok.com/help/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s100",
+   "name": "LinkedIn Marketing Solutions 帮助",
+   "kind": "docs",
+   "domain": "social",
+   "tier": "A",
+   "url": "https://business.linkedin.com/marketing-solutions/success/help",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s101",
+   "name": "YouTube Creator Academy",
+   "kind": "docs",
+   "domain": "social",
+   "tier": "A",
+   "url": "https://creatoracademy.youtube.com/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s102",
+   "name": "MDN Web Docs",
+   "kind": "docs",
+   "domain": "site_building",
+   "tier": "A",
+   "url": "https://developer.mozilla.org/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s103",
+   "name": "Lighthouse 官方文档",
+   "kind": "docs",
+   "domain": "site_building",
+   "tier": "A",
+   "url": "https://developer.chrome.com/docs/lighthouse/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s104",
+   "name": "Schema.org 文档",
+   "kind": "docs",
+   "domain": "site_building",
+   "tier": "A",
+   "url": "https://schema.org/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s105",
+   "name": "llms.txt 规范与实践",
+   "kind": "docs",
+   "domain": "seo_geo",
+   "tier": "B",
+   "url": "https://llmstxt.org/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s106",
+   "name": "Screaming Frog 官方指南",
+   "kind": "docs",
+   "domain": "seo_geo",
+   "tier": "B",
+   "url": "https://www.screamingfrog.co.uk/seo-spider/user-guide/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s107",
+   "name": "Ahrefs Academy / 帮助中心",
+   "kind": "docs",
+   "domain": "seo_geo",
+   "tier": "B",
+   "url": "https://ahrefs.com/academy",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s108",
+   "name": "Semrush Academy",
+   "kind": "docs",
+   "domain": "seo_geo",
+   "tier": "B",
+   "url": "https://www.semrush.com/academy/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s109",
+   "name": "HubSpot Academy",
+   "kind": "docs",
+   "domain": "online_marketing",
+   "tier": "B",
+   "url": "https://academy.hubspot.com/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s110",
+   "name": "Chrome Developers 文档",
+   "kind": "docs",
+   "domain": "site_building",
+   "tier": "A",
+   "url": "https://developer.chrome.com/",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s111",
+   "name": "Google Spam Policies (link spam)",
+   "kind": "docs",
+   "domain": "link_building",
+   "tier": "A",
+   "url": "https://developers.google.com/search/docs/essentials/spam-policies",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s112",
+   "name": "Google Links Best Practices",
+   "kind": "docs",
+   "domain": "link_building",
+   "tier": "A",
+   "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s113",
+   "name": "Google Keyword Planner / Search Console API",
+   "kind": "docs",
+   "domain": "keyword_strategy",
+   "tier": "A",
+   "url": "https://developers.google.com/webmaster-tools",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "s114",
+   "name": "Bing Webmaster Tools Blog",
+   "kind": "blog",
+   "domain": "seo_geo",
+   "tier": "B",
+   "url": "https://blogs.bing.com/webmaster",
+   "url_status": "ok",
+   "added_at": "2026-12-01"
+  }
+ ]
+}

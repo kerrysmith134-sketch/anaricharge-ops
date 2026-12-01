@@ -19,7 +19,16 @@ skill 是团队行为契约。自动改会失控。流程是：脚本出提案 �
 import argparse, datetime as dt, json, os, sys
 
 WS = "/Users/kerrychu/anari-charge-website"
-SKILLS = os.path.join(WS, "02-skills")
+SKILL_ROOTS = [os.path.join(WS, ".agents/skills"), os.path.join(WS, "02-skills")]
+
+
+def resolve_skill(name):
+    """优先 .agents/skills（团队在用的 30 个 ANARI 专用技能），再回退 02-skills。"""
+    for root in SKILL_ROOTS:
+        p = os.path.join(root, name)
+        if os.path.isdir(p):
+            return p
+    return None
 CARDS = os.path.join(WS, "knowledge/cards")
 PROP = os.path.join(WS, "knowledge/proposals")
 
@@ -57,15 +66,16 @@ def main():
             if not f.endswith(".md"):
                 continue
             skill = f[:-3]
-            target = os.path.join(SKILLS, skill, "SKILL.md")
-            if not os.path.exists(target):
+            sdir = resolve_skill(skill)
+            target = os.path.join(sdir, "SKILL.md") if sdir else ""
+            if not target or not os.path.exists(target):
                 print(f"  ⚠️ 跳过（skill 不存在）: {skill}"); continue
             sec = open(os.path.join(d, f), encoding="utf-8").read()
             if "knowledge/propose.py" in open(target, encoding="utf-8").read():
                 print(f"  · 已应用过: {skill}"); continue
             with open(target, "a", encoding="utf-8") as fh:
                 fh.write("\n" + sec)
-            ch = os.path.join(SKILLS, skill, "CHANGELOG.md")
+            ch = os.path.join(sdir, "CHANGELOG.md")
             with open(ch, "a", encoding="utf-8") as fh:
                 fh.write(f"\n## {dt.date.today().isoformat()} · knowledge cycle\n"
                          f"- 追加“2026-12 知识更新”章节（见 SKILL.md 末尾）\n"
@@ -89,7 +99,7 @@ def main():
         for s in tgts:
             by_skill.setdefault(s, []).append(c)
     for skill, cs in sorted(by_skill.items()):
-        if not os.path.isdir(os.path.join(SKILLS, skill)):
+        if not resolve_skill(skill):
             print(f"  ⚠️ skill 不存在，跳过: {skill}"); continue
         body = section_for(cs)
         head = (f"<!-- 提案：{skill} · {dt.date.today().isoformat()} · 由 knowledge/propose.py 生成 -->\n"
