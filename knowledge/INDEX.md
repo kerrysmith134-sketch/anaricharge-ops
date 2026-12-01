@@ -1,0 +1,48 @@
+# ANARI 知识与进化机制 · 入口（后续会话从这里开始）
+
+## 一分钟理解这套东西
+```
+书（L1 框架）  +  论文/博客/官方（L2 操作）  +  自有数据（L3 判定）  →  原理卡  →  skill 变更  →  14 天 KPI 验证
+```
+**反例**：只堆 L2 资料不写 L1 框架 = 资料汇编，不是方法论（见 `methods/_LAYERS.md` 里我 12-01 犯的错）。
+
+## 目录导航
+| 路径 | 是什么 | 什么时候看 |
+|---|---|---|
+| `knowledge/methods/` | **8 份方法论**（L1/L2/L3 分层） | 做任何域的工作前先读对应一份 |
+| `knowledge/cards/2026-12.json` | **65 张原理卡**（claim + falsifier + 出处 + 动作 + KPI） | 需要"这条结论凭什么"时 |
+| `knowledge/books/` | 43 本书的公开摘要提炼 + 12 本跳过理由 | 想知道某条框架来自哪本书 |
+| `knowledge/books.json` | 55 本书单（core/extended/skip + 接哪个 skill） | 安排阅读顺序 |
+| `knowledge/sources_110.json` | 114 个来源（A/B/C 分级） | 找某个领域的权威源 |
+| `knowledge/high_frequency.json` | 9 个可用 RSS（高频源） | 每周轻量收集 |
+| `knowledge/inbox/` | 每周 inbox + 候选清单 | 每周蒸馏 |
+| `knowledge/proposals/` | skill 变更提案（未应用） | 审提案 |
+| `knowledge/applied.json` | 台账：哪个技能被塞了哪些卡 | 查改动来源 |
+| `knowledge/baselines/` | KPI 基线快照 | 验证对比 |
+| `knowledge/LEDGER.jsonl` | 每轮循环记录 + 验证状态 | 查"改了什么、验证结果" |
+| `ops/FREEZE.json` | 冻结期状态与预算 | 任何改动前先看 |
+
+## 脚本（都在 `scripts/knowledge/`）
+| 脚本 | 何时跑 |
+|---|---|
+| `weekly_ingest.py` → `weekly_distill.py` | 每周：收 9 个 RSS → 出候选清单 → 深读写卡 |
+| `cycle.py --month YYYY-MM` | 每月 1 日：基线 → 摄取 → 校验 → 提案 → 台账 |
+| `cards.py validate` / `propose.py --apply` | 改卡后校验 / 审完提案后应用 |
+| `baseline.py [--compare <基线>]` | 拍基线 / 对比基线 |
+| `verify.py [--selftest\|--rollback]` | 14 天到期判定 / 自检 / 生成回滚清单 |
+| `audit.py` | **每轮收尾必跑**：六项一致性审计 |
+| `scorecard.py` | 看哪个技能卡太少、验证是否到期 |
+
+## 硬规则（违反就别提交）
+1. 卡片必须有 `falsifier`（写不出反例 = 没读懂）
+2. 每个域必须同时有 `core_frame`（书）与 `tactical_supplement/own_data`（`cards.py` 已强制）
+3. 每份方法论必须有 L1/L2/L3 三段
+4. skill 变更只允许**追加**，不允许重写原有段落（重构需用户批准）
+5. 每次变更挂 KPI + 14 天验证；无改善 → 回滚并记 `failed`
+6. 事件名 ≠ 原因：任何"失败率"判断必须先看事件 `detail`（12-01 踩过）
+
+## 当前状态（2026-12-01）
+- 卡片 65（core 29 / tactical 31 / own 5）· 技能 32 · 绑定 107
+- 方法论 8 份 · 书 43 提炼 / 12 跳过 · 源 114（9 个 RSS 可用）
+- 验证状态 **pending**，到期 **2026-12-15**
+- 最近一轮：`knowledge/reports/2026-12-cycle-3.md`
