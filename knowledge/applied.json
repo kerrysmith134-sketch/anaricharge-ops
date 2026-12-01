@@ -1,4 +1,68 @@
 {
+ "legacy/ad-creative": [
+  "ad_rank_quality_levers",
+  "caples_three_headline_classes",
+  "headline_five_times"
+ ],
+ "legacy/ads": [
+  "ad_rank_components"
+ ],
+ "legacy/analytics": [
+  "consent_mode_wait"
+ ],
+ "legacy/content-strategy": [
+  "smallest_viable_audience"
+ ],
+ "legacy/core-web-vitals": [
+  "cwv_thresholds"
+ ],
+ "legacy/keywords": [
+  "long_tail_volume_threshold",
+  "mining_audience_conversations",
+  "search_intent_three_cs"
+ ],
+ "legacy/seo-audit": [
+  "cloaking_prohibition",
+  "crawlable_anchors",
+  "tech_priority_by_impact",
+  "tech_priority_formula"
+ ],
+ "legacy/seo-backlinks-profile": [
+  "link_spam_definition",
+  "nofollow_usage",
+  "site_reputation_abuse"
+ ],
+ "legacy/seo-content-brief": [
+  "answer_first_brief",
+  "keyword_stuffing",
+  "one_guiding_sentence",
+  "people_first_content"
+ ],
+ "legacy/seo-geo": [
+  "ai_overviews_unique_value",
+  "cloaking_prohibition",
+  "four_jobs_of_seo",
+  "rankings_are_vanity",
+  "seo_four_jobs_order",
+  "tech_priority_by_impact",
+  "tech_priority_formula",
+  "trend_not_single_week"
+ ],
+ "legacy/seo-keyword-cluster": [
+  "gsc_topic_coverage_gap",
+  "keyword_worksheet_mapping",
+  "long_tail_precondition"
+ ],
+ "legacy/seo-plan": [
+  "four_jobs_of_seo",
+  "seo_four_jobs_order"
+ ],
+ "legacy/seo-sitemap": [
+  "programmatic_index_bloat"
+ ],
+ "legacy/social": [
+  "audience_first_research"
+ ],
  "team/case-study-builder": [
   "beachhead_and_references",
   "incomparable_offer"
@@ -105,54 +169,5 @@
  "team/web-perf": [
   "cwr_field_data_75",
   "cwv_thresholds"
- ],
- "legacy/ad-creative": [
-  "ad_rank_quality_levers",
-  "caples_three_headline_classes",
-  "headline_five_times"
- ],
- "legacy/content-strategy": [
-  "smallest_viable_audience"
- ],
- "legacy/keywords": [
-  "long_tail_volume_threshold",
-  "mining_audience_conversations",
-  "search_intent_three_cs"
- ],
- "legacy/seo-audit": [
-  "cloaking_prohibition",
-  "crawlable_anchors",
-  "tech_priority_by_impact",
-  "tech_priority_formula"
- ],
- "legacy/seo-backlinks-profile": [
-  "link_spam_definition",
-  "nofollow_usage",
-  "site_reputation_abuse"
- ],
- "legacy/seo-content-brief": [
-  "answer_first_brief",
-  "keyword_stuffing",
-  "one_guiding_sentence",
-  "people_first_content"
- ],
- "legacy/seo-geo": [
-  "ai_overviews_unique_value",
-  "cloaking_prohibition",
-  "four_jobs_of_seo",
-  "rankings_are_vanity",
-  "seo_four_jobs_order",
-  "tech_priority_by_impact",
-  "tech_priority_formula",
-  "trend_not_single_week"
- ],
- "legacy/seo-keyword-cluster": [
-  "gsc_topic_coverage_gap",
-  "keyword_worksheet_mapping",
-  "long_tail_precondition"
- ],
- "legacy/seo-plan": [
-  "four_jobs_of_seo",
-  "seo_four_jobs_order"
  ]
 }

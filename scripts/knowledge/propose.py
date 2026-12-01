@@ -16,7 +16,7 @@ skill 是团队行为契约。自动改会失控。流程是：脚本出提案 �
   python3 scripts/knowledge/propose.py --month 2026-12
   python3 scripts/knowledge/propose.py --apply knowledge/proposals/2026-12-01
 """
-import argparse, datetime as dt, json, os, sys
+import argparse, datetime as dt, json, os, re, sys
 
 WS = "/Users/kerrychu/anari-charge-website"
 SKILL_ROOTS = [os.path.join(WS, ".agents/skills"), os.path.join(WS, "02-skills")]
@@ -91,8 +91,18 @@ def main():
                 print(f"  · 已是最新: {skill}")
                 continue
             body = open(target, encoding="utf-8").read()
-            header = "## 2026-12 知识更新（由 knowledge/propose.py 提案）"
-            add = ("\n\n" + "\n".join(b for _, b in todo)) if header in body else ("\n\n" + header + "\n\n" + "\n".join(b for _, b in todo))
+            header = "## 2026-12 知识更新（索引，全文见 knowledge/cards/2026-12.json）"
+            # 紧凑追加：每条只写「卡片 id + 一行动作」，全文留在卡片库
+            cards_db = {c["id"]: c for c in load_cards("2026-12")}
+            lines = []
+            for cid, _ in todo:
+                c = cards_db.get(cid)
+                if not c:
+                    print(f"  ⚠️ 跳过孤儿卡（卡片库已无此 id）: {cid}")
+                    continue
+                act = re.sub(r"\s+", " ", str(c.get("action", ""))).strip()[:110]
+                lines.append(f"- **{cid}**：{act}" if act else f"- **{cid}**")
+            add = ("\n\n" + "\n".join(lines)) if header in body else ("\n\n" + header + "\n\n" + "\n".join(lines))
             with open(target, "a", encoding="utf-8") as fh:
                 fh.write(add)
             # 自愈：追加后对知识更新段做一次去重，保证重复追加不会堆积

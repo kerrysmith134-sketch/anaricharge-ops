@@ -1,5 +1,5 @@
 <!-- 提案：social-distribution · 2026-12-01 · 由 knowledge/propose.py 生成 -->
-<!-- 依据卡片：audience_first_research, mining_audience_conversations, social_consistency_over_volume, stepps_shareability, social_b2b_linkedin_primary, social_repurpose_one_asset, social_trust_before_conversion -->
+<!-- 依据卡片：audience_first_research, mining_audience_conversations, social_consistency_over_volume, stepps_shareability, social_b2b_linkedin_primary, social_repurpose_one_asset, social_trust_before_conversion, zz_format_probe -->
 
 ## 2026-12 知识更新（由 knowledge/propose.py 提案）
 
@@ -51,3 +51,10 @@
 - **反例条件**：若产品是低客单快决策，社媒可直接承转化
 - **对 ANARI 的动作**：社媒 KPI 从“带来询盘”改为“带来决策人互动与主页访问”，转化交给案例与落地页
 - **出处**：Gary Vaynerchuk《Jab, Jab, Jab, Right Hook》+ 我方 11 月归因（社媒带来询盘 0） · https://www.buffer.com/resources/social-media-marketing-strategy/（tier B）
+
+### zz_format_probe · social
+- **主张**：格式探针：仅用于验证追加格式，随后删除
+- **适用条件**：内部测试
+- **反例条件**：这是一张临时卡，验证完即撤销
+- **对 ANARI 的动作**：验证 propose 追加是否为紧凑索引格式
+- **出处**：internal test · https://www.anaricharge.com/（tier B）
