@@ -2,24 +2,33 @@
  "team/cro-inquiry": [
   "keyword_stuffing",
   "people_first_content",
-  "objection_mapping_content"
+  "objection_mapping_content",
+  "krug_cognitive_load",
+  "storybrand_two_cta"
  ],
  "team/geo-ai-visibility": [
   "ai_overviews_unique_value",
   "search_intent_three_cs",
   "long_tail_volume_threshold",
-  "objection_mapping_content"
+  "objection_mapping_content",
+  "ai_known_findable_trusted",
+  "content_chunking_for_ai"
  ],
  "team/internal-linking": [
   "crawlable_anchors"
  ],
  "team/marketing-measurement": [
   "consent_denied_default",
-  "consent_mode_wait"
+  "consent_mode_wait",
+  "rankings_are_vanity",
+  "bullseye_channel_testing",
+  "omtm_single_metric",
+  "trend_not_single_week"
  ],
  "team/paid-ads-ops": [
   "ad_rank_components",
-  "ad_rank_quality_levers"
+  "ad_rank_quality_levers",
+  "awareness_levels"
  ],
  "team/programmatic-seo": [
   "doorway_abuse",
@@ -61,7 +70,8 @@
  ],
  "legacy/seo-audit": [
   "cloaking_prohibition",
-  "crawlable_anchors"
+  "crawlable_anchors",
+  "tech_priority_by_impact"
  ],
  "legacy/seo-backlinks-profile": [
   "link_spam_definition",
@@ -74,12 +84,27 @@
  ],
  "legacy/seo-geo": [
   "ai_overviews_unique_value",
-  "cloaking_prohibition"
+  "cloaking_prohibition",
+  "rankings_are_vanity",
+  "tech_priority_by_impact",
+  "trend_not_single_week"
  ],
  "legacy/seo-sitemap": [
   "programmatic_index_bloat"
  ],
  "legacy/social": [
   "audience_first_research"
+ ],
+ "team/copy-anatomy": [
+  "awareness_levels"
+ ],
+ "team/customer-segments": [
+  "jtbd_over_persona"
+ ],
+ "team/icp-persona": [
+  "jtbd_over_persona"
+ ],
+ "team/product-messaging": [
+  "storybrand_two_cta"
  ]
 }

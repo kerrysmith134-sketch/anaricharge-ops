@@ -1,5 +1,5 @@
 <!-- 提案：cro-inquiry · 2026-12-01 · 由 knowledge/propose.py 生成 -->
-<!-- 依据卡片：people_first_content, keyword_stuffing, objection_mapping_content -->
+<!-- 依据卡片：people_first_content, keyword_stuffing, objection_mapping_content, krug_cognitive_load, storybrand_two_cta -->
 
 ## 2026-12 知识更新（由 knowledge/propose.py 提案）
 
@@ -23,3 +23,17 @@
 - **反例条件**：若受众尚未意识到问题（早期市场），应先做教育内容而非答疑内容
 - **对 ANARI 的动作**：内容 brief 增加”反对意见“字段：这页要打消哪个具体疑虑（价格/交期/并网/售后），写不出不发
 - **出处**：Social Media Examiner · https://www.socialmediaexaminer.com/social-media-marketing-strategy/（tier B）
+
+### krug_cognitive_load · site_building
+- **主张**：可用性的判据是完成目标所需的认知努力，而不是点击次数：三次低思考的点击优于一次高思考的点击。
+- **适用条件**：官网导航、询盘表单、选型器的交互设计
+- **反例条件**：若页面是沉浸式长文，过度简化会让内容显得碎片化
+- **对 ANARI 的动作**：询盘表单做一次认知负荷审查：每个字段问”客户需要停下来想吗“，能删就删、能默认就默认
+- **出处**：Steve Krug《Don't Make Me Think》公开要点 · https://ixdf.org/literature/article/don-t-make-me-think-key-learning-points-ux-design-for-the-web（tier B）
+
+### storybrand_two_cta · online_marketing
+- **主张**：客户是主角、品牌是向导；首屏要说清客户的问题、我们怎么解决、下一步动作，并提供主 CTA 与过渡 CTA。
+- **适用条件**：官网首页与落地页首屏
+- **反例条件**：若页面目标是纯品牌或招聘，转化导向不适用
+- **对 ANARI 的动作**：解冻后重写首页首屏：一句客户问题 + 一句我们的解法 + 主 CTA（要方案）+ 过渡 CTA（下载选型清单）
+- **出处**：Donald Miller《Building a StoryBrand》公开解读 · https://www.impactplus.com/learn/what-is-the-storybrand-framework（tier B）

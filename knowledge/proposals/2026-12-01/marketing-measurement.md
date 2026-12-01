@@ -1,5 +1,5 @@
 <!-- 提案：marketing-measurement · 2026-12-01 · 由 knowledge/propose.py 生成 -->
-<!-- 依据卡片：consent_mode_wait, consent_denied_default -->
+<!-- 依据卡片：consent_mode_wait, consent_denied_default, rankings_are_vanity, bullseye_channel_testing, omtm_single_metric, trend_not_single_week -->
 
 ## 2026-12 知识更新（由 knowledge/propose.py 提案）
 
@@ -16,3 +16,31 @@
 - **反例条件**：若在不需要事前同意的法域且无个性化广告，可简化，但需保留拒绝能力
 - **对 ANARI 的动作**：我们的 consent 实现核对四个参数是否都默认 denied；E2E 验证事件不早于同意
 - **出处**：Google Tag Platform · https://developers.google.com/tag-platform/security/guides/consent（tier A）
+
+### rankings_are_vanity · seo_geo
+- **主张**：排名是虚荣指标；应衡量能带来转化的流量与资产价值。
+- **适用条件**：所有 SEO 汇报与验收
+- **反例条件**：若站点处于纯曝光铺量阶段（无转化路径），排名仍是早期代理指标
+- **对 ANARI 的动作**：周报首行改为”有效流量（有询盘或工具使用的会话）“，排名降为第二屏
+- **出处**：Eli Schwartz《Product-Led SEO》公开摘要 · https://www.linkedin.com/posts/ahmedtheawan_product-led-seo-by-eli-schwartz-complete-activity-7432546659059814400-LJsK（tier B）
+
+### bullseye_channel_testing · online_marketing
+- **主张**：获客渠道中只有少数对某业务真正有效；应先用牛眼法低成本测试再集中投入，而不是全渠道铺开。
+- **适用条件**：渠道取舍（我们现在什么都在做一点）
+- **反例条件**：若业务已明确单一渠道且已饱和，测新渠道边际收益低
+- **对 ANARI 的动作**：本季度渠道收敛到 3 个：自然搜索、直接询盘、1 个合作渠道；其余暂停并记录理由
+- **出处**：Gabriel Weinberg《Traction》出版方简介 · https://echai.ventures/startingup/from/portfolio-penguin-random-house（tier B）
+
+### omtm_single_metric · online_marketing
+- **主张**：每个阶段只有一个唯一关键指标（OMTM），其余指标只做辅助；不能改变决策的数字不该进看板。
+- **适用条件**：看板与周报设计
+- **反例条件**：多目标并行阶段（内容+交付）需按周轮换 OMTM，而不是唯一固定
+- **对 ANARI 的动作**：看板重设：本月 OMTM = SAQO；其他指标降为观察项
+- **出处**：Alistair Croll《Lean Analytics》公开方法论摘要 · https://github.com/wondelai/skills/blob/c172996495bed0fcd26896a9416b2093fd7073f0/plugins/product-strategy/skills/lean-analytics/SKILL.md（tier B）
+
+### trend_not_single_week · seo_geo
+- **主张**：判断涨跌要看趋势与分组，不要用单页单周数字下结论。
+- **适用条件**：周报与复盘口径
+- **反例条件**：若站点流量极大（日均点击>1000），单周波动缩小，可在周级下结论
+- **对 ANARI 的动作**：周报统一用 4 周移动窗口 + 分组份额，单周数字只作参考并标注样本量
+- **出处**：Eric Enge《The Art of SEO》出版方简介 · https://www.managementboek.nl/boek/9781098102616（tier B）

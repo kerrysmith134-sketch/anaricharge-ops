@@ -7,7 +7,8 @@
    "domain": "site_building",
    "priority": "core",
    "why": "官网信息架构与导航：B2B 询盘页面的第一性检查",
-   "status": "to_read"
+   "status": "public_summary",
+   "claims_file": "knowledge/books/b01_Dont-Make-Me-Think.md"
   },
   {
    "id": "b02",
@@ -79,7 +80,8 @@
    "domain": "seo_geo",
    "priority": "core",
    "why": "唯一需要通读的 SEO 全景工具书，做我们的检查表基线",
-   "status": "to_read"
+   "status": "public_summary",
+   "claims_file": "knowledge/books/b09_Art-of-SEO.md"
   },
   {
    "id": "b10",
@@ -88,7 +90,8 @@
    "domain": "seo_geo",
    "priority": "core",
    "why": "把搜索增长做成产品资产（工具页/数据页/programmatic），与我们 pSEO 路线直接对应",
-   "status": "to_read"
+   "status": "public_summary",
+   "claims_file": "knowledge/books/b10_Product-Led-SEO.md"
   },
   {
    "id": "b11",
@@ -151,7 +154,8 @@
    "domain": "seo_geo",
    "priority": "core",
    "why": "配合 Google Search Central 读，做技术审计清单",
-   "status": "to_read"
+   "status": "public_summary",
+   "claims_file": "knowledge/books/b17_Technical-SEO.md"
   },
   {
    "id": "b18",
@@ -169,7 +173,8 @@
    "domain": "seo_geo",
    "priority": "core",
    "why": "AI 引用获取是当前 GEO 主战场，与我们数据集+DOI 策略直接相关",
-   "status": "to_read"
+   "status": "public_summary",
+   "claims_file": "knowledge/books/b19_CITED.md"
   },
   {
    "id": "b20",
@@ -268,7 +273,8 @@
    "domain": "ads",
    "priority": "core",
    "why": "市场成熟度分级：决定我们对新兴市场该讲什么",
-   "status": "to_read"
+   "status": "public_summary",
+   "claims_file": "knowledge/books/b30_Breakthrough-Advertising.md"
   },
   {
    "id": "b31",
@@ -340,7 +346,8 @@
    "domain": "online_marketing",
    "priority": "core",
    "why": "首屏故事框架，直接改官网首页与落地页",
-   "status": "to_read"
+   "status": "public_summary",
+   "claims_file": "knowledge/books/b38_StoryBrand.md"
   },
   {
    "id": "b39",
@@ -376,7 +383,8 @@
    "domain": "online_marketing",
    "priority": "core",
    "why": "19 渠道牛眼法：用于渠道取舍而不是全做",
-   "status": "to_read"
+   "status": "public_summary",
+   "claims_file": "knowledge/books/b42_Traction.md"
   },
   {
    "id": "b43",
@@ -385,7 +393,8 @@
    "domain": "online_marketing",
    "priority": "core",
    "why": "按阶段挑指标：解决我们“看流量不看结果”的毛病",
-   "status": "to_read"
+   "status": "public_summary",
+   "claims_file": "knowledge/books/b43_Lean-Analytics.md"
   },
   {
    "id": "b44",
@@ -475,7 +484,8 @@
    "domain": "online_marketing",
    "priority": "core",
    "why": "JTBD：决定客户到底“雇”我们做什么",
-   "status": "to_read"
+   "status": "public_summary",
+   "claims_file": "knowledge/books/b53_JTBD.md"
   },
   {
    "id": "b54",
@@ -496,5 +506,6 @@
    "status": "to_read"
   }
  ],
- "updated_at": "2026-12-01"
+ "updated_at": "2026-12-01",
+ "summary_note": "2026-12-01 用户明确：书本内容可搜索公开摘要与核心思想 → 10 本 core 已完成公开摘要提炼（不摘原文），其余按 CLAIM-TEMPLATE 继续"
 }

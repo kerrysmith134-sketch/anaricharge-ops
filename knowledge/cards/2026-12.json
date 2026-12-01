@@ -499,6 +499,243 @@
    ],
    "risk": "medium",
    "added_at": "2026-12-01"
+  },
+  {
+   "id": "krug_cognitive_load",
+   "domain": "site_building",
+   "claim": "可用性的判据是完成目标所需的认知努力，而不是点击次数：三次低思考的点击优于一次高思考的点击。",
+   "conditions": "官网导航、询盘表单、选型器的交互设计",
+   "falsifier": "若页面是沉浸式长文，过度简化会让内容显得碎片化",
+   "source": {
+    "tier": "B",
+    "publisher": "Steve Krug《Don't Make Me Think》公开要点",
+    "url": "https://ixdf.org/literature/article/don-t-make-me-think-key-learning-points-ux-design-for-the-web",
+    "published": "book-summary",
+    "accessed": "2026-12-01"
+   },
+   "action": "询盘表单做一次认知负荷审查：每个字段问”客户需要停下来想吗“，能删就删、能默认就默认",
+   "metric": "form_start → submit_attempt 转化",
+   "skill_target": [
+    "cro-inquiry"
+   ],
+   "risk": "low",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "rankings_are_vanity",
+   "domain": "seo_geo",
+   "claim": "排名是虚荣指标；应衡量能带来转化的流量与资产价值。",
+   "conditions": "所有 SEO 汇报与验收",
+   "falsifier": "若站点处于纯曝光铺量阶段（无转化路径），排名仍是早期代理指标",
+   "source": {
+    "tier": "B",
+    "publisher": "Eli Schwartz《Product-Led SEO》公开摘要",
+    "url": "https://www.linkedin.com/posts/ahmedtheawan_product-led-seo-by-eli-schwartz-complete-activity-7432546659059814400-LJsK",
+    "published": "book-summary",
+    "accessed": "2026-12-01"
+   },
+   "action": "周报首行改为”有效流量（有询盘或工具使用的会话）“，排名降为第二屏",
+   "metric": "询盘/会话",
+   "skill_target": [
+    "marketing-measurement",
+    "seo-geo"
+   ],
+   "risk": "low",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "ai_known_findable_trusted",
+   "domain": "seo_geo",
+   "claim": "AI 引擎在推荐品牌前评估三件事：实体是否清晰（Known）、是否可被抓取与结构化（Findable）、是否有可信来源引用（Trusted）。",
+   "conditions": "GEO 优化动作排序",
+   "falsifier": "若品牌在新市场尚无任何实体信号，仅做结构化不足以被引用",
+   "source": {
+    "tier": "B",
+    "publisher": "Chris McCarron《CITED》公开书评",
+    "url": "https://www.gogochimp.com/blog/best-ai-seo-books-2026",
+    "published": "book-summary",
+    "accessed": "2026-12-01"
+   },
+   "action": "GEO 工作按 Known→Findable→Trusted 三段自查，缺哪段补哪段，不要只做 schema",
+   "metric": "AI 引用次数",
+   "skill_target": [
+    "geo-ai-visibility"
+   ],
+   "risk": "medium",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "content_chunking_for_ai",
+   "domain": "seo_geo",
+   "claim": "内容要做得可被切片引用：把答案做成可独立提取的段落或表格，而不是长文一段到底。",
+   "conditions": "所有面向 AI 引用的页面",
+   "falsifier": "若页面是深度报告（需要上下文才能理解），强行切片会失真",
+   "source": {
+    "tier": "B",
+    "publisher": "Chris McCarron《CITED》公开书评",
+    "url": "https://www.gogochimp.com/blog/best-ai-seo-books-2026",
+    "published": "book-summary",
+    "accessed": "2026-12-01"
+   },
+   "action": "重点页加”直接回答“块：3–5 句独立成段 + 一张决策表，便于被 AI 摘取",
+   "metric": "AI 引用次数",
+   "skill_target": [
+    "geo-ai-visibility"
+   ],
+   "risk": "low",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "awareness_levels",
+   "domain": "ads",
+   "claim": "客户认知分五级（问题未觉→问题觉→方案觉→产品觉→最觉），文案切入点必须匹配客户所处级别。",
+   "conditions": "广告文案与落地页首屏",
+   "falsifier": "若客户已到最觉阶段（比价），再用教育式长文会流失",
+   "source": {
+    "tier": "B",
+    "publisher": "Eugene Schwartz《Breakthrough Advertising》公开解读",
+    "url": "https://blog.adbeat.com/5-levels-customer-awareness/",
+    "published": "book-summary",
+    "accessed": "2026-12-01"
+   },
+   "action": "按市场分档定文案：未觉→教育内容；方案觉→对比与案例；最觉→报价与交期",
+   "metric": "CTR/CPL",
+   "skill_target": [
+    "paid-ads-ops",
+    "copy-anatomy"
+   ],
+   "risk": "medium",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "storybrand_two_cta",
+   "domain": "online_marketing",
+   "claim": "客户是主角、品牌是向导；首屏要说清客户的问题、我们怎么解决、下一步动作，并提供主 CTA 与过渡 CTA。",
+   "conditions": "官网首页与落地页首屏",
+   "falsifier": "若页面目标是纯品牌或招聘，转化导向不适用",
+   "source": {
+    "tier": "B",
+    "publisher": "Donald Miller《Building a StoryBrand》公开解读",
+    "url": "https://www.impactplus.com/learn/what-is-the-storybrand-framework",
+    "published": "book-summary",
+    "accessed": "2026-12-01"
+   },
+   "action": "解冻后重写首页首屏：一句客户问题 + 一句我们的解法 + 主 CTA（要方案）+ 过渡 CTA（下载选型清单）",
+   "metric": "首页 CTR / 询盘",
+   "skill_target": [
+    "cro-inquiry",
+    "product-messaging"
+   ],
+   "risk": "medium",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "bullseye_channel_testing",
+   "domain": "online_marketing",
+   "claim": "获客渠道中只有少数对某业务真正有效；应先用牛眼法低成本测试再集中投入，而不是全渠道铺开。",
+   "conditions": "渠道取舍（我们现在什么都在做一点）",
+   "falsifier": "若业务已明确单一渠道且已饱和，测新渠道边际收益低",
+   "source": {
+    "tier": "B",
+    "publisher": "Gabriel Weinberg《Traction》出版方简介",
+    "url": "https://echai.ventures/startingup/from/portfolio-penguin-random-house",
+    "published": "book-summary",
+    "accessed": "2026-12-01"
+   },
+   "action": "本季度渠道收敛到 3 个：自然搜索、直接询盘、1 个合作渠道；其余暂停并记录理由",
+   "metric": "各渠道询盘数",
+   "skill_target": [
+    "marketing-measurement"
+   ],
+   "risk": "medium",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "omtm_single_metric",
+   "domain": "online_marketing",
+   "claim": "每个阶段只有一个唯一关键指标（OMTM），其余指标只做辅助；不能改变决策的数字不该进看板。",
+   "conditions": "看板与周报设计",
+   "falsifier": "多目标并行阶段（内容+交付）需按周轮换 OMTM，而不是唯一固定",
+   "source": {
+    "tier": "B",
+    "publisher": "Alistair Croll《Lean Analytics》公开方法论摘要",
+    "url": "https://github.com/wondelai/skills/blob/c172996495bed0fcd26896a9416b2093fd7073f0/plugins/product-strategy/skills/lean-analytics/SKILL.md",
+    "published": "book-summary",
+    "accessed": "2026-12-01"
+   },
+   "action": "看板重设：本月 OMTM = SAQO；其他指标降为观察项",
+   "metric": "SAQO",
+   "skill_target": [
+    "marketing-measurement"
+   ],
+   "risk": "low",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "jtbd_over_persona",
+   "domain": "online_marketing",
+   "claim": "客户雇佣产品完成某项任务；理解任务比理解客户画像更能预测选择。",
+   "conditions": "ICP 与内容选题",
+   "falsifier": "若采购完全由招标规格驱动，任务视角解释力下降",
+   "source": {
+    "tier": "B",
+    "publisher": "Clayton Christensen《Competing Against Luck》作者访谈",
+    "url": "https://www.alumni.hbs.edu/news-insights/stories/clay-christensen-on-competing-against-luck",
+    "published": "book-summary",
+    "accessed": "2026-12-01"
+   },
+   "action": "把 ICP 文档改写为 3 条 JTBD 陈述（把项目做成/别延期/别被电网卡住），并映射到现有页面",
+   "metric": "询盘质量",
+   "skill_target": [
+    "icp-persona",
+    "customer-segments"
+   ],
+   "risk": "low",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "tech_priority_by_impact",
+   "domain": "seo_geo",
+   "claim": "技术 SEO 问题应按影响页面数乘以该页曝光排序，而不是按报错数量排序。",
+   "conditions": "技术审计与修复排期",
+   "falsifier": "小站（少于 30 页）逐条修即可，排序收益不明显",
+   "source": {
+    "tier": "B",
+    "publisher": "技术 SEO 实战手册 + Google Search Central",
+    "url": "https://developers.google.com/search/docs",
+    "published": "book-summary",
+    "accessed": "2026-12-01"
+   },
+   "action": "把现有审计项按”影响页数 × 曝光“重排，取前 3 项作为 12 月唯一技术工作",
+   "metric": "加权位次",
+   "skill_target": [
+    "seo-audit",
+    "seo-geo"
+   ],
+   "risk": "low",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "trend_not_single_week",
+   "domain": "seo_geo",
+   "claim": "判断涨跌要看趋势与分组，不要用单页单周数字下结论。",
+   "conditions": "周报与复盘口径",
+   "falsifier": "若站点流量极大（日均点击>1000），单周波动缩小，可在周级下结论",
+   "source": {
+    "tier": "B",
+    "publisher": "Eric Enge《The Art of SEO》出版方简介",
+    "url": "https://www.managementboek.nl/boek/9781098102616",
+    "published": "book-summary",
+    "accessed": "2026-12-01"
+   },
+   "action": "周报统一用 4 周移动窗口 + 分组份额，单周数字只作参考并标注样本量",
+   "metric": "趋势一致性",
+   "skill_target": [
+    "marketing-measurement",
+    "seo-geo"
+   ],
+   "risk": "low",
+   "added_at": "2026-12-01"
   }
  ],
  "updated_at": "2026-12-01"

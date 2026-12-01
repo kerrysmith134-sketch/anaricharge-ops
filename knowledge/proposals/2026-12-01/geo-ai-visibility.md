@@ -1,5 +1,5 @@
 <!-- 提案：geo-ai-visibility · 2026-12-01 · 由 knowledge/propose.py 生成 -->
-<!-- 依据卡片：ai_overviews_unique_value, search_intent_three_cs, long_tail_volume_threshold, objection_mapping_content -->
+<!-- 依据卡片：ai_overviews_unique_value, search_intent_three_cs, long_tail_volume_threshold, objection_mapping_content, ai_known_findable_trusted, content_chunking_for_ai -->
 
 ## 2026-12 知识更新（由 knowledge/propose.py 提案）
 
@@ -30,3 +30,17 @@
 - **反例条件**：若受众尚未意识到问题（早期市场），应先做教育内容而非答疑内容
 - **对 ANARI 的动作**：内容 brief 增加”反对意见“字段：这页要打消哪个具体疑虑（价格/交期/并网/售后），写不出不发
 - **出处**：Social Media Examiner · https://www.socialmediaexaminer.com/social-media-marketing-strategy/（tier B）
+
+### ai_known_findable_trusted · seo_geo
+- **主张**：AI 引擎在推荐品牌前评估三件事：实体是否清晰（Known）、是否可被抓取与结构化（Findable）、是否有可信来源引用（Trusted）。
+- **适用条件**：GEO 优化动作排序
+- **反例条件**：若品牌在新市场尚无任何实体信号，仅做结构化不足以被引用
+- **对 ANARI 的动作**：GEO 工作按 Known→Findable→Trusted 三段自查，缺哪段补哪段，不要只做 schema
+- **出处**：Chris McCarron《CITED》公开书评 · https://www.gogochimp.com/blog/best-ai-seo-books-2026（tier B）
+
+### content_chunking_for_ai · seo_geo
+- **主张**：内容要做得可被切片引用：把答案做成可独立提取的段落或表格，而不是长文一段到底。
+- **适用条件**：所有面向 AI 引用的页面
+- **反例条件**：若页面是深度报告（需要上下文才能理解），强行切片会失真
+- **对 ANARI 的动作**：重点页加”直接回答“块：3–5 句独立成段 + 一张决策表，便于被 AI 摘取
+- **出处**：Chris McCarron《CITED》公开书评 · https://www.gogochimp.com/blog/best-ai-seo-books-2026（tier B）
