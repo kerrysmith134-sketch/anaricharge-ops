@@ -3,7 +3,7 @@
 - url: https://www.ppchero.com/
 - domain: ads
 - tier: B
-- fetched_at: 2026-12-01T19:33:27+00:00
+- fetched_at: 2026-12-01T21:10:07+00:00
 - chars: 4237
 - content_hash: 3158813fe19ed416
 

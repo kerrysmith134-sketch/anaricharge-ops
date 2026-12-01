@@ -3,7 +3,7 @@
 - url: https://www.smashingmagazine.com/
 - domain: site_building
 - tier: B
-- fetched_at: 2026-12-01T20:02:32+00:00
+- fetched_at: 2026-12-01T21:07:35+00:00
 - chars: 9286
 - content_hash: 2dae0f0eb7c60a18
 

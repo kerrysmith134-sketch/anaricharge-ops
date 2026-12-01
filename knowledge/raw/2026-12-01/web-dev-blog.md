@@ -3,7 +3,7 @@
 - url: https://web.dev/blog
 - domain: site_building
 - tier: B
-- fetched_at: 2026-12-01T20:02:27+00:00
+- fetched_at: 2026-12-01T21:07:21+00:00
 - chars: 2572
 - content_hash: b47ef00dce382312
 

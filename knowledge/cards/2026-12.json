@@ -20,7 +20,10 @@
     "seo-backlinks-profile"
    ],
    "risk": "high",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "time_sensitive",
+   "review_due": "2026-12-27",
+   "needs_review": false
   },
   {
    "id": "scaled_content_abuse",
@@ -43,7 +46,10 @@
     "site-page-factory"
    ],
    "risk": "high",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "time_sensitive",
+   "review_due": "2026-12-27",
+   "needs_review": false
   },
   {
    "id": "people_first_content",
@@ -66,7 +72,10 @@
     "cro-inquiry"
    ],
    "risk": "medium",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "time_sensitive",
+   "review_due": "2026-12-27",
+   "needs_review": false
   },
   {
    "id": "ai_overviews_unique_value",
@@ -89,7 +98,10 @@
     "geo-ai-visibility"
    ],
    "risk": "medium",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "time_sensitive",
+   "review_due": "2026-12-27",
+   "needs_review": false
   },
   {
    "id": "cwv_thresholds",
@@ -112,7 +124,10 @@
     "web-perf"
    ],
    "risk": "low",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "time_sensitive",
+   "review_due": "2026-12-27",
+   "needs_review": false
   },
   {
    "id": "crawlable_anchors",
@@ -135,7 +150,10 @@
     "internal-linking"
    ],
    "risk": "low",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "time_sensitive",
+   "review_due": "2026-12-27",
+   "needs_review": false
   },
   {
    "id": "nofollow_usage",
@@ -157,7 +175,10 @@
     "seo-backlinks-profile"
    ],
    "risk": "medium",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "time_sensitive",
+   "review_due": "2026-12-27",
+   "needs_review": false
   },
   {
    "id": "ad_rank_components",
@@ -180,7 +201,10 @@
     "paid-ads-ops"
    ],
    "risk": "medium",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "time_sensitive",
+   "review_due": "2026-12-27",
+   "needs_review": false
   },
   {
    "id": "search_intent_three_cs",
@@ -203,7 +227,10 @@
     "geo-ai-visibility"
    ],
    "risk": "medium",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "time_sensitive",
+   "review_due": "2026-12-27",
+   "needs_review": false
   },
   {
    "id": "consent_mode_wait",
@@ -226,7 +253,10 @@
     "marketing-measurement"
    ],
    "risk": "medium",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "time_sensitive",
+   "review_due": "2026-12-27",
+   "needs_review": false
   },
   {
    "id": "audience_first_research",
@@ -249,7 +279,10 @@
     "social-distribution"
    ],
    "risk": "low",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "time_sensitive",
+   "review_due": "2026-12-27",
+   "needs_review": false
   },
   {
    "id": "programmatic_index_bloat",
@@ -272,7 +305,10 @@
     "programmatic-seo"
    ],
    "risk": "medium",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "time_sensitive",
+   "review_due": "2026-12-27",
+   "needs_review": false
   },
   {
    "id": "cloaking_prohibition",
@@ -295,7 +331,10 @@
     "seo-geo"
    ],
    "risk": "medium",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "time_sensitive",
+   "review_due": "2026-12-27",
+   "needs_review": false
   },
   {
    "id": "doorway_abuse",
@@ -318,7 +357,10 @@
     "site-page-factory"
    ],
    "risk": "high",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "time_sensitive",
+   "review_due": "2026-12-27",
+   "needs_review": false
   },
   {
    "id": "keyword_stuffing",
@@ -341,7 +383,10 @@
     "cro-inquiry"
    ],
    "risk": "medium",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "time_sensitive",
+   "review_due": "2026-12-27",
+   "needs_review": false
   },
   {
    "id": "site_reputation_abuse",
@@ -363,7 +408,10 @@
     "seo-backlinks-profile"
    ],
    "risk": "high",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "time_sensitive",
+   "review_due": "2026-12-27",
+   "needs_review": false
   },
   {
    "id": "cwr_field_data_75",
@@ -385,7 +433,10 @@
     "web-perf"
    ],
    "risk": "low",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "time_sensitive",
+   "review_due": "2026-12-27",
+   "needs_review": false
   },
   {
    "id": "consent_denied_default",
@@ -407,7 +458,10 @@
     "marketing-measurement"
    ],
    "risk": "medium",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "time_sensitive",
+   "review_due": "2026-12-27",
+   "needs_review": false
   },
   {
    "id": "ad_rank_quality_levers",
@@ -430,7 +484,10 @@
     "ad-creative"
    ],
    "risk": "medium",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "time_sensitive",
+   "review_due": "2026-12-27",
+   "needs_review": false
   },
   {
    "id": "long_tail_volume_threshold",
@@ -453,7 +510,10 @@
     "geo-ai-visibility"
    ],
    "risk": "medium",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "time_sensitive",
+   "review_due": "2026-12-27",
+   "needs_review": false
   },
   {
    "id": "mining_audience_conversations",
@@ -476,7 +536,10 @@
     "social-distribution"
    ],
    "risk": "low",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "time_sensitive",
+   "review_due": "2026-12-27",
+   "needs_review": false
   },
   {
    "id": "social_consistency_over_volume",
@@ -498,7 +561,10 @@
     "social-distribution"
    ],
    "risk": "low",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "time_sensitive",
+   "review_due": "2026-12-27",
+   "needs_review": false
   },
   {
    "id": "objection_mapping_content",
@@ -521,7 +587,10 @@
     "geo-ai-visibility"
    ],
    "risk": "medium",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "time_sensitive",
+   "review_due": "2026-12-27",
+   "needs_review": false
   },
   {
    "id": "krug_cognitive_load",
@@ -543,7 +612,10 @@
     "cro-inquiry"
    ],
    "risk": "low",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "foundational",
+   "review_due": "2028-12-02",
+   "needs_review": false
   },
   {
    "id": "rankings_are_vanity",
@@ -566,7 +638,10 @@
     "seo-geo"
    ],
    "risk": "low",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "foundational",
+   "review_due": "2028-12-02",
+   "needs_review": false
   },
   {
    "id": "ai_known_findable_trusted",
@@ -588,7 +663,10 @@
     "geo-ai-visibility"
    ],
    "risk": "medium",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "foundational",
+   "review_due": "2028-12-02",
+   "needs_review": false
   },
   {
    "id": "content_chunking_for_ai",
@@ -610,7 +688,10 @@
     "geo-ai-visibility"
    ],
    "risk": "low",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "foundational",
+   "review_due": "2028-12-02",
+   "needs_review": false
   },
   {
    "id": "awareness_levels",
@@ -633,7 +714,10 @@
     "copy-anatomy"
    ],
    "risk": "medium",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "foundational",
+   "review_due": "2028-12-02",
+   "needs_review": false
   },
   {
    "id": "storybrand_two_cta",
@@ -656,7 +740,10 @@
     "product-messaging"
    ],
    "risk": "medium",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "foundational",
+   "review_due": "2028-12-02",
+   "needs_review": false
   },
   {
    "id": "bullseye_channel_testing",
@@ -678,7 +765,10 @@
     "marketing-measurement"
    ],
    "risk": "medium",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "foundational",
+   "review_due": "2028-12-02",
+   "needs_review": false
   },
   {
    "id": "omtm_single_metric",
@@ -700,7 +790,10 @@
     "marketing-measurement"
    ],
    "risk": "low",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "foundational",
+   "review_due": "2028-12-02",
+   "needs_review": false
   },
   {
    "id": "jtbd_over_persona",
@@ -723,7 +816,10 @@
     "customer-segments"
    ],
    "risk": "low",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "foundational",
+   "review_due": "2028-12-02",
+   "needs_review": false
   },
   {
    "id": "tech_priority_by_impact",
@@ -746,7 +842,10 @@
     "seo-geo"
    ],
    "risk": "low",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "foundational",
+   "review_due": "2028-12-02",
+   "needs_review": false
   },
   {
    "id": "trend_not_single_week",
@@ -769,7 +868,10 @@
     "seo-geo"
    ],
    "risk": "low",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "foundational",
+   "review_due": "2028-12-02",
+   "needs_review": false
   },
   {
    "id": "visual_hierarchy_three_levers",
@@ -792,7 +894,10 @@
     "site-page-factory"
    ],
    "risk": "low",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "foundational",
+   "review_due": "2028-12-02",
+   "needs_review": false
   },
   {
    "id": "long_tail_precondition",
@@ -815,7 +920,10 @@
     "seo-keyword-cluster"
    ],
    "risk": "medium",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "foundational",
+   "review_due": "2028-12-02",
+   "needs_review": false
   },
   {
    "id": "measure_every_ad",
@@ -838,7 +946,10 @@
     "experimentation"
    ],
    "risk": "low",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "foundational",
+   "review_due": "2028-12-02",
+   "needs_review": false
   },
   {
    "id": "stepps_shareability",
@@ -860,7 +971,10 @@
     "social-distribution"
    ],
    "risk": "low",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "foundational",
+   "review_due": "2028-12-02",
+   "needs_review": false
   },
   {
    "id": "smallest_viable_audience",
@@ -883,7 +997,10 @@
     "content-strategy"
    ],
    "risk": "medium",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "foundational",
+   "review_due": "2028-12-02",
+   "needs_review": false
   },
   {
    "id": "one_guiding_sentence",
@@ -906,7 +1023,10 @@
     "copy-anatomy"
    ],
    "risk": "low",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "foundational",
+   "review_due": "2028-12-02",
+   "needs_review": false
   },
   {
    "id": "north_star_quantifies_value",
@@ -928,7 +1048,10 @@
     "marketing-measurement"
    ],
    "risk": "low",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "foundational",
+   "review_due": "2028-12-02",
+   "needs_review": false
   },
   {
    "id": "beachhead_and_references",
@@ -951,7 +1074,10 @@
     "marketing-measurement"
    ],
    "risk": "medium",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "foundational",
+   "review_due": "2028-12-02",
+   "needs_review": false
   },
   {
    "id": "ai_summary_click_collapse",
@@ -974,7 +1100,13 @@
     "marketing-measurement"
    ],
    "risk": "low",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "time_sensitive",
+   "review_due": "2027-12-02",
+   "needs_review": false,
+   "reviewed_at": "2026-12-02",
+   "review_note": "复核：Pew 2025-07 数据仍是目前最可靠的公开面板研究；2026 年各 AI 摘要渗透率上升，绝对数字会变，方向不变。按 12 个月复核。",
+   "review_support": "https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/"
   },
   {
    "id": "geo_methods_domain_specific",
@@ -996,7 +1128,10 @@
     "geo-ai-visibility"
    ],
    "risk": "medium",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "time_sensitive",
+   "review_due": "2026-12-15",
+   "needs_review": true
   },
   {
    "id": "form_fields_over_steps",
@@ -1018,7 +1153,10 @@
     "cro-inquiry"
    ],
    "risk": "low",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "time_sensitive",
+   "review_due": "2026-12-15",
+   "needs_review": true
   },
   {
    "id": "submit_failure_before_cro",
@@ -1040,7 +1178,10 @@
     "cro-inquiry"
    ],
    "risk": "low",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "time_sensitive",
+   "review_due": "2026-12-15",
+   "needs_review": true
   },
   {
    "id": "query_dims_unusable",
@@ -1062,7 +1203,10 @@
     "marketing-measurement"
    ],
    "risk": "low",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "time_sensitive",
+   "review_due": "2026-12-15",
+   "needs_review": true
   },
   {
    "id": "tech_priority_formula",
@@ -1085,7 +1229,10 @@
     "seo-geo"
    ],
    "risk": "low",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "time_sensitive",
+   "review_due": "2026-12-15",
+   "needs_review": true
   },
   {
    "id": "headline_five_times",
@@ -1108,7 +1255,10 @@
     "copy-anatomy"
    ],
    "risk": "low",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "foundational",
+   "review_due": "2028-12-02",
+   "needs_review": false
   },
   {
    "id": "caples_three_headline_classes",
@@ -1131,7 +1281,10 @@
     "experimentation"
    ],
    "risk": "low",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "foundational",
+   "review_due": "2028-12-02",
+   "needs_review": false
   },
   {
    "id": "aeo_multi_source_trust",
@@ -1154,7 +1307,10 @@
     "press-release"
    ],
    "risk": "medium",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "foundational",
+   "review_due": "2028-12-02",
+   "needs_review": false
   },
   {
    "id": "four_jobs_of_seo",
@@ -1177,7 +1333,10 @@
     "seo-geo"
    ],
    "risk": "low",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "foundational",
+   "review_due": "2028-12-02",
+   "needs_review": false
   },
   {
    "id": "permission_three_tests",
@@ -1200,7 +1359,10 @@
     "paid-ads-ops"
    ],
    "risk": "medium",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "foundational",
+   "review_due": "2028-12-02",
+   "needs_review": false
   },
   {
    "id": "incomparable_offer",
@@ -1223,7 +1385,10 @@
     "case-study-builder"
    ],
    "risk": "medium",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "foundational",
+   "review_due": "2028-12-02",
+   "needs_review": false
   },
   {
    "id": "retrieval_beats_schema",
@@ -1245,7 +1410,10 @@
     "geo-ai-visibility"
    ],
    "risk": "medium",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "time_sensitive",
+   "review_due": "2026-12-27",
+   "needs_review": false
   },
   {
    "id": "answer_first_brief",
@@ -1268,7 +1436,10 @@
     "seo-content-brief"
    ],
    "risk": "low",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "time_sensitive",
+   "review_due": "2026-12-27",
+   "needs_review": false
   },
   {
    "id": "citation_without_brand",
@@ -1291,7 +1462,10 @@
     "marketing-measurement"
    ],
    "risk": "low",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "time_sensitive",
+   "review_due": "2026-12-27",
+   "needs_review": false
   },
   {
    "id": "link_relevance_over_volume",
@@ -1314,7 +1488,10 @@
     "press-release"
    ],
    "risk": "low",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "foundational",
+   "review_due": "2028-12-02",
+   "needs_review": false
   },
   {
    "id": "links_from_assets",
@@ -1337,7 +1514,10 @@
     "geo-ai-visibility"
    ],
    "risk": "medium",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "foundational",
+   "review_due": "2028-12-02",
+   "needs_review": false
   },
   {
    "id": "keyword_worksheet_mapping",
@@ -1360,7 +1540,10 @@
     "programmatic-seo"
    ],
    "risk": "low",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "foundational",
+   "review_due": "2028-12-02",
+   "needs_review": false
   },
   {
    "id": "seo_four_jobs_order",
@@ -1383,7 +1566,10 @@
     "seo-geo"
    ],
    "risk": "low",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "foundational",
+   "review_due": "2028-12-02",
+   "needs_review": false
   },
   {
    "id": "gsc_topic_coverage_gap",
@@ -1406,7 +1592,10 @@
     "marketing-measurement"
    ],
    "risk": "low",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "time_sensitive",
+   "review_due": "2026-12-27",
+   "needs_review": false
   },
   {
    "id": "social_b2b_linkedin_primary",
@@ -1426,7 +1615,10 @@
    "metric": "社媒带来会话/询盘",
    "skill_target": "social-distribution",
    "risk": "low",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "time_sensitive",
+   "review_due": "2026-12-27",
+   "needs_review": false
   },
   {
    "id": "social_repurpose_one_asset",
@@ -1446,7 +1638,10 @@
    "metric": "单资产触点数",
    "skill_target": "social-distribution",
    "risk": "low",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "time_sensitive",
+   "review_due": "2026-12-27",
+   "needs_review": false
   },
   {
    "id": "social_trust_before_conversion",
@@ -1466,7 +1661,10 @@
    "metric": "主页访问/互动率",
    "skill_target": "social-distribution",
    "risk": "low",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "foundational",
+   "review_due": "2028-12-02",
+   "needs_review": false
   },
   {
    "id": "question_title_match",
@@ -1478,7 +1676,7 @@
     "tier": "A",
     "publisher": "Chen & Koudas《What Drives AI Citations?》(arXiv 2610.15033)，158,099 条回答 / 468,037 次引用",
     "url": "https://arxiv.org/abs/2610.15033",
-    "published": "2026-02/2026-10",
+    "published": "2026-10",
     "role": "tactical_supplement",
     "accessed": "2026-12-01"
    },
@@ -1489,7 +1687,10 @@
     "seo-content-brief"
    ],
    "risk": "medium",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "time_sensitive",
+   "review_due": "2026-12-27",
+   "needs_review": false
   },
   {
    "id": "retrieval_dominates_citation",
@@ -1501,7 +1702,7 @@
     "tier": "A",
     "publisher": "Chen & Koudas《What Drives AI Citations?》(arXiv 2610.15033)",
     "url": "https://arxiv.org/abs/2610.15033",
-    "published": "2026-02/2026-10",
+    "published": "2026-10",
     "role": "tactical_supplement",
     "accessed": "2026-12-01"
    },
@@ -1511,7 +1712,10 @@
     "geo-ai-visibility"
    ],
    "risk": "medium",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "time_sensitive",
+   "review_due": "2026-12-27",
+   "needs_review": false
   },
   {
    "id": "citation_absorption",
@@ -1523,7 +1727,7 @@
     "tier": "A",
     "publisher": "From Citation Selection to Citation Absorption (arXiv 2604.25707)，602 prompts / 21,143 引用",
     "url": "https://arxiv.org/abs/2604.25707",
-    "published": "2026-02/2026-10",
+    "published": "2026-04",
     "role": "tactical_supplement",
     "accessed": "2026-12-01"
    },
@@ -1534,7 +1738,10 @@
     "marketing-measurement"
    ],
    "risk": "medium",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "time_sensitive",
+   "review_due": "2026-12-27",
+   "needs_review": false
   },
   {
    "id": "geo_rewrites_can_degrade",
@@ -1546,7 +1753,7 @@
     "tier": "A",
     "publisher": "SAGEO Arena (arXiv 2602.12187, KDD 2026)",
     "url": "https://arxiv.org/abs/2602.12187",
-    "published": "2026-02/2026-10",
+    "published": "2026-02",
     "role": "tactical_supplement",
     "accessed": "2026-12-01"
    },
@@ -1556,7 +1763,10 @@
     "geo-ai-visibility"
    ],
    "risk": "high",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "time_sensitive",
+   "review_due": "2026-12-27",
+   "needs_review": false
   },
   {
    "id": "paid_search_causal_lift",
@@ -1568,7 +1778,7 @@
     "tier": "A",
     "publisher": "Blake, Nosko & Tadelis《Consumer Heterogeneity and Paid Search Effectiveness: A Large Scale Field Experiment》(NBER WP 20171)",
     "url": "https://www.nber.org/papers/w20171",
-    "published": "2014-2021",
+    "published": "2014",
     "role": "tactical_supplement",
     "accessed": "2026-12-01"
    },
@@ -1579,7 +1789,13 @@
     "marketing-measurement"
    ],
    "risk": "high",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "foundational",
+   "review_due": "2029-12-02",
+   "needs_review": false,
+   "reviewed_at": "2026-12-02",
+   "review_note": "复核：增量性（incrementality）原理未变；Google Ads 仍在文档中建议用实验/对照衡量（Ad Rank 与转化口径改动不影响因果结论）。结论保留，按 foundational 36 个月复核。",
+   "review_support": "https://support.google.com/google-ads/answer/1722122"
   },
   {
    "id": "anchor_text_precision",
@@ -1591,7 +1807,7 @@
     "tier": "A",
     "publisher": "The Importance of Anchor Text for Ad Hoc Search Revisited (2019) + Metzler et al. 2009",
     "url": "https://www2.kbs.uni-hannover.de/fileadmin/institut/pdf/webscience/2019/The_Importance_of_Anchor_Text_for_Ad_Hoc_Search_Revisited.pdf",
-    "published": "2014-2021",
+    "published": "2019",
     "role": "tactical_supplement",
     "accessed": "2026-12-01"
    },
@@ -1601,7 +1817,13 @@
     "internal-linking"
    ],
    "risk": "low",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "time_sensitive",
+   "review_due": "2027-12-02",
+   "needs_review": false,
+   "reviewed_at": "2026-12-02",
+   "review_note": "复核：Google 现行 Links best practices 仍说明锚文本帮助用户与搜索引擎理解目标页 → 主张方向未变；但权重细节不可考，本卡只保留「描述性锚文本优于导航性」。",
+   "review_support": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable"
   },
   {
    "id": "wiki_link_editorial_rules",
@@ -1613,7 +1835,7 @@
     "tier": "A",
     "publisher": "Predicting Links on Wikipedia with Anchor Text Information (SIGIR 2021, arXiv 2105.11734)",
     "url": "https://arxiv.org/abs/2105.11734",
-    "published": "2014-2021",
+    "published": "2021",
     "role": "tactical_supplement",
     "accessed": "2026-12-01"
    },
@@ -1623,7 +1845,13 @@
     "internal-linking"
    ],
    "risk": "low",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "foundational",
+   "review_due": "2029-12-02",
+   "needs_review": false,
+   "reviewed_at": "2026-12-02",
+   "review_note": "复核：欠链/过链的编辑原则属结构判断，不随算法版本失效；保留并升为 foundational。",
+   "review_support": "https://en.wikipedia.org/wiki/Wikipedia:Manual_of_Style/Linking"
   },
   {
    "id": "query_intent_commercial_split",
@@ -1635,7 +1863,7 @@
     "tier": "A",
     "publisher": "JointMap: Joint Query Intent Understanding (SIGIR 2020, arXiv 2005.13783)",
     "url": "https://arxiv.org/abs/2005.13783",
-    "published": "2014-2021",
+    "published": "2020",
     "role": "tactical_supplement",
     "accessed": "2026-12-01"
    },
@@ -1646,7 +1874,13 @@
     "cro-inquiry"
    ],
    "risk": "low",
-   "added_at": "2026-12-01"
+   "added_at": "2026-12-01",
+   "durability": "foundational",
+   "review_due": "2029-12-02",
+   "needs_review": false,
+   "reviewed_at": "2026-12-02",
+   "review_note": "复核：商业/非商业意图分层是检索基本框架（非算法细节），保留并升为 foundational。",
+   "review_support": "https://developers.google.com/search/docs/appearance/page-experience"
   }
  ],
  "updated_at": "2026-12-01"

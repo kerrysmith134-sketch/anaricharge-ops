@@ -1,5 +1,5 @@
 <!-- 提案：cro-inquiry · 2026-12-01 · 由 knowledge/propose.py 生成 -->
-<!-- 依据卡片：people_first_content, keyword_stuffing, objection_mapping_content, krug_cognitive_load, storybrand_two_cta, visual_hierarchy_three_levers, form_fields_over_steps, submit_failure_before_cro -->
+<!-- 依据卡片：people_first_content, keyword_stuffing, objection_mapping_content, krug_cognitive_load, storybrand_two_cta, visual_hierarchy_three_levers, form_fields_over_steps, submit_failure_before_cro, query_intent_commercial_split -->
 
 ## 2026-12 知识更新（由 knowledge/propose.py 提案）
 
@@ -58,3 +58,10 @@
 - **反例条件**：若前端没有校验拦截能力（无 JS 兜底表单），则 submit_failure 只能来自服务端，无需拆分
 - **对 ANARI 的动作**：把 submit_failure 按 detail 字段分桶统计（前端校验 vs 服务端）；仅当服务端失败 >0 才排链路修复，前端校验失败改为优化提示与默认值
 - **出处**：我们的 D1 site_events 实测（2026-11-28：2 条 failure 均 detail=project_type，属前端校验） · https://www.anaricharge.com/inquiry（tier A）
+
+### query_intent_commercial_split · keyword_strategy
+- **主张**：查询意图可分为商业与非商业两类，且意图层级可从查询日志中学习；把两类混在同一内容策略里会同时做不好。
+- **适用条件**：选题的商业意图分层
+- **反例条件**：若品类检索量极小（每词每月个位数），意图分层没有统计意义，只能靠人工判断
+- **对 ANARI 的动作**：选题队列强制标注「商业/非商业」；商业页配报价与交期，非商业页配教育与工具，不混写
+- **出处**：JointMap: Joint Query Intent Understanding (SIGIR 2020, arXiv 2005.13783) · https://arxiv.org/abs/2005.13783（tier A）

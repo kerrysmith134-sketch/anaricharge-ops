@@ -3,7 +3,7 @@
 - url: https://developers.google.com/search/docs
 - domain: site_building
 - tier: A
-- fetched_at: 2026-12-01T20:02:14+00:00
+- fetched_at: 2026-12-01T21:07:15+00:00
 - chars: 10828
 - content_hash: a9ed930e3eedf1ae
 

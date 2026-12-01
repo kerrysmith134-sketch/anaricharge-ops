@@ -1,5 +1,5 @@
 <!-- 提案：paid-ads-ops · 2026-12-01 · 由 knowledge/propose.py 生成 -->
-<!-- 依据卡片：ad_rank_components, ad_rank_quality_levers, awareness_levels, measure_every_ad, permission_three_tests -->
+<!-- 依据卡片：ad_rank_components, ad_rank_quality_levers, awareness_levels, measure_every_ad, permission_three_tests, paid_search_causal_lift -->
 
 ## 2026-12 知识更新（由 knowledge/propose.py 提案）
 
@@ -37,3 +37,10 @@
 - **反例条件**：极低频一次性采购，许可关系价值有限
 - **对 ANARI 的动作**：未来任何外联/培育邮件发送前过三问；任一项否即不发（比现在的“先发再筛”更省声誉）
 - **出处**：Seth Godin《Permission Marketing》公开解读 · https://www.mailjet.com/blog/marketing/permission-based-marketing/（tier B）
+
+### paid_search_causal_lift · ads
+- **主张**：付费搜索的因果效果远低于非实验估计：eBay 大规模田野实验发现品牌词广告没有可测的短期收益，非品牌词只有新/低频用户受正向影响，而高频用户（不受广告影响）占了大部分花费，导致平均回报为负。
+- **适用条件**：任何以「归因转化」为证据的付费搜索决策
+- **反例条件**：若产品处在新市场、用户全为首次触达（无既有品牌需求），品牌词/非品牌词的因果效果都会显著高于 eBay 的成熟品牌场景
+- **对 ANARI 的动作**：广告验证必须做对照（不同区域/不同时段关闭），不看广告平台自报转化；以「增量询盘」而不是「归因询盘」判断
+- **出处**：Blake, Nosko & Tadelis《Consumer Heterogeneity and Paid Search Effectiveness: A Large Scale Field Experiment》(NBER WP 20171) · https://www.nber.org/papers/w20171（tier A）

@@ -33,6 +33,7 @@
 | `audit.py` | **每轮收尾必跑**：六项一致性审计 |
 | `scorecard.py` | 看哪个技能卡太少、验证是否到期 |
 | `conflict_scan.py` | 扫技能里是否还在教 `invalidated.json` 里的旧做法（cycle 收尾必跑） |
+| `freshness.py` | 时效审计：年龄（fresh/aging/stale）+ 复核状态（reviewed/scheduled/overdue）双维度 |
 | `rebuild_sections.py` | **改完卡片后必跑**：以卡片库为准重建技能索引（幂等，防台账漂移） |
 | `compact_sections.py` | 技能被知识淹没时（占比 >40%）：压缩为一行动作 + id |
 | `consolidate.py` | 同一能力在团队/遗留两库都有时：收敛到团队库，删除双写 |
@@ -43,6 +44,13 @@
 **至少读 1 篇一手论文（arXiv / 官方研究），不只看综述。**
 起因：2026-12-01 我们依据二手综述以为「FAQ/schema 能提升 AI 引用」，
 读了 Chen & Koudas 2026 原文才发现站内对比中它是伪信号（页面属性只解释 2.8% 引用差异）。
+
+## 知识时效规则（2026-12 起）
+- 每张卡必须有 `review_due`；`durability` 二选一：
+  - `time_sensitive`（算法行为/基准数字）：12 个月复核、24 个月视为 stale
+  - `foundational`（思想框架/因果原理）：36 个月复核、60 个月视为 stale
+- **复核逾期（overdue）的卡不得继续指导动作**，必须先复核并写 `review_note` + `review_support`
+- 复核不等于改主张：确认有效就延后 `review_due`，无效才升级来源或作废
 
 ## 硬规则（违反就别提交）
 1. 卡片必须有 `falsifier`（写不出反例 = 没读懂）

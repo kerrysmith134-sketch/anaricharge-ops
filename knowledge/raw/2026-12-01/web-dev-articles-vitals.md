@@ -3,7 +3,7 @@
 - url: https://web.dev/articles/vitals
 - domain: site_building
 - tier: A
-- fetched_at: 2026-12-01T20:02:17+00:00
+- fetched_at: 2026-12-01T21:07:17+00:00
 - chars: 16995
 - content_hash: be0ddfa8b5565789
 

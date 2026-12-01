@@ -1,5 +1,5 @@
 <!-- 提案：marketing-measurement · 2026-12-01 · 由 knowledge/propose.py 生成 -->
-<!-- 依据卡片：consent_mode_wait, consent_denied_default, rankings_are_vanity, bullseye_channel_testing, omtm_single_metric, trend_not_single_week, north_star_quantifies_value, beachhead_and_references, ai_summary_click_collapse, query_dims_unusable, citation_without_brand, gsc_topic_coverage_gap, citation_absorption -->
+<!-- 依据卡片：consent_mode_wait, consent_denied_default, rankings_are_vanity, bullseye_channel_testing, omtm_single_metric, trend_not_single_week, north_star_quantifies_value, beachhead_and_references, ai_summary_click_collapse, query_dims_unusable, citation_without_brand, gsc_topic_coverage_gap, citation_absorption, paid_search_causal_lift -->
 
 ## 2026-12 知识更新（由 knowledge/propose.py 提案）
 
@@ -93,3 +93,10 @@
 - **反例条件**：若目标只是品牌曝光（不要求答案使用我们的数据），吸收层测量可省略
 - **对 ANARI 的动作**：geo_audit 增加「吸收」判定：被引时答案里是否出现我们的数字/定义/步骤；只有被引但没被采用，算无效引用
 - **出处**：From Citation Selection to Citation Absorption (arXiv 2604.25707)，602 prompts / 21,143 引用 · https://arxiv.org/abs/2604.25707（tier A）
+
+### paid_search_causal_lift · ads
+- **主张**：付费搜索的因果效果远低于非实验估计：eBay 大规模田野实验发现品牌词广告没有可测的短期收益，非品牌词只有新/低频用户受正向影响，而高频用户（不受广告影响）占了大部分花费，导致平均回报为负。
+- **适用条件**：任何以「归因转化」为证据的付费搜索决策
+- **反例条件**：若产品处在新市场、用户全为首次触达（无既有品牌需求），品牌词/非品牌词的因果效果都会显著高于 eBay 的成熟品牌场景
+- **对 ANARI 的动作**：广告验证必须做对照（不同区域/不同时段关闭），不看广告平台自报转化；以「增量询盘」而不是「归因询盘」判断
+- **出处**：Blake, Nosko & Tadelis《Consumer Heterogeneity and Paid Search Effectiveness: A Large Scale Field Experiment》(NBER WP 20171) · https://www.nber.org/papers/w20171（tier A）

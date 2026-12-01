@@ -3,7 +3,7 @@
 - url: https://developers.cloudflare.com/workers/
 - domain: site_building
 - tier: A
-- fetched_at: 2026-12-01T20:02:20+00:00
+- fetched_at: 2026-12-01T21:07:19+00:00
 - chars: 11099
 - content_hash: 27ab9a821c5a37ed
 
