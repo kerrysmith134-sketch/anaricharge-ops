@@ -9,7 +9,8 @@
  "source_method": "knowledge/methods/geo-ai-citation.md",
  "window": {
   "baseline_days": 28,
-  "observe_days": 14
+  "observe_days": 28,
+  "directional_check_days": 14
  },
  "pages": [
   {
@@ -130,8 +131,9 @@
  ],
  "success_criteria": {
   "cohort_ctr_min": 0.015,
-  "cohort_clicks_min": 2,
-  "position_degrade_max": 3.0
+  "cohort_clicks_min": 4,
+  "position_degrade_max": 3.0,
+  "power_note": "由 power_analysis 计算：14 天窗口下「≥2 点击」假阳性 22%/假阴性 25%，不可用；改 28 天 + ≥4 点击 → 假阳性 11%/假阴性 22%，并要求 CTR ≥1.5% 进一步降假阳。14 天只作方向读数。"
  },
  "status": "planned",
  "planned_execution": "2026-12-13（冻结解除后），2 页/天",
