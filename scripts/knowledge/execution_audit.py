@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""execution_audit.py — 「技能有没有被执行」的证据统计（验证结果的前置条件）
+
+## 为什么这个比 KPI 更先要看
+12-15 的验证若只看 GSC 点击，会出现两种完全不同的解释：
+  A. 技能升级无效
+  B. 技能升级了，但**根本没人按新方法做事**
+两者都表现为"点击没涨"，但结论与下一步动作完全相反。
+
+而且技能影响的是"我们怎么做内容/投放/外链"，这些动作到 GSC 点击通常有 1–3 个月滞后，
+14 天窗口本来就偏短。所以验证必须同时回答：**这 14 天里，按新方法做了多少件事？**
+
+## 判定口径
+统计基线日之后的执行证据：
+- 产物里引用了具体卡片 id（如 `ai_summary_click_collapse`）的条数
+- 产物里引用了方法论文件（`knowledge/methods/*.md`）的条数
+- run_log 里与本次技能相关的任务条数（按 agent/关键词）
+
+用法：
+  python3 scripts/knowledge/execution_audit.py
+  python3 scripts/knowledge/execution_audit.py --json
+"""
+import glob, json, os, re, sys
+
+WS = "/Users/kerrychu/anari-charge-website"
+KB = os.path.join(WS, "knowledge")
+RUN_LOG = os.path.join(WS, "08-execution/run-log.jsonl")
+
+
+def baseline_date():
+    d = sorted(os.listdir(os.path.join(KB, "baselines")))
+    return d[0].replace(".json", "") if d else "2026-12-01"
+
+
+def main():
+    bdate = baseline_date()
+    cards = {c["id"] for c in json.load(open(os.path.join(KB, "cards/2026-12.json"), encoding="utf-8"))["cards"]}
+    methods = [os.path.relpath(p, WS) for p in glob.glob(os.path.join(KB, "methods/*.md"))
+               if not p.endswith("_LAYERS.md")]
+
+    card_hits, method_hits, files = [], [], []
+    # 排除知识机制自身的产物（那是"写机制"，不是"按机制做事"）
+    EXCLUDE = ("08-execution/knowledge/", "knowledge/reports/", "knowledge/proposals/")
+    for root, _, fs in os.walk(os.path.join(WS, "08-execution")):
+        for f in fs:
+            if not (f.endswith(".md") or f.endswith(".json")):
+                continue
+            p = os.path.join(root, f)
+            rel = os.path.relpath(p, WS)
+            if any(rel.startswith(x) for x in EXCLUDE):
+                continue
+            try:
+                t = open(p, encoding="utf-8", errors="ignore").read()
+            except Exception:
+                continue
+            ids = [c for c in cards if c in t]
+            ms = [m for m in methods if m in t]   # 完整相对路径匹配
+            if ids or ms:
+                files.append(os.path.relpath(p, WS))
+                card_hits += ids
+                method_hits += ms
+
+    runs = 0
+    if os.path.exists(RUN_LOG):
+        for line in open(RUN_LOG, encoding="utf-8"):
+            if not line.strip():
+                continue
+            try:
+                r = json.loads(line)
+            except Exception:
+                continue
+            if (r.get("at") or "")[:10] >= bdate:
+                task = str(r.get("task") or "")
+                if "知识循环" in task or "knowledge" in task.lower():
+                    continue          # 机制自建不算业务执行
+                runs += 1
+
+    rec = {"baseline_date": bdate, "executed_files": len(files),
+           "card_id_references": len(set(card_hits)), "method_references": len(set(method_hits)),
+           "run_log_since_baseline": runs,
+           "verdict_hint": ("有执行证据" if (len(set(card_hits)) + len(set(method_hits))) > 0 else "无执行证据")}
+    if "--json" in sys.argv:
+        print(json.dumps(rec, ensure_ascii=False, indent=1))
+        return 0
+    print(f"  执行证据（基线 {bdate} 之后）")
+    print(f"  引用具体卡片的产物：{len(files)} 个文件 · 涉及 {len(set(card_hits))} 张卡")
+    print(f"  引用方法论的产物：{len(set(method_hits))} 个方法论 / {len(set(files))} 个文件")
+    print(f"  run log 新增条数：{runs}")
+    print(f"  判读：{rec['verdict_hint']}")
+    if rec["verdict_hint"] == "无执行证据":
+        print("  ⚠️ 若 12-15 的 KPI 也没涨，**不能**判「技能无效」——先看是不是根本没人执行。")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

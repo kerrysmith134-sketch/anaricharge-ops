@@ -154,11 +154,27 @@ def main():
     gain = [ok for name, _, _, ok in checks if name.startswith("GSC") or name.startswith("SAQO")]
     guard = [ok for name, _, _, ok in checks if not (name.startswith("GSC") or name.startswith("SAQO"))]
     passed = any(gain)
+    if not passed:
+        # 区分「技能无效」与「根本没执行」——两者的下一步动作完全不同
+        try:
+            ex = json.loads(run(["python3", "scripts/knowledge/execution_audit.py", "--json"]))
+            rec_ex = ex
+            no_exec = (ex.get("card_id_references", 0) + ex.get("method_references", 0)) == 0
+        except Exception:
+            rec_ex, no_exec = {}, False
     if passed and not all(guard):
         print("  ⚠️ 有改善，但护栏项未全过（位次/失败率）→ 仍判 PASS，但需在报告中注明")
-    verdict = "PASS" if passed else "FAIL"
+    if passed:
+        verdict = "PASS"
+    elif no_exec:
+        verdict = "NO_EXECUTION_EVIDENCE"
+    else:
+        verdict = "FAIL"
     print(f"\n  判定：**{verdict}**（PASS 需点击 +15% 或 SAQO 提升；位次/失败率只作护栏）")
-    if not passed:
+    if verdict == "NO_EXECUTION_EVIDENCE":
+        print("  → 这 14 天没有按新技能做事的证据，KPI 不涨不能归因于技能无效。")
+        print("     先执行（按 knowledge/reports/2026-12-execution-runbook.md），再重新观察 14 天。")
+    if verdict == "FAIL":
         txt = rollback_list()
         p = os.path.join(KB, "reports", "rollback-plan.md")
         os.makedirs(os.path.dirname(p), exist_ok=True)

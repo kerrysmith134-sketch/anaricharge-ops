@@ -19,9 +19,10 @@
 ## 02-skills/core-web-vitals（1 张卡）
 - 删除小节 `### cwv_thresholds` → `02-skills/core-web-vitals/SKILL.md`
 
-## 02-skills/keywords（3 张卡）
+## 02-skills/keywords（4 张卡）
 - 删除小节 `### long_tail_volume_threshold` → `02-skills/keywords/SKILL.md`
 - 删除小节 `### mining_audience_conversations` → `02-skills/keywords/SKILL.md`
+- 删除小节 `### query_intent_commercial_split` → `02-skills/keywords/SKILL.md`
 - 删除小节 `### search_intent_three_cs` → `02-skills/keywords/SKILL.md`
 
 ## 02-skills/seo-audit（4 张卡）
@@ -35,11 +36,12 @@
 - 删除小节 `### nofollow_usage` → `02-skills/seo-backlinks-profile/SKILL.md`
 - 删除小节 `### site_reputation_abuse` → `02-skills/seo-backlinks-profile/SKILL.md`
 
-## 02-skills/seo-content-brief（4 张卡）
+## 02-skills/seo-content-brief（5 张卡）
 - 删除小节 `### answer_first_brief` → `02-skills/seo-content-brief/SKILL.md`
 - 删除小节 `### keyword_stuffing` → `02-skills/seo-content-brief/SKILL.md`
 - 删除小节 `### one_guiding_sentence` → `02-skills/seo-content-brief/SKILL.md`
 - 删除小节 `### people_first_content` → `02-skills/seo-content-brief/SKILL.md`
+- 删除小节 `### question_title_match` → `02-skills/seo-content-brief/SKILL.md`
 
 ## 02-skills/seo-geo（8 张卡）
 - 删除小节 `### ai_overviews_unique_value` → `02-skills/seo-geo/SKILL.md`
@@ -75,12 +77,13 @@
 - 删除小节 `### headline_five_times` → `.agents/skills/copy-anatomy/SKILL.md`
 - 删除小节 `### one_guiding_sentence` → `.agents/skills/copy-anatomy/SKILL.md`
 
-## .agents/skills/cro-inquiry（8 张卡）
+## .agents/skills/cro-inquiry（9 张卡）
 - 删除小节 `### form_fields_over_steps` → `.agents/skills/cro-inquiry/SKILL.md`
 - 删除小节 `### keyword_stuffing` → `.agents/skills/cro-inquiry/SKILL.md`
 - 删除小节 `### krug_cognitive_load` → `.agents/skills/cro-inquiry/SKILL.md`
 - 删除小节 `### objection_mapping_content` → `.agents/skills/cro-inquiry/SKILL.md`
 - 删除小节 `### people_first_content` → `.agents/skills/cro-inquiry/SKILL.md`
+- 删除小节 `### query_intent_commercial_split` → `.agents/skills/cro-inquiry/SKILL.md`
 - 删除小节 `### storybrand_two_cta` → `.agents/skills/cro-inquiry/SKILL.md`
 - 删除小节 `### submit_failure_before_cro` → `.agents/skills/cro-inquiry/SKILL.md`
 - 删除小节 `### visual_hierarchy_three_levers` → `.agents/skills/cro-inquiry/SKILL.md`
@@ -95,48 +98,57 @@
 - 删除小节 `### caples_three_headline_classes` → `.agents/skills/experimentation/SKILL.md`
 - 删除小节 `### measure_every_ad` → `.agents/skills/experimentation/SKILL.md`
 
-## .agents/skills/geo-ai-visibility（13 张卡）
+## .agents/skills/geo-ai-visibility（17 张卡）
 - 删除小节 `### aeo_multi_source_trust` → `.agents/skills/geo-ai-visibility/SKILL.md`
 - 删除小节 `### ai_known_findable_trusted` → `.agents/skills/geo-ai-visibility/SKILL.md`
 - 删除小节 `### ai_overviews_unique_value` → `.agents/skills/geo-ai-visibility/SKILL.md`
 - 删除小节 `### ai_summary_click_collapse` → `.agents/skills/geo-ai-visibility/SKILL.md`
 - 删除小节 `### answer_first_brief` → `.agents/skills/geo-ai-visibility/SKILL.md`
+- 删除小节 `### citation_absorption` → `.agents/skills/geo-ai-visibility/SKILL.md`
 - 删除小节 `### citation_without_brand` → `.agents/skills/geo-ai-visibility/SKILL.md`
 - 删除小节 `### content_chunking_for_ai` → `.agents/skills/geo-ai-visibility/SKILL.md`
 - 删除小节 `### geo_methods_domain_specific` → `.agents/skills/geo-ai-visibility/SKILL.md`
+- 删除小节 `### geo_rewrites_can_degrade` → `.agents/skills/geo-ai-visibility/SKILL.md`
 - 删除小节 `### links_from_assets` → `.agents/skills/geo-ai-visibility/SKILL.md`
 - 删除小节 `### long_tail_volume_threshold` → `.agents/skills/geo-ai-visibility/SKILL.md`
 - 删除小节 `### objection_mapping_content` → `.agents/skills/geo-ai-visibility/SKILL.md`
+- 删除小节 `### question_title_match` → `.agents/skills/geo-ai-visibility/SKILL.md`
 - 删除小节 `### retrieval_beats_schema` → `.agents/skills/geo-ai-visibility/SKILL.md`
+- 删除小节 `### retrieval_dominates_citation` → `.agents/skills/geo-ai-visibility/SKILL.md`
 - 删除小节 `### search_intent_three_cs` → `.agents/skills/geo-ai-visibility/SKILL.md`
 
 ## .agents/skills/icp-persona（2 张卡）
 - 删除小节 `### jtbd_over_persona` → `.agents/skills/icp-persona/SKILL.md`
 - 删除小节 `### smallest_viable_audience` → `.agents/skills/icp-persona/SKILL.md`
 
-## .agents/skills/internal-linking（2 张卡）
+## .agents/skills/internal-linking（4 张卡）
+- 删除小节 `### anchor_text_precision` → `.agents/skills/internal-linking/SKILL.md`
 - 删除小节 `### crawlable_anchors` → `.agents/skills/internal-linking/SKILL.md`
 - 删除小节 `### link_relevance_over_volume` → `.agents/skills/internal-linking/SKILL.md`
+- 删除小节 `### wiki_link_editorial_rules` → `.agents/skills/internal-linking/SKILL.md`
 
-## .agents/skills/marketing-measurement（12 张卡）
+## .agents/skills/marketing-measurement（14 张卡）
 - 删除小节 `### ai_summary_click_collapse` → `.agents/skills/marketing-measurement/SKILL.md`
 - 删除小节 `### beachhead_and_references` → `.agents/skills/marketing-measurement/SKILL.md`
 - 删除小节 `### bullseye_channel_testing` → `.agents/skills/marketing-measurement/SKILL.md`
+- 删除小节 `### citation_absorption` → `.agents/skills/marketing-measurement/SKILL.md`
 - 删除小节 `### citation_without_brand` → `.agents/skills/marketing-measurement/SKILL.md`
 - 删除小节 `### consent_denied_default` → `.agents/skills/marketing-measurement/SKILL.md`
 - 删除小节 `### consent_mode_wait` → `.agents/skills/marketing-measurement/SKILL.md`
 - 删除小节 `### gsc_topic_coverage_gap` → `.agents/skills/marketing-measurement/SKILL.md`
 - 删除小节 `### north_star_quantifies_value` → `.agents/skills/marketing-measurement/SKILL.md`
 - 删除小节 `### omtm_single_metric` → `.agents/skills/marketing-measurement/SKILL.md`
+- 删除小节 `### paid_search_causal_lift` → `.agents/skills/marketing-measurement/SKILL.md`
 - 删除小节 `### query_dims_unusable` → `.agents/skills/marketing-measurement/SKILL.md`
 - 删除小节 `### rankings_are_vanity` → `.agents/skills/marketing-measurement/SKILL.md`
 - 删除小节 `### trend_not_single_week` → `.agents/skills/marketing-measurement/SKILL.md`
 
-## .agents/skills/paid-ads-ops（5 张卡）
+## .agents/skills/paid-ads-ops（6 张卡）
 - 删除小节 `### ad_rank_components` → `.agents/skills/paid-ads-ops/SKILL.md`
 - 删除小节 `### ad_rank_quality_levers` → `.agents/skills/paid-ads-ops/SKILL.md`
 - 删除小节 `### awareness_levels` → `.agents/skills/paid-ads-ops/SKILL.md`
 - 删除小节 `### measure_every_ad` → `.agents/skills/paid-ads-ops/SKILL.md`
+- 删除小节 `### paid_search_causal_lift` → `.agents/skills/paid-ads-ops/SKILL.md`
 - 删除小节 `### permission_three_tests` → `.agents/skills/paid-ads-ops/SKILL.md`
 
 ## .agents/skills/press-release（3 张卡）

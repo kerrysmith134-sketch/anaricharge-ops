@@ -18,6 +18,14 @@ python3 scripts/knowledge/verify.py --baseline knowledge/baselines/2026-12-01.js
 | 加权位次变差 ≤2 | 护栏（不能单独授予 PASS） |
 | submit_failure = 0（7天） | 护栏 |
 
+**先看执行证据（关键）**
+```bash
+python3 scripts/knowledge/execution_audit.py
+```
+- 若判读「无执行证据」→ 结论是 **NO_EXECUTION_EVIDENCE**，不是"技能无效"。
+  技能影响的是我们怎么做内容/投放，14 天没执行就必然没变化。
+- 只有「有执行证据 + KPI 仍不涨」才是 **FAIL**，才走下面的回滚。
+
 **如果 FAIL**：
 ```bash
 python3 scripts/knowledge/verify.py --rollback          # 生成逐卡回滚清单
