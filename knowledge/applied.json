@@ -65,7 +65,10 @@
   "audience_first_research",
   "mining_audience_conversations",
   "social_consistency_over_volume",
-  "stepps_shareability"
+  "stepps_shareability",
+  "social_b2b_linkedin_primary",
+  "social_repurpose_one_asset",
+  "social_trust_before_conversion"
  ],
  "team/web-perf": [
   "cwr_field_data_75",

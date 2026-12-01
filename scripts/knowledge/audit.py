@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""audit.py — 知识库一致性审计（每轮收尾必跑）
+
+检查六件事，任何一项红都不算完成：
+ 1. 卡片字段完整 + 分层规则（复用 cards.py）
+ 2. 每个域都有 core_frame 与战术/自有数据
+ 3. 每份方法论都有 L1/L2/L3 三段（_LAYERS.md 硬规则）
+ 4. 每个 skill_target 都真实存在（.agents/skills 或 02-skills）
+ 5. applied.json 与实际 SKILL.md 内容一致（防台账漂移）
+ 6. 书本状态与 claims 文件一致（防"标了已提炼但没文件"）
+
+用法：python3 scripts/knowledge/audit.py
+退出码：0 全绿 / 1 有问题
+"""
+import glob, json, os, re, sys
+
+WS = "/Users/kerrychu/anari-charge-website"
+KB = os.path.join(WS, "knowledge")
+ROOTS = [(".agents/skills", "team"), ("02-skills", "legacy")]
+DOMAINS = ["site_building","seo_geo","online_marketing","keyword_strategy","ads","link_building","social"]
+
+
+def load(p):
+    return json.load(open(p, encoding="utf-8"))
+
+
+def skill_exists(name):
+    return any(os.path.isdir(os.path.join(WS, r, name)) for r, _ in ROOTS)
+
+
+def main():
+    issues = []
+    cards = load(os.path.join(KB, "cards/2026-12.json"))["cards"]
+
+    # 1) 字段与分层（复用 cards.py 的校验）
+    sys.path.insert(0, os.path.join(WS, "scripts/knowledge"))
+    try:
+        from cards import validate_card, check_layers
+        for c in cards:
+            e = validate_card(dict(c), {})
+            if e:
+                issues.append(f"卡片 {c['id']} 校验失败: {e[:2]}")
+        for b in check_layers(cards):
+            issues.append(f"分层: {b}")
+    except Exception as e:
+        issues.append(f"cards.py 校验不可用: {e}")
+
+    # 2) 域覆盖
+    from collections import Counter, defaultdict
+    roles = defaultdict(lambda: {"core_frame": 0, "tactical_supplement": 0, "own_data": 0})
+    for c in cards:
+        roles[c["domain"]][c["source"]["role"]] += 1
+    for d in DOMAINS:
+        v = roles.get(d)
+        if not v:
+            issues.append(f"域 {d} 无卡片")
+        elif v["core_frame"] < 1:
+            issues.append(f"域 {d} 缺 core_frame")
+
+    # 3) 方法论 L1/L2/L3
+    for p in glob.glob(os.path.join(KB, "methods/*.md")):
+        if os.path.basename(p).startswith("_"):
+            continue
+        t = open(p, encoding="utf-8").read()
+        for tag in ("L1", "L2", "L3"):
+            if tag not in t:
+                issues.append(f"方法论 {os.path.basename(p)} 缺 {tag} 层")
+
+    # 4) skill_target 存在
+    for c in cards:
+        tg = c["skill_target"] if isinstance(c["skill_target"], list) else [c["skill_target"]]
+        for s in tg:
+            if not skill_exists(s):
+                issues.append(f"卡片 {c['id']} 的 skill 不存在: {s}")
+
+    # 5) applied.json vs 实际文件
+    applied = load(os.path.join(KB, "applied.json"))
+    actual = {}
+    for root, rn in ROOTS:
+        for name in sorted(os.listdir(os.path.join(WS, root))):
+            p = os.path.join(WS, root, name, "SKILL.md")
+            if not os.path.exists(p):
+                continue
+            t = open(p, encoding="utf-8").read()
+            i = t.find("## 2026-12 知识更新")
+            if i < 0:
+                continue
+            ids = re.findall(r"^### ([a-z0-9_]+)", t[i:], re.M)
+            if ids:
+                actual[f"{rn}/{name}"] = sorted(set(ids))
+    for k in set(applied) | set(actual):
+        if sorted(set(applied.get(k, []))) != actual.get(k, []):
+            issues.append(f"台账漂移: {k} 台账 {len(applied.get(k, []))} 条 / 文件 {len(actual.get(k, []))} 条")
+
+    # 6) 书本状态 vs claims 文件
+    books = load(os.path.join(KB, "books.json"))["books"]
+    for b in books:
+        if b.get("status") == "public_summary" and not os.path.exists(os.path.join(WS, b.get("claims_file") or "")):
+            issues.append(f"书本 {b['id']} 标已提炼但 claims 文件缺失")
+
+    print(f"  卡片 {len(cards)} · 技能 {len(applied)} · 方法论 {len(glob.glob(os.path.join(KB,'methods/*.md')))-1} 份")
+    if issues:
+        print(f"  ❌ 发现 {len(issues)} 个问题：")
+        for i in issues[:15]:
+            print(f"     - {i}")
+        return 1
+    print("  ✅ 六项审计全部通过")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

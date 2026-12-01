@@ -1,5 +1,5 @@
 <!-- 提案：social-distribution · 2026-12-01 · 由 knowledge/propose.py 生成 -->
-<!-- 依据卡片：audience_first_research, mining_audience_conversations, social_consistency_over_volume, stepps_shareability -->
+<!-- 依据卡片：audience_first_research, mining_audience_conversations, social_consistency_over_volume, stepps_shareability, social_b2b_linkedin_primary, social_repurpose_one_asset, social_trust_before_conversion -->
 
 ## 2026-12 知识更新（由 knowledge/propose.py 提案）
 
@@ -30,3 +30,24 @@
 - **反例条件**：B2B 工业品受众分享动机以实用价值与职业声誉为主，情绪杠杆有限
 - **对 ANARI 的动作**：每篇社媒内容至少满足六要素中的两项（通常是实用价值+社交货币），否则不发
 - **出处**：Jonah Berger《Contagious》公开摘要 · https://www.supersummary.com/contagious-jonah-berger/summary/（tier B）
+
+### social_b2b_linkedin_primary · social
+- **主张**：B2B 工业品的社媒重心在 LinkedIn 与行业社群（客户在那儿），而非 TikTok/Instagram 这类视觉平台。
+- **适用条件**：社媒渠道选择
+- **反例条件**：若目标客户群体本身在视觉平台活跃（如面向车主的 B2C），本结论不适用
+- **对 ANARI 的动作**：社媒档位只保留 2 个平台：LinkedIn（决策人）+ 行业社群（Quora/Reddit 特定板块）；其余不做
+- **出处**：Social Media Examiner 公开方法论 + 我们的客户类型（CPO/EPC/车队） · https://www.socialmediaexaminer.com/social-media-marketing-strategy/（tier B）
+
+### social_repurpose_one_asset · social
+- **主张**：一条高质量资产（数据/案例/工具）应被拆成多平台多形态复用，而不是每天生产新内容。
+- **适用条件**：社媒内容供给
+- **反例条件**：若已有专职内容团队且产能充足，可提高原创比例
+- **对 ANARI 的动作**：每篇长文产出后强制派生：1 条 LinkedIn 长贴 + 1 条短文 + 1 个 Quora 回答，写进发布清单
+- **出处**：Buffer 公开方法论（内容复用与分发） · https://buffer.com/resources/social-media-marketing-strategy/（tier B）
+
+### social_trust_before_conversion · social
+- **主张**：B2B 长决策中，社媒的主要作用是建立信任与专业形象，直接转化作用弱于案例与合规资产。
+- **适用条件**：社媒 KPI 设定
+- **反例条件**：若产品是低客单快决策，社媒可直接承转化
+- **对 ANARI 的动作**：社媒 KPI 从“带来询盘”改为“带来决策人互动与主页访问”，转化交给案例与落地页
+- **出处**：Gary Vaynerchuk《Jab, Jab, Jab, Right Hook》+ 我方 11 月归因（社媒带来询盘 0） · https://www.buffer.com/resources/social-media-marketing-strategy/（tier B）

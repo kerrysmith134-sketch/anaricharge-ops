@@ -1407,6 +1407,66 @@
    ],
    "risk": "low",
    "added_at": "2026-12-01"
+  },
+  {
+   "id": "social_b2b_linkedin_primary",
+   "domain": "social",
+   "claim": "B2B 工业品的社媒重心在 LinkedIn 与行业社群（客户在那儿），而非 TikTok/Instagram 这类视觉平台。",
+   "conditions": "社媒渠道选择",
+   "falsifier": "若目标客户群体本身在视觉平台活跃（如面向车主的 B2C），本结论不适用",
+   "source": {
+    "tier": "B",
+    "publisher": "Social Media Examiner 公开方法论 + 我们的客户类型（CPO/EPC/车队）",
+    "url": "https://www.socialmediaexaminer.com/social-media-marketing-strategy/",
+    "published": "2026-11",
+    "role": "tactical_supplement",
+    "accessed": "2026-12-01"
+   },
+   "action": "社媒档位只保留 2 个平台：LinkedIn（决策人）+ 行业社群（Quora/Reddit 特定板块）；其余不做",
+   "metric": "社媒带来会话/询盘",
+   "skill_target": "social-distribution",
+   "risk": "low",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "social_repurpose_one_asset",
+   "domain": "social",
+   "claim": "一条高质量资产（数据/案例/工具）应被拆成多平台多形态复用，而不是每天生产新内容。",
+   "conditions": "社媒内容供给",
+   "falsifier": "若已有专职内容团队且产能充足，可提高原创比例",
+   "source": {
+    "tier": "B",
+    "publisher": "Buffer 公开方法论（内容复用与分发）",
+    "url": "https://buffer.com/resources/social-media-marketing-strategy/",
+    "published": "2026-11",
+    "role": "tactical_supplement",
+    "accessed": "2026-12-01"
+   },
+   "action": "每篇长文产出后强制派生：1 条 LinkedIn 长贴 + 1 条短文 + 1 个 Quora 回答，写进发布清单",
+   "metric": "单资产触点数",
+   "skill_target": "social-distribution",
+   "risk": "low",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "social_trust_before_conversion",
+   "domain": "social",
+   "claim": "B2B 长决策中，社媒的主要作用是建立信任与专业形象，直接转化作用弱于案例与合规资产。",
+   "conditions": "社媒 KPI 设定",
+   "falsifier": "若产品是低客单快决策，社媒可直接承转化",
+   "source": {
+    "tier": "B",
+    "publisher": "Gary Vaynerchuk《Jab, Jab, Jab, Right Hook》+ 我方 11 月归因（社媒带来询盘 0）",
+    "url": "https://www.buffer.com/resources/social-media-marketing-strategy/",
+    "published": "book-summary",
+    "role": "core_frame",
+    "accessed": "2026-12-01"
+   },
+   "action": "社媒 KPI 从“带来询盘”改为“带来决策人互动与主页访问”，转化交给案例与落地页",
+   "metric": "主页访问/互动率",
+   "skill_target": "social-distribution",
+   "risk": "low",
+   "added_at": "2026-12-01"
   }
  ],
  "updated_at": "2026-12-01"
