@@ -66,6 +66,7 @@ def main():
     ap.add_argument("--baseline", default=os.path.join(KB, "baselines", "2026-12-01.json"))
     ap.add_argument("--rollback", action="store_true")
     ap.add_argument("--selftest", action="store_true", help="用合成数据验证判定逻辑（不等真实数据）")
+    ap.add_argument("--force", action="store_true", help="仅供联调：跳过未到期守卫（结论不得对外当验证结果）")
     a = ap.parse_args()
 
     if a.selftest:
@@ -113,7 +114,7 @@ def main():
     # 未到期不得判定（防止"改完当天就宣布成功"）
     try:
         due = dt.date.fromisoformat(base["date"]) + dt.timedelta(days=14)
-        if dt.date.today() < due:
+        if dt.date.today() < due and not a.force:
             print(f"  ⏳ 未到期：基线 {base['date']} · 观察窗口至 {due}（还有 {(due - dt.date.today()).days} 天）")
             print("  → 现在跑只能看方向；判定与回滚请到期再执行")
             return 0
@@ -149,9 +150,14 @@ def main():
     print("  |---|---|---|---|")
     for name, val, delta, ok in checks:
         print(f"  | {name} | {val} | {delta} | {'✅' if ok else '❌'} |")
-    passed = any(ok for _, _, _, ok in checks)
+    # PASS 必须来自真实改善（点击+15% 或 SAQO 提升）；位次/失败率只作护栏，不能单独授予 PASS
+    gain = [ok for name, _, _, ok in checks if name.startswith("GSC") or name.startswith("SAQO")]
+    guard = [ok for name, _, _, ok in checks if not (name.startswith("GSC") or name.startswith("SAQO"))]
+    passed = any(gain)
+    if passed and not all(guard):
+        print("  ⚠️ 有改善，但护栏项未全过（位次/失败率）→ 仍判 PASS，但需在报告中注明")
     verdict = "PASS" if passed else "FAIL"
-    print(f"\n  判定：**{verdict}**（任一达标即 pass；样本小，只看方向）")
+    print(f"\n  判定：**{verdict}**（PASS 需点击 +15% 或 SAQO 提升；位次/失败率只作护栏）")
     if not passed:
         txt = rollback_list()
         p = os.path.join(KB, "reports", "rollback-plan.md")
@@ -159,6 +165,9 @@ def main():
         open(p, "w", encoding="utf-8").write(txt)
         print(f"  → 已生成回滚清单 {os.path.relpath(p, WS)}")
 
+    if a.force:
+        print("  ⚠️ --force 联调模式：不写入 LEDGER（避免把联调结果当验证结论）")
+        return 0 if passed else 2
     # 写回 LEDGER
     led = os.path.join(KB, "LEDGER.jsonl")
     rows = [json.loads(l) for l in open(led, encoding="utf-8") if l.strip()] if os.path.exists(led) else []

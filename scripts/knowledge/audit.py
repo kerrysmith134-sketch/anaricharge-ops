@@ -139,6 +139,21 @@ def main():
         if b.get("status") == "public_summary" and not os.path.exists(os.path.join(WS, b.get("claims_file") or "")):
             issues.append(f"书本 {b['id']} 标已提炼但 claims 文件缺失")
 
+    # 7) 验证逾期告警（不是失败，但必须喊出来）
+    try:
+        import datetime as _dt
+        led = [json.loads(l) for l in open(os.path.join(KB, "LEDGER.jsonl"), encoding="utf-8") if l.strip()]
+        last = led[-1] if led else {}
+        if last.get("verification") == "pending":
+            bdate = last.get("date") or ""
+            due = (_dt.date.fromisoformat(bdate) + _dt.timedelta(days=14)) if bdate else None
+            if due and _dt.date.today() >= due:
+                print(f"  ⚠️ 验证已逾期（基线 {bdate}，应于 {due} 判定）→ 立即跑 verify.py")
+                print("     python3 scripts/knowledge/verify.py --baseline knowledge/baselines/"
+                      f"{bdate}.json")
+    except Exception:
+        pass
+
     print(f"  卡片 {len(cards)} · 技能 {len(applied)} · 方法论 {len(glob.glob(os.path.join(KB,'methods/*.md')))-1} 份")
     if issues:
         print(f"  ❌ 发现 {len(issues)} 个问题：")

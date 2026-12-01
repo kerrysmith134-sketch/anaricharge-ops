@@ -68,9 +68,21 @@ def main():
     rec["steps"]["cards"] = len(json.load(open(cards_path, encoding="utf-8")).get("cards", [])) if os.path.exists(cards_path) else 0
     print(f"  cards 校验：{'通过' if code == 0 else '失败'}（{rec['steps']['cards']} 张）")
 
+    # 以卡片库为准重建技能索引（幂等），避免格式变化导致台账漂移
+    code_rb, out_rb = run(["python3", "scripts/knowledge/rebuild_sections.py"])
+    rec["steps"]["rebuild"] = (code_rb == 0)
+    print(f"  技能索引重建：{'完成' if code_rb == 0 else '失败'}")
+
     code, out = run(["python3", "scripts/knowledge/propose.py", "--month", a.month])
     rec["steps"]["proposals"] = len([l for l in out.splitlines() if "✅ 提案" in l])
     print(f"  提案生成：{rec['steps']['proposals']} 个（未应用）")
+
+    # 收尾审计：七项一致性（卡片/域/方法论/技能/双写/台账/书本）
+    code_au, out_au = run(["python3", "scripts/knowledge/audit.py"])
+    rec["steps"]["audit_ok"] = (code_au == 0)
+    print(f"  收尾审计：{'通过' if code_au == 0 else '失败'}")
+    if code_au != 0:
+        print(out_au[-800:])
 
     rec["verification"] = "pending"
     rec["next_actions"] = [
