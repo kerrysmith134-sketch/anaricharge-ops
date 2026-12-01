@@ -133,6 +133,20 @@ def main():
             if ratio > limit:
                 issues.append(f"知识段占比过高: {rn}/{name} = {ratio*100:.0f}%（应 ≤{limit*100:.0f}%，卡片 {n_ids} 张）")
 
+    # 5d) 知识必须落在运行时加载的团队库（02-skills 运行时不会加载）
+    legacy_kb = []
+    base = os.path.join(WS, "02-skills")
+    if os.path.isdir(base):
+        for name in os.listdir(base):
+            sp = os.path.join(base, name, "SKILL.md")
+            if not os.path.exists(sp):
+                continue
+            tt = open(sp, encoding="utf-8").read()
+            if "## 2026-12 知识更新" in tt:
+                legacy_kb.append(name)
+    if legacy_kb:
+        issues.append(f"知识写在运行时加载不到的技能里（02-skills）: {legacy_kb}")
+
     # 6) 书本状态 vs claims 文件
     books = load(os.path.join(KB, "books.json"))["books"]
     for b in books:

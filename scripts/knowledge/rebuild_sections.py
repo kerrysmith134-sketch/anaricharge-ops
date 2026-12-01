@@ -51,8 +51,20 @@ def main():
         t = io.open(p, encoding="utf-8").read()
         # 去掉旧索引段（含方法论索引之前的部分），保留方法论索引
         idx = t.find("## 2026-12 知识更新")
-        m_method = re.search(r"(## 方法论索引[\s\S]*)$", t)
-        body = (t[:idx] if idx >= 0 else (t[:m_method.start()] if m_method else t)).rstrip()
+        head = t[:idx] if idx >= 0 else t
+        tail = ""
+        if idx >= 0:
+            # 保留索引段之后的正文（曾在 2026-12-02 因忽略这段而丢过内容）
+            rest = t[idx:]
+            m_next = re.search(r"^## (?!2026-12 知识更新)", rest[4:], re.M)
+            if m_next:
+                tail = "\n\n" + rest[4 + m_next.start():].strip()
+            m_method = re.search(r"(## 方法论索引[\s\S]*)$", rest)
+        else:
+            m_method = re.search(r"(## 方法论索引[\s\S]*)$", t)
+            if m_method:
+                head, tail = t[:m_method.start()], "\n\n" + m_method.group(1).strip()
+        body = head.rstrip() + tail
         # 索引只保留前 3 条动作，其余仅列 id —— 技能是操作指令，不该被知识淹没
         keep_n = min(3, len(cs))
         lines = [HEADER, ""]
