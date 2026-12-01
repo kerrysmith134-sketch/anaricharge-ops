@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""selftest.py — 知识机制的「故障注入」自检（验证护栏能抓到坏输入）
+
+## 为什么
+机制跑通 ≠ 机制可靠。前几轮的教训（台账漂移、判定永远 PASS）都是"跑起来没报错，
+但结果是错的"。所以要有故障注入：故意喂坏数据，确认护栏会红。
+
+## 用例
+1. 卡片缺 falsifier      → cards.validate 必须失败
+2. skill_target 不存在    → cards.validate 必须失败
+3. 同 id 重复             → cards.validate 必须失败
+4. 缺 source.role         → cards.validate 必须失败
+5. 某域只有战术卡（无 core_frame）→ 分层检查必须失败
+6. verify 判定逻辑         → --selftest 必须 3/3
+
+用法：python3 scripts/knowledge/selftest.py
+退出码：0 全部按预期 / 1 有用例未按预期
+"""
+import json, os, subprocess, sys, tempfile
+
+WS = "/Users/kerrychu/anari-charge-website"
+KB = os.path.join(WS, "knowledge")
+CARDS = os.path.join(KB, "cards/2026-12.json")
+
+
+def good_card(i="probe_ok", domain="seo_geo", role="core_frame"):
+    return {
+        "id": i, "domain": domain,
+        "claim": "这是一条用于自检的主张，长度足够通过校验。",
+        "conditions": "仅用于自检，不进入生产。",
+        "falsifier": "若自检用例本身失效则不成立。",
+        "source": {"tier": "A", "publisher": "selftest", "url": "https://example.com/",
+                   "published": "2026-12", "role": role, "accessed": "2026-12-01"},
+        "action": "自检动作：确认护栏能抓到坏卡片。",
+        "metric": "n/a", "skill_target": ["geo-ai-visibility"], "risk": "low", "added_at": "2026-12-01",
+    }
+
+
+def run_validate(cards, layers=False):
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as f:
+        json.dump({"cards": cards}, f, ensure_ascii=False)
+        path = f.name
+    cmd = ["python3", "scripts/knowledge/cards.py", "validate", path] + (["--layers"] if layers else [])
+    env = dict(os.environ)
+    env.pop("CARDS_ENFORCE_LAYERS", None)      # 自检必须可确定地控制是否启用分层
+    r = subprocess.run(cmd, env=env,
+                       cwd=WS, capture_output=True, text=True, timeout=120)
+    os.unlink(path)
+    return r.returncode
+
+
+def main():
+    cases = []
+
+    # 1) 缺 falsifier
+    c = good_card(); c.pop("falsifier")
+    cases.append(("缺 falsifier 应失败", run_validate([c]) != 0))
+
+    # 2) skill_target 不存在
+    c = good_card(); c["skill_target"] = ["no-such-skill"]
+    cases.append(("skill_target 不存在应失败", run_validate([c]) != 0))
+
+    # 3) 重复 id
+    c1, c2 = good_card("dup_probe"), good_card("dup_probe")
+    cases.append(("同 id 重复应失败", run_validate([c1, c2]) != 0))
+
+    # 4) 缺 source.role
+    c = good_card(); c["source"].pop("role")
+    cases.append(("缺 source.role 应失败", run_validate([c]) != 0))
+
+    # 5) 某域只有战术卡（无 core_frame）→ 分层检查应失败
+    only_tac = [good_card("layer_probe_tac", domain="ads", role="tactical_supplement")]
+    cases.append(("域缺 core_frame 应失败（--layers）", run_validate(only_tac, layers=True) != 0))
+
+    # 6) 正常卡应通过
+    cases.append(("正常卡应通过", run_validate([good_card("probe_valid")]) == 0))
+
+    # 7) verify 判定逻辑自检
+    r = subprocess.run(["python3", "scripts/knowledge/verify.py", "--selftest"],
+                       cwd=WS, capture_output=True, text=True, timeout=120)
+    cases.append(("verify 判定逻辑 3/3", r.returncode == 0))
+
+    ok = True
+    for name, passed in cases:
+        print(f"  {'✅' if passed else '❌'} {name}")
+        ok = ok and passed
+    print(f"\n  {'✅ 全部按预期' if ok else '❌ 有用例未按预期'}（{sum(1 for _, p in cases if p)}/{len(cases)}）")
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

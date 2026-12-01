@@ -3,7 +3,7 @@
 - url: https://buffer.com/resources/
 - domain: social
 - tier: B
-- fetched_at: 2026-12-01T14:54:13+00:00
+- fetched_at: 2026-12-01T20:06:00+00:00
 - chars: 40759
 - content_hash: 5db27ee9f029636d
 

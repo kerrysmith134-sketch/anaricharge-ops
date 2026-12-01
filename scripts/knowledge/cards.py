@@ -86,7 +86,7 @@ def main():
             bad.append((c.get("id"), ["同文件内 id 重复"]))
         ids[c.get("id")] = 1
     if cmd == "validate":
-        layer_bad = check_layers(cards)
+        layer_bad = check_layers(cards) if ("--layers" in sys.argv or os.environ.get("CARDS_ENFORCE_LAYERS") == "1") else []
         print(f"  卡片 {len(cards)} 张 · 有问题 {len(bad)} 张")
         if layer_bad:
             print("  ❌ 分层规则不满足：")

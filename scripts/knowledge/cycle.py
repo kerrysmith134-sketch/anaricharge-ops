@@ -63,6 +63,7 @@ def main():
     rec["steps"]["ingest_pages"] = total_ok
 
     cards_path = os.path.join(KB, "cards", f"{a.month}.json")
+    os.environ["CARDS_ENFORCE_LAYERS"] = "1"   # 完整卡库校验时强制分层规则
     code, out = run(["python3", "scripts/knowledge/cards.py", "validate", cards_path])
     rec["steps"]["cards_valid"] = (code == 0)
     rec["steps"]["cards"] = len(json.load(open(cards_path, encoding="utf-8")).get("cards", [])) if os.path.exists(cards_path) else 0
@@ -76,6 +77,11 @@ def main():
     code, out = run(["python3", "scripts/knowledge/propose.py", "--month", a.month])
     rec["steps"]["proposals"] = len([l for l in out.splitlines() if "✅ 提案" in l])
     print(f"  提案生成：{rec['steps']['proposals']} 个（未应用）")
+
+    # 故障注入自检：确认护栏真能抓到坏输入
+    code_st, out_st = run(["python3", "scripts/knowledge/selftest.py"])
+    rec["steps"]["selftest_ok"] = (code_st == 0)
+    print(f"  护栏自检：{'通过' if code_st == 0 else '失败'}")
 
     # 收尾审计：七项一致性（卡片/域/方法论/技能/双写/台账/书本）
     code_au, out_au = run(["python3", "scripts/knowledge/audit.py"])
