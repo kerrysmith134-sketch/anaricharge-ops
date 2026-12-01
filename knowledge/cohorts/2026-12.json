@@ -9,8 +9,9 @@
  "source_method": "knowledge/methods/geo-ai-citation.md",
  "window": {
   "baseline_days": 28,
-  "observe_days": 28,
-  "directional_check_days": 14
+  "observe_days": 14,
+  "directional_check_days": 7,
+  "secondary_check_days": 21
  },
  "pages": [
   {
@@ -127,16 +128,166 @@
      "checked_at": "2026-12-01"
     }
    }
+  },
+  {
+   "url": "/cost/",
+   "impressions_28d": 69,
+   "position": 13.4,
+   "clicks_28d": 0,
+   "change": "位次 13.4 但 0 点击；搜索者在成本页要知道'钱花在哪几项'",
+   "patch": {
+    "file": "cost/index.html",
+    "new_title": "EV Charging Station Cost 2026: 5 Line-Item Bands",
+    "new_meta": "What a commercial DC fast charging station costs in 2026: hardware, grid connection, civil works, commissioning and contingency, with per-item ranges.",
+    "why": "位次 13.4 但 0 点击；搜索者在成本页要知道'钱花在哪几项'",
+    "validated": {
+     "title_len_ok": true,
+     "title_differs_from_h1": true,
+     "no_weak_brand_suffix": true,
+     "no_dup_in_site": true,
+     "meta_len_ok": true,
+     "checked_at": "2026-12-02"
+    }
+   }
+  },
+  {
+   "url": "/turnkey/anari-os",
+   "impressions_28d": 66,
+   "position": 7.7,
+   "clicks_28d": 0,
+   "change": "位次 7.7 但 0 点击；标题现有品牌词在前，缺可量化收益",
+   "patch": {
+    "file": "turnkey/anari-os.html",
+    "new_title": "ANARI OS: 90-Second Fault Triage With 18 AI Agents",
+    "new_meta": "How ANARI OS runs charger and BESS operations: 18 AI agents, 90-second fault triage, OCPP 2.0.1 telemetry and O&M workflows for multi-site fleets.",
+    "why": "位次 7.7 但 0 点击；标题现有品牌词在前，缺可量化收益",
+    "validated": {
+     "title_len_ok": true,
+     "title_differs_from_h1": true,
+     "no_weak_brand_suffix": true,
+     "no_dup_in_site": true,
+     "meta_len_ok": true,
+     "checked_at": "2026-12-02"
+    }
+   }
+  },
+  {
+   "url": "/blog/buying-ev-chargers-from-china",
+   "impressions_28d": 55,
+   "position": 10.5,
+   "clicks_28d": 0,
+   "change": "位次 10.5 但 0 点击；'sourcing guide' 太泛，改成 9 条可执行检查",
+   "patch": {
+    "file": "blog/buying-ev-chargers-from-china.html",
+    "new_title": "Buying EV Chargers From China: 9-Point RFQ Check",
+    "new_meta": "Nine checks before you sign with a Chinese EV charger manufacturer: certification scope, OCPP level, module brand, spare parts, warranty terms and audit rights.",
+    "why": "位次 10.5 但 0 点击；'sourcing guide' 太泛，改成 9 条可执行检查",
+    "validated": {
+     "title_len_ok": true,
+     "title_differs_from_h1": true,
+     "no_weak_brand_suffix": true,
+     "no_dup_in_site": true,
+     "meta_len_ok": true,
+     "checked_at": "2026-12-02"
+    }
+   }
+  },
+  {
+   "url": "/solutions/",
+   "impressions_28d": 54,
+   "position": 7.6,
+   "clicks_28d": 0,
+   "change": "位次 7.6 但 0 点击；把'解决方案'落到三个具体场景",
+   "patch": {
+    "file": "solutions/index.html",
+    "new_title": "EV Charging Solutions: Depot, Corridor, Solar-BESS",
+    "new_meta": "Three deployment patterns for commercial EV charging: fleet depots, highway corridors and solar-plus-BESS sites, with sizing notes and delivery timelines.",
+    "why": "位次 7.6 但 0 点击；把'解决方案'落到三个具体场景",
+    "validated": {
+     "title_len_ok": true,
+     "title_differs_from_h1": true,
+     "no_weak_brand_suffix": true,
+     "no_dup_in_site": true,
+     "meta_len_ok": true,
+     "checked_at": "2026-12-02"
+    }
+   }
+  },
+  {
+   "url": "/tools/charger-selector",
+   "impressions_28d": 48,
+   "position": 7.7,
+   "clicks_28d": 0,
+   "change": "位次 7.7 但 0 点击；标题强调'按场景选'而不是'规格查找器'",
+   "patch": {
+    "file": "tools/charger-selector.html",
+    "new_title": "EV Charger Selector: Match Site, Dwell Time, Grid",
+    "new_meta": "Pick the right DC charger in two minutes: enter site type, dwell time and available grid capacity to get power, gun count and BESS sizing options.",
+    "why": "位次 7.7 但 0 点击；标题强调'按场景选'而不是'规格查找器'",
+    "validated": {
+     "title_len_ok": true,
+     "title_differs_from_h1": true,
+     "no_weak_brand_suffix": true,
+     "no_dup_in_site": true,
+     "meta_len_ok": true,
+     "checked_at": "2026-12-02"
+    }
+   }
+  },
+  {
+   "url": "/markets/israel",
+   "impressions_28d": 43,
+   "position": 8.0,
+   "clicks_28d": 0,
+   "change": "位次 8.0 但 0 点击；把'共享车库/高温'换成更可搜的'permit/heat/IEC'",
+   "patch": {
+    "file": "markets/israel.html",
+    "new_title": "Israel EV Charging: Permits, 40 °C Heat, IEC Rules",
+    "new_meta": "What it takes to build EV charging in Israel: IEC grid connection steps, permit timelines, hot-climate derating and shared-garage constraints.",
+    "why": "位次 8.0 但 0 点击；把'共享车库/高温'换成更可搜的'permit/heat/IEC'",
+    "validated": {
+     "title_len_ok": true,
+     "title_differs_from_h1": true,
+     "no_weak_brand_suffix": true,
+     "no_dup_in_site": true,
+     "meta_len_ok": true,
+     "checked_at": "2026-12-02"
+    }
+   }
+  },
+  {
+   "url": "/blog/ev-charging-station-franchise",
+   "impressions_28d": 40,
+   "position": 8.3,
+   "clicks_28d": 0,
+   "change": "位次 8.3 但 0 点击；标题已有 4 模型但缺 ROI 承诺",
+   "patch": {
+    "file": "blog/ev-charging-station-franchise.html",
+    "new_title": "EV Charging Franchise Cost 2026: Fees, Royalty, ROI",
+    "new_meta": "Franchise fees run $15k to $50k with 4-8% royalties; compare four models against building turnkey and see payback math at typical utilization.",
+    "why": "位次 8.3 但 0 点击；标题已有 4 模型但缺 ROI 承诺",
+    "validated": {
+     "title_len_ok": true,
+     "title_differs_from_h1": true,
+     "no_weak_brand_suffix": true,
+     "no_dup_in_site": true,
+     "meta_len_ok": true,
+     "checked_at": "2026-12-02"
+    }
+   }
   }
  ],
  "success_criteria": {
   "cohort_ctr_min": 0.015,
   "cohort_clicks_min": 4,
   "position_degrade_max": 3.0,
-  "power_note": "由 power_analysis 计算：14 天窗口下「≥2 点击」假阳性 22%/假阴性 25%，不可用；改 28 天 + ≥4 点击 → 假阳性 11%/假阴性 22%，并要求 CTR ≥1.5% 进一步降假阳。14 天只作方向读数。"
+  "power_note": "扩到 12 页（28d 曝光 731）后：14 天窗口 + ≥4 点击 → 假阳 11%/假阴 20%；21 天 + ≥6 点击 → 假阳 6%/假阴 17%。默认判据用 14 天+≥4，21 天做二次确认。"
  },
  "status": "planned",
  "planned_execution": "2026-12-13（冻结解除后），2 页/天",
  "execution_ready": true,
- "execution_note": "补丁已按站点测试规则预校验（标题 47–60、≠H1、无弱品牌后缀、全站不重复、meta 140–160）；12-13 直接替换即可"
+ "execution_note": "补丁已按站点测试规则预校验（标题 47–60、≠H1、无弱品牌后缀、全站不重复、meta 140–160）；12-13 直接替换即可",
+ "pages_count": 12,
+ "baseline_impressions_28d": 731,
+ "expansion_note": "2026-12-02 从 5 页扩到 12 页：功效分析显示 5 页 14 天窗口测不出 1.5% 级效果，扩大队列以提高功效"
 }
