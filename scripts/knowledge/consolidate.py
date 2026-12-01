@@ -24,10 +24,14 @@ TEAM, LEGACY = ".agents/skills", "02-skills"
 def card_ids(path):
     if not os.path.exists(path):
         return []
-    t = io.open(path, encoding="utf-8").read()
-    i = t.find("## 2026-12 知识更新")
-    return [] if i < 0 else re.findall(r"^### ([a-z0-9_]+)", t[i:], re.M)
-
+    tt = open(path, encoding="utf-8").read()
+    i = tt.find("## 2026-12 知识更新")
+    if i < 0:
+        return []
+    sec = tt[i:]
+    ids = re.findall(r"^### ([a-z0-9_]+)", sec, re.M)
+    ids += re.findall(r"\*\*([a-z0-9_]+)\*\*", sec)   # 兼容紧凑索引（含同行多 id）
+    return ids
 
 def strip_cards(path, drop):
     t = io.open(path, encoding="utf-8").read()

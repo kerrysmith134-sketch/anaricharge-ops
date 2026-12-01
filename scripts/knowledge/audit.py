@@ -26,8 +26,12 @@ def card_ids(path):
         return []
     tt = open(path, encoding="utf-8").read()
     i = tt.find("## 2026-12 知识更新")
-    return [] if i < 0 else re.findall(r"^### ([a-z0-9_]+)", tt[i:], re.M)
-
+    if i < 0:
+        return []
+    sec = tt[i:]
+    ids = re.findall(r"^### ([a-z0-9_]+)", sec, re.M)
+    ids += re.findall(r"\*\*([a-z0-9_]+)\*\*", sec)   # 兼容紧凑索引（含同行多 id）
+    return ids
 
 def load(p):
     return json.load(open(p, encoding="utf-8"))
@@ -94,7 +98,7 @@ def main():
             i = t.find("## 2026-12 知识更新")
             if i < 0:
                 continue
-            ids = re.findall(r"^### ([a-z0-9_]+)", t[i:], re.M)
+            ids = card_ids(p)
             if ids:
                 actual[f"{rn}/{name}"] = sorted(set(ids))
     for k in set(applied) | set(actual):
@@ -108,6 +112,26 @@ def main():
         dup = set(a) & set(b)
         if dup:
             issues.append(f"双写: {name} 同一张卡出现在两个库 → {sorted(dup)}")
+
+    # 5c) 知识段占比：超过 40% 说明技能被知识淹没（应只放索引）
+    for root, rn in ROOTS:
+        base = os.path.join(WS, root)
+        if not os.path.isdir(base):
+            continue
+        for name in os.listdir(base):
+            sp = os.path.join(base, name, "SKILL.md")
+            if not os.path.exists(sp):
+                continue
+            tt = open(sp, encoding="utf-8").read()
+            j = tt.find("## 2026-12 知识更新")
+            if j < 0:
+                continue
+            ratio = len(tt[j:].encode()) / max(len(tt.encode()), 1)
+            # 卡片多的技能（≥10 张）索引本身需要更多空间，阈值放宽到 45%（见 knowledge/INDEX.md）
+            n_ids = len(card_ids(sp))
+            limit = 0.45 if n_ids >= 10 else 0.40
+            if ratio > limit:
+                issues.append(f"知识段占比过高: {rn}/{name} = {ratio*100:.0f}%（应 ≤{limit*100:.0f}%，卡片 {n_ids} 张）")
 
     # 6) 书本状态 vs claims 文件
     books = load(os.path.join(KB, "books.json"))["books"]

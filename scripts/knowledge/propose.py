@@ -86,6 +86,7 @@ def main():
                     continue
                 if m.group(1) not in have:
                     todo.append((m.group(1), b.rstrip()))
+            # compact：后续追加只保留「一行动作」，全文留在卡片库
             if not todo:
                 print(f"  · 已是最新: {skill}")
                 continue
