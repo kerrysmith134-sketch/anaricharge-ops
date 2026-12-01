@@ -36,7 +36,8 @@
   "answer_first_brief",
   "keyword_stuffing",
   "one_guiding_sentence",
-  "people_first_content"
+  "people_first_content",
+  "question_title_match"
  ],
  "legacy/seo-geo": [
   "ai_overviews_unique_value",
@@ -98,13 +99,17 @@
   "ai_overviews_unique_value",
   "ai_summary_click_collapse",
   "answer_first_brief",
+  "citation_absorption",
   "citation_without_brand",
   "content_chunking_for_ai",
   "geo_methods_domain_specific",
+  "geo_rewrites_can_degrade",
   "links_from_assets",
   "long_tail_volume_threshold",
   "objection_mapping_content",
+  "question_title_match",
   "retrieval_beats_schema",
+  "retrieval_dominates_citation",
   "search_intent_three_cs"
  ],
  "team/icp-persona": [
@@ -119,6 +124,7 @@
   "ai_summary_click_collapse",
   "beachhead_and_references",
   "bullseye_channel_testing",
+  "citation_absorption",
   "citation_without_brand",
   "consent_denied_default",
   "consent_mode_wait",

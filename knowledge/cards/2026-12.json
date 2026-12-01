@@ -1228,14 +1228,14 @@
   {
    "id": "retrieval_beats_schema",
    "domain": "seo_geo",
-   "claim": "在 AI 引用预测中，检索可及性与主题相关性比 FAQ 块、schema 这类结构化特征更有解释力（Chen & Koudas 研究，经 Growth Memo Q4 2026 综述）。",
+   "claim": "页面属性只能解释站内引用差异的 2.8%，而「是否被该引擎检索召回」解释 32%；在跨站对比中 FAQ/schema 看似有效，在站内对比里几乎无效。",
    "conditions": "AI 引用优化投入排序",
    "falsifier": "该研究用 API 回放而非完整消费者界面，结论可能不完全等同真实 AI 产品；若后续一手实验推翻则作废",
    "source": {
-    "tier": "B",
-    "publisher": "Growth Memo（Kevin Indig）Q4 2026 AI Search Meta Analysis",
-    "url": "https://www.growth-memo.com/p/ai-search-meta-analysis-q4-2026",
-    "published": "2026-11",
+    "tier": "A",
+    "publisher": "Chen & Koudas《What Drives AI Citations?》(arXiv 2610.15033)",
+    "url": "https://arxiv.org/abs/2610.15033",
+    "published": "2026-10",
     "role": "tactical_supplement",
     "accessed": "2026-12-01"
    },
@@ -1466,6 +1466,96 @@
    "metric": "主页访问/互动率",
    "skill_target": "social-distribution",
    "risk": "low",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "question_title_match",
+   "domain": "seo_geo",
+   "claim": "站内对比显示：标题与段落「贴近用户实际提问措辞」的页面更容易被 AI 引用；FAQ 块、结构化数据、摘要框、页面速度的效应只在跨站对比时出现，站内几乎看不出。",
+   "conditions": "同一站点内的页面优化（我们 318 页的处境）",
+   "falsifier": "若站点很小（<10 页）或内容高度同质，站内对比样本不足，该结论无法复现",
+   "source": {
+    "tier": "A",
+    "publisher": "Chen & Koudas《What Drives AI Citations?》(arXiv 2610.15033)，158,099 条回答 / 468,037 次引用",
+    "url": "https://arxiv.org/abs/2610.15033",
+    "published": "2026-02/2026-10",
+    "role": "tactical_supplement",
+    "accessed": "2026-12-01"
+   },
+   "action": "标题与首段改用客户原话措辞（从 Quora/Reddit/询盘 payload 抓真实提问），而不是内部术语；schema 保持门禁最小集",
+   "metric": "AI 被引次数（geo_audit）",
+   "skill_target": [
+    "geo-ai-visibility",
+    "seo-content-brief"
+   ],
+   "risk": "medium",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "retrieval_dominates_citation",
+   "domain": "seo_geo",
+   "claim": "页面属性只能解释站内引用差异的 2.8%，而「是否被该引擎自己的检索召回」解释 32%——ChatGPT 引用的每一页都是它自己检索到的页面。",
+   "conditions": "GEO 投入排序（先保可被检索，再谈表达优化）",
+   "falsifier": "若站点已被主流引擎高频召回（检索不是瓶颈），表达优化的相对收益会上升",
+   "source": {
+    "tier": "A",
+    "publisher": "Chen & Koudas《What Drives AI Citations?》(arXiv 2610.15033)",
+    "url": "https://arxiv.org/abs/2610.15033",
+    "published": "2026-02/2026-10",
+    "role": "tactical_supplement",
+    "accessed": "2026-12-01"
+   },
+   "action": "GEO 预算优先保证「能被检索」：可抓取、结构化字段（title/H 标签）、内容主题与查询语义对齐；表达类优化排在后面",
+   "metric": "被检索率（GSC 展示）/ 被引次数",
+   "skill_target": [
+    "geo-ai-visibility"
+   ],
+   "risk": "medium",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "citation_absorption",
+   "domain": "seo_geo",
+   "claim": "被引不等于被采用：GEO 应分两阶段测量——引用选择（进入答案来源）与引用吸收（页面内容真正支撑答案）。高吸收页通常更长、更结构化、语义更贴合，且含定义/数字/对比/步骤等可提取证据。",
+   "conditions": "GEO 度量与内容优化",
+   "falsifier": "若目标只是品牌曝光（不要求答案使用我们的数据），吸收层测量可省略",
+   "source": {
+    "tier": "A",
+    "publisher": "From Citation Selection to Citation Absorption (arXiv 2604.25707)，602 prompts / 21,143 引用",
+    "url": "https://arxiv.org/abs/2604.25707",
+    "published": "2026-02/2026-10",
+    "role": "tactical_supplement",
+    "accessed": "2026-12-01"
+   },
+   "action": "geo_audit 增加「吸收」判定：被引时答案里是否出现我们的数字/定义/步骤；只有被引但没被采用，算无效引用",
+   "metric": "吸收率（被引中真正采用内容的比例）",
+   "skill_target": [
+    "geo-ai-visibility",
+    "marketing-measurement"
+   ],
+   "risk": "medium",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "geo_rewrites_can_degrade",
+   "domain": "seo_geo",
+   "claim": "在真实检索-重排-生成流水线里，现有 GEO 改写策略大多不实用，甚至会降低检索与重排表现；结构化信息能缓解，但优化必须按流水线阶段分别做。",
+   "conditions": "任何 GEO 内容改写实验",
+   "falsifier": "若引擎流水线不透明且无法测到改写后的检索变化，则只能用小样本 A/B 逐步验证，不能断定会降级",
+   "source": {
+    "tier": "A",
+    "publisher": "SAGEO Arena (arXiv 2602.12187, KDD 2026)",
+    "url": "https://arxiv.org/abs/2602.12187",
+    "published": "2026-02/2026-10",
+    "role": "tactical_supplement",
+    "accessed": "2026-12-01"
+   },
+   "action": "GEO 改写一次只动一处（如只改标题措辞），并同时观察 GSC 展示（检索层）与被引（生成层）；检索层掉就回滚",
+   "metric": "展示（检索层）+ 被引（生成层）",
+   "skill_target": [
+    "geo-ai-visibility"
+   ],
+   "risk": "high",
    "added_at": "2026-12-01"
   }
  ],
