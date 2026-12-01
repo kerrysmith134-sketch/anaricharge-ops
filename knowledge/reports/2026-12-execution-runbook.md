@@ -26,6 +26,13 @@ python3 scripts/knowledge/execution_audit.py
   技能影响的是我们怎么做内容/投放，14 天没执行就必然没变化。
 - 只有「有执行证据 + KPI 仍不涨」才是 **FAIL**，才走下面的回滚。
 
+**再做队列级验证（比全站 KPI 更灵敏）**
+```bash
+python3 scripts/knowledge/cohort_verify.py --cohort knowledge/cohorts/2026-12.json
+```
+队列 = 这次实际改动的 5 个零点击页，基线是它们自己的历史数据，信号比全站 2 点击/日 集中得多。
+成功标准：队列聚合 CTR ≥ 1.5% 或点击 ≥ 2，且位次恶化 ≤ 3 位。
+
 **如果 FAIL**：
 ```bash
 python3 scripts/knowledge/verify.py --rollback          # 生成逐卡回滚清单

@@ -1,0 +1,27 @@
+{
+ "id": "cohort-2026-12-zeroclick",
+ "created_at": "2026-12-01",
+ "hypothesis": "把位次 4–7 却零点击的页面的标题/摘要改成「客户问题措辞 + 具体数字」，14 天内这些页的 CTR 会从 0 提升到 ≥1.5%",
+ "source_card": ["question_title_match", "ai_summary_click_collapse"],
+ "source_method": "knowledge/methods/geo-ai-citation.md",
+ "window": {"baseline_days": 28, "observe_days": 14},
+ "pages": [
+  {"url": "/blog/ev-charging-revenue-share-hotels-parking", "impressions_28d": 89, "position": 4.6, "clicks_28d": 0,
+   "change": "标题改 'Hotel EV Charger Revenue Share: 5 Host Models'；meta 补 4 个分成区间"},
+  {"url": "/about", "impressions_28d": 113, "position": 4.9, "clicks_28d": 0,
+   "change": "标题改 'Who Builds Your Charging Site: 22 Countries'；meta 讲交付能力"},
+  {"url": "/products/", "impressions_28d": 63, "position": 5.2, "clicks_28d": 0,
+   "change": "标题加 Cost/Lead Time；meta 给区间"},
+  {"url": "/products/fora", "impressions_28d": 24, "position": 5.2, "clicks_28d": 0,
+   "change": "型号退副位，规格前置"},
+  {"url": "/blog/ev-charging-station-feasibility-checklist", "impressions_28d": 67, "position": 5.6, "clicks_28d": 0,
+   "change": "标题改 'EV Charging Site Feasibility: 9 Checks, 1 Page'"}
+ ],
+ "success_criteria": {
+  "cohort_ctr_min": 0.015,
+  "cohort_clicks_min": 2,
+  "position_degrade_max": 3.0
+ },
+ "status": "planned",
+ "planned_execution": "2026-12-13（冻结解除后），2 页/天"
+}
