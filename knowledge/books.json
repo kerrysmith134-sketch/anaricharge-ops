@@ -71,7 +71,8 @@
    "domain": "site_building",
    "priority": "core",
    "why": "视觉层级与排版：直接改善 B2B 页面可信度",
-   "status": "to_read"
+   "status": "public_summary",
+   "claims_file": "knowledge/books/b08_Refactoring-UI.md"
   },
   {
    "id": "b09",
@@ -164,7 +165,8 @@
    "domain": "seo_geo",
    "priority": "core",
    "why": "长尾矩阵经济学：解释我们为何做 300+ 长尾页",
-   "status": "to_read"
+   "status": "public_summary",
+   "claims_file": "knowledge/books/b18_The-Long-Tail.md"
   },
   {
    "id": "b19",
@@ -219,7 +221,8 @@
    "domain": "ads",
    "priority": "core",
    "why": "账户结构/出价/质量得分；我们广告验证期唯一需要的硬参考",
-   "status": "to_read"
+   "status": "public_summary",
+   "claims_file": "knowledge/books/b24_Advanced-Google-AdWords.md"
   },
   {
    "id": "b25",
@@ -246,7 +249,8 @@
    "domain": "ads",
    "priority": "core",
    "why": "可测试文案的基石；标题/承诺写法直接可用",
-   "status": "to_read"
+   "status": "public_summary",
+   "claims_file": "knowledge/books/b27_Scientific-Advertising.md"
   },
   {
    "id": "b28",
@@ -292,7 +296,8 @@
    "domain": "social",
    "priority": "core",
    "why": "六要素模型，可直接用于内容选题与分发检查",
-   "status": "to_read"
+   "status": "public_summary",
+   "claims_file": "knowledge/books/b32_Contagious.md"
   },
   {
    "id": "b33",
@@ -310,7 +315,8 @@
    "domain": "online_marketing",
    "priority": "core",
    "why": "最小可行受众：修正我们“广撒长尾”的偏差",
-   "status": "to_read"
+   "status": "public_summary",
+   "claims_file": "knowledge/books/b34_This-Is-Marketing.md"
   },
   {
    "id": "b35",
@@ -337,7 +343,8 @@
    "domain": "online_marketing",
    "priority": "core",
    "why": "品牌声音与写作规范，直接用于内容档",
-   "status": "to_read"
+   "status": "public_summary",
+   "claims_file": "knowledge/books/b37_Everybody-Writes.md"
   },
   {
    "id": "b38",
@@ -374,7 +381,8 @@
    "domain": "online_marketing",
    "priority": "core",
    "why": "北极星+实验闭环；与我们飞轮规则同源",
-   "status": "to_read"
+   "status": "public_summary",
+   "claims_file": "knowledge/books/b41_Hacking-Growth.md"
   },
   {
    "id": "b42",
@@ -439,7 +447,8 @@
    "domain": "online_marketing",
    "priority": "core",
    "why": "早期尝鲜者→主流：解释我们为何在部分市场先拿标杆客户",
-   "status": "to_read"
+   "status": "public_summary",
+   "claims_file": "knowledge/books/b48_Crossing-the-Chasm.md"
   },
   {
    "id": "b49",

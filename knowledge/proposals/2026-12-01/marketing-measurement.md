@@ -1,5 +1,5 @@
 <!-- 提案：marketing-measurement · 2026-12-01 · 由 knowledge/propose.py 生成 -->
-<!-- 依据卡片：consent_mode_wait, consent_denied_default, rankings_are_vanity, bullseye_channel_testing, omtm_single_metric, trend_not_single_week -->
+<!-- 依据卡片：consent_mode_wait, consent_denied_default, rankings_are_vanity, bullseye_channel_testing, omtm_single_metric, trend_not_single_week, north_star_quantifies_value, beachhead_and_references -->
 
 ## 2026-12 知识更新（由 knowledge/propose.py 提案）
 
@@ -44,3 +44,17 @@
 - **反例条件**：若站点流量极大（日均点击>1000），单周波动缩小，可在周级下结论
 - **对 ANARI 的动作**：周报统一用 4 周移动窗口 + 分组份额，单周数字只作参考并标注样本量
 - **出处**：Eric Enge《The Art of SEO》出版方简介 · https://www.managementboek.nl/boek/9781098102616（tier B）
+
+### north_star_quantifies_value · online_marketing
+- **主张**：北极星指标要能量化用户所获得的价值，且随策略变化重新审视定义。
+- **适用条件**：度量体系与目标设定
+- **反例条件**：若只有 1–2 人执行、无实验能力，重流程会拖慢
+- **对 ANARI 的动作**：确认北极星=SAQO 是否真正量化了客户获得的价值；若是内部流程指标，需补一个客户价值指标（如项目落地数）
+- **出处**：Sean Ellis《Hacking Growth》公开方法论摘要 · https://github.com/gethamster/skills/blob/main/methods/north-star-metric/METHOD.md（tier B）
+
+### beachhead_and_references · online_marketing
+- **主张**：早期尝鲜者与主流市场之间有鸿沟；跨越需要滩头阵地，而早期客户愿意做参考是最关键资产。
+- **适用条件**：市场进入与案例策略
+- **反例条件**：若产品已通过标准认证与招标进入主流采购（无自主选择），鸿沟模型解释力下降
+- **对 ANARI 的动作**：每个首攻市场先锁定 1 个标杆客户做参考案例，再谈规模；案例页优先级高于新增长尾
+- **出处**：Geoffrey Moore《Crossing the Chasm》公开摘要 · http://www.siliconvalley.um.dk/NR/rdonlyres/1CC71BB2-9E99-41B9-965E-1142A3C3907A/0/CrossingtheChasm.pdf（tier B）

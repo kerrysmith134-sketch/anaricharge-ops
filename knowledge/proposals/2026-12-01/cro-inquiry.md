@@ -1,5 +1,5 @@
 <!-- 提案：cro-inquiry · 2026-12-01 · 由 knowledge/propose.py 生成 -->
-<!-- 依据卡片：people_first_content, keyword_stuffing, objection_mapping_content, krug_cognitive_load, storybrand_two_cta -->
+<!-- 依据卡片：people_first_content, keyword_stuffing, objection_mapping_content, krug_cognitive_load, storybrand_two_cta, visual_hierarchy_three_levers -->
 
 ## 2026-12 知识更新（由 knowledge/propose.py 提案）
 
@@ -37,3 +37,10 @@
 - **反例条件**：若页面目标是纯品牌或招聘，转化导向不适用
 - **对 ANARI 的动作**：解冻后重写首页首屏：一句客户问题 + 一句我们的解法 + 主 CTA（要方案）+ 过渡 CTA（下载选型清单）
 - **出处**：Donald Miller《Building a StoryBrand》公开解读 · https://www.impactplus.com/learn/what-is-the-storybrand-framework（tier B）
+
+### visual_hierarchy_three_levers · site_building
+- **主张**：界面层级用三个杠杆建立：尺寸、字重、颜色；标签等辅助信息不应与主数据竞争视觉权重。
+- **适用条件**：官网与落地页的视觉改造
+- **反例条件**：数据密集型工具界面压缩层级会降低可读性
+- **对 ANARI 的动作**：对询盘页做一次层级审查：主标题/CTA/表单三段必须一眼分层；表单标签降为弱色
+- **出处**：Adam Wathan & Steve Schoger《Refactoring UI》官方目录 · https://refactoringui.com/（tier B）

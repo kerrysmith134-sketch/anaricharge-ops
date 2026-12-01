@@ -4,7 +4,8 @@
   "people_first_content",
   "objection_mapping_content",
   "krug_cognitive_load",
-  "storybrand_two_cta"
+  "storybrand_two_cta",
+  "visual_hierarchy_three_levers"
  ],
  "team/geo-ai-visibility": [
   "ai_overviews_unique_value",
@@ -23,26 +24,32 @@
   "rankings_are_vanity",
   "bullseye_channel_testing",
   "omtm_single_metric",
-  "trend_not_single_week"
+  "trend_not_single_week",
+  "north_star_quantifies_value",
+  "beachhead_and_references"
  ],
  "team/paid-ads-ops": [
   "ad_rank_components",
   "ad_rank_quality_levers",
-  "awareness_levels"
+  "awareness_levels",
+  "measure_every_ad"
  ],
  "team/programmatic-seo": [
   "doorway_abuse",
   "programmatic_index_bloat",
-  "scaled_content_abuse"
+  "scaled_content_abuse",
+  "long_tail_precondition"
  ],
  "team/site-page-factory": [
   "doorway_abuse",
-  "scaled_content_abuse"
+  "scaled_content_abuse",
+  "visual_hierarchy_three_levers"
  ],
  "team/social-distribution": [
   "audience_first_research",
   "mining_audience_conversations",
-  "social_consistency_over_volume"
+  "social_consistency_over_volume",
+  "stepps_shareability"
  ],
  "team/web-perf": [
   "cwr_field_data_75",
@@ -80,7 +87,8 @@
  ],
  "legacy/seo-content-brief": [
   "keyword_stuffing",
-  "people_first_content"
+  "people_first_content",
+  "one_guiding_sentence"
  ],
  "legacy/seo-geo": [
   "ai_overviews_unique_value",
@@ -96,15 +104,29 @@
   "audience_first_research"
  ],
  "team/copy-anatomy": [
-  "awareness_levels"
+  "awareness_levels",
+  "one_guiding_sentence"
  ],
  "team/customer-segments": [
   "jtbd_over_persona"
  ],
  "team/icp-persona": [
-  "jtbd_over_persona"
+  "jtbd_over_persona",
+  "smallest_viable_audience"
  ],
  "team/product-messaging": [
   "storybrand_two_cta"
+ ],
+ "team/case-study-builder": [
+  "beachhead_and_references"
+ ],
+ "legacy/content-strategy": [
+  "smallest_viable_audience"
+ ],
+ "team/experimentation": [
+  "measure_every_ad"
+ ],
+ "legacy/seo-keyword-cluster": [
+  "long_tail_precondition"
  ]
 }

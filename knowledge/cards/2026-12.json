@@ -736,6 +736,180 @@
    ],
    "risk": "low",
    "added_at": "2026-12-01"
+  },
+  {
+   "id": "visual_hierarchy_three_levers",
+   "domain": "site_building",
+   "claim": "界面层级用三个杠杆建立：尺寸、字重、颜色；标签等辅助信息不应与主数据竞争视觉权重。",
+   "conditions": "官网与落地页的视觉改造",
+   "falsifier": "数据密集型工具界面压缩层级会降低可读性",
+   "source": {
+    "tier": "B",
+    "publisher": "Adam Wathan & Steve Schoger《Refactoring UI》官方目录",
+    "url": "https://refactoringui.com/",
+    "published": "book-summary",
+    "accessed": "2026-12-01"
+   },
+   "action": "对询盘页做一次层级审查：主标题/CTA/表单三段必须一眼分层；表单标签降为弱色",
+   "metric": "form_start 转化",
+   "skill_target": [
+    "cro-inquiry",
+    "site-page-factory"
+   ],
+   "risk": "low",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "long_tail_precondition",
+   "domain": "seo_geo",
+   "claim": "长尾的合计价值可以超过头部，但前提是检索与分发成本接近于零，且这些细分需求真实存在。",
+   "conditions": "长尾页矩阵扩展",
+   "falsifier": "若细分需求本身不存在（无搜索、无社区、无采购记录），长尾页只是自我制造的库存",
+   "source": {
+    "tier": "B",
+    "publisher": "Chris Anderson《The Long Tail》出版方简介",
+    "url": "https://books.google.com.sg/books?id=-TEJHt3rB40C",
+    "published": "book-summary",
+    "accessed": "2026-12-01"
+   },
+   "action": "新增长尾页前必须有一个需求证据：GSC 展示、论坛提问或销售记录；三者皆无则不发",
+   "metric": "长尾页 0 点击占比",
+   "skill_target": [
+    "programmatic-seo",
+    "seo-keyword-cluster"
+   ],
+   "risk": "medium",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "measure_every_ad",
+   "domain": "ads",
+   "claim": "广告必须可测量：用可追踪方法判断哪条文案/标题有效，而不是凭感觉判断好坏。",
+   "conditions": "任何付费投放与文案测试",
+   "falsifier": "低流量场景单条广告样本不足，只能做方向性比较",
+   "source": {
+    "tier": "B",
+    "publisher": "Claude Hopkins《Scientific Advertising》Google Books 简介",
+    "url": "https://books.google.com.sg/books?id=BTcqkImEB-MC",
+    "published": "book-summary",
+    "accessed": "2026-12-01"
+   },
+   "action": "标题改动必须挂 UTM 或以 GSC 页面级对比记录 before/after；不做无追溯的批量改",
+   "metric": "CTR/CPL",
+   "skill_target": [
+    "paid-ads-ops",
+    "experimentation"
+   ],
+   "risk": "low",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "stepps_shareability",
+   "domain": "social",
+   "claim": "内容是否被传播由六要素影响：社交货币、触发器、情绪、公共性、实用价值、故事。",
+   "conditions": "社媒与内容分发",
+   "falsifier": "B2B 工业品受众分享动机以实用价值与职业声誉为主，情绪杠杆有限",
+   "source": {
+    "tier": "B",
+    "publisher": "Jonah Berger《Contagious》公开摘要",
+    "url": "https://www.supersummary.com/contagious-jonah-berger/summary/",
+    "published": "book-summary",
+    "accessed": "2026-12-01"
+   },
+   "action": "每篇社媒内容至少满足六要素中的两项（通常是实用价值+社交货币），否则不发",
+   "metric": "社媒带来会话",
+   "skill_target": [
+    "social-distribution"
+   ],
+   "risk": "low",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "smallest_viable_audience",
+   "domain": "online_marketing",
+   "claim": "先服务最小可行受众再扩展；对非目标人群说不要紧。",
+   "conditions": "内容与渠道定位",
+   "falsifier": "若品类采购高度集中（少数大客户决定市场），最小受众策略会失去规模效应",
+   "source": {
+    "tier": "B",
+    "publisher": "Seth Godin《This Is Marketing》Forbes 访谈",
+    "url": "https://www.forbes.com/sites/micahsolomon/2018/11/08/a-surprising-new-way-to-grow-your-business-the-seth-godin-interview/",
+    "published": "book-summary",
+    "accessed": "2026-12-01"
+   },
+   "action": "把内容受众从22国收窄到3个首攻国家的CPO/EPC，其他国家只保留国别页不做内容",
+   "metric": "目标国家询盘占比",
+   "skill_target": [
+    "icp-persona",
+    "content-strategy"
+   ],
+   "risk": "medium",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "one_guiding_sentence",
+   "domain": "online_marketing",
+   "claim": "写作前先把核心观点压缩成一句指导句，再展开；写不出这一句就不要开始写。",
+   "conditions": "内容 brief 与所有长文",
+   "falsifier": "技术规格类页面需要精确陈述，戏剧化会损害可信度",
+   "source": {
+    "tier": "B",
+    "publisher": "Ann Handley《Everybody Writes》公开摘要",
+    "url": "https://www.supersummary.com/everybody-writes/summary/",
+    "published": "book-summary",
+    "accessed": "2026-12-01"
+   },
+   "action": "内容 brief 增加必填字段：一句话核心观点；空着不许开工",
+   "metric": "内容页 CTR",
+   "skill_target": [
+    "seo-content-brief",
+    "copy-anatomy"
+   ],
+   "risk": "low",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "north_star_quantifies_value",
+   "domain": "online_marketing",
+   "claim": "北极星指标要能量化用户所获得的价值，且随策略变化重新审视定义。",
+   "conditions": "度量体系与目标设定",
+   "falsifier": "若只有 1–2 人执行、无实验能力，重流程会拖慢",
+   "source": {
+    "tier": "B",
+    "publisher": "Sean Ellis《Hacking Growth》公开方法论摘要",
+    "url": "https://github.com/gethamster/skills/blob/main/methods/north-star-metric/METHOD.md",
+    "published": "book-summary",
+    "accessed": "2026-12-01"
+   },
+   "action": "确认北极星=SAQO 是否真正量化了客户获得的价值；若是内部流程指标，需补一个客户价值指标（如项目落地数）",
+   "metric": "SAQO + 项目落地数",
+   "skill_target": [
+    "marketing-measurement"
+   ],
+   "risk": "low",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "beachhead_and_references",
+   "domain": "online_marketing",
+   "claim": "早期尝鲜者与主流市场之间有鸿沟；跨越需要滩头阵地，而早期客户愿意做参考是最关键资产。",
+   "conditions": "市场进入与案例策略",
+   "falsifier": "若产品已通过标准认证与招标进入主流采购（无自主选择），鸿沟模型解释力下降",
+   "source": {
+    "tier": "B",
+    "publisher": "Geoffrey Moore《Crossing the Chasm》公开摘要",
+    "url": "http://www.siliconvalley.um.dk/NR/rdonlyres/1CC71BB2-9E99-41B9-965E-1142A3C3907A/0/CrossingtheChasm.pdf",
+    "published": "book-summary",
+    "accessed": "2026-12-01"
+   },
+   "action": "每个首攻市场先锁定 1 个标杆客户做参考案例，再谈规模；案例页优先级高于新增长尾",
+   "metric": "参考客户数/引用域",
+   "skill_target": [
+    "case-study-builder",
+    "marketing-measurement"
+   ],
+   "risk": "medium",
+   "added_at": "2026-12-01"
   }
  ],
  "updated_at": "2026-12-01"

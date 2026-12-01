@@ -1,5 +1,5 @@
 <!-- 提案：seo-content-brief · 2026-12-01 · 由 knowledge/propose.py 生成 -->
-<!-- 依据卡片：people_first_content, keyword_stuffing -->
+<!-- 依据卡片：people_first_content, keyword_stuffing, one_guiding_sentence -->
 
 ## 2026-12 知识更新（由 knowledge/propose.py 提案）
 
@@ -16,3 +16,10 @@
 - **反例条件**：若关键词自然出现在解释性语境中（如术语表），不构成堆砌
 - **对 ANARI 的动作**：内容门禁增加”关键词密度与重复检查“：同一主词在一页出现次数超过合理问答需要即报警
 - **出处**：Google Search Central · https://developers.google.com/search/docs/essentials/spam-policies（tier A）
+
+### one_guiding_sentence · online_marketing
+- **主张**：写作前先把核心观点压缩成一句指导句，再展开；写不出这一句就不要开始写。
+- **适用条件**：内容 brief 与所有长文
+- **反例条件**：技术规格类页面需要精确陈述，戏剧化会损害可信度
+- **对 ANARI 的动作**：内容 brief 增加必填字段：一句话核心观点；空着不许开工
+- **出处**：Ann Handley《Everybody Writes》公开摘要 · https://www.supersummary.com/everybody-writes/summary/（tier B）

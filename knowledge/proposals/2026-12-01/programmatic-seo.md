@@ -1,5 +1,5 @@
 <!-- 提案：programmatic-seo · 2026-12-01 · 由 knowledge/propose.py 生成 -->
-<!-- 依据卡片：scaled_content_abuse, programmatic_index_bloat, doorway_abuse -->
+<!-- 依据卡片：scaled_content_abuse, programmatic_index_bloat, doorway_abuse, long_tail_precondition -->
 
 ## 2026-12 知识更新（由 knowledge/propose.py 提案）
 
@@ -23,3 +23,10 @@
 - **反例条件**：若每页直接给出该查询的完整答案（无中间跳转），不属 doorway
 - **对 ANARI 的动作**：pSEO 规则加一条：页面必须是最终答案页，禁止”先落地再跳转“的两段式设计
 - **出处**：Google Search Central · https://developers.google.com/search/docs/essentials/spam-policies（tier A）
+
+### long_tail_precondition · seo_geo
+- **主张**：长尾的合计价值可以超过头部，但前提是检索与分发成本接近于零，且这些细分需求真实存在。
+- **适用条件**：长尾页矩阵扩展
+- **反例条件**：若细分需求本身不存在（无搜索、无社区、无采购记录），长尾页只是自我制造的库存
+- **对 ANARI 的动作**：新增长尾页前必须有一个需求证据：GSC 展示、论坛提问或销售记录；三者皆无则不发
+- **出处**：Chris Anderson《The Long Tail》出版方简介 · https://books.google.com.sg/books?id=-TEJHt3rB40C（tier B）

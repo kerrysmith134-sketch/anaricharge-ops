@@ -1,5 +1,5 @@
 <!-- 提案：site-page-factory · 2026-12-01 · 由 knowledge/propose.py 生成 -->
-<!-- 依据卡片：scaled_content_abuse, doorway_abuse -->
+<!-- 依据卡片：scaled_content_abuse, doorway_abuse, visual_hierarchy_three_levers -->
 
 ## 2026-12 知识更新（由 knowledge/propose.py 提案）
 
@@ -16,3 +16,10 @@
 - **反例条件**：若每页直接给出该查询的完整答案（无中间跳转），不属 doorway
 - **对 ANARI 的动作**：pSEO 规则加一条：页面必须是最终答案页，禁止”先落地再跳转“的两段式设计
 - **出处**：Google Search Central · https://developers.google.com/search/docs/essentials/spam-policies（tier A）
+
+### visual_hierarchy_three_levers · site_building
+- **主张**：界面层级用三个杠杆建立：尺寸、字重、颜色；标签等辅助信息不应与主数据竞争视觉权重。
+- **适用条件**：官网与落地页的视觉改造
+- **反例条件**：数据密集型工具界面压缩层级会降低可读性
+- **对 ANARI 的动作**：对询盘页做一次层级审查：主标题/CTA/表单三段必须一眼分层；表单标签降为弱色
+- **出处**：Adam Wathan & Steve Schoger《Refactoring UI》官方目录 · https://refactoringui.com/（tier B）

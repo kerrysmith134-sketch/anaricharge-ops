@@ -1,5 +1,5 @@
 <!-- 提案：social-distribution · 2026-12-01 · 由 knowledge/propose.py 生成 -->
-<!-- 依据卡片：audience_first_research, mining_audience_conversations, social_consistency_over_volume -->
+<!-- 依据卡片：audience_first_research, mining_audience_conversations, social_consistency_over_volume, stepps_shareability -->
 
 ## 2026-12 知识更新（由 knowledge/propose.py 提案）
 
@@ -23,3 +23,10 @@
 - **反例条件**：若有充足产能与素材（如视频团队），高频发布可放大效果，但一致性仍是前提
 - **对 ANARI 的动作**：社媒档位改为”每周固定 2 条、每条复用一个资产（数据/案例/工具）“，不追热点不追量
 - **出处**：Buffer · https://buffer.com/resources/social-media-marketing-strategy/（tier B）
+
+### stepps_shareability · social
+- **主张**：内容是否被传播由六要素影响：社交货币、触发器、情绪、公共性、实用价值、故事。
+- **适用条件**：社媒与内容分发
+- **反例条件**：B2B 工业品受众分享动机以实用价值与职业声誉为主，情绪杠杆有限
+- **对 ANARI 的动作**：每篇社媒内容至少满足六要素中的两项（通常是实用价值+社交货币），否则不发
+- **出处**：Jonah Berger《Contagious》公开摘要 · https://www.supersummary.com/contagious-jonah-berger/summary/（tier B）
