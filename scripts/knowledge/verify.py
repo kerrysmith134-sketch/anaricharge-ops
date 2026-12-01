@@ -159,7 +159,8 @@ def main():
         try:
             ex = json.loads(run(["python3", "scripts/knowledge/execution_audit.py", "--json"]))
             rec_ex = ex
-            no_exec = (ex.get("card_id_references", 0) + ex.get("method_references", 0)) == 0
+            no_exec = (ex.get("card_id_references", 0) + ex.get("method_references", 0)
+                       + len(ex.get("cohort_executed") or [])) == 0
         except Exception:
             rec_ex, no_exec = {}, False
     if passed and not all(guard):

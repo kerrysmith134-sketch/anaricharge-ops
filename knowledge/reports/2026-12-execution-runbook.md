@@ -22,6 +22,7 @@ python3 scripts/knowledge/verify.py --baseline knowledge/baselines/2026-12-01.js
 ```bash
 python3 scripts/knowledge/execution_audit.py
 ```
+- 执行证据现在有三类：卡片/方法论引用、run log、**队列补丁是否真的落到站点文件**（最硬）。
 - 若判读「无执行证据」→ 结论是 **NO_EXECUTION_EVIDENCE**，不是"技能无效"。
   技能影响的是我们怎么做内容/投放，14 天没执行就必然没变化。
 - 只有「有执行证据 + KPI 仍不涨」才是 **FAIL**，才走下面的回滚。
