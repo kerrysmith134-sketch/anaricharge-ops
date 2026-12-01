@@ -1,6 +1,14 @@
 # 方法论 · GEO（生成式引擎优化 / AI 引用）
 
-> 依据：arXiv 2311.09735《GEO: Generative Engine Optimization》(KDD 2024) + Pew Research 2025 AI Overviews 行为研究 + Google Search Central AI 优化指南
+## 分层依据（按 knowledge/methods/_LAYERS.md）
+| 层 | 内容 |
+|---|---|
+| **L1 核心框架（书）** | **《CITED》(Chris McCarron)**：AI 引擎在推荐品牌前问三件事 —— **Known（实体清晰）→ Findable（可抓取与结构化）→ Trusted（可信来源引用）**。这是判断"缺哪一段"的骨架。<br>**《Product-Led SEO》(Eli Schwartz)**：能带来持续引用的不是文章数量，而是"只有你能做"的资产。 |
+| **L2 操作补充（论文/研究/官方）** | Pew Research 2025（点击衰减数字）、arXiv 2311.09735 GEO 论文（四类表达优化方法）、Google Search Central AI 优化指南（官方判据） |
+| **L3 自有数据（我们的现状）** | GEO 被引 1 次/20 查询 · 引用域 4（dofollow 2）· 318 页 94% 收录 |
+
+> **顺序说明**：先按 CITED 三问自查缺哪一层，再用 L2 的具体数字与方法补那一段，
+> 最后用 L3 判断在我们品类是否成立。**不是把论文结论直接拿来当策略。**
 
 ## 一、先把事实摆清楚（这决定策略，不要跳过）
 | 事实 | 数值 | 出处 |

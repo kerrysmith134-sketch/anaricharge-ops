@@ -39,12 +39,34 @@ def validate_card(c, existing_skills):
         errs.append("source.publisher 为空")
     if src.get("tier") not in ("A","B"):
         errs.append("source.tier 必须是 A/B")
+    if src.get("role") not in ("core_frame","tactical_supplement","own_data"):
+        errs.append("source.role 必须是 core_frame/tactical_supplement/own_data（见 knowledge/methods/_LAYERS.md）")
     if len(str(c.get("falsifier",""))) < 10:
         errs.append("falsifier 太短（写不出反例 = 没读懂）")
     for t in c.get("skill_target") or []:
         if not any(os.path.isdir(os.path.join(r, t)) for r in SKILL_ROOTS):
             errs.append(f"skill_target 不存在: .agents/skills/{t} 或 02-skills/{t}")
     return errs
+
+
+def check_layers(cards):
+    """分层规则（knowledge/methods/_LAYERS.md）：每个域必须同时有 core_frame 与战术/自有数据补充。"""
+    from collections import defaultdict
+    g = defaultdict(lambda: {"core_frame": 0, "tactical_supplement": 0, "own_data": 0})
+    for c in cards:
+        r = (c.get("source") or {}).get("role")
+        if r in g[c.get("domain", "")]:
+            g[c["domain"]][r] += 1
+    bad = []
+    for dom in DOMAINS:
+        v = g.get(dom)
+        if not v:
+            continue           # 该域本轮没卡，不算违规
+        if v["core_frame"] < 1:
+            bad.append(f"{dom}: 缺 core_frame（书的核心框架）")
+        if v["tactical_supplement"] + v["own_data"] < 1:
+            bad.append(f"{dom}: 缺 tactical_supplement/own_data（具体操作或自有数据）")
+    return bad
 
 
 def main():
@@ -64,7 +86,13 @@ def main():
             bad.append((c.get("id"), ["同文件内 id 重复"]))
         ids[c.get("id")] = 1
     if cmd == "validate":
+        layer_bad = check_layers(cards)
         print(f"  卡片 {len(cards)} 张 · 有问题 {len(bad)} 张")
+        if layer_bad:
+            print("  ❌ 分层规则不满足：")
+            for b in layer_bad:
+                print(f"     {b}")
+            bad = bad + [("layers", layer_bad)]
         for i, e in bad[:12]:
             print(f"   ❌ {i}: {'; '.join(e)}")
         return 1 if bad else 0

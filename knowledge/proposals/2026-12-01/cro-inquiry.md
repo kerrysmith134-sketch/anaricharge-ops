@@ -53,8 +53,8 @@
 - **出处**：Baymard Institute（2024-06 结账字段研究） · https://baymard.com/blog/checkout-flow-average-form-fields（tier A）
 
 ### submit_failure_before_cro · online_marketing
-- **主张**：提交失败率高于成功率时，任何转化率优化都无效；必须先修链路再优化表单。
-- **适用条件**：CRO 排期决策
-- **反例条件**：若失败集中在极少数用户且不影响成功路径，可先做 CRO 再修边缘失败
-- **对 ANARI 的动作**：CRO 排期第一项固定为 submit_failure 归零，未归零前不做任何表单改版
-- **出处**：我们的 GA4 实测（2026-11：submit_failure 6 vs form_submit 3） · https://www.anaricharge.com/inquiry（tier A）
+- **主张**：表单的 submit_failure 事件必须拆成两类：**前端校验拦截**（用户漏填必填项，属正常防护）与**服务端拒绝/超时**（真链路故障）。只有后者才需要先修链路再做 CRO。
+- **适用条件**：CRO 排期与链路健康判断
+- **反例条件**：若前端没有校验拦截能力（无 JS 兜底表单），则 submit_failure 只能来自服务端，无需拆分
+- **对 ANARI 的动作**：把 submit_failure 按 detail 字段分桶统计（前端校验 vs 服务端）；仅当服务端失败 >0 才排链路修复，前端校验失败改为优化提示与默认值
+- **出处**：我们的 D1 site_events 实测（2026-11-28：2 条 failure 均 detail=project_type，属前端校验） · https://www.anaricharge.com/inquiry（tier A）

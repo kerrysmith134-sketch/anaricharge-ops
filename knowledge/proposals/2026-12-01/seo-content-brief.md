@@ -1,5 +1,5 @@
 <!-- 提案：seo-content-brief · 2026-12-01 · 由 knowledge/propose.py 生成 -->
-<!-- 依据卡片：people_first_content, keyword_stuffing, one_guiding_sentence -->
+<!-- 依据卡片：people_first_content, keyword_stuffing, one_guiding_sentence, answer_first_brief -->
 
 ## 2026-12 知识更新（由 knowledge/propose.py 提案）
 
@@ -23,3 +23,10 @@
 - **反例条件**：技术规格类页面需要精确陈述，戏剧化会损害可信度
 - **对 ANARI 的动作**：内容 brief 增加必填字段：一句话核心观点；空着不许开工
 - **出处**：Ann Handley《Everybody Writes》公开摘要 · https://www.supersummary.com/everybody-writes/summary/（tier B）
+
+### answer_first_brief · seo_geo
+- **主张**：AEO 内容 brief 应包含逐节大纲、明确定义的实体与“答案先行”结构，而不是先写背景再给结论。
+- **适用条件**：内容 brief 模板
+- **反例条件**：深度技术长文（如并网计算）需要前置假设，答案先行会失真
+- **对 ANARI 的动作**：内容 brief 增加三字段：逐节大纲、必须定义的实体、答案先行段（H1 后 200 字内）
+- **出处**：HubSpot Marketing Blog（2026-11-30，AEO content strategy） · https://blog.hubspot.com/marketing/aeo-content-strategy（tier B）

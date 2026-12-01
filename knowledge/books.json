@@ -17,7 +17,7 @@
    "domain": "site_building",
    "priority": "skip",
    "why": "偏后端数据存储，与当前静态站+Worker 架构关系弱",
-   "status": "to_read"
+   "status": "skipped"
   },
   {
    "id": "b03",
@@ -26,7 +26,8 @@
    "domain": "site_building",
    "priority": "extended",
    "why": "性能优化实战；我们已有 CWV 阈值卡，书用于手段清单",
-   "status": "to_read"
+   "status": "public_summary",
+   "claims_file": "knowledge/books/x_Web-Performance-in-Action.md"
   },
   {
    "id": "b04",
@@ -35,7 +36,7 @@
    "domain": "site_building",
    "priority": "skip",
    "why": "网络协议层；除非做全球边缘优化，否则优先级低",
-   "status": "to_read"
+   "status": "skipped"
   },
   {
    "id": "b05",
@@ -44,7 +45,8 @@
    "domain": "site_building",
    "priority": "extended",
    "why": "5 天验证法，可用于落地页/询盘流程改版验证",
-   "status": "to_read"
+   "status": "public_summary",
+   "claims_file": "knowledge/books/x_Sprint.md"
   },
   {
    "id": "b06",
@@ -53,7 +55,7 @@
    "domain": "site_building",
    "priority": "skip",
    "why": "B2C 留存模型；B2B 工业品复购逻辑不同",
-   "status": "to_read"
+   "status": "skipped"
   },
   {
    "id": "b07",
@@ -62,7 +64,7 @@
    "domain": "site_building",
    "priority": "skip",
    "why": "注意力管理，非建站核心",
-   "status": "to_read"
+   "status": "skipped"
   },
   {
    "id": "b08",
@@ -101,7 +103,8 @@
    "domain": "seo_geo",
    "priority": "extended",
    "why": "年度入门全景，用于校准基础概念",
-   "status": "to_read"
+   "status": "public_summary",
+   "claims_file": "knowledge/books/x_SEO-2026-Clarke.md"
   },
   {
    "id": "b12",
@@ -110,7 +113,8 @@
    "domain": "seo_geo",
    "priority": "extended",
    "why": "清单化练习，适合给新档位做 SOP 模板",
-   "status": "to_read"
+   "status": "public_summary",
+   "claims_file": "knowledge/books/b17b_SEO-Workbook.md"
   },
   {
    "id": "b13",
@@ -119,7 +123,8 @@
    "domain": "seo_geo",
    "priority": "extended",
    "why": "AI 工作流；需警惕与官方指南冲突处",
-   "status": "to_read"
+   "status": "public_summary",
+   "claims_file": "knowledge/books/b18b_Using-GenAI-for-SEO.md"
   },
   {
    "id": "b14",
@@ -128,7 +133,7 @@
    "domain": "seo_geo",
    "priority": "skip",
    "why": "与 SEO 2026 重叠",
-   "status": "to_read"
+   "status": "skipped"
   },
   {
    "id": "b15",
@@ -137,7 +142,8 @@
    "domain": "seo_geo",
    "priority": "extended",
    "why": "新站起量路径，可对照我们 3 个月窗口",
-   "status": "to_read"
+   "status": "public_summary",
+   "claims_file": "knowledge/books/b19b_3-Months-to-No1.md"
   },
   {
    "id": "b16",
@@ -146,7 +152,8 @@
    "domain": "link_building",
    "priority": "extended",
    "why": "外链获取逻辑；需用官方 spam 政策过滤其激进做法",
-   "status": "to_read"
+   "status": "public_summary",
+   "claims_file": "knowledge/books/b20_Link-Building-Mastery.md"
   },
   {
    "id": "b17",
@@ -185,7 +192,8 @@
    "domain": "seo_geo",
    "priority": "extended",
    "why": "AEO 结构化表达",
-   "status": "to_read"
+   "status": "public_summary",
+   "claims_file": "knowledge/books/b21_AEO.md"
   },
   {
    "id": "b21",
@@ -194,7 +202,8 @@
    "domain": "seo_geo",
    "priority": "skip",
    "why": "与 CITED 重叠且更偏品牌叙事",
-   "status": "to_read"
+   "status": "public_summary",
+   "claims_file": "knowledge/books/b22b_GEO-Hudgens.md"
   },
   {
    "id": "b22",
@@ -203,7 +212,8 @@
    "domain": "seo_geo",
    "priority": "extended",
    "why": "AI 可见性策略补充",
-   "status": "to_read"
+   "status": "public_summary",
+   "claims_file": "knowledge/books/b22b_GEO-Hudgens.md"
   },
   {
    "id": "b23",
@@ -212,7 +222,7 @@
    "domain": "seo_geo",
    "priority": "skip",
    "why": "入门读物，我们已过此阶段",
-   "status": "to_read"
+   "status": "skipped"
   },
   {
    "id": "b24",
@@ -231,7 +241,8 @@
    "domain": "ads",
    "priority": "extended",
    "why": "直效漏斗与钩子，可用于落地页文案",
-   "status": "to_read"
+   "status": "public_summary",
+   "claims_file": "knowledge/books/x_Sell-Like-Crazy.md"
   },
   {
    "id": "b26",
@@ -240,7 +251,8 @@
    "domain": "ads",
    "priority": "skip",
    "why": "自动化出价；我们预算太小用不上",
-   "status": "to_read"
+   "status": "public_summary",
+   "claims_file": "knowledge/books/b24b_AI-Playbook-PPC.md"
   },
   {
    "id": "b27",
@@ -259,7 +271,8 @@
    "domain": "ads",
    "priority": "extended",
    "why": "标题 A/B 历史实证",
-   "status": "to_read"
+   "status": "public_summary",
+   "claims_file": "knowledge/books/b28b_Tested-Advertising-Methods.md"
   },
   {
    "id": "b29",
@@ -268,7 +281,8 @@
    "domain": "ads",
    "priority": "extended",
    "why": "品牌与洞察原则",
-   "status": "to_read"
+   "status": "public_summary",
+   "claims_file": "knowledge/books/b29_Ogilvy-on-Advertising.md"
   },
   {
    "id": "b30",
@@ -287,7 +301,8 @@
    "domain": "ads",
    "priority": "extended",
    "why": "报价设计；可用于询盘首封的价值包设计",
-   "status": "to_read"
+   "status": "public_summary",
+   "claims_file": "knowledge/books/b31_100M-Offers.md"
   },
   {
    "id": "b32",
@@ -306,7 +321,7 @@
    "domain": "social",
    "priority": "skip",
    "why": "社会影响研究，转化路径不直接",
-   "status": "to_read"
+   "status": "skipped"
   },
   {
    "id": "b34",
@@ -325,7 +340,8 @@
    "domain": "online_marketing",
    "priority": "extended",
    "why": "订阅资产逻辑，对应我们的培育序列",
-   "status": "to_read"
+   "status": "public_summary",
+   "claims_file": "knowledge/books/b35_Permission-Marketing.md"
   },
   {
    "id": "b36",
@@ -334,7 +350,8 @@
    "domain": "social",
    "priority": "extended",
    "why": "平台原生内容节奏",
-   "status": "to_read"
+   "status": "public_summary",
+   "claims_file": "knowledge/books/b36_Jab-Jab-Jab-Right-Hook.md"
   },
   {
    "id": "b37",
@@ -363,7 +380,8 @@
    "domain": "online_marketing",
    "priority": "extended",
    "why": "六大说服原理",
-   "status": "to_read"
+   "status": "public_summary",
+   "claims_file": "knowledge/books/b39_Influence.md"
   },
   {
    "id": "b40",
@@ -372,7 +390,8 @@
    "domain": "online_marketing",
    "priority": "skip",
    "why": "注意力前置，转化路径间接",
-   "status": "to_read"
+   "status": "skipped",
+   "claims_file": "knowledge/books/b40_Nudge.md"
   },
   {
    "id": "b41",
@@ -411,7 +430,8 @@
    "domain": "online_marketing",
    "priority": "extended",
    "why": "MVP 与验证性学习",
-   "status": "to_read"
+   "status": "public_summary",
+   "claims_file": "knowledge/books/b44_Thinking-Fast-and-Slow.md"
   },
   {
    "id": "b45",
@@ -420,7 +440,8 @@
    "domain": "online_marketing",
    "priority": "skip",
    "why": "SaaS 自助激活，B2B 工业品不适用",
-   "status": "to_read"
+   "status": "skipped",
+   "claims_file": "knowledge/books/b45_Play-Bigger.md"
   },
   {
    "id": "b46",
@@ -429,7 +450,7 @@
    "domain": "online_marketing",
    "priority": "skip",
    "why": "早期 PR 小册",
-   "status": "to_read"
+   "status": "skipped"
   },
   {
    "id": "b47",
@@ -438,7 +459,8 @@
    "domain": "online_marketing",
    "priority": "skip",
    "why": "战术碎片库",
-   "status": "to_read"
+   "status": "skipped",
+   "claims_file": "knowledge/books/b47_Measure-What-Matters.md"
   },
   {
    "id": "b48",
@@ -457,7 +479,8 @@
    "domain": "online_marketing",
    "priority": "extended",
    "why": "差异化与壁垒",
-   "status": "to_read"
+   "status": "public_summary",
+   "claims_file": "knowledge/books/x_Zero-to-One.md"
   },
   {
    "id": "b50",
@@ -466,7 +489,8 @@
    "domain": "online_marketing",
    "priority": "extended",
    "why": "点击/下单决策偏差，用于标题与表单设计",
-   "status": "to_read"
+   "status": "public_summary",
+   "claims_file": "knowledge/books/b44_Thinking-Fast-and-Slow.md"
   },
   {
    "id": "b51",
@@ -475,7 +499,8 @@
    "domain": "online_marketing",
    "priority": "extended",
    "why": "默认选项与选择架构，直接用于表单与 CTA",
-   "status": "to_read"
+   "status": "public_summary",
+   "claims_file": "knowledge/books/b40_Nudge.md"
   },
   {
    "id": "b52",
@@ -484,7 +509,7 @@
    "domain": "online_marketing",
    "priority": "skip",
    "why": "锚定实验，参考即可",
-   "status": "to_read"
+   "status": "skipped"
   },
   {
    "id": "b53",
@@ -503,7 +528,8 @@
    "domain": "online_marketing",
    "priority": "extended",
    "why": "品类设计",
-   "status": "to_read"
+   "status": "public_summary",
+   "claims_file": "knowledge/books/b45_Play-Bigger.md"
   },
   {
    "id": "b55",
@@ -512,9 +538,11 @@
    "domain": "online_marketing",
    "priority": "extended",
    "why": "OKR 对齐",
-   "status": "to_read"
+   "status": "public_summary",
+   "claims_file": "knowledge/books/b47_Measure-What-Matters.md"
   }
  ],
  "updated_at": "2026-12-01",
- "summary_note": "2026-12-01 用户明确：书本内容可搜索公开摘要与核心思想 → 10 本 core 已完成公开摘要提炼（不摘原文），其余按 CLAIM-TEMPLATE 继续"
+ "summary_note": "2026-12-01 用户明确：书本内容可搜索公开摘要与核心思想 → 10 本 core 已完成公开摘要提炼（不摘原文），其余按 CLAIM-TEMPLATE 继续",
+ "status_note": "core 19 + extended 17 已做公开摘要提炼；14 本 skip 见 knowledge/books/_SKIPPED.md（含重读触发条件）"
 }

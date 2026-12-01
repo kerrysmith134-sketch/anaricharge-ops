@@ -1,5 +1,5 @@
 <!-- 提案：copy-anatomy · 2026-12-01 · 由 knowledge/propose.py 生成 -->
-<!-- 依据卡片：awareness_levels, one_guiding_sentence -->
+<!-- 依据卡片：awareness_levels, one_guiding_sentence, headline_five_times -->
 
 ## 2026-12 知识更新（由 knowledge/propose.py 提案）
 
@@ -16,3 +16,10 @@
 - **反例条件**：技术规格类页面需要精确陈述，戏剧化会损害可信度
 - **对 ANARI 的动作**：内容 brief 增加必填字段：一句话核心观点；空着不许开工
 - **出处**：Ann Handley《Everybody Writes》公开摘要 · https://www.supersummary.com/everybody-writes/summary/（tier B）
+
+### headline_five_times · ads
+- **主张**：平均读标题的人是读正文的 5 倍；标题写好等于花掉八成广告预算。
+- **适用条件**：广告文案与页面标题优化
+- **反例条件**：纯品牌形象广告或极短活动，标题权重下降
+- **对 ANARI 的动作**：把标题当作独立交付物：每篇内容/每条广告先写 5 个标题再选，且必须能被事实支撑
+- **出处**：David Ogilvy《Ogilvy on Advertising》公开摘录 · https://www.campaignlive.co.uk/article/excerpt-from-confessions-of-an-advertising-man/4bn6ppntqxzzx09xhzzt323542（tier B）

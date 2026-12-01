@@ -1,5 +1,5 @@
 <!-- 提案：marketing-measurement · 2026-12-01 · 由 knowledge/propose.py 生成 -->
-<!-- 依据卡片：consent_mode_wait, consent_denied_default, rankings_are_vanity, bullseye_channel_testing, omtm_single_metric, trend_not_single_week, north_star_quantifies_value, beachhead_and_references, ai_summary_click_collapse, query_dims_unusable -->
+<!-- 依据卡片：consent_mode_wait, consent_denied_default, rankings_are_vanity, bullseye_channel_testing, omtm_single_metric, trend_not_single_week, north_star_quantifies_value, beachhead_and_references, ai_summary_click_collapse, query_dims_unusable, citation_without_brand, gsc_topic_coverage_gap -->
 
 ## 2026-12 知识更新（由 knowledge/propose.py 提案）
 
@@ -72,3 +72,17 @@
 - **反例条件**：若站点日点击超过 1000，查询词可见度显著提高，可部分使用
 - **对 ANARI 的动作**：KPI 只用页面维度或无维度总量；查询词仅作选题参考，报数必须写区间+拉取时点+dataState
 - **出处**：我们的 GSC 实测（2026-11-24） · https://www.anaricharge.com/（tier A）
+
+### citation_without_brand · seo_geo
+- **主张**：站点可以在品牌未被点名的情况下被 AI 引用；因此“被引”与“被正确归因”是两个不同指标，必须分开测量。
+- **适用条件**：GEO 度量设计
+- **反例条件**：若目标是品牌认知而非流量，被引无归因的价值有限，需另设指标
+- **对 ANARI 的动作**：geo_audit 增加两列：是否被引 / 是否点名 ANARI；两个数字分别汇报，不合并
+- **出处**：Growth Memo（Kevin Indig，引用其 Semrush 合作研究） · https://www.growth-memo.com/p/ai-search-meta-analysis-q4-2026（tier B）
+
+### gsc_topic_coverage_gap · keyword_strategy
+- **主张**：GSC 的查询词可见度低不等于没有数据可用；页面维度能显示「哪些页面有展示但无点击」，这比查询词更能指导选题。
+- **适用条件**：低流量站的选题依据
+- **反例条件**：若站点日点击 >1000，查询词维度可用，应优先用查询词
+- **对 ANARI 的动作**：选题会先看「有展示零点击」清单（当前 21 页），优先修这些页的标题与首段，而不是新增内容
+- **出处**：我们的 GSC 实测（2026-11-24：查询词仅覆盖 41% 曝光） · https://www.anaricharge.com/（tier A）

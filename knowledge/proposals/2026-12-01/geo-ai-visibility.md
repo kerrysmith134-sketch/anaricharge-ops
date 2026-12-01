@@ -1,5 +1,5 @@
 <!-- 提案：geo-ai-visibility · 2026-12-01 · 由 knowledge/propose.py 生成 -->
-<!-- 依据卡片：ai_overviews_unique_value, search_intent_three_cs, long_tail_volume_threshold, objection_mapping_content, ai_known_findable_trusted, content_chunking_for_ai, ai_summary_click_collapse, geo_methods_domain_specific -->
+<!-- 依据卡片：ai_overviews_unique_value, search_intent_three_cs, long_tail_volume_threshold, objection_mapping_content, ai_known_findable_trusted, content_chunking_for_ai, ai_summary_click_collapse, geo_methods_domain_specific, aeo_multi_source_trust, retrieval_beats_schema, answer_first_brief, citation_without_brand, links_from_assets -->
 
 ## 2026-12 知识更新（由 knowledge/propose.py 提案）
 
@@ -58,3 +58,38 @@
 - **反例条件**：若品类内没有可引用的权威标准或事实数据，这些方法无从落地
 - **对 ANARI 的动作**：GEO 方法必须在我们品类自测：一次只上一种表达优化，用 geo_audit 对比被引次数
 - **出处**：arXiv 2311.09735 GEO: Generative Engine Optimization (KDD 2024) · https://arxiv.org/abs/2311.09735（tier A）
+
+### aeo_multi_source_trust · seo_geo
+- **主张**：AI 系统对品牌的信任来自多个独立来源的一致说法；孤立的自述会被弱化或丢弃。
+- **适用条件**：被 AI 引用的信任层建设
+- **反例条件**：品牌尚无任何第三方提及时，归因句式无处可引
+- **对 ANARI 的动作**：把“22 国 100+ 客户”做成可被第三方引用的证据（案例页 + 数据集 + 行业媒体提及），而不是只写在官网上
+- **出处**：Rodrigo Stockebrand《Answer Engine Optimization》公开解读 · https://www.twosetai.com/blogs/what-ai-engines-hear-when-a-founder-speaks/（tier B）
+
+### retrieval_beats_schema · seo_geo
+- **主张**：在 AI 引用预测中，检索可及性与主题相关性比 FAQ 块、schema 这类结构化特征更有解释力（Chen & Koudas 研究，经 Growth Memo Q4 2026 综述）。
+- **适用条件**：AI 引用优化投入排序
+- **反例条件**：该研究用 API 回放而非完整消费者界面，结论可能不完全等同真实 AI 产品；若后续一手实验推翻则作废
+- **对 ANARI 的动作**：GEO 预算先投“可被抓取 + 主题深度”，schema 只做门禁要求的最小集，不再加码结构化
+- **出处**：Growth Memo（Kevin Indig）Q4 2026 AI Search Meta Analysis · https://www.growth-memo.com/p/ai-search-meta-analysis-q4-2026（tier B）
+
+### answer_first_brief · seo_geo
+- **主张**：AEO 内容 brief 应包含逐节大纲、明确定义的实体与“答案先行”结构，而不是先写背景再给结论。
+- **适用条件**：内容 brief 模板
+- **反例条件**：深度技术长文（如并网计算）需要前置假设，答案先行会失真
+- **对 ANARI 的动作**：内容 brief 增加三字段：逐节大纲、必须定义的实体、答案先行段（H1 后 200 字内）
+- **出处**：HubSpot Marketing Blog（2026-11-30，AEO content strategy） · https://blog.hubspot.com/marketing/aeo-content-strategy（tier B）
+
+### citation_without_brand · seo_geo
+- **主张**：站点可以在品牌未被点名的情况下被 AI 引用；因此“被引”与“被正确归因”是两个不同指标，必须分开测量。
+- **适用条件**：GEO 度量设计
+- **反例条件**：若目标是品牌认知而非流量，被引无归因的价值有限，需另设指标
+- **对 ANARI 的动作**：geo_audit 增加两列：是否被引 / 是否点名 ANARI；两个数字分别汇报，不合并
+- **出处**：Growth Memo（Kevin Indig，引用其 Semrush 合作研究） · https://www.growth-memo.com/p/ai-search-meta-analysis-q4-2026（tier B）
+
+### links_from_assets · link_building
+- **主张**：可持续的外链来自可被引用的资产与真实关系，模板化群发的效率低且损伤品牌。
+- **适用条件**：外链获取方式选择
+- **反例条件**：若已有强势媒体关系（记者主动采访），模板化问题不适用
+- **对 ANARI 的动作**：外链动作改为「生产 1 个可被引用的数据/工具 → 定向告知 10 个相关媒体」，而不是群发投稿信
+- **出处**：Ross Hudgens《Generative Engine Optimization》公开访谈 · https://podcast.fm/search-with-llm-visibility（tier B）

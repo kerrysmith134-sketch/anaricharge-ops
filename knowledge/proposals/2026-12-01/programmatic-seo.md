@@ -1,5 +1,5 @@
 <!-- 提案：programmatic-seo · 2026-12-01 · 由 knowledge/propose.py 生成 -->
-<!-- 依据卡片：scaled_content_abuse, programmatic_index_bloat, doorway_abuse, long_tail_precondition -->
+<!-- 依据卡片：scaled_content_abuse, programmatic_index_bloat, doorway_abuse, long_tail_precondition, keyword_worksheet_mapping -->
 
 ## 2026-12 知识更新（由 knowledge/propose.py 提案）
 
@@ -30,3 +30,10 @@
 - **反例条件**：若细分需求本身不存在（无搜索、无社区、无采购记录），长尾页只是自我制造的库存
 - **对 ANARI 的动作**：新增长尾页前必须有一个需求证据：GSC 展示、论坛提问或销售记录；三者皆无则不发
 - **出处**：Chris Anderson《The Long Tail》出版方简介 · https://books.google.com.sg/books?id=-TEJHt3rB40C（tier B）
+
+### keyword_worksheet_mapping · keyword_strategy
+- **主张**：关键词工作表是核心资产：每个高价值词必须映射到唯一页面，否则会自我竞争（蚕食）。
+- **适用条件**：选题与页面规划
+- **反例条件**：若站点页面数极少（<20），映射关系可临时口头维护
+- **对 ANARI 的动作**：建立 keyword→URL 单值映射表并纳入门禁：同一主词出现两个页面即报错
+- **出处**：Jason McDonald《SEO Workbook》公开简介 · https://www.amazon.co.uk/SEO-Fitness-Workbook-Optimization-Success/dp/1492740918（tier B）

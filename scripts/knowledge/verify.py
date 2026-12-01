@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""verify.py — 14 天验证与回滚判定（闭环最后一段，2026-12-15 到期执行）
+
+## 为什么必须自动化
+"改完有没有用"如果靠感觉判断，就会陷入"改了就有用"的自我安慰。
+本脚本把判定写死：基线 → 当前 → 阈值 → pass/fail → 回滚清单。
+
+## 判定口径（写死）
+| 指标 | 达标线 | 说明 |
+|---|---|---|
+| GSC 28d 点击 | ≥ 基线 × 1.15 | 主口径 |
+| SAQO | ≥ 1（或比基线提升） | 北极星 |
+| 加权位次 | 不得变差 > 2 位 | 防"曝光涨但排名垮" |
+| submit_failure | = 0（7 天） | 链路健康 |
+
+**任一达标即 pass**（我们样本小，不要求全达标）；全不达标 → fail，输出回滚命令。
+
+用法：
+  python3 scripts/knowledge/verify.py --baseline knowledge/baselines/2026-12-01.json
+  python3 scripts/knowledge/verify.py --baseline ... --rollback   # 只打印回滚清单
+"""
+import argparse, datetime as dt, json, os, re, subprocess, sys
+
+WS = "/Users/kerrychu/anari-charge-website"
+SITE = os.path.join(WS, "06-site/anari-new-site")
+KB = os.path.join(WS, "knowledge")
+
+
+def run(args, cwd=WS, timeout=300):
+    try:
+        r = subprocess.run(args, cwd=cwd, capture_output=True, text=True, timeout=timeout)
+        return (r.stdout or "") + (r.stderr or "")
+    except Exception as e:
+        return f"<err {e}>"
+
+
+def current():
+    out = run(["python3", "scripts/knowledge/baseline.py", "--compare", "knowledge/baselines/__now__.json"])
+    snap = os.path.join(KB, "baselines", f"{dt.date.today().isoformat()}.json")
+    if os.path.exists(snap):
+        return json.load(open(snap, encoding="utf-8"))
+    run(["python3", "scripts/knowledge/baseline.py"])
+    if os.path.exists(snap):
+        return json.load(open(snap, encoding="utf-8"))
+    return {}
+
+
+def rollback_list(applied_path=None, month="2026-12"):
+    applied_path = applied_path or os.path.join(KB, "applied.json")
+    applied = json.load(open(applied_path, encoding="utf-8")) if os.path.exists(applied_path) else {}
+    lines = ["# 回滚清单（若验证 fail 才执行）", "",
+             "逐技能删除 `## 2026-12 知识更新` 下对应的 `### <card_id>` 小节；全部回滚后把 applied.json 对应键清空。", ""]
+    for key, ids in sorted(applied.items()):
+        root = ".agents/skills" if key.startswith("team/") else "02-skills"
+        name = key.split("/", 1)[1]
+        lines.append(f"## {root}/{name}（{len(ids)} 张卡）")
+        for i in ids:
+            lines.append(f"- 删除小节 `### {i}` → `{root}/{name}/SKILL.md`")
+        lines.append("")
+    return "\n".join(lines)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--baseline", default=os.path.join(KB, "baselines", "2026-12-01.json"))
+    ap.add_argument("--rollback", action="store_true")
+    ap.add_argument("--selftest", action="store_true", help="用合成数据验证判定逻辑（不等真实数据）")
+    a = ap.parse_args()
+
+    if a.selftest:
+        # 用合成快照验证判定逻辑本身（不代表真实结果）
+        def judge(base, cur, sf="0"):
+            out = []
+            b, c = base.get("gsc", {}), cur.get("gsc", {})
+            if b.get("clicks"):
+                d = (c.get("clicks", 0) - b["clicks"]) / b["clicks"]
+                out.append(("clicks+15%", d >= 0.15))
+            def _i(x):
+                try: return int(str(x).strip())
+                except Exception: return 0
+            out.append(("SAQO", _i(cur.get("saqo")) >= max(1, _i(base.get("saqo")) + 1)))
+            if b.get("position") and c.get("position"):
+                out.append(("position", (c["position"] - b["position"]) <= 2.0))
+            out.append(("submit_failure=0", sf == "0"))
+            return out
+        base = {"gsc": {"clicks": 100, "position": 20.0}, "saqo": 0}
+        cases = [
+            ("点击 +20% 应 PASS", {"gsc": {"clicks": 120, "position": 19.0}, "saqo": 0}, "0", True),
+            ("点击 +5% 且位次变差 5 位 应 FAIL", {"gsc": {"clicks": 105, "position": 25.0}, "saqo": 0}, "3", False),
+            ("SAQO=1 应 PASS", {"gsc": {"clicks": 100, "position": 20.0}, "saqo": 1}, "2", True),
+        ]
+        ok_all = True
+        for name, cur, sf, expect in cases:
+            res = judge(base, cur, sf)
+            passed = any(v for _, v in res)
+            ok = (passed == expect)
+            ok_all = ok_all and ok
+            print(f"  {'✅' if ok else '❌'} {name} → 判定 {'PASS' if passed else 'FAIL'}（期望 {'PASS' if expect else 'FAIL'}）")
+        print(f"\n  自检结果：{'通过' if ok_all else '失败'}")
+        return 0 if ok_all else 1
+
+    if a.rollback:
+        txt = rollback_list()
+        p = os.path.join(KB, "reports", "rollback-plan.md")
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        open(p, "w", encoding="utf-8").write(txt)
+        print(txt[:1200])
+        print(f"\n  ✅ 回滚清单已写 {os.path.relpath(p, WS)}")
+        return 0
+
+    base = json.load(open(a.baseline, encoding="utf-8"))
+    # 未到期不得判定（防止"改完当天就宣布成功"）
+    try:
+        due = dt.date.fromisoformat(base["date"]) + dt.timedelta(days=14)
+        if dt.date.today() < due:
+            print(f"  ⏳ 未到期：基线 {base['date']} · 观察窗口至 {due}（还有 {(due - dt.date.today()).days} 天）")
+            print("  → 现在跑只能看方向；判定与回滚请到期再执行")
+            return 0
+    except Exception:
+        pass
+    cur = current()
+    if not cur:
+        print("  ❌ 取当前快照失败"); return 1
+
+    b, c = base.get("gsc") or {}, cur.get("gsc") or {}
+    checks = []
+    if b.get("clicks"):
+        delta = (c.get("clicks", 0) - b["clicks"]) / b["clicks"]
+        checks.append(("GSC 28d 点击 +15%", c.get("clicks"), f"{delta*100:+.1f}%", delta >= 0.15))
+    if base.get("saqo") is not None:
+        def _int(x):
+            try:
+                return int(str(x).strip())
+            except Exception:
+                return 0
+        saqo_cur, saqo_base = _int(cur.get("saqo")), _int(base.get("saqo"))
+        checks.append(("SAQO ≥ 1", saqo_cur, f"基线 {saqo_base}", saqo_cur >= max(1, saqo_base + 1)))
+    if b.get("position") and c.get("position"):
+        dpos = c["position"] - b["position"]
+        checks.append(("加权位次不变差 >2", f"{b['position']} → {c['position']}", f"{dpos:+.2f}", dpos <= 2.0))
+    sf = run(["python3", "scripts/metrics/ga4_query.py", "events", "--days", "7"])
+    m = re.search(r"submit_failure\s+(\d+)", sf)
+    if m:
+        checks.append(("submit_failure = 0（7天）", m.group(1), "", m.group(1) == "0"))
+
+    print(f"  基线 {base.get('date')} → 当前 {cur.get('date')}\n")
+    print("  | 判定项 | 基线→当前 | 变化 | 结果 |")
+    print("  |---|---|---|---|")
+    for name, val, delta, ok in checks:
+        print(f"  | {name} | {val} | {delta} | {'✅' if ok else '❌'} |")
+    passed = any(ok for _, _, _, ok in checks)
+    verdict = "PASS" if passed else "FAIL"
+    print(f"\n  判定：**{verdict}**（任一达标即 pass；样本小，只看方向）")
+    if not passed:
+        txt = rollback_list()
+        p = os.path.join(KB, "reports", "rollback-plan.md")
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        open(p, "w", encoding="utf-8").write(txt)
+        print(f"  → 已生成回滚清单 {os.path.relpath(p, WS)}")
+
+    # 写回 LEDGER
+    led = os.path.join(KB, "LEDGER.jsonl")
+    rows = [json.loads(l) for l in open(led, encoding="utf-8") if l.strip()] if os.path.exists(led) else []
+    if rows:
+        rows[-1]["verification"] = verdict.lower()
+        rows[-1]["verified_at"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+        rows[-1]["verification_detail"] = [{"check": n, "value": str(v), "delta": d, "ok": ok} for n, v, d, ok in checks]
+        open(led, "w", encoding="utf-8").write("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
+        print("  ✅ LEDGER 已记验证结果")
+    return 0 if passed else 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
