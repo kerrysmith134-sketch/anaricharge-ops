@@ -60,8 +60,11 @@ def main():
     a = ap.parse_args()
 
     if a.apply:
+        import re as _re
         d = a.apply if os.path.isabs(a.apply) else os.path.join(WS, a.apply)
-        applied = 0
+        applied_path = os.path.join(WS, "knowledge/applied.json")
+        applied = json.load(open(applied_path, encoding="utf-8")) if os.path.exists(applied_path) else {}
+        applied_n = 0
         for f in sorted(os.listdir(d)):
             if not f.endswith(".md"):
                 continue
@@ -71,19 +74,52 @@ def main():
             if not target or not os.path.exists(target):
                 print(f"  ⚠️ 跳过（skill 不存在）: {skill}"); continue
             sec = open(os.path.join(d, f), encoding="utf-8").read()
-            if "knowledge/propose.py" in open(target, encoding="utf-8").read():
-                print(f"  · 已应用过: {skill}"); continue
+            # 逐卡增量：只追加尚未应用过的卡片，避免重复与遗漏
+            root_name = "team" if ".agents" in sdir else "legacy"
+            key = f"{root_name}/{skill}"
+            have = set(applied.get(key, []))
+            blocks = _re.split(r"(?=^### )", sec, flags=_re.M)
+            todo = []
+            for b in blocks:
+                m = _re.match(r"### ([a-z0-9_]+)", b.strip())
+                if not m:
+                    continue
+                if m.group(1) not in have:
+                    todo.append((m.group(1), b.rstrip()))
+            if not todo:
+                print(f"  · 已是最新: {skill}")
+                continue
+            body = open(target, encoding="utf-8").read()
+            header = "## 2026-12 知识更新（由 knowledge/propose.py 提案）"
+            add = ("\n\n" + "\n".join(b for _, b in todo)) if header in body else ("\n\n" + header + "\n\n" + "\n".join(b for _, b in todo))
             with open(target, "a", encoding="utf-8") as fh:
-                fh.write("\n" + sec)
+                fh.write(add)
+            # 自愈：追加后对知识更新段做一次去重，保证重复追加不会堆积
+            body2 = open(target, encoding="utf-8").read()
+            idx = body2.find("## 2026-12 知识更新")
+            if idx >= 0:
+                h2, sec2 = body2[:idx], body2[idx:]
+                blocks2 = _re.split(r"(?=^### )", sec2, flags=_re.M)
+                seen2, keep2 = set(), []
+                for b2 in blocks2:
+                    m2 = _re.match(r"### ([a-z0-9_]+)", b2.strip())
+                    if not m2:
+                        keep2.append(b2); continue
+                    if m2.group(1) in seen2:
+                        continue
+                    seen2.add(m2.group(1)); keep2.append(b2)
+                open(target, "w", encoding="utf-8").write(h2 + "".join(keep2))
             ch = os.path.join(sdir, "CHANGELOG.md")
             with open(ch, "a", encoding="utf-8") as fh:
                 fh.write(f"\n## {dt.date.today().isoformat()} · knowledge cycle\n"
-                         f"- 追加“2026-12 知识更新”章节（见 SKILL.md 末尾）\n"
+                         f"- 追加卡片：{', '.join(i for i, _ in todo)}\n"
                          f"- 提案目录：{os.path.relpath(d, WS)}\n"
-                         f"- 验证窗口：14 天（用 growth_trend.py / north_star.py 对比）\n"
-                         f"- 回滚：删除 SKILL.md 末尾“2026-12 知识更新”章节\n")
-            applied += 1
-        print(f"  ✅ 已应用 {applied} 个 skill 变更（含 CHANGELOG 留痕）")
+                         f"- 验证窗口：14 天（baseline.py --compare）\n"
+                         f"- 回滚：删除 SKILL.md 中对应 `### <card_id>` 小节\n")
+            applied.setdefault(key, []).extend(i for i, _ in todo)
+            applied_n += 1
+        json.dump(applied, open(applied_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print(f"  ✅ 已更新 {applied_n} 个 skill（逐卡增量，台账 knowledge/applied.json）")
         return 0
 
     cards = load_cards(a.month)

@@ -1,5 +1,5 @@
 <!-- 提案：programmatic-seo · 2026-12-01 · 由 knowledge/propose.py 生成 -->
-<!-- 依据卡片：scaled_content_abuse, programmatic_index_bloat -->
+<!-- 依据卡片：scaled_content_abuse, programmatic_index_bloat, doorway_abuse -->
 
 ## 2026-12 知识更新（由 knowledge/propose.py 提案）
 
@@ -16,3 +16,10 @@
 - **反例条件**：若归档页确有独立搜索需求（如高流量标签），可保留但需独立内容与内链
 - **对 ANARI 的动作**：每季度审 sitemap：把零点击、无独立价值的归档页移出 sitemap 或改 noindex,follow；记录移出前后的索引数
 - **出处**：Google Search Central（spam policies: scaled content / thin） · https://developers.google.com/search/docs/essentials/spam-policies（tier A）
+
+### doorway_abuse · seo_geo
+- **主张**：为相似查询批量造页并把人导到中间页（doorway abuse）属垃圾策略。
+- **适用条件**：程序化页面与国别页矩阵
+- **反例条件**：若每页直接给出该查询的完整答案（无中间跳转），不属 doorway
+- **对 ANARI 的动作**：pSEO 规则加一条：页面必须是最终答案页，禁止”先落地再跳转“的两段式设计
+- **出处**：Google Search Central · https://developers.google.com/search/docs/essentials/spam-policies（tier A）

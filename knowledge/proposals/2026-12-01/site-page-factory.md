@@ -1,5 +1,5 @@
 <!-- 提案：site-page-factory · 2026-12-01 · 由 knowledge/propose.py 生成 -->
-<!-- 依据卡片：scaled_content_abuse -->
+<!-- 依据卡片：scaled_content_abuse, doorway_abuse -->
 
 ## 2026-12 知识更新（由 knowledge/propose.py 提案）
 
@@ -8,4 +8,11 @@
 - **适用条件**：任何 pSEO / 页面工厂 / 批量生成计划
 - **反例条件**：若每页都有独立的、可核对的用户价值（数据、工具、决策依据），则不构成 scale abuse
 - **对 ANARI 的动作**：页面工厂上线前必须逐页回答：这页给谁解决什么问题、有什么别处没有的可核对事实；答不出不发
+- **出处**：Google Search Central · https://developers.google.com/search/docs/essentials/spam-policies（tier A）
+
+### doorway_abuse · seo_geo
+- **主张**：为相似查询批量造页并把人导到中间页（doorway abuse）属垃圾策略。
+- **适用条件**：程序化页面与国别页矩阵
+- **反例条件**：若每页直接给出该查询的完整答案（无中间跳转），不属 doorway
+- **对 ANARI 的动作**：pSEO 规则加一条：页面必须是最终答案页，禁止”先落地再跳转“的两段式设计
 - **出处**：Google Search Central · https://developers.google.com/search/docs/essentials/spam-policies（tier A）

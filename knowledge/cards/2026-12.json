@@ -261,6 +261,244 @@
    ],
    "risk": "medium",
    "added_at": "2026-12-01"
+  },
+  {
+   "id": "cloaking_prohibition",
+   "domain": "seo_geo",
+   "claim": "对用户与搜索引擎呈现不同内容（cloaking）属于明令禁止的操纵行为，会被处置。",
+   "conditions": "任何按 UA/地理位置/登录态差异化呈现内容的实现",
+   "falsifier": "若差异化是为合规或本地化且双方内容等价（如语言版本），不构成 cloaking",
+   "source": {
+    "tier": "A",
+    "publisher": "Google Search Central",
+    "url": "https://developers.google.com/search/docs/essentials/spam-policies",
+    "published": "2026-11",
+    "accessed": "2026-12-01"
+   },
+   "action": "上线任何 UA/IP 分流、A/B 隐藏内容前，检查两种视角的内容是否等价；FAQ 隐藏式折叠不算 cloaking",
+   "metric": "手动处置记录（Search Console）",
+   "skill_target": [
+    "seo-audit",
+    "seo-geo"
+   ],
+   "risk": "medium",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "doorway_abuse",
+   "domain": "seo_geo",
+   "claim": "为相似查询批量造页并把人导到中间页（doorway abuse）属垃圾策略。",
+   "conditions": "程序化页面与国别页矩阵",
+   "falsifier": "若每页直接给出该查询的完整答案（无中间跳转），不属 doorway",
+   "source": {
+    "tier": "A",
+    "publisher": "Google Search Central",
+    "url": "https://developers.google.com/search/docs/essentials/spam-policies",
+    "published": "2026-11",
+    "accessed": "2026-12-01"
+   },
+   "action": "pSEO 规则加一条：页面必须是最终答案页，禁止”先落地再跳转“的两段式设计",
+   "metric": "pSEO 页点击率",
+   "skill_target": [
+    "programmatic-seo",
+    "site-page-factory"
+   ],
+   "risk": "high",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "keyword_stuffing",
+   "domain": "seo_geo",
+   "claim": "为操纵排名在页面堆砌关键词（含不自然的列表/重复）属 keyword stuffing。",
+   "conditions": "标题、正文、alt、内链锚文本",
+   "falsifier": "若关键词自然出现在解释性语境中（如术语表），不构成堆砌",
+   "source": {
+    "tier": "A",
+    "publisher": "Google Search Central",
+    "url": "https://developers.google.com/search/docs/essentials/spam-policies",
+    "published": "2026-11",
+    "accessed": "2026-12-01"
+   },
+   "action": "内容门禁增加”关键词密度与重复检查“：同一主词在一页出现次数超过合理问答需要即报警",
+   "metric": "页面 CTR/位次",
+   "skill_target": [
+    "seo-content-brief",
+    "cro-inquiry"
+   ],
+   "risk": "medium",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "site_reputation_abuse",
+   "domain": "seo_geo",
+   "claim": "把第三方内容发在宿主站上、主要借用宿主的既有排名信号（site reputation abuse）属可被处置的行为。",
+   "conditions": "任何 sponsored/合作内容、客座文章、代发稿",
+   "falsifier": "若第三方内容有独立编辑价值且宿主有实质编辑参与，风险大幅降低",
+   "source": {
+    "tier": "A",
+    "publisher": "Google Search Central",
+    "url": "https://developers.google.com/search/docs/essentials/spam-policies",
+    "published": "2026-11",
+    "accessed": "2026-12-01"
+   },
+   "action": "拒绝任何”付费代发到别人站“与”收钱发到我们站“的合作；投稿只接受编辑价值明确的",
+   "metric": "引用域质量",
+   "skill_target": [
+    "seo-backlinks-profile"
+   ],
+   "risk": "high",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "cwr_field_data_75",
+   "domain": "site_building",
+   "claim": "Core Web Vitals 达标判定用真实用户数据的 75 分位（分移动/桌面），不是实验室单次跑分。",
+   "conditions": "性能验收与看板",
+   "falsifier": "若站点流量太小（<100 次/月），字段数据不足，只能用实验室数据做代理并标注",
+   "source": {
+    "tier": "A",
+    "publisher": "web.dev",
+    "url": "https://web.dev/articles/vitals",
+    "published": "2026-11",
+    "accessed": "2026-12-01"
+   },
+   "action": "性能看板标注数据来源（field/lab）；我们流量小，只能报 lab 并注明不能等同 CWV 达标",
+   "metric": "LCP/INP/CLS",
+   "skill_target": [
+    "web-perf"
+   ],
+   "risk": "low",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "consent_denied_default",
+   "domain": "online_marketing",
+   "claim": "同意模式应先设默认全部 denied（含 ad_user_data / ad_personalization），再由 CMP 按用户选择更新。",
+   "conditions": "GA4 + Ads 采集实现",
+   "falsifier": "若在不需要事前同意的法域且无个性化广告，可简化，但需保留拒绝能力",
+   "source": {
+    "tier": "A",
+    "publisher": "Google Tag Platform",
+    "url": "https://developers.google.com/tag-platform/security/guides/consent",
+    "published": "2026-11",
+    "accessed": "2026-12-01"
+   },
+   "action": "我们的 consent 实现核对四个参数是否都默认 denied；E2E 验证事件不早于同意",
+   "metric": "GA4 事件完整性",
+   "skill_target": [
+    "marketing-measurement"
+   ],
+   "risk": "medium",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "ad_rank_quality_levers",
+   "domain": "ads",
+   "claim": "Ad Rank 每次搜索重算，质量侧含预期点击率、广告相关性、落地页体验；提升质量可等价于提价。",
+   "conditions": "付费搜索投放与出价决策",
+   "falsifier": "若账户质量已高且预算极小，提质量边际收益下降，此时才考虑抬价",
+   "source": {
+    "tier": "A",
+    "publisher": "Google Ads Help",
+    "url": "https://support.google.com/google-ads/answer/1722122",
+    "published": "2026-11",
+    "accessed": "2026-12-01"
+   },
+   "action": "广告验证期先改三条：标题含主关键词（预期点击率）、广告组主题单一（相关性）、落地页首屏呼应承诺（体验）",
+   "metric": "CPC/CPL",
+   "skill_target": [
+    "paid-ads-ops",
+    "ad-creative"
+   ],
+   "risk": "medium",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "long_tail_volume_threshold",
+   "domain": "keyword_strategy",
+   "claim": "长尾词单个搜索量很低，但聚合起来可贡献可观流量；因其竞争小，是低权重站的现实起点。",
+   "conditions": "新站或权重低的站（我们 DR 低、位次 20 名）",
+   "falsifier": "若品类搜索总量本身极小（如超细分工业件），长尾聚合也不足，需要换渠道而非换词",
+   "source": {
+    "tier": "B",
+    "publisher": "Ahrefs",
+    "url": "https://ahrefs.com/blog/keyword-research/",
+    "published": "2026-11",
+    "accessed": "2026-12-01"
+   },
+   "action": "选题评审时不再以单月搜索量为淘汰依据；改为”该词对应的决策问题是否真实存在 + 我们能否给出唯一答案“",
+   "metric": "非品牌词点击/月",
+   "skill_target": [
+    "keywords",
+    "geo-ai-visibility"
+   ],
+   "risk": "medium",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "mining_audience_conversations",
+   "domain": "keyword_strategy",
+   "claim": "从目标受众聚集的行业论坛、群组与问答站的真实讨论里挖关键词，能拿到工具里没有的需求词。",
+   "conditions": "工业品类（客户用词与厂商用词差异大）",
+   "falsifier": "若该行业无公开讨论社区（如纯政府采购），此法失效，需靠招标文件与销售访谈",
+   "source": {
+    "tier": "B",
+    "publisher": "Ahrefs",
+    "url": "https://ahrefs.com/blog/keyword-research/",
+    "published": "2026-11",
+    "accessed": "2026-12-01"
+   },
+   "action": "每月从 Quora/Reddit/行业论坛抓 20 条真实提问，沉淀成”客户原话词表“，与工具词表合并",
+   "metric": "新增选题命中率",
+   "skill_target": [
+    "keywords",
+    "social-distribution"
+   ],
+   "risk": "low",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "social_consistency_over_volume",
+   "domain": "social",
+   "claim": "社媒效果更多来自持续一致的输出与受众匹配，而非单条爆款或发帖数量。",
+   "conditions": "B2B 工业品社媒（LinkedIn 为主）",
+   "falsifier": "若有充足产能与素材（如视频团队），高频发布可放大效果，但一致性仍是前提",
+   "source": {
+    "tier": "B",
+    "publisher": "Buffer",
+    "url": "https://buffer.com/resources/social-media-marketing-strategy/",
+    "published": "2026-11",
+    "accessed": "2026-12-01"
+   },
+   "action": "社媒档位改为”每周固定 2 条、每条复用一个资产（数据/案例/工具）“，不追热点不追量",
+   "metric": "社媒带来会话/询盘",
+   "skill_target": [
+    "social-distribution"
+   ],
+   "risk": "low",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "objection_mapping_content",
+   "domain": "social",
+   "claim": "内容应先映射目标受众的疑虑与反对意见，再谈价值主张；否则信息对不上决策阶段。",
+   "conditions": "B2B 长决策链（我们的 6–18 个月项目周期）",
+   "falsifier": "若受众尚未意识到问题（早期市场），应先做教育内容而非答疑内容",
+   "source": {
+    "tier": "B",
+    "publisher": "Social Media Examiner",
+    "url": "https://www.socialmediaexaminer.com/social-media-marketing-strategy/",
+    "published": "2026-11",
+    "accessed": "2026-12-01"
+   },
+   "action": "内容 brief 增加”反对意见“字段：这页要打消哪个具体疑虑（价格/交期/并网/售后），写不出不发",
+   "metric": "页面停留与询盘率",
+   "skill_target": [
+    "cro-inquiry",
+    "geo-ai-visibility"
+   ],
+   "risk": "medium",
+   "added_at": "2026-12-01"
   }
  ],
  "updated_at": "2026-12-01"

@@ -1,5 +1,5 @@
 <!-- 提案：seo-backlinks-profile · 2026-12-01 · 由 knowledge/propose.py 生成 -->
-<!-- 依据卡片：link_spam_definition, nofollow_usage -->
+<!-- 依据卡片：link_spam_definition, nofollow_usage, site_reputation_abuse -->
 
 ## 2026-12 知识更新（由 knowledge/propose.py 提案）
 
@@ -16,3 +16,10 @@
 - **反例条件**：付费/赞助/用户生成内容链接仍须 nofollow 或 sponsored（合规优先于本条）
 - **对 ANARI 的动作**：媒体投稿/合作获得的正常编辑链接保持 dofollow；只在付费与 UGC 场景使用 nofollow/sponsored
 - **出处**：Google Search Central · https://developers.google.com/search/docs/crawling-indexing/links-crawlable（tier A）
+
+### site_reputation_abuse · seo_geo
+- **主张**：把第三方内容发在宿主站上、主要借用宿主的既有排名信号（site reputation abuse）属可被处置的行为。
+- **适用条件**：任何 sponsored/合作内容、客座文章、代发稿
+- **反例条件**：若第三方内容有独立编辑价值且宿主有实质编辑参与，风险大幅降低
+- **对 ANARI 的动作**：拒绝任何”付费代发到别人站“与”收钱发到我们站“的合作；投稿只接受编辑价值明确的
+- **出处**：Google Search Central · https://developers.google.com/search/docs/essentials/spam-policies（tier A）

@@ -132,7 +132,9 @@ def main():
     meta = os.path.join(outdir, f"ingest-{today}.json")
     json.dump(records, open(meta, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     ok = sum(1 for r in records if r["status"] == "ok" and not r["dup"])
-    print(f"\n  ✅ 入库 {ok} 篇 · 失败/重复 {len(records)-ok} · 清单 {meta.replace(WS+'/','')}")
+    dup = sum(1 for r in records if r["dup"])
+    bad = sum(1 for r in records if r["status"] != "ok")
+    print(f"\n  ✅ 新入库 {ok} 篇 · 重复跳过 {dup} · 抓取失败 {bad} · 清单 {meta.replace(WS+'/','')}")
     return 0
 
 

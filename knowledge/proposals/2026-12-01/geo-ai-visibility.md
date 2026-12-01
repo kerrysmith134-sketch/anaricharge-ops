@@ -1,5 +1,5 @@
 <!-- 提案：geo-ai-visibility · 2026-12-01 · 由 knowledge/propose.py 生成 -->
-<!-- 依据卡片：ai_overviews_unique_value, search_intent_three_cs -->
+<!-- 依据卡片：ai_overviews_unique_value, search_intent_three_cs, long_tail_volume_threshold, objection_mapping_content -->
 
 ## 2026-12 知识更新（由 knowledge/propose.py 提案）
 
@@ -16,3 +16,17 @@
 - **反例条件**：若关键词数据缺失（低流量站被匿名化），只能靠 SERP 现状与自家点击数据判断，不能照搬工具分类
 - **对 ANARI 的动作**：每个选题必须写清：SERP 现有内容类型/格式/角度，以及我们凭什么做得更好；写不出就换词
 - **出处**：Ahrefs · https://ahrefs.com/blog/search-intent/（tier B）
+
+### long_tail_volume_threshold · keyword_strategy
+- **主张**：长尾词单个搜索量很低，但聚合起来可贡献可观流量；因其竞争小，是低权重站的现实起点。
+- **适用条件**：新站或权重低的站（我们 DR 低、位次 20 名）
+- **反例条件**：若品类搜索总量本身极小（如超细分工业件），长尾聚合也不足，需要换渠道而非换词
+- **对 ANARI 的动作**：选题评审时不再以单月搜索量为淘汰依据；改为”该词对应的决策问题是否真实存在 + 我们能否给出唯一答案“
+- **出处**：Ahrefs · https://ahrefs.com/blog/keyword-research/（tier B）
+
+### objection_mapping_content · social
+- **主张**：内容应先映射目标受众的疑虑与反对意见，再谈价值主张；否则信息对不上决策阶段。
+- **适用条件**：B2B 长决策链（我们的 6–18 个月项目周期）
+- **反例条件**：若受众尚未意识到问题（早期市场），应先做教育内容而非答疑内容
+- **对 ANARI 的动作**：内容 brief 增加”反对意见“字段：这页要打消哪个具体疑虑（价格/交期/并网/售后），写不出不发
+- **出处**：Social Media Examiner · https://www.socialmediaexaminer.com/social-media-marketing-strategy/（tier B）

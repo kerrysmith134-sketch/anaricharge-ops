@@ -1,0 +1,85 @@
+{
+ "team/cro-inquiry": [
+  "keyword_stuffing",
+  "people_first_content",
+  "objection_mapping_content"
+ ],
+ "team/geo-ai-visibility": [
+  "ai_overviews_unique_value",
+  "search_intent_three_cs",
+  "long_tail_volume_threshold",
+  "objection_mapping_content"
+ ],
+ "team/internal-linking": [
+  "crawlable_anchors"
+ ],
+ "team/marketing-measurement": [
+  "consent_denied_default",
+  "consent_mode_wait"
+ ],
+ "team/paid-ads-ops": [
+  "ad_rank_components",
+  "ad_rank_quality_levers"
+ ],
+ "team/programmatic-seo": [
+  "doorway_abuse",
+  "programmatic_index_bloat",
+  "scaled_content_abuse"
+ ],
+ "team/site-page-factory": [
+  "doorway_abuse",
+  "scaled_content_abuse"
+ ],
+ "team/social-distribution": [
+  "audience_first_research",
+  "mining_audience_conversations",
+  "social_consistency_over_volume"
+ ],
+ "team/web-perf": [
+  "cwr_field_data_75",
+  "cwv_thresholds"
+ ],
+ "legacy/ad-creative": [
+  "ad_rank_quality_levers"
+ ],
+ "legacy/ads": [
+  "ad_rank_components"
+ ],
+ "legacy/analytics": [
+  "consent_mode_wait"
+ ],
+ "legacy/core-web-vitals": [
+  "cwv_thresholds"
+ ],
+ "legacy/keywords": [
+  "search_intent_three_cs",
+  "long_tail_volume_threshold",
+  "mining_audience_conversations"
+ ],
+ "legacy/programmatic-seo": [
+  "scaled_content_abuse"
+ ],
+ "legacy/seo-audit": [
+  "cloaking_prohibition",
+  "crawlable_anchors"
+ ],
+ "legacy/seo-backlinks-profile": [
+  "link_spam_definition",
+  "nofollow_usage",
+  "site_reputation_abuse"
+ ],
+ "legacy/seo-content-brief": [
+  "keyword_stuffing",
+  "people_first_content"
+ ],
+ "legacy/seo-geo": [
+  "ai_overviews_unique_value",
+  "cloaking_prohibition"
+ ],
+ "legacy/seo-sitemap": [
+  "programmatic_index_bloat"
+ ],
+ "legacy/social": [
+  "audience_first_research"
+ ]
+}

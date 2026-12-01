@@ -49,6 +49,10 @@ def main():
         return 0
 
     rec = {"date": dt.date.today().isoformat(), "month": a.month, "steps": {}}
+    # 先拍 KPI 基线：没有基线，14 天后的"改善"无法证明
+    code_b, out_b = run(["python3", "scripts/knowledge/baseline.py"], limit=600)
+    rec["steps"]["baseline_ok"] = (code_b == 0)
+    print(f"  基线快照：{'已存' if code_b == 0 else '失败'}（knowledge/baselines/）")
     domains = [d for d in a.domains.split(",") if d] or ["seo_geo"]
     total_ok = 0
     for d in domains:

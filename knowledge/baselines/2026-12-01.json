@@ -1,0 +1,20 @@
+{
+ "date": "2026-12-01",
+ "head": "213d4409f430bc16da4c1f3669b287b356ac5264",
+ "gsc": {
+  "window": "2026-11-02~2026-11-29",
+  "clicks": 62,
+  "impressions": 8795,
+  "ctr": 0.7,
+  "position": 20.2
+ },
+ "inquiries": 2,
+ "d1_raw": [
+  "=== status 分布 ===",
+  "  {\"status\": \"stored\", \"n\": 2}"
+ ],
+ "sal": "2",
+ "saqo": "0",
+ "mql": "2",
+ "pipeline": "0"
+}
