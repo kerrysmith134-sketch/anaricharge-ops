@@ -1,0 +1,29 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "ANARI principle card",
+ "type": "object",
+ "required": ["id","domain","claim","conditions","falsifier","source","action","skill_target","risk","added_at"],
+ "properties": {
+  "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+  "domain": {"enum": ["site_building","seo_geo","online_marketing","keyword_strategy","ads","link_building","social"]},
+  "claim": {"type": "string", "minLength": 20, "description": "一句可验证的主张，必须能判断真假"},
+  "conditions": {"type": "string", "minLength": 10, "description": "适用条件；不写条件的卡片等于万能药，作废"},
+  "falsifier": {"type": "string", "minLength": 10, "description": "什么情况下这条不成立"},
+  "source": {
+   "type": "object",
+   "required": ["tier","publisher","url","published"],
+   "properties": {
+    "tier": {"enum": ["A","B"]},
+    "publisher": {"type":"string"},
+    "url": {"type":"string"},
+    "published": {"type":"string","description":"YYYY-MM 或 YYYY-MM-DD；未知写 unknown"},
+    "accessed": {"type":"string"}
+   }
+  },
+  "action": {"type": "string", "minLength": 15, "description": "对 ANARI 的具体动作（可执行、可验收）"},
+  "metric": {"type": "string", "description": "验证用 KPI，如 gsc_clicks / inquiries / saqo"},
+  "skill_target": {"type": "array", "items": {"type":"string"}, "description": "要改的 skill 目录名（02-skills/<name>）"},
+  "risk": {"enum": ["low","medium","high"]},
+  "added_at": {"type":"string"}
+ }
+}

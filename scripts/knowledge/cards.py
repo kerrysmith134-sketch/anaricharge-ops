@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""cards.py — 原理卡校验/合并（月度循环第二步）
+
+规则（写死，不放宽）：
+1. 必填字段齐全，缺一作废
+2. **必须有 falsifier**（写不出=没读懂）
+3. **source.url 必须是 http(s) 且 publisher 非空**；tier 只能是 A/B
+4. 同 id 重复 → 报冲突，不自动覆盖（需要人工裁决哪条更新）
+5. skill_target 必须是 02-skills 下真实存在的目录
+
+用法：
+  python3 scripts/knowledge/cards.py validate knowledge/cards/2026-12.json
+  python3 scripts/knowledge/cards.py merge <new.json>          # 合并进当月卡库（冲突即停）
+"""
+import json, os, re, sys
+
+WS = "/Users/kerrychu/anari-charge-website"
+SKILLS = os.path.join(WS, "02-skills")
+DOMAINS = {"site_building","seo_geo","online_marketing","keyword_strategy","ads","link_building","social"}
+
+
+def validate_card(c, existing_skills):
+    # 容错：skill_target 允许写成单个字符串
+    if isinstance(c.get("skill_target"), str):
+        c["skill_target"] = [c["skill_target"]]
+    errs = []
+    for k in ("id","domain","claim","conditions","falsifier","action","skill_target","risk","added_at","source"):
+        if k not in c or (isinstance(c[k], str) and not c[k].strip()):
+            errs.append(f"缺 {k}")
+    if c.get("domain") not in DOMAINS:
+        errs.append(f"domain 非法: {c.get('domain')}")
+    if not re.match(r"^[a-z0-9_]+$", str(c.get("id",""))):
+        errs.append("id 必须是 snake_case")
+    src = c.get("source") or {}
+    if not str(src.get("url","")).startswith("http"):
+        errs.append("source.url 非 http(s)")
+    if not str(src.get("publisher","")).strip():
+        errs.append("source.publisher 为空")
+    if src.get("tier") not in ("A","B"):
+        errs.append("source.tier 必须是 A/B")
+    if len(str(c.get("falsifier",""))) < 10:
+        errs.append("falsifier 太短（写不出反例 = 没读懂）")
+    for t in c.get("skill_target") or []:
+        if not os.path.isdir(os.path.join(SKILLS, t)):
+            errs.append(f"skill_target 不存在: 02-skills/{t}")
+    return errs
+
+
+def main():
+    if len(sys.argv) < 3:
+        print(__doc__); return 2
+    cmd, path = sys.argv[1], sys.argv[2]
+    cards = json.load(open(path, encoding="utf-8"))
+    if isinstance(cards, dict):
+        cards = cards.get("cards", [])
+    existing_skills = set(os.listdir(SKILLS))
+    bad, ids = [], {}
+    for c in cards:
+        e = validate_card(c, existing_skills)
+        if e:
+            bad.append((c.get("id","?"), e))
+        if c.get("id") in ids:
+            bad.append((c.get("id"), ["同文件内 id 重复"]))
+        ids[c.get("id")] = 1
+    if cmd == "validate":
+        print(f"  卡片 {len(cards)} 张 · 有问题 {len(bad)} 张")
+        for i, e in bad[:12]:
+            print(f"   ❌ {i}: {'; '.join(e)}")
+        return 1 if bad else 0
+    if cmd == "merge":
+        lib = os.path.join(WS, "knowledge/cards/2026-12.json")
+        old = json.load(open(lib, encoding="utf-8")) if os.path.exists(lib) else {"cards": []}
+        have = {c["id"] for c in old["cards"]}
+        conflict = [i for i in ids if i in have]
+        if bad or conflict:
+            print(f"  ❌ 拒绝合并：校验失败 {len(bad)} · id 冲突 {conflict}")
+            return 1
+        old["cards"].extend(cards)
+        old["updated_at"] = __import__("datetime").date.today().isoformat()
+        json.dump(old, open(lib, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print(f"  ✅ 合并 {len(cards)} 张，库内共 {len(old['cards'])} 张 → knowledge/cards/2026-12.json")
+        return 0
+    print("未知命令"); return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

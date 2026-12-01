@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""cycle.py — 月度学习循环编排（第七步：闭环与台账）
+
+一次循环 = 摄取 → 校验 → 提案 →（人工批准后）应用 → 14 天后验证
+
+本脚本负责：
+ 1) 跑 ingest（可指定领域）
+ 2) 校验当月卡片库
+ 3) 生成提案（不应用）
+ 4) 写 LEDGER.jsonl 一行，记录本轮事实（抓了几篇/几张卡/几个提案）
+ 5) 打印本次循环的"待人工动作"
+
+用法：
+  python3 scripts/knowledge/cycle.py --month 2026-12 --domains seo_geo,link_building
+  python3 scripts/knowledge/cycle.py --verify        # 14 天验证读取（列出待验证项）
+"""
+import argparse, datetime as dt, json, os, subprocess, sys
+
+WS = "/Users/kerrychu/anari-charge-website"
+KB = os.path.join(WS, "knowledge")
+LEDGER = os.path.join(KB, "LEDGER.jsonl")
+
+
+def run(args, limit=900):
+    try:
+        r = subprocess.run(args, cwd=WS, capture_output=True, text=True, timeout=limit)
+        return r.returncode, (r.stdout or "") + (r.stderr or "")
+    except Exception as e:
+        return 99, str(e)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--month", default=dt.date.today().strftime("%Y-%m"))
+    ap.add_argument("--domains", default="")
+    ap.add_argument("--verify", action="store_true")
+    a = ap.parse_args()
+
+    if a.verify:
+        if not os.path.exists(LEDGER):
+            print("  无 LEDGER，尚未跑过循环"); return 0
+        rows = [json.loads(l) for l in open(LEDGER, encoding="utf-8") if l.strip()]
+        pend = [r for r in rows if r.get("verification") == "pending"]
+        print(f"  循环 {len(rows)} 次 · 待验证 {len(pend)} 次")
+        for r in pend:
+            due = (dt.date.fromisoformat(r["date"]) + dt.timedelta(days=14)).isoformat()
+            print(f"   {r['date']} · 应用 {r.get('applied_skills',0)} 个 skill · 验证到期 {due}")
+        return 0
+
+    rec = {"date": dt.date.today().isoformat(), "month": a.month, "steps": {}}
+    domains = [d for d in a.domains.split(",") if d] or ["seo_geo"]
+    total_ok = 0
+    for d in domains:
+        code, out = run(["python3", "scripts/knowledge/ingest.py", "--domain", d])
+        ok = [l for l in out.splitlines() if l.strip().startswith("ok ")]
+        total_ok += len(ok)
+        print(f"  ingest[{d}] 入库 {len(ok)} 篇（exit {code}）")
+    rec["steps"]["ingest_pages"] = total_ok
+
+    cards_path = os.path.join(KB, "cards", f"{a.month}.json")
+    code, out = run(["python3", "scripts/knowledge/cards.py", "validate", cards_path])
+    rec["steps"]["cards_valid"] = (code == 0)
+    rec["steps"]["cards"] = len(json.load(open(cards_path, encoding="utf-8")).get("cards", [])) if os.path.exists(cards_path) else 0
+    print(f"  cards 校验：{'通过' if code == 0 else '失败'}（{rec['steps']['cards']} 张）")
+
+    code, out = run(["python3", "scripts/knowledge/propose.py", "--month", a.month])
+    rec["steps"]["proposals"] = len([l for l in out.splitlines() if "✅ 提案" in l])
+    print(f"  提案生成：{rec['steps']['proposals']} 个（未应用）")
+
+    rec["verification"] = "pending"
+    rec["next_actions"] = [
+        "人工审阅 knowledge/proposals/<日期>/ 下的提案",
+        "批准后：python3 scripts/knowledge/propose.py --apply knowledge/proposals/<日期>",
+        "14 天后：python3 scripts/knowledge/cycle.py --verify + growth_trend.py 对比",
+        "无改善 → 删除 SKILL.md 末尾“2026-12 知识更新”章节回滚",
+    ]
+    with open(LEDGER, "a", encoding="utf-8") as f:
+        f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    print(f"\n  ✅ 已记台账 {os.path.relpath(LEDGER, WS)}")
+    print("  待人工动作：审提案 → --apply → 14 天后验证")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

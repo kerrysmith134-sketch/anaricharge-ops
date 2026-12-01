@@ -1,0 +1,90 @@
+[
+ {
+  "domain": "seo_geo",
+  "tier": "A",
+  "name": "Google Search Quality Rater Guidelines (PDF)",
+  "url": "https://guidelines.raterhub.com/searchqualityevaluatorguidelines.pdf",
+  "http": 599,
+  "chars": 0,
+  "content_hash": "e3b0c44298fc1c14",
+  "fetched_at": "2026-12-01T07:47:41+00:00",
+  "status": "failed",
+  "dup": false
+ },
+ {
+  "domain": "seo_geo",
+  "tier": "A",
+  "name": "Google Search Central: Helpful Content",
+  "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+  "http": 200,
+  "chars": 23481,
+  "content_hash": "e1c16cda2ee56ef9",
+  "fetched_at": "2026-12-01T07:47:43+00:00",
+  "status": "ok",
+  "dup": false,
+  "path": "knowledge/raw/2026-12-01/developers-google-com-search-docs-fundamentals-creating-helpful-content.md"
+ },
+ {
+  "domain": "seo_geo",
+  "tier": "A",
+  "name": "Google AI Features & Search",
+  "url": "https://developers.google.com/search/blog",
+  "http": 200,
+  "chars": 84369,
+  "content_hash": "86ce589028b2dcec",
+  "fetched_at": "2026-12-01T07:47:44+00:00",
+  "status": "ok",
+  "dup": false,
+  "path": "knowledge/raw/2026-12-01/developers-google-com-search-blog.md"
+ },
+ {
+  "domain": "seo_geo",
+  "tier": "B",
+  "name": "Ahrefs Blog",
+  "url": "https://ahrefs.com/blog/",
+  "http": 200,
+  "chars": 6494,
+  "content_hash": "a52a2ec27571e4fa",
+  "fetched_at": "2026-12-01T07:47:45+00:00",
+  "status": "ok",
+  "dup": false,
+  "path": "knowledge/raw/2026-12-01/ahrefs-com-blog.md"
+ },
+ {
+  "domain": "seo_geo",
+  "tier": "B",
+  "name": "Moz Blog",
+  "url": "https://moz.com/blog",
+  "http": 403,
+  "chars": 129,
+  "content_hash": "0ea144a4ff575d8b",
+  "fetched_at": "2026-12-01T07:47:45+00:00",
+  "status": "failed",
+  "dup": false
+ },
+ {
+  "domain": "seo_geo",
+  "tier": "B",
+  "name": "Search Engine Land",
+  "url": "https://searchengineland.com/",
+  "http": 403,
+  "chars": 778,
+  "content_hash": "d807dda09abce770",
+  "fetched_at": "2026-12-01T07:47:46+00:00",
+  "status": "failed",
+  "dup": false
+ },
+ {
+  "domain": "seo_geo",
+  "tier": "B",
+  "name": "SparkToro Blog",
+  "url": "https://sparktoro.com/blog/",
+  "http": 200,
+  "chars": 4595,
+  "content_hash": "66a951caf430ef6d",
+  "fetched_at": "2026-12-01T07:47:46+00:00",
+  "status": "ok",
+  "dup": false,
+  "path": "knowledge/raw/2026-12-01/sparktoro-com-blog.md"
+ }
+]

@@ -1,0 +1,233 @@
+{
+ "cards": [
+  {
+   "id": "link_spam_definition",
+   "domain": "link_building",
+   "claim": "以操纵排名为主要目的而创建指向或来自某站点的链接，属 Google 明令的 link spam，包括买链接与大规模交换。",
+   "conditions": "任何外链获取方案在立项前均适用；尤其适用于第三方代理提出的批量外链",
+   "falsifier": "若外链是编辑自发引用（无付费、无交换、无模板批量），则不在此列",
+   "source": {
+    "tier": "A",
+    "publisher": "Google Search Central",
+    "url": "https://developers.google.com/search/docs/essentials/spam-policies",
+    "published": "2026-11",
+    "accessed": "2026-12-01"
+   },
+   "action": "在本站与外联流程中禁止付费链接/PBN/代理跳转；对外链供应商要求逐条披露付费与否",
+   "metric": "referring_domains（质量加权）",
+   "skill_target": "seo-backlinks-profile",
+   "risk": "high",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "scaled_content_abuse",
+   "domain": "seo_geo",
+   "claim": "为操纵排名而大规模生成页面（而非为用户提供价值）属 scaled content abuse，会被人工处置。",
+   "conditions": "任何 pSEO / 页面工厂 / 批量生成计划",
+   "falsifier": "若每页都有独立的、可核对的用户价值（数据、工具、决策依据），则不构成 scale abuse",
+   "source": {
+    "tier": "A",
+    "publisher": "Google Search Central",
+    "url": "https://developers.google.com/search/docs/essentials/spam-policies",
+    "published": "2026-11",
+    "accessed": "2026-12-01"
+   },
+   "action": "页面工厂上线前必须逐页回答：这页给谁解决什么问题、有什么别处没有的可核对事实；答不出不发",
+   "metric": "index_coverage + 非品牌词点击",
+   "skill_target": "programmatic-seo",
+   "risk": "high",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "people_first_content",
+   "domain": "seo_geo",
+   "claim": "内容应主要为读者创建，而不是为操纵排名创建；评估方法之一是自问一系列“是否为人而写”的问题。",
+   "conditions": "所有内容立项与改版",
+   "falsifier": "若内容确有读者价值但同时优化了搜索表现，仍属 people-first（不因优化而否定）",
+   "source": {
+    "tier": "A",
+    "publisher": "Google Search Central",
+    "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+    "published": "2026-11",
+    "accessed": "2026-12-01"
+   },
+   "action": "每篇内容写作前在 brief 里写死：目标读者、读者带着什么问题来、读完能做什么；三者缺一不写",
+   "metric": "内容页 CTR + 平均位次",
+   "skill_target": "seo-content-brief",
+   "risk": "medium",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "ai_overviews_unique_value",
+   "domain": "seo_geo",
+   "claim": "Google 官方指出：为受众创造独特、非商品化的内容，长期看比任何其他建议都更能影响站点在生成式 AI 搜索中的表现。",
+   "conditions": "GEO / AI 引用优化相关的一切动作",
+   "falsifier": "若站点内容本身就是聚合/转载（无独有内容），此条不适用于该页",
+   "source": {
+    "tier": "A",
+    "publisher": "Google Search Central",
+    "url": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+    "published": "2026-11",
+    "accessed": "2026-12-01"
+   },
+   "action": "GEO 投入优先做“只有我们能产出”的资产（实测数据集/DOI/原始测量），而不是改写别人的综述",
+   "metric": "AI 引用次数（geo_audit）",
+   "skill_target": "seo-geo",
+   "risk": "medium",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "cwv_thresholds",
+   "domain": "site_building",
+   "claim": "Core Web Vitals 良好阈值：LCP ≤ 2.5 秒、INP ≤ 200 毫秒、CLS ≤ 0.1。",
+   "conditions": "任何页面性能优化与验收",
+   "falsifier": "若站点主要流量来自不计算 CWV 的来源（如纯邮件/直接访问），优先级可降低但不取消",
+   "source": {
+    "tier": "A",
+    "publisher": "web.dev",
+    "url": "https://web.dev/articles/vitals",
+    "published": "2026-11",
+    "accessed": "2026-12-01"
+   },
+   "action": "把三条阈值写进发布门禁：新增/改版页在 CI 或本地测量中不得低于“良好”档",
+   "metric": "CWV 三指标",
+   "skill_target": "core-web-vitals",
+   "risk": "low",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "crawlable_anchors",
+   "domain": "link_building",
+   "claim": "Google 只能抓取带 href 的 <a> 元素；锚文本应让读者与搜索引擎都能理解目标页内容。",
+   "conditions": "内链建设与模板改动",
+   "falsifier": "若链接由 JS 事件驱动且无 href，则不被视为可抓取链接（这是常见事故，不构成例外）",
+   "source": {
+    "tier": "A",
+    "publisher": "Google Search Central",
+    "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable",
+    "published": "2026-11",
+    "accessed": "2026-12-01"
+   },
+   "action": "内链审计增加一条：所有内链必须是 <a href>；锚文本禁用“click here/了解更多”这类无描述文本",
+   "metric": "入链数（≥3/页）",
+   "skill_target": "seo-audit",
+   "risk": "low",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "nofollow_usage",
+   "domain": "link_building",
+   "claim": "nofollow 应只用于不信任的来源，不应给站点所有外链都加 nofollow。",
+   "conditions": "外链属性策略",
+   "falsifier": "付费/赞助/用户生成内容链接仍须 nofollow 或 sponsored（合规优先于本条）",
+   "source": {
+    "tier": "A",
+    "publisher": "Google Search Central",
+    "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable",
+    "published": "2026-11",
+    "accessed": "2026-12-01"
+   },
+   "action": "媒体投稿/合作获得的正常编辑链接保持 dofollow；只在付费与 UGC 场景使用 nofollow/sponsored",
+   "metric": "dofollow 引用域数",
+   "skill_target": "seo-backlinks-profile",
+   "risk": "medium",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "ad_rank_components",
+   "domain": "ads",
+   "claim": "Ad Rank 由出价、广告与落地页质量、广告评级阈值、竞争力等因素共同决定；质量用 Quality Score 汇总呈现。",
+   "conditions": "任何 Google Ads 投放决策",
+   "falsifier": "若投放非 Google 平台（LinkedIn/Meta），排序机制不同，此条不适用",
+   "source": {
+    "tier": "A",
+    "publisher": "Google Ads Help",
+    "url": "https://support.google.com/google-ads/answer/1722122",
+    "published": "2026-11",
+    "accessed": "2026-12-01"
+   },
+   "action": "广告验证期优先修“质量”（落地页相关性与预期点击率），而不是先抬价；质量差时抬价只会更贵",
+   "metric": "CPC / CPL",
+   "skill_target": "ads",
+   "risk": "medium",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "search_intent_three_cs",
+   "domain": "keyword_strategy",
+   "claim": "搜索意图是内容策略的起点；Ahrefs 用“三种 C（内容类型、格式、角度）”对齐意图，且许多关键词同时具备多重意图。",
+   "conditions": "选题与页面类型决策",
+   "falsifier": "若关键词数据缺失（低流量站被匿名化），只能靠 SERP 现状与自家点击数据判断，不能照搬工具分类",
+   "source": {
+    "tier": "B",
+    "publisher": "Ahrefs",
+    "url": "https://ahrefs.com/blog/search-intent/",
+    "published": "2026-11",
+    "accessed": "2026-12-01"
+   },
+   "action": "每个选题必须写清：SERP 现有内容类型/格式/角度，以及我们凭什么做得更好；写不出就换词",
+   "metric": "页面 CTR + 位次",
+   "skill_target": "keywords",
+   "risk": "medium",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "consent_mode_wait",
+   "domain": "online_marketing",
+   "claim": "同意模式（Consent Mode）应在标签触发前设置默认值；若 CMP 异步加载，可用 wait_for_update 指定等待毫秒数。",
+   "conditions": "GA4/Ads 采集与隐私合规实现",
+   "falsifier": "若站点无 CMP 且不在需要事前同意的法域运营，可简化，但仍需保留拒绝路径",
+   "source": {
+    "tier": "A",
+    "publisher": "Google Tag Platform",
+    "url": "https://developers.google.com/tag-platform/security/guides/consent",
+    "published": "2026-11",
+    "accessed": "2026-12-01"
+   },
+   "action": "把 consent 实现固化为：默认全部 denied → wait_for_update → CMP 回调更新；并在 E2E 里验证事件不早发",
+   "metric": "GA4 事件完整性",
+   "skill_target": "analytics",
+   "risk": "medium",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "audience_first_research",
+   "domain": "social",
+   "claim": "社媒与内容应从“受众实际关注哪些信息源”出发做研究，而不是从平台算法技巧出发。",
+   "conditions": "社媒运营与渠道选择",
+   "falsifier": "若无受众数据（新市场、无调研预算），只能先用小样本访谈/SERP 观察替代，不能假装有数据",
+   "source": {
+    "tier": "B",
+    "publisher": "SparkToro",
+    "url": "https://sparktoro.com/blog/",
+    "published": "2026-11",
+    "accessed": "2026-12-01"
+   },
+   "action": "社媒档位每月产出一次“受众信息源清单”（他们读什么媒体/听谁），再决定在哪个渠道发什么",
+   "metric": "社媒带来的会话/询盘",
+   "skill_target": "social",
+   "risk": "low",
+   "added_at": "2026-12-01"
+  },
+  {
+   "id": "programmatic_index_bloat",
+   "domain": "seo_geo",
+   "claim": "把大量无独立价值的归档页（标签页/薄页）主动放进 sitemap 并允许索引，会摊薄抓取预算并拉低站点平均质量判断。",
+   "conditions": "站点结构审查（对照 2026-11-27 anariev 审阅结论）",
+   "falsifier": "若归档页确有独立搜索需求（如高流量标签），可保留但需独立内容与内链",
+   "source": {
+    "tier": "A",
+    "publisher": "Google Search Central（spam policies: scaled content / thin）",
+    "url": "https://developers.google.com/search/docs/essentials/spam-policies",
+    "published": "2026-11",
+    "accessed": "2026-12-01"
+   },
+   "action": "每季度审 sitemap：把零点击、无独立价值的归档页移出 sitemap 或改 noindex,follow；记录移出前后的索引数",
+   "metric": "index_coverage 与有效页曝光占比",
+   "skill_target": "seo-sitemap",
+   "risk": "medium",
+   "added_at": "2026-12-01"
+  }
+ ],
+ "updated_at": "2026-12-01"
+}
