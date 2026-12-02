@@ -74,6 +74,10 @@ python3 scripts/knowledge/apply_cohort.py --apply    # 真写（自动备份到 
 ③ 写后自验（新标题在、旧标题不在）④ 备份原文件。
 **改完必须跑门禁并发布**（脚本不替你发布）。
 
+⚠️ 12-13 两个已知注意点（沙箱彩排发现）：
+1. `npm run build` 会把新标题/描述同步进 **10 个 `.md` 镜像** → 提交时一并带上
+2. `dateModified` 在提交前构建里不会变（既有行为）→ 不用临时改流程，提交后下次 build 生效
+
 ### 原手工流程（备用）
 
 执行单：`knowledge/reports/2026-12-zero-click-playbook.md`
