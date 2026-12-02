@@ -1,0 +1,134 @@
+{
+ "month": "2026-12",
+ "collected_at": "2026-12-02",
+ "method": "公开检索（web_search）抓取同行页面标题/H2/FAQ 中出现的买家问题表述；未抓取论坛原话（未用浏览器）",
+ "caveat": "这些是「同行认为买家会问的问题」，不等于买家真实原话；原话需 Quora/Reddit 抓取（队列第 5 项的另一半）",
+ "questions": [
+  {
+   "q": "how much does a DC fast charging station cost in 2026",
+   "cluster": "cost",
+   "our_page": "/blog/commercial-ev-charging-station-cost",
+   "status": "covered",
+   "source": "https://www.evb.com/how-much-does-a-dc-fast-charging-station-cost-in-2026-full-commercial-guide/"
+  },
+  {
+   "q": "how much does it cost to install a DC fast charger",
+   "cluster": "cost",
+   "our_page": "/blog/50kw-dc-charger-installation-cost",
+   "status": "covered",
+   "source": "https://new.chargerigs.com/articles/cost-of-installing-dc-fast-charger"
+  },
+  {
+   "q": "who pays for the transformer upgrade on an EV charging site",
+   "cluster": "grid",
+   "our_page": "/blog/transformer-upgrade-ev-charging",
+   "status": "covered",
+   "source": "https://www.evchargegrid.com/guides/commercial-fleet/who-pays-for-transformer-upgrade/"
+  },
+  {
+   "q": "how long does a transformer or service upgrade take",
+   "cluster": "grid",
+   "our_page": "/blog/transformer-upgrade-ev-charging",
+   "status": "covered",
+   "source": "https://www.evchargegrid.com/guides/commercial-property/commercial-ev-charging-project-timeline/"
+  },
+  {
+   "q": "what does utility make-ready cover for EV charging",
+   "cluster": "grid",
+   "our_page": null,
+   "status": "gap",
+   "source": "https://www.evchargegrid.com/guides/commercial-fleet/what-is-utility-make-ready/"
+  },
+  {
+   "q": "how long does a fleet charging project take to energisation",
+   "cluster": "grid",
+   "our_page": "/blog/ev-charging-commissioning-timeline",
+   "status": "covered",
+   "source": "https://www.evchargegrid.com/guides/commercial-fleet/fleet-charging-project-timeline/"
+  },
+  {
+   "q": "what certifications should a Chinese EV charger manufacturer have",
+   "cluster": "supply",
+   "our_page": "/blog/buying-ev-chargers-from-china",
+   "status": "covered",
+   "source": "https://sinoevse.com/top-10-questions-to-ask-your-evse-oem-partner-in-china/"
+  },
+  {
+   "q": "how do I verify a UL certificate is real (file number)",
+   "cluster": "supply",
+   "our_page": "/blog/buying-ev-chargers-from-china",
+   "status": "partial",
+   "source": "https://www.fbkpower.com/blog/ev-charger-import-mistakes-china/"
+  },
+  {
+   "q": "how to choose an EV charger manufacturer (checklist)",
+   "cluster": "supply",
+   "our_page": "/blog/buying-ev-chargers-from-china",
+   "status": "covered",
+   "source": "https://vultae.com/blog/how-to-choose-ev-charger-manufacturer/"
+  },
+  {
+   "q": "what is OCPP 2.0.1 and do I need it",
+   "cluster": "product",
+   "our_page": "/academy/ocpp-2-0-1",
+   "status": "covered",
+   "source": "https://sinoevse.com/top-10-questions-to-ask-your-evse-oem-partner-in-china/"
+  },
+  {
+   "q": "can I upgrade a 120 kW charger to 480 kW later",
+   "cluster": "product",
+   "our_page": "/blog/dc-fast-charger-module-upgrade-economics",
+   "status": "covered",
+   "source": "(自身选题，见 query-set Q-product)"
+  },
+  {
+   "q": "how do I connect EV chargers without a grid upgrade",
+   "cluster": "grid",
+   "our_page": "/blog/bess-valuation-software",
+   "status": "partial",
+   "source": "Perplexity 引用簇 grid（2026-12-02 采样）"
+  },
+  {
+   "q": "how much LCFS revenue can EV charging earn per kWh",
+   "cluster": "revenue",
+   "our_page": "/blog/ev-charging-carbon-credits-lcfs",
+   "status": "covered",
+   "source": "自身选题（队列 14 页之一）"
+  },
+  {
+   "q": "what is the ROI of a commercial EV charging station",
+   "cluster": "revenue",
+   "our_page": "/tools/charging-station-roi",
+   "status": "covered",
+   "source": "https://gohoslf.com/commercial-ev-charging-station-cost-roi/"
+  },
+  {
+   "q": "franchise vs turnkey: which model has lower fees",
+   "cluster": "business_model",
+   "our_page": "/blog/ev-charging-station-franchise",
+   "status": "covered",
+   "source": "自身选题（队列 14 页之一）"
+  },
+  {
+   "q": "how much does electricity demand charges hurt EV charging margins",
+   "cluster": "revenue",
+   "our_page": "/blog/charging-station-payback-period-roi-math",
+   "status": "covered",
+   "source": "自身站内已存在页"
+  },
+  {
+   "q": "which countries have the fastest EV charging permits",
+   "cluster": "market",
+   "our_page": "/blog/ev-charging-commissioning-timeline",
+   "status": "partial",
+   "source": "https://www.evchargegrid.com/guides/commercial-property/commercial-ev-charging-project-timeline/"
+  },
+  {
+   "q": "what breaks first on a DC charger in hot climates",
+   "cluster": "product",
+   "our_page": "/blog/ev-charging-cable-connector-failure-hot-climate",
+   "status": "covered",
+   "source": "自身选题（Perplexity 引用簇 grid）"
+  }
+ ]
+}
