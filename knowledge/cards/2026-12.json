@@ -2194,6 +2194,32 @@
    "review_due": "2027-12-02",
    "needs_review": false,
    "added_at": "2026-12-02"
+  },
+  {
+   "id": "queries_matched_by_meaning",
+   "domain": "keyword_strategy",
+   "claim": "Google 用 BERT 类语言理解模型按语义匹配查询：官方称 BERT 帮助更好理解美国英语中每 10 次搜索里的 1 次，尤其是更长、更口语化、介词（for/to）影响含义的查询 → 精确关键词重复没有必要，写清语义更重要。",
+   "conditions": "决定内容里关键词出现频率与标题/问句写法时",
+   "falsifier": "若 Google 官方撤回或显著改变语义理解范围的表述（博客/文档更新），本卡按新表述修正",
+   "source": {
+    "tier": "A",
+    "publisher": "Google《Understanding searches better than ever before》(Pandu Nayak, 2019-10-25)",
+    "url": "https://blog.google/products/search/search-language-understanding-bert/",
+    "published": "2019-10",
+    "role": "core_frame",
+    "accessed": "2026-12-02"
+   },
+   "action": "写作按「客户完整问句」组织 H2 与答案段，不追求关键词密度；同一概念可用自然同义表述，不为凑词重复",
+   "metric": "长问题页的被引与 CTR",
+   "skill_target": [
+    "search-keywords",
+    "content-brief"
+   ],
+   "risk": "low",
+   "durability": "foundational",
+   "review_due": "2028-12-02",
+   "needs_review": false,
+   "added_at": "2026-12-02"
   }
  ],
  "updated_at": "2026-12-02"

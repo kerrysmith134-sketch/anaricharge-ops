@@ -9,6 +9,7 @@
   "keyword_stuffing",
   "one_guiding_sentence",
   "people_first_content",
+  "queries_matched_by_meaning",
   "question_title_match",
   "smallest_viable_audience"
  ],
@@ -140,6 +141,7 @@
   "long_tail_precondition",
   "long_tail_volume_threshold",
   "mining_audience_conversations",
+  "queries_matched_by_meaning",
   "query_intent_commercial_split",
   "search_intent_three_cs"
  ],
