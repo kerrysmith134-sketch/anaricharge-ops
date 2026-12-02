@@ -22,6 +22,7 @@
   "cta_param_must_match_form_options",
   "d1_pageview_includes_self",
   "form_fields_over_steps",
+  "inquiry_consent_zero_blocks_marketing",
   "keyword_stuffing",
   "krug_cognitive_load",
   "objection_mapping_content",
@@ -90,6 +91,9 @@
   "nofollow_usage",
   "site_reputation_abuse",
   "wiki_link_editorial_rules"
+ ],
+ "team/lifecycle-marketing-campaigns": [
+  "inquiry_consent_zero_blocks_marketing"
  ],
  "team/marketing-measurement": [
   "ai_mode_reduces_clicks_18pp",

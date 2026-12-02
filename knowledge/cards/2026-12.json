@@ -2762,6 +2762,32 @@
    "review_due": "2027-06-03",
    "needs_review": false,
    "added_at": "2026-12-03"
+  },
+  {
+   "id": "inquiry_consent_zero_blocks_marketing",
+   "domain": "online_marketing",
+   "claim": "两条真实询盘（Uruguay 2026-11-10、Sénégal 2026-11-11）的 consent 字段**都是 0**——意味着可以做服务性回复，但**不能进营销培育序列**（Brevo nurture / 群发）。询盘数可用作 KPI，但「可营销联系人」只增 0。",
+   "conditions": "统计可营销列表规模、或计划把询盘加入培育序列时",
+   "falsifier": "若表单单选「同意接收更新」的用户占比显著上升（例如 >30%），则询盘同时是营销线索",
+   "source": {
+    "tier": "B",
+    "publisher": "自查：D1 submissions payload consent 字段（2026-12-03）",
+    "url": "https://www.anaricharge.com/",
+    "published": "2026-12",
+    "role": "own_data",
+    "accessed": "2026-12-03"
+   },
+   "action": "① 询盘 KPI 只算 submissions 条数，不并进订阅数；② 培育序列只能用 consent=1 的地址；③ 表单单选文案要能让人真的愿意勾（当前默认未勾）",
+   "metric": "consent=1 的占比",
+   "skill_target": [
+    "lifecycle-marketing-campaigns",
+    "cro-inquiry"
+   ],
+   "risk": "high",
+   "durability": "time_sensitive",
+   "review_due": "2027-06-03",
+   "needs_review": false,
+   "added_at": "2026-12-03"
   }
  ],
  "updated_at": "2026-12-02"
