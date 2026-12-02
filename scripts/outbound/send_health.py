@@ -103,8 +103,19 @@ def main():
     else:
         print("=== 外联发送体检 ===")
         for r in rows:
+            # 2026-12-02 加：退信数是 analytics 的累计历史值，不是「当前列表风险」。
+            # 退信地址通常已被 bounce_sweep 清出活动；混说会导致误判（我误判过一次）。
+            _resid = ""
+            try:
+                _cid = c.get("id") or ""
+                _lr = ic.call("/leads/list", "POST", {"campaign": _cid, "limit": 100})
+                _items = (_lr.get("items") if isinstance(_lr, dict) else _lr) or []
+                _n = sum(1 for x in _items if x.get("status") == -1)
+                _resid = f" 当前退信残留={_n}"
+            except SystemExit:
+                pass
             print(f"  {r['campaign'][:40]:42s} status={r['status']} lead={r['leads']} "
-                  f"sent={r['sent']} bounce={r['bounces']}({r['bounce_rate_pct']}%) "
+                  f"sent={r['sent']} bounce={r['bounces']}({r['bounce_rate_pct']}%·累计){_resid} "
                   f"reply={r['replies']} open={r['opens'] if r['opens'] is not None else '?'} "
                   f"计划开始={r.get('planned_start') or '未设'}")
         not_started = [r for r in rows if r["sent"] == 0 and r.get("planned_start")]
