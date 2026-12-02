@@ -792,7 +792,7 @@
    "source": {
     "tier": "B",
     "publisher": "Alistair Croll《Lean Analytics》公开方法论摘要",
-    "url": "https://github.com/wondelai/skills/blob/c172996495bed0fcd26896a9416b2093fd7073f0/plugins/product-strategy/skills/lean-analytics/SKILL.md",
+    "url": "https://leananalyticsbook.com/",
     "published": "book-summary",
     "accessed": "2026-12-01",
     "role": "core_frame"
@@ -807,8 +807,8 @@
    "durability": "foundational",
    "review_due": "2028-12-02",
    "needs_review": false,
-   "source_quality": "weak:转载的 skill 仓库",
-   "review_note": "2026-12-02 链接检查：URL 为书摘聚合/书店/转载页，非一手记录。主张属书本层（L1）框架，引用时标注「书本摘要，非实测」；不要用作单独证据。"
+   "source_quality": "ok:author-site",
+   "review_note": "2026-12-02 换源：GitHub 转载页 → 《Lean Analytics》作者官方站（web_fetch 200，首屏原话『Do you know your One Metric That Matters?』——卡片主张的 OMTM 概念即出自该书）。仍属书本层框架。"
   },
   {
    "id": "jtbd_over_persona",

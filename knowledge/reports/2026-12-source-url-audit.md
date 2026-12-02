@@ -52,3 +52,13 @@
 | HarperCollins / O'Reilly（curl）| ❌ 403，但 `web_fetch` 能拿到 HarperCollins——**以后换源优先用 web_fetch** |
 
 **剩余 9 张仍为 weak**：宁可标注"来源不可回查"，也不换成未验证的链接。
+
+## 九、换源第三批（2026-12-02 晚）
+| 卡 | 原来源 | 新来源 | 验证 |
+|---|---|---|---|
+| `omtm_single_metric` | GitHub 转载 | **leananalyticsbook.com（作者官方站）** | 200，首屏原话「Do you know your One Metric That Matters?」|
+
+weak：10 → **7 张**（已换源 3 张：beachhead / north_star / omtm）
+剩余 7 张：trend_not_single_week · four_jobs_of_seo · seo_four_jobs_order · incomparable_offer ·
+link_relevance_over_volume · links_from_assets · keyword_worksheet_mapping
+（O'Reilly 系 403；作者站未找到；Amazon 系反爬——不猜、不编）
