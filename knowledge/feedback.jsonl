@@ -1,0 +1,2 @@
+{"kind": "add", "card": "krug_cognitive_load", "note": "机制自测：验证反馈通道能标记复核（随后关闭）", "by": "selftest", "at": "2026-12-02T14:42:35"}
+{"kind": "close", "card": "krug_cognitive_load", "note": "自测通过，关闭（无实质修改）", "at": "2026-12-02T14:42:35"}
