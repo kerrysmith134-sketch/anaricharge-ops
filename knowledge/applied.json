@@ -19,6 +19,7 @@
   "one_guiding_sentence"
  ],
  "team/cro-inquiry": [
+  "cta_param_must_match_form_options",
   "form_fields_over_steps",
   "keyword_stuffing",
   "krug_cognitive_load",
@@ -148,6 +149,7 @@
   "search_intent_three_cs"
  ],
  "team/site-page-factory": [
+  "cta_param_must_match_form_options",
   "doorway_abuse",
   "scaled_content_abuse",
   "visual_hierarchy_three_levers"

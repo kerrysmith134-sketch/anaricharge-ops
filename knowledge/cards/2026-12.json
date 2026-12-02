@@ -2271,6 +2271,32 @@
    "review_due": "2027-06-02",
    "needs_review": false,
    "added_at": "2026-12-02"
+  },
+  {
+   "id": "cta_param_must_match_form_options",
+   "domain": "site_building",
+   "claim": "站内 CTA 的查询参数必须与表单选项值完全一致：实测 460 个带 project_type 的询盘链接中，15 个传的是表单里不存在的值（mobile-charging / dc-fast-charging / fleet-depot-charging / multi-bay-hub / depot-charging），预填脚本匹配不到就不填 → 用户到表单仍要手动选类型。",
+   "conditions": "任何「按钮带参数预填表单」的链路（询盘、报价、试用）",
+   "falsifier": "若预填脚本对未知值做了兜底映射（回落到最接近选项），本卡影响消失",
+   "source": {
+    "tier": "B",
+    "publisher": "自查：全站 460 个 inquiry?project_type= 链接与表单选项比对（2026-12-02）",
+    "url": "https://www.anaricharge.com/inquiry",
+    "published": "2026-12",
+    "role": "own_data",
+    "accessed": "2026-12-02"
+   },
+   "action": "新增 CTA 时只允许用表单已有选项值；改表单选项前先全站搜 project_type= 并同步；上线前加一条校验（值必须在 options 内）",
+   "metric": "询盘表单到达时的必填完成度",
+   "skill_target": [
+    "cro-inquiry",
+    "site-page-factory"
+   ],
+   "risk": "low",
+   "durability": "time_sensitive",
+   "review_due": "2027-06-02",
+   "needs_review": false,
+   "added_at": "2026-12-02"
   }
  ],
  "updated_at": "2026-12-02"
