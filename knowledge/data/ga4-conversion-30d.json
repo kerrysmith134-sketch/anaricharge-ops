@@ -1,0 +1,48 @@
+{
+ "generated_at": "2026-12-02T10:50:13",
+ "window_days": 30,
+ "rows": [
+  {
+   "event": "form_start",
+   "raw": 20,
+   "diagnostic": 14,
+   "net": 6,
+   "diagnostic_source": "tagassistant.google.com"
+  },
+  {
+   "event": "form_submit",
+   "raw": 3,
+   "diagnostic": 1,
+   "net": 2,
+   "diagnostic_source": "tagassistant.google.com"
+  },
+  {
+   "event": "submit_attempt",
+   "raw": 7,
+   "diagnostic": 5,
+   "net": 2,
+   "diagnostic_source": "tagassistant.google.com"
+  },
+  {
+   "event": "submit_failure",
+   "raw": 6,
+   "diagnostic": 6,
+   "net": 0,
+   "diagnostic_source": "tagassistant.google.com"
+  },
+  {
+   "event": "generate_lead",
+   "raw": 6,
+   "diagnostic": 5,
+   "net": 1,
+   "diagnostic_source": "tagassistant.google.com"
+  },
+  {
+   "event": "lead_mql",
+   "raw": 1,
+   "diagnostic": 0,
+   "net": 1,
+   "diagnostic_source": "-"
+  }
+ ]
+}

@@ -156,7 +156,12 @@ def main():
     cases.append(("cohort_verdict PASS 路径", verdict_probe(clicks_each=1, expect="PASS")))
     cases.append(("cohort_verdict FAIL 路径", verdict_probe(clicks_each=0, expect="FAIL")))
 
-    # 11) verify 判定逻辑自检
+    # 11) 口径体检脚本可运行且无阻断项
+    _pf = subprocess.run(["python3", "scripts/knowledge/kpi_preflight.py"],
+                         cwd=WS, capture_output=True, text=True, timeout=180)
+    cases.append(("kpi_preflight 无阻断项", _pf.returncode == 0))
+
+    # 12) verify 判定逻辑自检
     r = subprocess.run(["python3", "scripts/knowledge/verify.py", "--selftest"],
                        cwd=WS, capture_output=True, text=True, timeout=120)
     cases.append(("verify 判定逻辑 3/3", r.returncode == 0))

@@ -39,6 +39,7 @@ python3 scripts/knowledge/execution_audit.py
 
 **再做队列级验证（机械判定，不临场改口径）**
 ```bash
+python3 scripts/knowledge/kpi_preflight.py                    # 口径体检（6 项，必跑）
 python3 scripts/knowledge/cohort_verdict.py --dry            # 先看规则
 python3 scripts/knowledge/cohort_verdict.py --gsc <新拉的 gsc.json>
 ```
