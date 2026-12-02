@@ -19,11 +19,15 @@ python3 scripts/gsc_pull.py --start 2026-11-03 --end 2026-11-30 --out /tmp/gsc-b
 
 ## 执行（一条命令，含 9 个步骤）
 ```bash
-bash scripts/knowledge/execute_cohort.sh --apply
+bash scripts/knowledge/execute_cohort.sh --apply --yes   # --yes：用户已预授权，跳过交互确认
 ```
 步骤：冻结闸 → 补丁 dry-run → 应用（自动备份 /tmp/cohort-backup-*）→ 构建 →
 validate/check-facts/前端测试/入链审计 → publish.sh（分支检查+门禁+提交+推送+线上 200）→
 部署一致性复核 → IndexNow 重提 → 线上标题核对（14/14 新标题）→ 执行证据
+
+## 两点已核实（2026-12-03）
+- `--apply --yes` 参数受支持，**不会卡在交互确认**（脚本 `YES=1` 跳过 read）
+- `execution_audit.py` 用 `patch.new_title` 判断补丁是否落地，键名与 cohort JSON 一致 → 执行后应显示 **14/14**
 
 ## 执行后立即核对
 ```bash

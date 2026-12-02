@@ -41,7 +41,9 @@ def main():
     for k, v in (sched or {}).items():
         if isinstance(v, str) and v.startswith("2026-"):
             allowed_dates.add(v)
-    allowed_dates.add(dt.date.today().isoformat())
+    # 变更记录里的「2026-12-02 修」这类注释日期会随日历过期——允许最近 14 天
+    for i in range(0, 14):
+        allowed_dates.add((dt.date.today() - dt.timedelta(days=i)).isoformat())
     files = glob.glob(os.path.join(WS, "scripts/knowledge/*.py"))
     files += [os.path.join(WS, p) for p in (
         "knowledge/STATUS.md", "knowledge/HANDOVER-2026-12-02.md",
