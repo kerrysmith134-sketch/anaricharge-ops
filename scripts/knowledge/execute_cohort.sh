@@ -60,7 +60,7 @@ if [ "$YES" -eq 0 ]; then
 fi
 
 step "2/7 应用补丁（自动备份）"
-python3 scripts/knowledge/apply_cohort.py --apply || fail "应用失败"
+python3 scripts/knowledge/apply_cohort.py --apply --i-know-this-is-prod || fail "应用失败"   # 本脚本是 12-13 的受控生产执行入口（含冻结闸+人工确认），故显式放行
 
 step "3/7 构建（会同步 .md 镜像与 sitemap）"
 ( cd "$SITE" && npm run build ) || fail "构建失败"

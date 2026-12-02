@@ -35,8 +35,22 @@ def main():
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--only", default="")
     ap.add_argument("--site-dir", default=SITE, help="仅联调用：替换站点根目录")
+    ap.add_argument("--i-know-this-is-prod", action="store_true",
+                    help="确认要改生产仓库（默认拒绝）")
     a = ap.parse_args()
     only = [x.strip() for x in a.only.split(",") if x.strip()]
+
+    # 安全检查（2026-12-02 事故后加）：默认目标是**生产站点仓库**。
+    # 我之前在 /tmp 沙箱里跑这个脚本，它按硬编码 WS 改了真实仓库 14 个页面（已还原）。
+    # 规则：--apply 时打印并确认目标；目标非沙箱（不含 /tmp）且未显式 --i-know-this-is-prod 则拒绝。
+    target_repo = os.path.dirname(a.site_dir.rstrip("/"))
+    print(f"  目标站点目录：{a.site_dir}")
+    print(f"  目标仓库：{target_repo}")
+    if a.apply and "/tmp/" not in a.site_dir and not getattr(a, "i_know_this_is_prod", False):
+        print("  ⛔ 拒绝：--apply 默认目标看起来是**生产仓库**。")
+        print("     沙箱演练请传 --site-dir /tmp/<sandbox>/site")
+        print("     确实要改生产（publish 流程会做），加 --i-know-this-is-prod")
+        return 2
 
     c = json.load(open(COHORT, encoding="utf-8"))
     pages = [p for p in c["pages"] if p.get("patch")]
