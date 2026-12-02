@@ -60,6 +60,18 @@ clean 8 页在 14 天内的点击会从基线 3 次/28 天显著上升。
 | **位次恶化 >3 位** | 可能是算法反应 | 暂停第二批，回到 11 月 5 页回滚模式（`rollback-plan.md`） |
 | **数据不足/未执行** | 无结论 | 先跑 `execution_audit.py`；不判 FAIL，不判 PASS |
 
+### 第二批队列怎么产生（写死，防止临场挑页）
+若 12-28 判 PASS，第二批**不靠人工挑**，用固定规则从 GSC 生成：
+```bash
+# 1) 拉最近 28 天页面数据
+python3 scripts/gsc_pull.py --start <T-28> --end <T-2> --out 08-execution/daily/gsc-cohort2.json
+# 2) 按固定筛选：位次 4–15 · 展示 ≥50 · 非品牌词（排除含 anariev/anari 的查询）· 不在第一批 14 页里
+# 3) 取前 14 页，写入 knowledge/cohorts/2027-01.json（沿用同一 patch 结构）
+# 4) 仍走 execute_cohort.sh（冻结闸 + 5 道门禁 + IndexNow 重提 + 线上标题核对）
+```
+**不允许**：按"我觉得重要"临时加页、改阈值、缩短窗口。
+若规则产出不足 10 页，第二批作废（样本不足），改用内链/正文方向，**不硬凑**。
+
 ## 六、失败时的止损
 - 一次 FAIL 不推翻整套知识：**同一公式在第二批再验一次**（两批都 FAIL 才停用）
 - 回滚走 `verify.py --rollback` + 121 条回滚清单，LEDGER 记 `failed`
