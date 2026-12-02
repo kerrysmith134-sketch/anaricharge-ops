@@ -37,6 +37,13 @@ python3 scripts/knowledge/execution_audit.py
   技能影响的是我们怎么做内容/投放，14 天没执行就必然没变化。
 - 只有「有执行证据 + KPI 仍不涨」才是 **FAIL**，才走下面的回滚。
 
+**再做队列级验证（机械判定，不临场改口径）**
+```bash
+python3 scripts/knowledge/cohort_verdict.py --dry            # 先看规则
+python3 scripts/knowledge/cohort_verdict.py --gsc <新拉的 gsc.json>
+```
+判定只读 `cohorts/2026-12.json` 里写死的规则：primary clean 8 页 ≥4 点击 · brand 单列 · 分段 + 分组诊断。
+
 **再做队列级验证（分段报告：4–7 位 / 8–15 位分开看）**
 ```bash
 python3 scripts/knowledge/cohort_verify.py --cohort knowledge/cohorts/2026-12.json

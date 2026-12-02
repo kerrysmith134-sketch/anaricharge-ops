@@ -100,6 +100,14 @@ def cmd_post(args):
     if COMPANY_NAME not in (author or ""):
         print(json.dumps({"status": "aborted", "reason": "作者不是公司页：%s" % author}, ensure_ascii=False))
         return 3
+    # composer 出现后编辑器还要再渲染一会儿（2026-12-02 实测：dialog 已出、editor 仍是 NO_EDITOR）
+    for _ in range(15):
+        n = wb.eval("""
+         return [...document.querySelectorAll('[contenteditable=true]')].filter(e=>e.getBoundingClientRect().height>20).length;
+        """)
+        if (n or 0) > 0:
+            break
+        time.sleep(1)
     ins = wb.eval("""
      const eds=[...document.querySelectorAll('[contenteditable=true]')].filter(e=>e.getBoundingClientRect().height>20);
      if(!eds.length) return 'NO_EDITOR';

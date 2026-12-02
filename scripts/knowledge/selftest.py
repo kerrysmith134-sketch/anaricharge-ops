@@ -100,6 +100,23 @@ def exec_script_paths_ok():
     return not missing
 
 
+def verdict_probe(clicks_each, expect):
+    """用合成 GSC 数据跑 cohort_verdict，检查判定文本。"""
+    import tempfile
+    c = json.load(open(os.path.join(KB, "cohorts/2026-12.json"), encoding="utf-8"))
+    pages = [{"page": "https://www.anaricharge.com" + u, "impressions": 60,
+              "clicks": clicks_each, "position": 6} for u in c["primary_group"]["pages"]]
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as f:
+        json.dump({"pages": pages}, f)
+        path = f.name
+    try:
+        r = subprocess.run(["python3", "scripts/knowledge/cohort_verdict.py", "--gsc", path],
+                           cwd=WS, capture_output=True, text=True, timeout=120)
+        return f"判定：**{expect}**" in r.stdout
+    finally:
+        os.unlink(path)
+
+
 def main():
     cases = []
 
@@ -135,7 +152,11 @@ def main():
     # 9) 执行脚本引用的路径必须都存在（12-13 当天不能因为路径错而失败）
     cases.append(("execute_cohort 引用路径都存在", exec_script_paths_ok()))
 
-    # 10) verify 判定逻辑自检
+    # 10) 队列判定脚本：PASS / FAIL 两条路径必须可复现
+    cases.append(("cohort_verdict PASS 路径", verdict_probe(clicks_each=1, expect="PASS")))
+    cases.append(("cohort_verdict FAIL 路径", verdict_probe(clicks_each=0, expect="FAIL")))
+
+    # 11) verify 判定逻辑自检
     r = subprocess.run(["python3", "scripts/knowledge/verify.py", "--selftest"],
                        cwd=WS, capture_output=True, text=True, timeout=120)
     cases.append(("verify 判定逻辑 3/3", r.returncode == 0))

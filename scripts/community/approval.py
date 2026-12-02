@@ -440,6 +440,16 @@ def cmd_publish(ids, dry=False):
         print("拒绝发布：今日已发 %d 条 Quora（上限 %d/天，skill 纪律）" % (n_today, DAILY_CAP))
         print("如确需超限，请先由用户明确指示，并说明为什么今天要多发一条。")
         return 3
+    # 2026-12-02：preflight 能看出「该问题已有我们的答案」（含 9 月等历史答案），
+    # 但 publish 之前不读这个信号，结果又答了一遍同一问题。这里加一道闸：preflight 判「已答」
+    # 就拒绝，不靠 quora-log（历史答案不在 log 里）。
+    try:
+        pf = preflight([it for it in items() if it["id"] in {t["id"] for t in target}])
+        if pf:
+            print("拒绝发布：preflight 判该问题已有答案（见上）。如需再答，先由用户确认。")
+            return 3
+    except Exception as e:  # noqa: BLE001
+        print("preflight 检查失败（不阻断，但请留意）：%s" % type(e).__name__)
     done = answered_urls()
     target = [it for it in target
               if (it["meta"].get("question_url") or "").rstrip("/") not in done]
