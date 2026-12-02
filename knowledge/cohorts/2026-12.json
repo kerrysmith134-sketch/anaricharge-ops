@@ -289,6 +289,52 @@
     "old_title": "EV Charging Franchise vs Turnkey 2026: Fees &amp; 4 Models",
     "old_meta": "Franchise fees run $15k–$50k, first-site investment $100k–$500k+, plus 4–8% royalties for life. 2026 costs by country — and when turnkey beats the brand."
    }
+  },
+  {
+   "url": "/blog/transformer-upgrade-ev-charging",
+   "impressions_28d": 0,
+   "position": null,
+   "clicks_28d": 0,
+   "change": "位次 5.1 但 CTR 0.71%（281 展示仅 2 点击）；现标题堆数字与月份，没回答『谁付钱』这个真问题",
+   "patch": {
+    "file": "blog/transformer-upgrade-ev-charging.html",
+    "old_title": "EV Transformer Upgrade Cost (2026): $40k–$150k &amp; 6–18 Mo",
+    "new_title": "Transformer Upgrade Cost for EV Charging: Who Pays?",
+    "old_meta": "Who pays for a transformer upgrade on a new EV charging site — utility or developer? What triggers it, the $40k–$150k+ range, and four ways to avoid it.",
+    "new_meta": "Who pays for a transformer upgrade on an EV charging site, what it costs ($40k–$150k) and how long the utility takes (6–18 months) — with a decision table.",
+    "why": "位次 5.1 但 CTR 0.71%（281 展示仅 2 点击）；现标题堆数字与月份，没回答『谁付钱』这个真问题",
+    "validated": {
+     "title_len_ok": true,
+     "title_differs_from_h1": true,
+     "no_weak_brand_suffix": true,
+     "no_dup_in_site": true,
+     "meta_len_ok": true,
+     "checked_at": "2026-12-02"
+    }
+   }
+  },
+  {
+   "url": "/blog/ev-charging-carbon-credits-lcfs",
+   "impressions_28d": 0,
+   "position": null,
+   "clicks_28d": 0,
+   "change": "位次 14.6、CTR 0.44%（229 展示仅 1 点击）；现标题偏『指南』，改成直接给 per-kWh 收益",
+   "patch": {
+    "file": "blog/ev-charging-carbon-credits-lcfs.html",
+    "old_title": "EV Charging Carbon Credits: LCFS Revenue Guide 2026",
+    "new_title": "LCFS Revenue for EV Charging: Per-kWh Payout in 2026",
+    "old_meta": "LCFS credits pay EV charging operators roughly $0.06 per kWh at 2026 prices averaging $70/MT. Who qualifies, the new metering rules, and how to register.",
+    "new_meta": "What LCFS credits actually pay EV charging operators per kWh in 2026, which states qualify, and the reporting steps required to claim the revenue.",
+    "why": "位次 14.6、CTR 0.44%（229 展示仅 1 点击）；现标题偏『指南』，改成直接给 per-kWh 收益",
+    "validated": {
+     "title_len_ok": true,
+     "title_differs_from_h1": true,
+     "no_weak_brand_suffix": true,
+     "no_dup_in_site": true,
+     "meta_len_ok": true,
+     "checked_at": "2026-12-02"
+    }
+   }
   }
  ],
  "success_criteria": {
@@ -301,13 +347,13 @@
  "planned_execution": "2026-12-13（冻结解除后），2 页/天",
  "execution_ready": true,
  "execution_note": "补丁已按站点测试规则预校验（标题 47–60、≠H1、无弱品牌后缀、全站不重复、meta 140–160）；12-13 直接替换即可",
- "pages_count": 12,
+ "pages_count": 14,
  "baseline_impressions_28d": 731,
  "expansion_note": "2026-12-02 从 5 页扩到 12 页：功效分析显示 5 页 14 天窗口测不出 1.5% 级效果，扩大队列以提高功效",
  "expected_increment": {
-  "clicks_per_28d": "10–15",
-  "basis": "全池（28 页位次 4–15）上限 +37 点击/28 天；我们改 12 页按比例折算",
-  "report_rule": "分段报告（4–7 / 8–15），不报百分比涨幅"
+  "clicks_per_28d": "20–25",
+  "basis": "按位次段目标 CTR（4–7→3%、8–15→1.5%）折算 14 页；全池 28 页上限 38",
+  "report_rule": "分段报告，不报百分比涨幅"
  },
  "position_buckets": {
   "4–7": {
@@ -316,5 +362,15 @@
   "8–15": {
    "pages": 4
   }
+ },
+ "optional_biggest": {
+  "url": "/",
+  "impressions_28d": 325,
+  "clicks_28d": 1,
+  "position": 4.3,
+  "expected_increment_clicks_28d": 8.8,
+  "why": "池内单项最大（+8.8 点击/28d）；但首页是品牌门面，标题改动需用户明确同意",
+  "proposed_title": "DC Fast Chargers 20–1200 kW: Turnkey Site Delivery",
+  "needs_user_approval": true
  }
 }
