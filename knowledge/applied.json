@@ -34,6 +34,7 @@
   "jtbd_over_persona"
  ],
  "team/email-enrichment": [
+  "bounce_rate_redline_3pct",
   "permission_three_tests"
  ],
  "team/experimentation": [
@@ -101,6 +102,7 @@
   "consent_denied_default",
   "consent_mode_wait",
   "correlated_observations_inflate_n",
+  "deliverability_needs_two_signals",
   "free_text_country_needs_normalization",
   "ga4_broken_check_against_gsc",
   "ga4_internal_traffic_dominates",
@@ -130,6 +132,8 @@
  ],
  "team/press-release": [
   "aeo_multi_source_trust",
+  "bounce_rate_redline_3pct",
+  "deliverability_needs_two_signals",
   "digital_pr_not_link_building",
   "link_relevance_over_volume",
   "links_from_assets"

@@ -2466,6 +2466,58 @@
    "review_due": "2027-10-02",
    "needs_review": false,
    "added_at": "2026-12-02"
+  },
+  {
+   "id": "bounce_rate_redline_3pct",
+   "domain": "online_marketing",
+   "claim": "冷邮件退信率 >3% 即红线：我们两个外联活动实测 6.67%（15 发 1 退）与 20.0%（15 发 3 退），远高于 3% 阈值；20% 意味着每 5 个地址有 1 个不存在——列表质量是当前最大浪费，不是文案。",
+   "conditions": "任何冷邮件活动的发送后体检",
+   "falsifier": "若换用经双重验证（double opt-in 或 SMTP 探活）的列表后退信仍 >3%，说明问题在域名声誉而非列表",
+   "source": {
+    "tier": "B",
+    "publisher": "自查：send_health.py 体检（2026-12-02，PR-2026H2 与 WAVE3-MEDIA）",
+    "url": "https://www.anaricharge.com/",
+    "published": "2026-12",
+    "role": "own_data",
+    "accessed": "2026-12-02"
+   },
+   "action": "发送前对列表做邮箱可达性验证；退信 >3% 立即停发修列表；把退信地址写入 suppression",
+   "metric": "退信率",
+   "skill_target": [
+    "email-enrichment",
+    "press-release"
+   ],
+   "risk": "medium",
+   "durability": "time_sensitive",
+   "review_due": "2027-06-02",
+   "needs_review": false,
+   "added_at": "2026-12-02"
+  },
+  {
+   "id": "deliverability_needs_two_signals",
+   "domain": "online_marketing",
+   "claim": "判断外联是否进收件箱不能只看打开率：我们两个活动共 30 发、14 条回复，但打开数均为 0——纯文本外联的打开像素常被隐私代理/图片禁用挡掉。有回复才是进箱的硬证据。",
+   "conditions": "评估外联送达效果时",
+   "falsifier": "若后续改用无像素+UTM 链接点击作为主指标，且打开率恢复可测，本卡按新指标修正",
+   "source": {
+    "tier": "B",
+    "publisher": "自查：send_health.py（2026-12-02）open=0 但 reply=12",
+    "url": "https://www.anaricharge.com/",
+    "published": "2026-12",
+    "role": "own_data",
+    "accessed": "2026-12-02"
+   },
+   "action": "外联 KPI 用「回复数 + 链接点击」而非打开率；打开率 0 不作为停发理由，退信率才是",
+   "metric": "回复率/点击",
+   "skill_target": [
+    "press-release",
+    "marketing-measurement"
+   ],
+   "risk": "low",
+   "durability": "time_sensitive",
+   "review_due": "2027-06-02",
+   "needs_review": false,
+   "added_at": "2026-12-02"
   }
  ],
  "updated_at": "2026-12-02"
