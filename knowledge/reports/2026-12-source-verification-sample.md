@@ -61,3 +61,15 @@
 ## 累计覆盖率
 **8/40 张 A 级卡已与原文核对（20%）**。
 三轮抽查结果：7 张一致、1 张主张过宽（`query_intent_commercial_split` 已收紧）。
+
+## 第四批抽查（2026-12-02，3 张 A 级卡）
+
+| 卡 | 域 | 原文核对 | 判定 |
+|---|---|---|---|
+| `geo_rewrites_can_degrade` | seo_geo | arXiv 2602.12187（SAGEO Arena）摘要：「existing approaches ... often **degrade** performance in retrieval and reranking」| ✅ 一致 |
+| `citation_absorption` | seo_geo | arXiv 2604.25707 标题：「From Citation Selection to **Citation Absorption**: A Measurement Framework for GEO」| ✅ 一致 |
+| `people_first_content` | online_marketing | Google《Creating Helpful, Reliable, People-First Content》：first-hand expertise + Who/How/Why 框架 | ✅ 一致 |
+
+## 累计覆盖率
+**11/40 张 A 级卡已与原文核对（27.5%）**。
+四批结果：10 一致 · 1 主张过宽（已收紧）。

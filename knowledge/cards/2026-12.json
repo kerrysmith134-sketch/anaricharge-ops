@@ -77,7 +77,9 @@
    "added_at": "2026-12-01",
    "durability": "time_sensitive",
    "review_due": "2026-12-27",
-   "needs_review": false
+   "needs_review": false,
+   "reviewed_at": "2026-12-02",
+   "review_note": "2026-12-02 原文核对（Google creating-helpful-content）：『Does your content clearly demonstrate first-hand expertise…』+『Who, How, and Why』框架 — 与卡片一致"
   },
   {
    "id": "ai_overviews_unique_value",
@@ -1784,7 +1786,9 @@
    "added_at": "2026-12-01",
    "durability": "time_sensitive",
    "review_due": "2026-12-27",
-   "needs_review": false
+   "needs_review": false,
+   "reviewed_at": "2026-12-02",
+   "review_note": "2026-12-02 原文核对（arXiv 2604.25707 标题）：『From Citation Selection to Citation Absorption: A Measurement Framework for GEO Across AI Search Platforms』— 卡片「被引≠被采用」的框架即出自该文"
   },
   {
    "id": "geo_rewrites_can_degrade",
@@ -1809,7 +1813,9 @@
    "added_at": "2026-12-01",
    "durability": "time_sensitive",
    "review_due": "2026-12-27",
-   "needs_review": false
+   "needs_review": false,
+   "reviewed_at": "2026-12-02",
+   "review_note": "2026-12-02 原文核对（arXiv 2602.12187 SAGEO Arena 摘要）：『existing approaches remain largely impractical under realistic conditions and often degrade performance in retrieval and reranking』— 与卡片一致"
   },
   {
    "id": "paid_search_causal_lift",
