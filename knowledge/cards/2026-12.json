@@ -2116,6 +2116,32 @@
    "review_due": "2027-03-02",
    "needs_review": false,
    "added_at": "2026-12-02"
+  },
+  {
+   "id": "brand_query_contamination",
+   "domain": "online_marketing",
+   "claim": "把「有展示、零点击」当机会之前必须先按查询词分品牌/非品牌：我们 14 个零点击页里有 6 页的可见查询 ≥40% 是 anariev.com 等他站品牌词（/about 98%、/products/ 90%），这些零点击源于品牌错配，改标题无法修复。",
+   "conditions": "挑选「改标题提升 CTR」的页面时（低流量站尤其）",
+   "falsifier": "若某页品牌词占比高但仍有正常 CTR（说明用户确实在找我们），则不适用；或查询维度覆盖率显著提升后重算发现占比失真",
+   "source": {
+    "tier": "B",
+    "publisher": "自查：GSC page×query 维度 843 行 / 201 页（2026-11-02~11-29）",
+    "url": "https://search.google.com/search-console",
+    "published": "2026-12",
+    "role": "tactical_supplement",
+    "accessed": "2026-12-02"
+   },
+   "action": "选页规则加一条：可见查询里品牌/他站词占比 ≥40% 的页，先从「改标题机会」里剔除，单列为品牌错配问题（站点归属/命名/301 层面的事，不是文案的事）",
+   "metric": "改标题队列的 CTR 提升幅度",
+   "skill_target": [
+    "marketing-measurement",
+    "internal-linking"
+   ],
+   "risk": "low",
+   "durability": "time_sensitive",
+   "review_due": "2027-06-02",
+   "needs_review": false,
+   "added_at": "2026-12-02"
   }
  ],
  "updated_at": "2026-12-02"

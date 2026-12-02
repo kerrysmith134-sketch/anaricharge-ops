@@ -75,6 +75,7 @@
  ],
  "team/internal-linking": [
   "anchor_text_precision",
+  "brand_query_contamination",
   "crawlable_anchors",
   "digital_pr_not_link_building",
   "link_relevance_over_volume",
@@ -88,6 +89,7 @@
   "ai_overview_pos1_ctr_gap",
   "ai_summary_click_collapse",
   "beachhead_and_references",
+  "brand_query_contamination",
   "bullseye_channel_testing",
   "citation_absorption",
   "citation_without_brand",
