@@ -2220,6 +2220,31 @@
    "review_due": "2028-12-02",
    "needs_review": false,
    "added_at": "2026-12-02"
+  },
+  {
+   "id": "ad_rank_six_factors",
+   "domain": "ads",
+   "claim": "Google 官方：广告排序由 Ad Rank 决定，Ad Rank 基于 6 类因素——出价、广告与落地页质量、Ad Rank 门槛、竞价激烈程度、广告资产/格式的预期影响、搜索语境与用户信号。出价最高不等于排最前。",
+   "conditions": "小额验证预算下判断「要不要加价」之前",
+   "falsifier": "若 Google 官方修改 Ad Rank 因素说明（Help 页更新），按新说明修正",
+   "source": {
+    "tier": "A",
+    "publisher": "Google Ads Help《About Ad Rank》",
+    "url": "https://support.google.com/google-ads/answer/1722122",
+    "published": "2026",
+    "role": "core_frame",
+    "accessed": "2026-12-02"
+   },
+   "action": "加价前先看质量相关项（标题/落地页/资产）；把「加价」列为最后手段，先补资产与落地页一致性",
+   "metric": "CPC 与 CPL",
+   "skill_target": [
+    "paid-ads-ops"
+   ],
+   "risk": "low",
+   "durability": "time_sensitive",
+   "review_due": "2027-12-02",
+   "needs_review": false,
+   "added_at": "2026-12-02"
   }
  ],
  "updated_at": "2026-12-02"
