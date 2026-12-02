@@ -70,6 +70,19 @@
     "表单流失",
     "submit_failure.{0,12}(放弃|流失)"
    ]
+  },
+  {
+   "id": "ga4_raw_counts_include_tests",
+   "belief": "GA4 事件计数（form_start/submit_failure 等）可直接当业务漏斗，不用剔测试流量",
+   "status": "invalidated",
+   "patterns": [
+    "form_start .*20",
+    "20 .*form_start",
+    "原始事件数",
+    "raw 事件",
+    "submit_failure .*6 次"
+   ],
+   "correct": "必须用「净」口径（剔除 tagassistant.google.com 等诊断来源）：30 天 net form_start 6 / submit_attempt 2 / submit_failure 0 / form_submit 2 / generate_lead 1；raw 计数会把我们的自测当用户行为"
   }
  ]
 }
