@@ -93,3 +93,16 @@ Google《Spam policies》一页覆盖 6 张卡，逐条核对：
 ## 累计
 **17/40（42.5%）**；五批：15 一致 · 1 过宽 · 1 错标 A 级 · 1 页面仅列举。
 A 级卡从 40 → **39**（降级 1 张）。
+
+## 第六批抽查（2026-12-02，6 张 A 级卡，全部一致）
+| 卡 | 原文关键句 | 判定 |
+|---|---|---|
+| `ai_mode_long_queries` | 「The average AI Mode search is **triple the length** of a traditional Search query!」| ✅ |
+| `platform_properties_in_search` | 「Platform properties roll out globally, plus a new social and video performance guide」| ✅ |
+| `consent_mode_wait` | 「specify `wait_for_update` along with a millisecond value…」| ✅ |
+| `cwr_field_data_75` | 「75th percentile of page loads, segmented across mobile and desktop」| ✅ |
+| `ad_rank_components` | bid + auction-time quality（expected CTR / ad relevance / landing page experience）+ 门槛 + 竞争 | ✅ |
+| `ad_rank_quality_levers` | 「Ad Rank is calculated every time a user does a search and is recalculated for different positions」| ✅ |
+
+## 累计
+**23/40（57.5%）**；六批：21 一致 · 1 过宽 · 1 错标 A 级。

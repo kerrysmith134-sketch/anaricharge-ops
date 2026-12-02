@@ -213,7 +213,9 @@
    "added_at": "2026-12-01",
    "durability": "time_sensitive",
    "review_due": "2026-12-27",
-   "needs_review": false
+   "needs_review": false,
+   "reviewed_at": "2026-12-02",
+   "review_note": "2026-12-02 原文核对（Ad Rank Help）：Ad Rank 由 bid + auction-time quality（expected CTR / ad relevance / landing page experience）+ 门槛 + 竞争强度决定；质量由 Quality Score 汇总 — 一致"
   },
   {
    "id": "search_intent_three_cs",
@@ -264,7 +266,9 @@
    "added_at": "2026-12-01",
    "durability": "time_sensitive",
    "review_due": "2026-12-27",
-   "needs_review": false
+   "needs_review": false,
+   "reviewed_at": "2026-12-02",
+   "review_note": "2026-12-02 原文核对（consent guide）：『specify wait_for_update along with a millisecond value to control how long to wait before data is sent』— 一致"
   },
   {
    "id": "audience_first_research",
@@ -453,7 +457,9 @@
    "added_at": "2026-12-01",
    "durability": "time_sensitive",
    "review_due": "2026-12-27",
-   "needs_review": false
+   "needs_review": false,
+   "reviewed_at": "2026-12-02",
+   "review_note": "2026-12-02 原文核对（web.dev vitals）：『a good threshold to measure is the 75th percentile of page loads, segmented across mobile and desktop devices』— 一致"
   },
   {
    "id": "consent_denied_default",
@@ -505,7 +511,9 @@
    "added_at": "2026-12-01",
    "durability": "time_sensitive",
    "review_due": "2026-12-27",
-   "needs_review": false
+   "needs_review": false,
+   "reviewed_at": "2026-12-02",
+   "review_note": "2026-12-02 原文核对：『Ad Rank is calculated every time a user does a search and is recalculated for different positions』+ 质量三要素 — 一致"
   },
   {
    "id": "long_tail_volume_threshold",
@@ -1967,7 +1975,9 @@
    "durability": "time_sensitive",
    "review_due": "2027-12-02",
    "needs_review": false,
-   "added_at": "2026-12-02"
+   "added_at": "2026-12-02",
+   "reviewed_at": "2026-12-02",
+   "review_note": "2026-12-02 原文核对（Google AI search blog）：『The average AI Mode search is triple the length of a traditional Search query!』— 三倍长度是原文"
   },
   {
    "id": "platform_properties_in_search",
@@ -1993,7 +2003,9 @@
    "durability": "time_sensitive",
    "review_due": "2027-12-02",
    "needs_review": false,
-   "added_at": "2026-12-02"
+   "added_at": "2026-12-02",
+   "reviewed_at": "2026-12-02",
+   "review_note": "2026-12-02 原文核对（同篇 + 站内公告）：『Platform properties roll out globally, plus a new social and video performance guide』— 与卡片一致"
   },
   {
    "id": "digital_pr_not_link_building",
