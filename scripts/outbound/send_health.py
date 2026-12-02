@@ -94,7 +94,8 @@ def main():
             if opens == 0 and sent >= 5:
                 warn.append(f"{name}: 已发 {sent} 封但 0 打开（可能进垃圾箱）")
             if rep > 0:
-                warn.append(f"{name}: 有 {rep} 条回复 → 立刻跟进（优先级最高）")
+                warn.append(f"{name}: 有 {rep} 条回复 → **先跑 outreach_triage 定优先级**"
+                            f"（2026-12-02 实测：12 条回复里 0 条 pending，直接说「立刻跟进」会误报）")
         elif sent > 0:
             warn.append(f"{name}: 已发 {sent} 封（<{MIN_SAMPLE}），样本太小不下结论")
 
