@@ -44,7 +44,16 @@ def main():
         pend = [r for r in rows if r.get("verification") == "pending"]
         print(f"  循环 {len(rows)} 次 · 待验证 {len(pend)} 次")
         for r in pend:
+            # 2026-12-02 修：技能"验证"要等站点实验出结果（队列判定日），
+            # 不能按"应用日+14 天"——那样 12-15 就提示到期，而判定在 12-28。
             due = (dt.date.fromisoformat(r["date"]) + dt.timedelta(days=14)).isoformat()
+            try:
+                _c = json.load(open(os.path.join(KB, "cohorts/2026-12.json"), encoding="utf-8"))
+                _v = (_c.get("verdict_schedule") or {}).get("verdict_14d")
+                if _v and _v > due:
+                    due = _v
+            except Exception:
+                pass
             print(f"   {r['date']} · 应用 {r.get('applied_skills',0)} 个 skill · 验证到期 {due}")
         return 0
 
