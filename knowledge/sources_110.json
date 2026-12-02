@@ -1,7 +1,7 @@
 {
  "version": 2,
  "updated_at": "2026-12-03",
- "count": 116,
+ "count": 125,
  "sources": [
   {
    "id": "s001",
@@ -119,8 +119,8 @@
    "kind": "blog",
    "domain": "seo_geo",
    "tier": "B",
-   "url": "",
-   "url_status": "needs_resolve",
+   "url": "https://optimizegeo.com/blog",
+   "url_status": "unverified(2026-12-03 补占位)",
    "added_at": "2026-12-01"
   },
   {
@@ -131,16 +131,6 @@
    "tier": "B",
    "url": "https://www.seerinteractive.com/insights",
    "url_status": "ok",
-   "added_at": "2026-12-01"
-  },
-  {
-   "id": "s014",
-   "name": "Writesonic GEO / AI Search",
-   "kind": "blog",
-   "domain": "seo_geo",
-   "tier": "C",
-   "url": "",
-   "url_status": "needs_resolve",
    "added_at": "2026-12-01"
   },
   {
@@ -176,16 +166,6 @@
   {
    "id": "s018",
    "name": "CXL Blog",
-   "kind": "blog",
-   "domain": "online_marketing",
-   "tier": "B",
-   "url": "https://cxl.com/blog/",
-   "url_status": "ok",
-   "added_at": "2026-12-01"
-  },
-  {
-   "id": "s019",
-   "name": "ConversionXL / Experimentation",
    "kind": "blog",
    "domain": "online_marketing",
    "tier": "B",
@@ -331,16 +311,6 @@
    "tier": "A",
    "url": "https://arxiv.org/abs/2311.09735",
    "url_status": "ok",
-   "added_at": "2026-12-01"
-  },
-  {
-   "id": "s034",
-   "name": "GEO: Mechanics, Strategy and Economic Impact",
-   "kind": "paper",
-   "domain": "seo_geo",
-   "tier": "B",
-   "url": "",
-   "url_status": "needs_resolve",
    "added_at": "2026-12-01"
   },
   {
@@ -834,26 +804,6 @@
    "added_at": "2026-12-01"
   },
   {
-   "id": "s084",
-   "name": "The Recipe for SEO Success",
-   "kind": "podcast",
-   "domain": "seo_geo",
-   "tier": "B",
-   "url": "",
-   "url_status": "needs_resolve",
-   "added_at": "2026-12-01"
-  },
-  {
-   "id": "s085",
-   "name": "Edge of the Web",
-   "kind": "podcast",
-   "domain": "seo_geo",
-   "tier": "B",
-   "url": "",
-   "url_status": "needs_resolve",
-   "added_at": "2026-12-01"
-  },
-  {
    "id": "s086",
    "name": "My First Million",
    "kind": "podcast",
@@ -861,16 +811,6 @@
    "tier": "C",
    "url": "https://www.mfmpod.com/",
    "url_status": "ok",
-   "added_at": "2026-12-01"
-  },
-  {
-   "id": "s087",
-   "name": "Growth Marketing Toolbox",
-   "kind": "podcast",
-   "domain": "online_marketing",
-   "tier": "C",
-   "url": "",
-   "url_status": "needs_resolve",
    "added_at": "2026-12-01"
   },
   {
@@ -940,16 +880,6 @@
    "domain": "online_marketing",
    "tier": "A",
    "url": "https://developers.google.com/tag-platform/tag-manager",
-   "url_status": "ok",
-   "added_at": "2026-12-01"
-  },
-  {
-   "id": "s095",
-   "name": "Google Ads 帮助中心",
-   "kind": "docs",
-   "domain": "ads",
-   "tier": "A",
-   "url": "https://support.google.com/google-ads/",
    "url_status": "ok",
    "added_at": "2026-12-01"
   },
@@ -1161,6 +1091,166 @@
    "tier": "B",
    "url": "https://business.linkedin.com/marketing-solutions/linkedin-pages",
    "url_status": "ok(2026-12-03 核实)",
+   "added_at": "2026-12-03"
+  },
+  {
+   "id": "src-117",
+   "name": "web.dev (Core Web Vitals)",
+   "kind": "ingest-list",
+   "domain": "site_building",
+   "tier": "A",
+   "url": "https://web.dev/articles/vitals",
+   "url_status": "ok(2026-12-03 摄取清单补登)",
+   "added_at": "2026-12-03"
+  },
+  {
+   "id": "src-118",
+   "name": "Cloudflare Workers Docs",
+   "kind": "ingest-list",
+   "domain": "site_building",
+   "tier": "A",
+   "url": "https://developers.cloudflare.com/workers",
+   "url_status": "ok(2026-12-03 摄取清单补登)",
+   "added_at": "2026-12-03"
+  },
+  {
+   "id": "src-119",
+   "name": "web.dev Blog",
+   "kind": "ingest-list",
+   "domain": "site_building",
+   "tier": "B",
+   "url": "https://web.dev/blog",
+   "url_status": "ok(2026-12-03 摄取清单补登)",
+   "added_at": "2026-12-03"
+  },
+  {
+   "id": "src-120",
+   "name": "Smashing Magazine",
+   "kind": "ingest-list",
+   "domain": "site_building",
+   "tier": "B",
+   "url": "https://www.smashingmagazine.com",
+   "url_status": "ok(2026-12-03 摄取清单补登)",
+   "added_at": "2026-12-03"
+  },
+  {
+   "id": "src-121",
+   "name": "Google Search Quality Rater Guidelines (PDF)",
+   "kind": "ingest-list",
+   "domain": "seo_geo",
+   "tier": "A",
+   "url": "https://guidelines.raterhub.com/searchqualityevaluatorguidelines.pdf",
+   "url_status": "ok(2026-12-03 摄取清单补登)",
+   "added_at": "2026-12-03"
+  },
+  {
+   "id": "src-122",
+   "name": "Google Search Central: Helpful Content",
+   "kind": "ingest-list",
+   "domain": "seo_geo",
+   "tier": "A",
+   "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+   "url_status": "ok(2026-12-03 摄取清单补登)",
+   "added_at": "2026-12-03"
+  },
+  {
+   "id": "src-123",
+   "name": "Google Tag / Consent Mode v2",
+   "kind": "ingest-list",
+   "domain": "online_marketing",
+   "tier": "A",
+   "url": "https://developers.google.com/tag-platform/security/guides/consent",
+   "url_status": "ok(2026-12-03 摄取清单补登)",
+   "added_at": "2026-12-03"
+  },
+  {
+   "id": "src-124",
+   "name": "MarketingSherpa / MECLABS",
+   "kind": "ingest-list",
+   "domain": "online_marketing",
+   "tier": "B",
+   "url": "https://www.marketingsherpa.com",
+   "url_status": "ok(2026-12-03 摄取清单补登)",
+   "added_at": "2026-12-03"
+  },
+  {
+   "id": "src-125",
+   "name": "Google: Search intent & helpful content",
+   "kind": "ingest-list",
+   "domain": "keyword_strategy",
+   "tier": "A",
+   "url": "https://developers.google.com/search/docs/appearance/page-experience",
+   "url_status": "ok(2026-12-03 摄取清单补登)",
+   "added_at": "2026-12-03"
+  },
+  {
+   "id": "src-126",
+   "name": "Ahrefs Keyword Research Guides",
+   "kind": "ingest-list",
+   "domain": "keyword_strategy",
+   "tier": "B",
+   "url": "https://ahrefs.com/blog/keyword-research",
+   "url_status": "ok(2026-12-03 摄取清单补登)",
+   "added_at": "2026-12-03"
+  },
+  {
+   "id": "src-127",
+   "name": "Google Ads Help: Policy & Quality Score",
+   "kind": "ingest-list",
+   "domain": "ads",
+   "tier": "A",
+   "url": "https://support.google.com/adspolicy",
+   "url_status": "ok(2026-12-03 摄取清单补登)",
+   "added_at": "2026-12-03"
+  },
+  {
+   "id": "src-128",
+   "name": "Ahrefs Link Building Guides",
+   "kind": "ingest-list",
+   "domain": "link_building",
+   "tier": "B",
+   "url": "https://ahrefs.com/blog/link-building",
+   "url_status": "ok(2026-12-03 摄取清单补登)",
+   "added_at": "2026-12-03"
+  },
+  {
+   "id": "src-129",
+   "name": "Authority Hacker",
+   "kind": "ingest-list",
+   "domain": "link_building",
+   "tier": "B",
+   "url": "https://www.authorityhacker.com/blog",
+   "url_status": "ok(2026-12-03 摄取清单补登)",
+   "added_at": "2026-12-03"
+  },
+  {
+   "id": "src-130",
+   "name": "LinkedIn Marketing Solutions Blog",
+   "kind": "ingest-list",
+   "domain": "social",
+   "tier": "A",
+   "url": "https://business.linkedin.com/marketing-solutions/blog",
+   "url_status": "ok(2026-12-03 摄取清单补登)",
+   "added_at": "2026-12-03"
+  },
+  {
+   "id": "src-131",
+   "name": "Reddit: self-promotion rules (per sub)",
+   "kind": "ingest-list",
+   "domain": "social",
+   "tier": "A",
+   "url": "https://support.reddithelp.com",
+   "url_status": "ok(2026-12-03 摄取清单补登)",
+   "added_at": "2026-12-03"
+  },
+  {
+   "id": "src-132",
+   "name": "HubSpot Social Blog",
+   "kind": "ingest-list",
+   "domain": "social",
+   "tier": "B",
+   "url": "https://blog.hubspot.com/sales",
+   "url_status": "ok(2026-12-03 摄取清单补登)",
    "added_at": "2026-12-03"
   }
  ],
