@@ -16,5 +16,14 @@
  "sal": "2",
  "saqo": "0",
  "mql": "2",
- "pipeline": "0"
+ "pipeline": "0",
+ "ai_citations": {
+  "engine": "perplexity",
+  "queries": 9,
+  "cited": 0,
+  "mentioned": 0,
+  "checked_at": "2026-12-02T04:07:30",
+  "source": "08-execution/geo/geo-citations-ai.json",
+  "note": "9 个目标查询中我们完全缺席；历史采样之一曾出现 1 次引用（中位数 0）"
+ }
 }
