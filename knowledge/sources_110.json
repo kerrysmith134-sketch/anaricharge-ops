@@ -1163,5 +1163,6 @@
    "url_status": "ok(2026-12-03 核实)",
    "added_at": "2026-12-03"
   }
- ]
+ ],
+ "_note": "【来源登记册】记录我们认可的全部来源与其 url_status。**ingest.py 不读这个文件**。真正被摄取的是 knowledge/sources.json（精选子集）。改 URL 前先确认改的是哪个。"
 }

@@ -36,6 +36,7 @@
 | `feedback.py` | **卡片反馈通道**：`add --card <id> --note "..."` 登记外部反馈并标 needs_review；`list` / `close` |
 | `reports/2026-12-card-quality-ledger.csv` | **98 张卡的质量台账**（id/域/tier/role/quality/是否核对/来源）|
 | `verify_coverage.py` | 来源核对覆盖率（A/B 级已核对 vs 未核对清单；避免重复核对）|
+| `sources_consistency.py` | 两个来源文件是否一致（`sources.json` 才是摄取源，`sources_110.json` 是登记册）|
 | `geo_manual_ingest.py` | 人工 GEO 结果入库（读 answers 表格 → 含 per_query 的采样记录）|
 | `consent_rate.py` | 询盘同意率（只看 11-13 改版后的询盘；无样本时明确说「未知」）|
 | `funnel_baseline.py` | D1 第一方漏斗基线（入口 <20 拒绝算比率，防假基线）|

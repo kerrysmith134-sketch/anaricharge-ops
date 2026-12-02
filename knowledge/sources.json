@@ -290,5 +290,6 @@
  },
  "expanded_110_file": "knowledge/sources_110.json",
  "expanded_count": 114,
- "expanded_note": "2026-12-01 用户提供的 110 源清单 + 4 条补齐（link_building/keyword 官方 A 级）"
+ "expanded_note": "2026-12-01 用户提供的 110 源清单 + 4 条补齐（link_building/keyword 官方 A 级）",
+ "_note": "【摄取清单】ingest.py 读取本文件（domains + papers）。是 sources_110.json 的精选子集。"
 }
