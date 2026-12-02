@@ -52,7 +52,10 @@ def main():
     path = a.cohort if os.path.isabs(a.cohort) else os.path.join(WS, a.cohort)
     c = json.load(open(path, encoding="utf-8"))
 
-    created = dt.date.fromisoformat(c.get("created_at") or "2026-12-01")
+    # 2026-12-02 修：观察期应从「执行日」起算，不是 cohort 创建日。
+    # 原实现用 created_at（12-01）→ 到期 12-15，但执行拖到 12-13，12-15 只有 2 天数据。
+    _w = c.get("window", {})
+    created = dt.date.fromisoformat(_w.get("starts_at") or c.get("created_at") or "2026-12-01")
     observe = c.get("window", {}).get("observe_days", 14)
     due = created + dt.timedelta(days=observe)
     today = pt_today()

@@ -21,14 +21,14 @@
 
 **判定前三步**：`kpi_preflight.py`（口径体检）→ `cohort_verdict.py`（机械判定）→ `execution_audit.py`（执行证据）。
 
-**12-15 判定用机械脚本**：`python3 scripts/knowledge/cohort_verdict.py --gsc <新数据>`（规则读 cohort JSON，不临场改口径）。
+**12-27 判定用机械脚本**：`python3 scripts/knowledge/cohort_verdict.py --gsc <新数据>`（规则读 cohort JSON，不临场改口径）。
 
 ## ③ 真实数据验证：未完成（时间闸门）
 | 时间 | 动作 | 判定性 |
 |---|---|---|
 | **12-08**（≥16:07）| GEO 第 8 次采样（`geo_cadence.py` 会提醒）| 数据点 |
 | **12-13** | 执行 14 页零点击补丁（`execute_cohort.sh --apply`）| 产生执行证据 |
-| **12-15** | 队列判定 + 全站 verify | **可判 PASS/FAIL** |
+| **12-27** | 队列判定 + 全站 verify | **可判 PASS/FAIL**（12-13 执行 + 14 天）|
 
 判据：**14 天点击 ≥6**（假阳 9% / 假阴 10%）；分段报告（4–7 位 / 8–15 位）。
 预期增量：20–25 点击/28 天。GEO 判定用二值（≥2 次被引），**禁说"GEO 无效"**。

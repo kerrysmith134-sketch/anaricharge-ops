@@ -11,7 +11,9 @@
   "baseline_days": 28,
   "observe_days": 14,
   "directional_check_days": 7,
-  "secondary_check_days": 21
+  "secondary_check_days": 21,
+  "starts_at": "2026-12-13",
+  "note": "观察期从执行日起算（12-13 解冻次日执行），不是从 cohort 创建日"
  },
  "pages": [
   {
@@ -580,5 +582,11 @@
   "full_14": "全 14 页 ≥6 点击作为参考值（假阳 9%/假阴 10%，但含污染）",
   "known_vs_unknown": "clean 8 页内再按 question_evidence 分组诊断",
   "single_page_caveat": "/products/fora 仅 24 展示，样本最弱"
+ },
+ "verdict_schedule": {
+  "execute": "2026-12-13",
+  "directional_7d": "2026-12-20",
+  "verdict_14d": "2026-12-27",
+  "why": "执行日 12-13；14 天窗口 → 12-27。原计划 12-15 判定只有 2 天数据，无效（round 101 修正）"
  }
 }
