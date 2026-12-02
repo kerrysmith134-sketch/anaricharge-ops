@@ -1081,7 +1081,7 @@
    "source": {
     "tier": "B",
     "publisher": "Geoffrey Moore《Crossing the Chasm》公开摘要",
-    "url": "http://www.siliconvalley.um.dk/NR/rdonlyres/1CC71BB2-9E99-41B9-965E-1142A3C3907A/0/CrossingtheChasm.pdf",
+    "url": "https://www.harpercollins.com/products/crossing-the-chasm-3rd-edition-geoffrey-a-moore",
     "published": "book-summary",
     "accessed": "2026-12-01",
     "role": "core_frame"
@@ -1097,8 +1097,8 @@
    "durability": "foundational",
    "review_due": "2028-12-02",
    "needs_review": false,
-   "source_quality": "weak:dead-link（丹麦 PDF 路径已 404/超时）",
-   "review_note": "2026-12-02 链接检查：原 PDF 路径不可达。主张来自 Moore《Crossing the Chasm》原文，属书层框架；引用时应写「书本框架，非实测」，不要当作可回查证据。"
+   "source_quality": "ok:publisher",
+   "review_note": "2026-12-02 换源：原丹麦 PDF 路径已失效 → 改为 HarperCollins 官方书页（web_fetch 实测 200，页面标题含 Crossing the Chasm, 3rd Edition）。主张仍属书本层框架，引用时标「书本框架」。"
   },
   {
    "id": "ai_summary_click_collapse",

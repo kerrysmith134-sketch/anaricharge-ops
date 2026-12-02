@@ -42,3 +42,13 @@
 ## 六、边界
 - 只做了 HTTP 可达性，没做内容比对（本轮之前另抽查过 3 张 A 级卡的原文一致性）
 - Amazon/GitHub 的 403/5xx 不一定是永久失效，需人工确认
+
+## 七、换源进展（2026-12-02 晚）
+| 目标 | 结果 |
+|---|---|
+| `beachhead_and_references` 丹麦 PDF（已失效）| ✅ **已换**为 HarperCollins 官方书页（web_fetch 实测 200，标题含 "Crossing the Chasm, 3rd Edition"）|
+| O'Reilly《Lean Analytics》 | ❌ 403（Akamai 拦截），无法验证 |
+| Penguin Random House《Hacking Growth》 | ❌ 我猜的 book ID 404——**不猜 ID**，保留 weak |
+| HarperCollins / O'Reilly（curl）| ❌ 403，但 `web_fetch` 能拿到 HarperCollins——**以后换源优先用 web_fetch** |
+
+**剩余 9 张仍为 weak**：宁可标注"来源不可回查"，也不换成未验证的链接。
