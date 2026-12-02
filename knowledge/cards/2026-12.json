@@ -2036,6 +2036,31 @@
    "review_due": "2027-12-02",
    "needs_review": false,
    "added_at": "2026-12-02"
+  },
+  {
+   "id": "ai_cites_extractable_values",
+   "domain": "seo_geo",
+   "claim": "AI 摘要在成本类查询上倾向引用含大量可提取具体数值/表格的页面：同一查询被引页面 27,028 字符、8 张表、187 处价格，我们 /cost/ 仅 10,776 字符、2 张表、4 处价格。",
+   "conditions": "成本/价格类查询的 GEO 内容深度投入",
+   "falsifier": "反例已出现：beny 被引页面仅 4,784 字符、0 表格、0 价格 → 规律不普适；若 8 周内新增采样中「数值多」与「被引」无相关性，本卡作废",
+   "source": {
+    "tier": "B",
+    "publisher": "自查：Perplexity 引用页结构 vs 我方页面（n=2，含 1 个反例）",
+    "url": "https://www.gohoslf.com/blog/ev-charging-station-cost",
+    "published": "2026-12",
+    "role": "tactical_supplement",
+    "accessed": "2026-12-02"
+   },
+   "action": "成本页补齐可提取数值（分功率段价格表 + 每 kW 单价 + 安装项拆分），但**先当作假设**：每新增 1 页后观察 2 周是否被引",
+   "metric": "AI 被引次数（同引擎同查询集）",
+   "skill_target": [
+    "geo-ai-visibility"
+   ],
+   "risk": "low",
+   "durability": "time_sensitive",
+   "review_due": "2027-06-02",
+   "needs_review": false,
+   "added_at": "2026-12-02"
   }
  ],
  "updated_at": "2026-12-02"

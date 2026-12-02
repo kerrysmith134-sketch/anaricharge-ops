@@ -40,6 +40,7 @@
  ],
  "team/geo-ai-visibility": [
   "aeo_multi_source_trust",
+  "ai_cites_extractable_values",
   "ai_known_findable_trusted",
   "ai_mode_long_queries",
   "ai_mode_reduces_clicks_18pp",
