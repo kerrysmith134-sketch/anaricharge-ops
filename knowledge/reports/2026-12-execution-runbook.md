@@ -145,3 +145,25 @@ python3 scripts/knowledge/audit.py                # 七项
 3. **别批量改标题**：11-29 一周改 168 个标题 → 位次恶化且无法归因
 4. **技能不是知识库**：卡片全文留 `knowledge/cards/`，技能只放一行动作 + id
 5. **只看综述会被误导**：FAQ/schema 那条结论就是这么错的
+
+## H. 12-28 判定：三条命令（已用合成数据演练过）
+```bash
+# 1) 口径体检
+python3 scripts/knowledge/kpi_preflight.py
+
+# 2) 拉完整窗口数据（必须覆盖 12-13~12-26）
+python3 scripts/gsc_pull.py --start 2026-12-13 --end 2026-12-26 \
+  --out 08-execution/daily/gsc-cohort-2026-12-26.json
+
+# 3) 机械判定（未到 12-28 会被拒；数据不足 14 天会被拒，--force 也跳不过）
+python3 scripts/knowledge/cohort_verdict.py --gsc 08-execution/daily/gsc-cohort-2026-12-26.json
+```
+
+### 演练结果（2026-12-02 用**合成数据**跑通，非真实结论）
+输出结构确认包含：
+- `primary`（主判）· `brand`（单列不判定）
+- 分段：4–7 / 8–15
+- 分组：known / impressions_only
+- 预览提示（未到日期时标注）+ 判定行
+
+**合成数据结论为 PASS（5/阈值 4），此数字仅为格式演练，不代表任何真实结果。**
