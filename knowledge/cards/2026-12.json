@@ -1386,7 +1386,10 @@
    "added_at": "2026-12-01",
    "durability": "foundational",
    "review_due": "2028-12-02",
-   "needs_review": false
+   "needs_review": false,
+   "source_quality": "weak:page-mismatch",
+   "review_note": "2026-12-02 内容核对（TwoSetAI 文）：页面讨论 passage 级检索与创始人可见度，**没有「多来源一致说法构成信任」这一主张** → 卡片主张属推断，不应挂此 URL",
+   "reviewed_at": "2026-12-02"
   },
   {
    "id": "four_jobs_of_seo",
@@ -1440,7 +1443,9 @@
    "added_at": "2026-12-01",
    "durability": "foundational",
    "review_due": "2028-12-02",
-   "needs_review": false
+   "needs_review": false,
+   "review_note": "2026-12-02 内容核对（Mailjet 标题）：『Permission-based marketing: Are your messages anticipated, personal, and relevant?』— 三判据逐字一致",
+   "reviewed_at": "2026-12-02"
   },
   {
    "id": "incomparable_offer",
@@ -1521,7 +1526,9 @@
    "added_at": "2026-12-01",
    "durability": "time_sensitive",
    "review_due": "2026-12-27",
-   "needs_review": false
+   "needs_review": false,
+   "review_note": "2026-12-02 内容核对（HubSpot AEO 文）：『our briefs now include section-by-section outlines, defined entities, and an answer-first structure』— 与卡片三项完全对应",
+   "reviewed_at": "2026-12-02"
   },
   {
    "id": "citation_without_brand",

@@ -196,3 +196,19 @@ A 级卡从 40 → **39**（降级 1 张）。
 | ⚠️ 弱支持 | 1 |
 | ❌ 来源不支持 | 4 |
 **当前问题率 25%（4/16）**，符合「泛主题文容易挂错」的判断。
+
+## B 级抽查第六批（2026-12-02，4 张）
+| 卡 | 来源 | 核对 | 判定 |
+|---|---|---|---|
+| `permission_three_tests` | Mailjet | 标题即「Are your messages **anticipated, personal, and relevant**?」| ✅ 逐字一致 |
+| `answer_first_brief` | HubSpot AEO 文 | 「our briefs now include section-by-section outlines, defined entities, and an **answer-first structure**」| ✅ 三项全对应 |
+| `aeo_multi_source_trust` | TwoSetAI | 页面讨论 passage 检索与创始人可见度，**无多来源信任主张** | ❌ page-mismatch |
+| `ai_cites_extractable` | gohoslf（被分析页）| 27,028 字符是我们对该页的测量 | 🔄 改 role=own_data |
+
+### B 级累计（19 张）
+| 结果 | 数量 |
+|---|---|
+| ✅ 一致 | 13 |
+| ⚠️ 弱支持 | 1 |
+| ❌ 不支持 | 5 |
+问题率 **26%**（5/19），与前几批一致。
