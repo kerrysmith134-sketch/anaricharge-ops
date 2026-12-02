@@ -513,7 +513,11 @@
   "expected_increment_clicks_28d": 8.8,
   "why": "池内单项最大（+8.8 点击/28d）；但首页是品牌门面，标题改动需用户明确同意",
   "proposed_title": "DC Fast Chargers 20–1200 kW: Turnkey Site Delivery",
-  "needs_user_approval": true
+  "needs_user_approval": true,
+  "brand_contaminated": true,
+  "evidence": "首页在可见查询里拿到 178 次展示来自 'anariev.com' 类品牌词；非品牌词 CTR 更低",
+  "status": "不建议纳入（改标题无法修复品牌错配）",
+  "note": "2026-12-02 复核：上一轮把它估成 +8.8 点击/28 天，该估计基于含品牌词的曝光，作废"
  },
  "baseline_clicks_28d": 3,
  "grouping_note": "12-15 判定按 question_evidence.type 分组：known（4 页）vs impressions_only（10 页）",
