@@ -292,9 +292,9 @@
   },
   {
    "url": "/blog/transformer-upgrade-ev-charging",
-   "impressions_28d": 0,
-   "position": null,
-   "clicks_28d": 0,
+   "impressions_28d": 281,
+   "position": 5.1,
+   "clicks_28d": 2,
    "change": "位次 5.1 但 CTR 0.71%（281 展示仅 2 点击）；现标题堆数字与月份，没回答『谁付钱』这个真问题",
    "patch": {
     "file": "blog/transformer-upgrade-ev-charging.html",
@@ -315,9 +315,9 @@
   },
   {
    "url": "/blog/ev-charging-carbon-credits-lcfs",
-   "impressions_28d": 0,
-   "position": null,
-   "clicks_28d": 0,
+   "impressions_28d": 229,
+   "position": 14.6,
+   "clicks_28d": 1,
    "change": "位次 14.6、CTR 0.44%（229 展示仅 1 点击）；现标题偏『指南』，改成直接给 per-kWh 收益",
    "patch": {
     "file": "blog/ev-charging-carbon-credits-lcfs.html",
@@ -339,21 +339,20 @@
  ],
  "success_criteria": {
   "cohort_ctr_min": 0.015,
-  "cohort_clicks_min": 4,
+  "cohort_clicks_min": 6,
   "position_degrade_max": 3.0,
-  "power_note": "扩到 12 页（28d 曝光 731）后：14 天窗口 + ≥4 点击 → 假阳 11%/假阴 20%；21 天 + ≥6 点击 → 假阳 6%/假阴 17%。默认判据用 14 天+≥4，21 天做二次确认。"
+  "power_note": "按修正后基线（28d 曝光 1,241，14 天≈620）实测：判据 ≥6 点击 → 假阳 9% / 假阴 10%（最优档）；≥5 假阳 20% 太松，≥7 假阴 18% 太紧。→ 14 天主判 ≥6 点击；21 天作为二次确认（≥6 仍用同阈值）。"
  },
  "status": "planned",
  "planned_execution": "2026-12-13（冻结解除后），2 页/天",
  "execution_ready": true,
  "execution_note": "补丁已按站点测试规则预校验（标题 47–60、≠H1、无弱品牌后缀、全站不重复、meta 140–160）；12-13 直接替换即可",
  "pages_count": 14,
- "baseline_impressions_28d": 731,
+ "baseline_impressions_28d": 1241,
  "expansion_note": "2026-12-02 从 5 页扩到 12 页：功效分析显示 5 页 14 天窗口测不出 1.5% 级效果，扩大队列以提高功效",
  "expected_increment": {
   "clicks_per_28d": "20–25",
-  "basis": "按位次段目标 CTR（4–7→3%、8–15→1.5%）折算 14 页；全池 28 页上限 38",
-  "report_rule": "分段报告，不报百分比涨幅"
+  "basis": "展示×(分段目标CTR−当前CTR) 折算 14 页；全池 28 页上限 38"
  },
  "position_buckets": {
   "4–7": {
@@ -372,5 +371,6 @@
   "why": "池内单项最大（+8.8 点击/28d）；但首页是品牌门面，标题改动需用户明确同意",
   "proposed_title": "DC Fast Chargers 20–1200 kW: Turnkey Site Delivery",
   "needs_user_approval": true
- }
+ },
+ "baseline_clicks_28d": 3
 }
