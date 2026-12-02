@@ -167,3 +167,12 @@ python3 scripts/knowledge/cohort_verdict.py --gsc 08-execution/daily/gsc-cohort-
 - 预览提示（未到日期时标注）+ 判定行
 
 **合成数据结论为 PASS（5/阈值 4），此数字仅为格式演练，不代表任何真实结果。**
+
+## I. 周检（每周一次，10 分钟）
+```bash
+bash scripts/knowledge/weekly_checks.sh          # 八项全跑（含 94 张卡链接检查）
+bash scripts/knowledge/weekly_checks.sh --quick  # 跳过网络检查
+```
+2026-12-02 实跑：**八项全通过**。
+覆盖：七项一致性审计 · 故障注入自检(15) · 旧信念冲突扫描 · 时效 · 口径体检 ·
+判定窗口守卫 · GEO 采样节奏 · 来源链接（0 死链，10 张 weak 已标）。

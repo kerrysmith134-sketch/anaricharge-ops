@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# weekly_checks.sh — 知识库周检（不改内容，只检查；每周跑一次）
+#
+# 与 cycle.py 的区别：
+#   cycle.py  = 月度「摄取→蒸馏→提案→应用」的生产流程
+#   weekly    = 每周体检：一致性 / 时效 / 口径 / 来源链接 / 判定窗口
+#
+# 用法：bash scripts/knowledge/weekly_checks.sh [--quick]
+#   --quick 跳过网络检查（来源链接），其余照跑
+set -uo pipefail
+cd /Users/kerrychu/anari-charge-website || exit 2
+FAIL=0
+run() {
+  local name="$1"; shift
+  if timeout 600 "$@" >/tmp/wk.log 2>&1; then
+    printf "  ✅ %s\n" "$name"
+  else
+    printf "  ❌ %s\n" "$name"; tail -3 /tmp/wk.log | sed 's/^/       /'
+    FAIL=$((FAIL+1))
+  fi
+}
+
+echo "== 知识库周检 $(date +%F) =="
+run "七项一致性审计" python3 scripts/knowledge/audit.py
+run "故障注入自检" python3 scripts/knowledge/selftest.py
+run "旧信念冲突扫描" python3 scripts/knowledge/conflict_scan.py --strict
+run "知识时效" python3 scripts/knowledge/freshness.py
+run "数据口径体检" python3 scripts/knowledge/kpi_preflight.py
+run "判定窗口守卫" python3 scripts/knowledge/cohort_verify.py
+run "GEO 采样节奏" python3 scripts/knowledge/geo_cadence.py
+if [ "${1:-}" != "--quick" ]; then
+  run "来源链接（94 张卡）" python3 scripts/knowledge/source_links_check.py --all
+else
+  echo "  ⏭  来源链接检查（--quick 跳过）"
+fi
+
+echo
+if [ "$FAIL" -eq 0 ]; then
+  echo "  ✅ 周检全部通过"
+else
+  echo "  ❌ $FAIL 项未通过——按上面提示处理（不要跳过）"
+fi
+exit $([ "$FAIL" -eq 0 ] && echo 0 || echo 1)
