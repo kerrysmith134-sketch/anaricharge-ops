@@ -3,7 +3,7 @@
 """cohort_verdict.py — 按既定规则出队列判定（PASS / FAIL / INSUFFICIENT）
 
 ## 为什么要单独一个脚本
-12-15 判定时最怕「临场改口径」。所以把 `knowledge/cohorts/2026-12.json` 里
+12-28 判定时最怕「临场改口径」。所以把 `knowledge/cohorts/2026-12.json` 里
 已经写死的规则（primary 组、阈值、分段、分组）实现成机械判定：输入数据，输出结论，不改规则。
 
 ## 规则（全部从 cohort JSON 读，不在这里硬编码）

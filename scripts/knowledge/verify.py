@@ -113,7 +113,17 @@ def main():
     base = json.load(open(a.baseline, encoding="utf-8"))
     # 未到期不得判定（防止"改完当天就宣布成功"）
     try:
+        # 2026-12-02 修：到期日应与队列的 verdict_schedule 一致。
+        # 原逻辑「基线日 + 14 天」= 12-15，但站点改动要到 12-13 才执行，
+        # 12-15 只有 2 天数据；队列已把窗口定为 12-13~12-26、数据齐备 12-28。
         due = dt.date.fromisoformat(base["date"]) + dt.timedelta(days=14)
+        try:
+            _sch = json.load(open(os.path.join(KB, "cohorts/2026-12.json"), encoding="utf-8"))
+            _v = (_sch.get("verdict_schedule") or {}).get("verdict_14d")
+            if _v:
+                due = dt.date.fromisoformat(_v)
+        except Exception:
+            pass
         if dt.date.today() < due and not a.force:
             print(f"  ⏳ 未到期：基线 {base['date']} · 观察窗口至 {due}（还有 {(due - dt.date.today()).days} 天）")
             print("  → 现在跑只能看方向；判定与回滚请到期再执行")

@@ -8,7 +8,7 @@
 有依据，而不是凭感觉。
 
 ## 输出
-按技能列出：卡片数 / 卡片来源分层 / 关联 KPI / 验证状态（pending 到 12-15）
+按技能列出：卡片数 / 卡片来源分层 / 关联 KPI / 验证状态（pending 到 12-28）
 并按"未验证 + 高影响"排序，给出下一轮优先级。
 
 用法：
@@ -26,7 +26,7 @@ def main():
     applied = json.load(open(os.path.join(KB, "applied.json"), encoding="utf-8"))
     ledger = [json.loads(l) for l in open(os.path.join(KB, "LEDGER.jsonl"), encoding="utf-8") if l.strip()]
     ver = (ledger[-1].get("verification") or "pending") if ledger else "pending"
-    due = (ledger[-1].get("verification_due") or "2026-12-15") if ledger else "2026-12-15"
+    due = (ledger[-1].get("verification_due") or "2026-12-28") if ledger else "2026-12-15"
 
     by_skill = {}
     for c in cards:
@@ -65,7 +65,7 @@ def main():
     print(f"\n  下一轮优先补强的技能（≤1 张卡）：{len(thin)} 个")
     for r in thin[:10]:
         print(f"   - {r['skill']}（{r['root']}）")
-    print("\n  注：verification=pending 表示这批改动**尚未被 KPI 证明有效**；12-15 后自动更新。")
+    print("\n  注：verification=pending 表示这批改动**尚未被 KPI 证明有效**；12-28 后自动更新。")
     return 0
 
 
