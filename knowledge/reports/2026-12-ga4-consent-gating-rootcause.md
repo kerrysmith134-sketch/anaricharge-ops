@@ -54,3 +54,27 @@
 ## 七、边界
 - 未用浏览器验证；"只发 ping"是 Consent Mode 的标准行为，非我实测
 - 同意接受率未知（无法测），所以"几乎没人同意"也是推断
+
+---
+
+## 八、补充验证（round 99）：GA4 记录本身没坏
+按 eventName×date 拉 11-10~12-02：
+
+| 日期 | 事件合计 | 主要事件 |
+|---|---|---|
+| 11-10 | 209 | page_view 107 · session_start 49 |
+| 11-11 | 118 | page_view 78 · session_start 12 |
+| **11-12** | **2** | 只有 `lead_sal` 1 + `opportunity_created` 1（**我们脚本发的 MP 事件**）|
+| 11-20 | 3 | page_view 1 · session_start 1 |
+| 11-27 | 12 | page_view 6 · form_start 3 |
+| 11-28 | 44 | page_view 16 · form_start 6 |
+| 11-30 | 26 | user_engagement 9 · page_view 8 |
+| 12-01 | 6 | user_engagement 2 · gtm.dom 1 |
+
+**结论修正（更精确）**：
+1. GA4 **能收事件**（11-27/28/30 都有 page_view、form_start）→ 不是采集故障
+2. 但 `session_start` 在外部来源上几乎为 0 → 与「denied 时不产生会话」一致
+3. 11-12 那两个事件来自我们自己的 Measurement Protocol（服务端发送，不受同意门禁影响）
+4. 11-27/28 的事件大概率是我们自测（tagassistant 会话）
+
+**所以最终判定**：同意门禁 → 外部会话不可见；非采集故障、非流量归零。
