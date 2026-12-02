@@ -39,6 +39,12 @@
    "question_evidence": {
     "type": "impressions_only",
     "source": "有展示（28d 89）但不知查询词"
+   },
+   "visible_query_check": {
+    "visible_impressions": 7,
+    "brand_impressions": 0,
+    "brand_share": 0.0,
+    "brand_query_risk": false
    }
   },
   {
@@ -66,6 +72,12 @@
    "question_evidence": {
     "type": "impressions_only",
     "source": "有展示（28d 113）但不知查询词"
+   },
+   "visible_query_check": {
+    "visible_impressions": 50,
+    "brand_impressions": 49,
+    "brand_share": 0.98,
+    "brand_query_risk": true
    }
   },
   {
@@ -93,6 +105,12 @@
    "question_evidence": {
     "type": "impressions_only",
     "source": "有展示（28d 63）但不知查询词"
+   },
+   "visible_query_check": {
+    "visible_impressions": 30,
+    "brand_impressions": 27,
+    "brand_share": 0.9,
+    "brand_query_risk": true
    }
   },
   {
@@ -120,6 +138,12 @@
    "question_evidence": {
     "type": "impressions_only",
     "source": "有展示（28d 24）但不知查询词"
+   },
+   "visible_query_check": {
+    "visible_impressions": 9,
+    "brand_impressions": 0,
+    "brand_share": 0.0,
+    "brand_query_risk": false
    }
   },
   {
@@ -147,6 +171,12 @@
    "question_evidence": {
     "type": "impressions_only",
     "source": "有展示（28d 67）但不知查询词"
+   },
+   "visible_query_check": {
+    "visible_impressions": 5,
+    "brand_impressions": 0,
+    "brand_share": 0.0,
+    "brand_query_risk": false
    }
   },
   {
@@ -174,6 +204,12 @@
    "question_evidence": {
     "type": "impressions_only",
     "source": "有展示（28d 69）但不知查询词"
+   },
+   "visible_query_check": {
+    "visible_impressions": 12,
+    "brand_impressions": 0,
+    "brand_share": 0.0,
+    "brand_query_risk": false
    }
   },
   {
@@ -201,6 +237,12 @@
    "question_evidence": {
     "type": "impressions_only",
     "source": "有展示（28d 66）但不知查询词"
+   },
+   "visible_query_check": {
+    "visible_impressions": 4,
+    "brand_impressions": 3,
+    "brand_share": 0.75,
+    "brand_query_risk": true
    }
   },
   {
@@ -228,6 +270,12 @@
    "question_evidence": {
     "type": "known",
     "source": "第三方页面：中国厂商认证清单"
+   },
+   "visible_query_check": {
+    "visible_impressions": 25,
+    "brand_impressions": 0,
+    "brand_share": 0.0,
+    "brand_query_risk": false
    }
   },
   {
@@ -255,6 +303,12 @@
    "question_evidence": {
     "type": "impressions_only",
     "source": "有展示（28d 54）但不知查询词"
+   },
+   "visible_query_check": {
+    "visible_impressions": 15,
+    "brand_impressions": 12,
+    "brand_share": 0.8,
+    "brand_query_risk": true
    }
   },
   {
@@ -282,6 +336,12 @@
    "question_evidence": {
     "type": "impressions_only",
     "source": "有展示（28d 48）但不知查询词"
+   },
+   "visible_query_check": {
+    "visible_impressions": 30,
+    "brand_impressions": 27,
+    "brand_share": 0.9,
+    "brand_query_risk": true
    }
   },
   {
@@ -309,6 +369,12 @@
    "question_evidence": {
     "type": "impressions_only",
     "source": "有展示（28d 43）但不知查询词"
+   },
+   "visible_query_check": {
+    "visible_impressions": 4,
+    "brand_impressions": 0,
+    "brand_share": 0.0,
+    "brand_query_risk": false
    }
   },
   {
@@ -336,6 +402,12 @@
    "question_evidence": {
     "type": "known",
     "source": "第三方页面：franchise vs turnkey 费用"
+   },
+   "visible_query_check": {
+    "visible_impressions": 3,
+    "brand_impressions": 3,
+    "brand_share": 1.0,
+    "brand_query_risk": true
    }
   },
   {
@@ -363,6 +435,12 @@
    "question_evidence": {
     "type": "known",
     "source": "第三方页面：变压器升级谁付钱"
+   },
+   "visible_query_check": {
+    "visible_impressions": 135,
+    "brand_impressions": 0,
+    "brand_share": 0.0,
+    "brand_query_risk": false
    }
   },
   {
@@ -390,6 +468,12 @@
    "question_evidence": {
     "type": "known",
     "source": "自身选题：LCFS 每 kWh 收益"
+   },
+   "visible_query_check": {
+    "visible_impressions": 49,
+    "brand_impressions": 0,
+    "brand_share": 0.0,
+    "brand_query_risk": false
    }
   }
  ],
@@ -442,5 +526,49 @@
    "fn": "30%"
   },
   "note": "14 页合并判据仍是 ≥6 点击；分组只是诊断，不单独宣布 PASS/FAIL（分组功效不足，假阴 17–30%）"
+ },
+ "primary_group": {
+  "definition": "排除品牌词为主的页（visible brand_share>=40%）",
+  "pages": [
+   "/blog/ev-charging-revenue-share-hotels-parking",
+   "/products/fora",
+   "/blog/ev-charging-station-feasibility-checklist",
+   "/cost/",
+   "/blog/buying-ev-chargers-from-china",
+   "/markets/israel",
+   "/blog/transformer-upgrade-ev-charging",
+   "/blog/ev-charging-carbon-credits-lcfs"
+  ],
+  "count": 8,
+  "impressions_28d": 857,
+  "clicks_28d": 3,
+  "criteria": {
+   "clicks_min_14d": 4,
+   "fp": "17%",
+   "fn": "12%",
+   "note": "8 页/428 曝光；≥4 是假阳与假阴最平衡的一档（≥3 假阳 36%、≥5 假阴 23%）"
+  }
+ },
+ "brand_query_group": {
+  "definition": "可见查询里 >=40% 是 anariev.com / anari charger 等他站或品牌词",
+  "pages": [
+   "/about",
+   "/products/",
+   "/turnkey/anari-os",
+   "/solutions/",
+   "/tools/charger-selector",
+   "/blog/ev-charging-station-franchise"
+  ],
+  "count": 6,
+  "impressions_28d": 384,
+  "clicks_28d": 0,
+  "why": "这些页的零点击很可能源于「搜的是 anariev.com，落到我们站」→ 改标题救不了品牌错配"
+ },
+ "judgment_plan": {
+  "primary": "只看 clean 8 页，14 天 ≥4 点击判 PASS（假阳 17%/假阴 12%）",
+  "brand_group": "6 页品牌词页单独报告，不纳入 PASS/FAIL（零点击原因可能是品牌错配）",
+  "full_14": "全 14 页 ≥6 点击作为参考值（假阳 9%/假阴 10%，但含污染）",
+  "known_vs_unknown": "clean 8 页内再按 question_evidence 分组诊断",
+  "single_page_caveat": "/products/fora 仅 24 展示，样本最弱"
  }
 }
