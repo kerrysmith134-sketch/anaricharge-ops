@@ -225,3 +225,16 @@ A 级卡从 40 → **39**（降级 1 张）。
 
 ### B 级进度：35/49 已核对
 结构：13 一致 / 1 弱支持 / 6 不支持或死链 / 12 own_data / 3 书目确认
+
+## B 级第七批（2026-12-02，7 张结论化 + 5 张核对）
+| 卡 | 来源 | 结果 |
+|---|---|---|
+| `ai_known_findable_trusted` | gogochimp 书评 | ✅ 「The framework: Known, Findable, Trusted」逐字 |
+| `content_chunking_for_ai` | 同上 | ✅ 「content chunked into extractable answers」|
+| `social_repurpose_one_asset` | Buffer | ❌ 页面无一稿多用主张 |
+| `social_trust_before_conversion` | Buffer | ❌ 无先信任后转化主张 |
+| `social_b2b_linkedin_primary` | SME | ❌ LinkedIn 仅在导航出现 |
+| 7 张已知 weak（sobrief/amazon/skillhub/podcast.fm/managementboek）| — | 🔒 结论化：不可回查，保留 weak |
+
+### 覆盖
+**B 级 36/48（75%）· 合计 72/84（86%）**；剩余 12 张外部 B 卡。

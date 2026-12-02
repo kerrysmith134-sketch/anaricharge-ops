@@ -716,7 +716,9 @@
    "added_at": "2026-12-01",
    "durability": "foundational",
    "review_due": "2028-12-02",
-   "needs_review": false
+   "needs_review": false,
+   "review_note": "2026-12-02 内容核对（gogochimp 书评）：『The framework: Known, Findable, Trusted… are you Known (entity clarity)… Findable… Trusted (third-party citations)』— 与卡片一致",
+   "reviewed_at": "2026-12-02"
   },
   {
    "id": "content_chunking_for_ai",
@@ -741,7 +743,9 @@
    "added_at": "2026-12-01",
    "durability": "foundational",
    "review_due": "2028-12-02",
-   "needs_review": false
+   "needs_review": false,
+   "review_note": "2026-12-02 内容核对（同上）：『content chunked into extractable answers』— 与卡片「切成可独立提取的段落」一致",
+   "reviewed_at": "2026-12-02"
   },
   {
    "id": "awareness_levels",
@@ -931,7 +935,8 @@
    "review_due": "2028-12-02",
    "needs_review": false,
    "source_quality": "weak:书店商品页",
-   "review_note": "2026-12-02 链接检查：URL 为书摘聚合/书店/转载页，非一手记录。主张属书本层（L1）框架，引用时标注「书本摘要，非实测」；不要用作单独证据。"
+   "review_note": "2026-12-02 链接检查：URL 为书摘聚合/书店/转载页，非一手记录。主张属书本层（L1）框架，引用时标注「书本摘要，非实测」；不要用作单独证据。 | 2026-12-02 结论：来源为聚合站/书店/播客搜索页，**不可回查原文**；主张属书本层，保留 weak 标记，引用时须写「书本框架，非实测」。",
+   "reviewed_at": "2026-12-02"
   },
   {
    "id": "visual_hierarchy_three_levers",
@@ -1429,7 +1434,8 @@
    "review_due": "2028-12-02",
    "needs_review": false,
    "source_quality": "weak:book-summary-聚合站",
-   "review_note": "2026-12-02 链接检查：URL 为书摘聚合/书店/转载页，非一手记录。主张属书本层（L1）框架，引用时标注「书本摘要，非实测」；不要用作单独证据。"
+   "review_note": "2026-12-02 链接检查：URL 为书摘聚合/书店/转载页，非一手记录。主张属书本层（L1）框架，引用时标注「书本摘要，非实测」；不要用作单独证据。 | 2026-12-02 结论：来源为聚合站/书店/播客搜索页，**不可回查原文**；主张属书本层，保留 weak 标记，引用时须写「书本框架，非实测」。",
+   "reviewed_at": "2026-12-02"
   },
   {
    "id": "permission_three_tests",
@@ -1485,7 +1491,8 @@
    "review_due": "2028-12-02",
    "needs_review": false,
    "source_quality": "weak:技能转载站",
-   "review_note": "2026-12-02 链接检查：URL 为书摘聚合/书店/转载页，非一手记录。主张属书本层（L1）框架，引用时标注「书本摘要，非实测」；不要用作单独证据。"
+   "review_note": "2026-12-02 链接检查：URL 为书摘聚合/书店/转载页，非一手记录。主张属书本层（L1）框架，引用时标注「书本摘要，非实测」；不要用作单独证据。 | 2026-12-02 结论：来源为聚合站/书店/播客搜索页，**不可回查原文**；主张属书本层，保留 weak 标记，引用时须写「书本框架，非实测」。",
+   "reviewed_at": "2026-12-02"
   },
   {
    "id": "retrieval_beats_schema",
@@ -1596,7 +1603,8 @@
    "review_due": "2028-12-02",
    "needs_review": false,
    "source_quality": "weak:书店商品页",
-   "review_note": "2026-12-02 链接检查：URL 为书摘聚合/书店/转载页，非一手记录。主张属书本层（L1）框架，引用时标注「书本摘要，非实测」；不要用作单独证据。"
+   "review_note": "2026-12-02 链接检查：URL 为书摘聚合/书店/转载页，非一手记录。主张属书本层（L1）框架，引用时标注「书本摘要，非实测」；不要用作单独证据。 | 2026-12-02 结论：来源为聚合站/书店/播客搜索页，**不可回查原文**；主张属书本层，保留 weak 标记，引用时须写「书本框架，非实测」。",
+   "reviewed_at": "2026-12-02"
   },
   {
    "id": "links_from_assets",
@@ -1624,7 +1632,8 @@
    "review_due": "2028-12-02",
    "needs_review": false,
    "source_quality": "weak:播客搜索页",
-   "review_note": "2026-12-02 链接检查：URL 为书摘聚合/书店/转载页，非一手记录。主张属书本层（L1）框架，引用时标注「书本摘要，非实测」；不要用作单独证据。"
+   "review_note": "2026-12-02 链接检查：URL 为书摘聚合/书店/转载页，非一手记录。主张属书本层（L1）框架，引用时标注「书本摘要，非实测」；不要用作单独证据。 | 2026-12-02 结论：来源为聚合站/书店/播客搜索页，**不可回查原文**；主张属书本层，保留 weak 标记，引用时须写「书本框架，非实测」。",
+   "reviewed_at": "2026-12-02"
   },
   {
    "id": "keyword_worksheet_mapping",
@@ -1652,7 +1661,8 @@
    "review_due": "2028-12-02",
    "needs_review": false,
    "source_quality": "weak:书店商品页",
-   "review_note": "2026-12-02 链接检查：URL 为书摘聚合/书店/转载页，非一手记录。主张属书本层（L1）框架，引用时标注「书本摘要，非实测」；不要用作单独证据。"
+   "review_note": "2026-12-02 链接检查：URL 为书摘聚合/书店/转载页，非一手记录。主张属书本层（L1）框架，引用时标注「书本摘要，非实测」；不要用作单独证据。 | 2026-12-02 结论：来源为聚合站/书店/播客搜索页，**不可回查原文**；主张属书本层，保留 weak 标记，引用时须写「书本框架，非实测」。",
+   "reviewed_at": "2026-12-02"
   },
   {
    "id": "seo_four_jobs_order",
@@ -1680,7 +1690,8 @@
    "review_due": "2028-12-02",
    "needs_review": false,
    "source_quality": "weak:book-summary-聚合站",
-   "review_note": "2026-12-02 链接检查：URL 为书摘聚合/书店/转载页，非一手记录。主张属书本层（L1）框架，引用时标注「书本摘要，非实测」；不要用作单独证据。"
+   "review_note": "2026-12-02 链接检查：URL 为书摘聚合/书店/转载页，非一手记录。主张属书本层（L1）框架，引用时标注「书本摘要，非实测」；不要用作单独证据。 | 2026-12-02 结论：来源为聚合站/书店/播客搜索页，**不可回查原文**；主张属书本层，保留 weak 标记，引用时须写「书本框架，非实测」。",
+   "reviewed_at": "2026-12-02"
   },
   {
    "id": "gsc_topic_coverage_gap",
@@ -1732,7 +1743,10 @@
    "added_at": "2026-12-01",
    "durability": "time_sensitive",
    "review_due": "2026-12-27",
-   "needs_review": false
+   "needs_review": false,
+   "source_quality": "weak:page-mismatch",
+   "review_note": "2026-12-02 内容核对（SME 策略文）：linkedin 仅出现在导航，「B2B 以 LinkedIn 为主阵地」不是该页主张 → 标 page-mismatch",
+   "reviewed_at": "2026-12-02"
   },
   {
    "id": "social_repurpose_one_asset",
@@ -1757,7 +1771,10 @@
    "added_at": "2026-12-01",
    "durability": "time_sensitive",
    "review_due": "2026-12-27",
-   "needs_review": false
+   "needs_review": false,
+   "source_quality": "weak:page-mismatch",
+   "review_note": "2026-12-02 内容核对（Buffer 策略文）：页面讲平台节奏与指标，**没有「一稿多用」这一主张**（one piece/single piece 均无）→ 标 page-mismatch",
+   "reviewed_at": "2026-12-02"
   },
   {
    "id": "social_trust_before_conversion",
@@ -1782,7 +1799,10 @@
    "added_at": "2026-12-01",
    "durability": "foundational",
    "review_due": "2028-12-02",
-   "needs_review": false
+   "needs_review": false,
+   "source_quality": "weak:page-mismatch",
+   "review_note": "2026-12-02 内容核对（Buffer 全文）：**无「先建立信任再转化」主张**；页面 trust 仅出现在作者自我介绍 → 标 page-mismatch",
+   "reviewed_at": "2026-12-02"
   },
   {
    "id": "question_title_match",
