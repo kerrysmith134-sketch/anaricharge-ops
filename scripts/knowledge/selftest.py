@@ -50,6 +50,31 @@ def run_validate(cards, layers=False):
     return r.returncode
 
 
+def conflict_probe(expect_hit):
+    """在临时 skills 目录里注入一段文字，跑 conflict_scan，看是否命中。
+
+    用临时目录 + 环境变量切换扫描根，避免污染真实技能库。
+    """
+    import shutil
+    tmp = tempfile.mkdtemp(prefix="cfprobe-")
+    try:
+        sk = os.path.join(tmp, ".agents", "skills", "probe-skill")
+        os.makedirs(sk)
+        body = ("# probe\n\n"
+                + ("表单流失率直接用 submit_failure 次数除以 form_start 即可。\n"
+                   if expect_hit else
+                   "- **2026-12 更正**：submit_failure 只作被拦次数，**不可当放弃率**。\n"))
+        open(os.path.join(sk, "SKILL.md"), "w", encoding="utf-8").write(body)
+        env = dict(os.environ)
+        env["KB_SKILLS_ROOT"] = tmp
+        r = subprocess.run(["python3", "scripts/knowledge/conflict_scan.py", "--strict"],
+                           cwd=WS, capture_output=True, text=True, timeout=120, env=env)
+        caught = r.returncode != 0
+        return caught if expect_hit else (not caught)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def main():
     cases = []
 
@@ -76,7 +101,13 @@ def main():
     # 6) 正常卡应通过
     cases.append(("正常卡应通过", run_validate([good_card("probe_valid")]) == 0))
 
-    # 7) verify 判定逻辑自检
+    # 7) 冲突扫描：注入「旧口径」应被抓到
+    cases.append(("冲突扫描能抓到旧口径", conflict_probe(expect_hit=True)))
+
+    # 8) 冲突扫描：带更正标记的行应被豁免（否则写更正也会被自己抓）
+    cases.append(("更正标记行应豁免", conflict_probe(expect_hit=False)))
+
+    # 9) verify 判定逻辑自检
     r = subprocess.run(["python3", "scripts/knowledge/verify.py", "--selftest"],
                        cwd=WS, capture_output=True, text=True, timeout=120)
     cases.append(("verify 判定逻辑 3/3", r.returncode == 0))

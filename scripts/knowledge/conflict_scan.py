@@ -18,6 +18,10 @@ import glob, json, os, re, sys
 WS = "/Users/kerrychu/anari-charge-website"
 KB = os.path.join(WS, "knowledge")
 ROOTS = [".agents/skills", "02-skills"]
+# 自检/测试可用 KB_SKILLS_ROOT 指向临时目录（只扫 .agents/skills）
+if os.environ.get("KB_SKILLS_ROOT"):
+    _root = os.environ["KB_SKILLS_ROOT"]
+    ROOTS = [os.path.join(_root, ".agents", "skills"), os.path.join(_root, "02-skills")]
 
 
 def main():
