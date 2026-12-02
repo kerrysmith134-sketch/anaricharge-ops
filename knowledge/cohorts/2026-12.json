@@ -591,5 +591,17 @@
   "window_14d": "2026-12-13~2026-12-26",
   "verdict_14d": "2026-12-28",
   "why": "14 天窗口 = 12-13~12-26；GSC T+2 → 数据齐备日 12-28。原 12-27 只够 12 天数据（round 104 修）"
+ },
+ "baseline_verified": {
+  "at": "2026-12-02",
+  "window": "2026-11-03~2026-11-30",
+  "method": "重新拉 GSC 页面维度与 cohort 内 impressions_28d/clicks/position 逐页比对",
+  "result": "14 页偏差均 <15% 且 <20 展示；0 页触发阈值",
+  "note": "基线未因回溯定稿明显漂移，可用于 12-28 对比",
+  "observed_total": {
+   "clicks": 64,
+   "impressions": 9201,
+   "position": 20.15
+  }
  }
 }
