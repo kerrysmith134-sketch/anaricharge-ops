@@ -48,3 +48,14 @@ Pew 的点击衰减与 GEO 论文的方法族作为 L2 补充，我们的被引 
 1. 优先挂**有具体数字、明确条款、可逐句引用**的页面
 2. 只"主题相关"的博客页**不算证据**——宁可标 `weak` 也不冒充来源
 3. 书类主张挂出版社/作者页；找不到就标 `weak:book-framework`
+
+## 反爬页的核对方法（2026-12-02 实测）
+`curl` 常被 403/429 拦住，但**真实浏览器能开**。核对来源时按此顺序：
+1. `curl`（最快）→ 200 且内容匹配就结束
+2. `web_fetch`（常能过 403，如 HarperCollins/PRH）
+3. **浏览器桥**（`scripts/browser/wb.py` 的 `nav` + `text`）→ 能过 Forbes/Campaign/SuperSummary
+4. 三者都失败 → 标 `weak:blocked` 或 `weak:dead-link`，**不猜、不编**
+
+实测（2026-12-02）：用浏览器把 2 张 blocked 卡核成一致（SuperSummary 的 STEPPS 与指导句），
+同时发现 1 张 Forbes 链接是**真 404**（不是反爬）。
+**注意**：浏览器用完必须 `wb.py hygiene` 并确认 `✅ 浏览器已清空`。
