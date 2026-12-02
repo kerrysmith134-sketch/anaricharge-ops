@@ -2544,6 +2544,31 @@
    "review_due": "2027-06-02",
    "needs_review": false,
    "added_at": "2026-12-02"
+  },
+  {
+   "id": "hygiene_checks_not_deliverability",
+   "domain": "online_marketing",
+   "claim": "列表卫生检查 != 送达性验证：list_hygiene 实测 56 个地址「clean」（dup 3 / suppressed-active 0 / invalid 0 / stale 15），但同期两个活动退信率 6.67% 与 20.0%。说明格式与去重通过 ≠ 地址真实存在——bounce 只能靠 SMTP/MX 探活或验证服务发现。",
+   "conditions": "发信前判断列表是否可用时",
+   "falsifier": "若接入 SMTP 探活后退信率仍 >3%，说明问题在域名声誉或内容，不在地址真实性",
+   "source": {
+    "tier": "B",
+    "publisher": "自查：list_hygiene（56 地址 clean）+ send_health（退信 6.67%/20%）2026-12-02",
+    "url": "https://www.anaricharge.com/",
+    "published": "2026-12",
+    "role": "own_data",
+    "accessed": "2026-12-02"
+   },
+   "action": "发信前对高价值名单做 SMTP/MX 探活（或第三方验证）；「hygiene clean」只说明格式与去重没问题，不代表可送达",
+   "metric": "退信率",
+   "skill_target": [
+    "email-enrichment"
+   ],
+   "risk": "medium",
+   "durability": "time_sensitive",
+   "review_due": "2027-06-02",
+   "needs_review": false,
+   "added_at": "2026-12-02"
   }
  ],
  "updated_at": "2026-12-02"

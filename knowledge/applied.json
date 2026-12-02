@@ -35,6 +35,7 @@
  ],
  "team/email-enrichment": [
   "bounce_rate_redline_3pct",
+  "hygiene_checks_not_deliverability",
   "permission_three_tests"
  ],
  "team/experimentation": [
