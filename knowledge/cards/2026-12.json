@@ -543,7 +543,10 @@
    "added_at": "2026-12-01",
    "durability": "time_sensitive",
    "review_due": "2026-12-27",
-   "needs_review": false
+   "needs_review": false,
+   "source_quality": "weak:page-mismatch",
+   "review_note": "2026-12-02 内容核对（Ahrefs keyword-research）：**页面没有「长尾聚合流量/低权重站起点」这一主张**（全文无 long tail）→ 该主张属经验总结，不应挂此 URL",
+   "reviewed_at": "2026-12-02"
   },
   {
    "id": "mining_audience_conversations",
@@ -569,7 +572,9 @@
    "added_at": "2026-12-01",
    "durability": "time_sensitive",
    "review_due": "2026-12-27",
-   "needs_review": false
+   "needs_review": false,
+   "review_note": "2026-12-02 内容核对（Ahrefs keyword-research）：『go to the places where your target audience hangs out—industry forums, groups, and Q&A sites—and studying their conversations』— 与卡片一致",
+   "reviewed_at": "2026-12-02"
   },
   {
    "id": "social_consistency_over_volume",
@@ -594,7 +599,10 @@
    "added_at": "2026-12-01",
    "durability": "time_sensitive",
    "review_due": "2026-12-27",
-   "needs_review": false
+   "needs_review": false,
+   "source_quality": "weak:page-mismatch",
+   "review_note": "2026-12-02 内容核对（Buffer 策略文）：**没有「一致性重于数量」的主张**（consistent 仅出现在竞品平台组合处）→ 主张属经验总结，不应挂此 URL",
+   "reviewed_at": "2026-12-02"
   },
   {
    "id": "objection_mapping_content",
@@ -620,7 +628,9 @@
    "added_at": "2026-12-01",
    "durability": "time_sensitive",
    "review_due": "2026-12-27",
-   "needs_review": false
+   "needs_review": false,
+   "source_quality": "partial",
+   "review_note": "2026-12-02 内容核对（SME social-media-marketing-strategy）：页面提到『five-step promotion plan… to handle objections and change people's mindset』——方向一致，但**不是「内容先映射疑虑」这一主张的原文**，只能算弱支持"
   },
   {
    "id": "krug_cognitive_load",

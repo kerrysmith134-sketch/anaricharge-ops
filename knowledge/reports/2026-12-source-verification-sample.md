@@ -131,3 +131,21 @@ A 级卡从 40 → **39**（降级 1 张）。
 | `krug_cognitive_load` | ixdF | 200 但**内容已换**（文章列表）| ❌ 标 page-mismatch |
 
 **B 级内容核对：3 通过 / 1 失败（75%）**；A 级此前 37 张内容核对仅 2 个问题（95% 通过）。
+
+## B 级内容抽查第三批（2026-12-02，4 张）
+| 卡 | 来源 | 核对结果 | 判定 |
+|---|---|---|---|
+| `mining_audience_conversations` | Ahrefs keyword-research | 「go to the places where your target audience hangs out—industry forums, groups, and Q&A sites」| ✅ 一致 |
+| `objection_mapping_content` | SME | 「promotion plan… to handle objections」| ⚠️ 方向一致但非原文主张 |
+| `long_tail_volume_threshold` | Ahrefs keyword-research | 全文无 long tail 相关主张 | ❌ page-mismatch |
+| `social_consistency_over_volume` | Buffer | 无「一致性重于数量」主张 | ❌ page-mismatch |
+
+### B 级抽样累计（8 张）
+| 结果 | 数量 | 占比 |
+|---|---|---|
+| ✅ 内容一致 | 4 | 50% |
+| ⚠️ 弱支持 | 1 | 12.5% |
+| ❌ 来源不支持 | 3 | **37.5%** |
+
+**对比 A 级：37 张里 2 个问题（5.4%）。B 级问题率是 A 级的 7 倍。**
+原因：A 级挂的是论文/官方文档（内容稳定、主张明确）；B 级挂的是博客文（主题相近就贴上，没有逐句对应）。
