@@ -26,7 +26,7 @@ def main():
     applied = json.load(open(os.path.join(KB, "applied.json"), encoding="utf-8"))
     ledger = [json.loads(l) for l in open(os.path.join(KB, "LEDGER.jsonl"), encoding="utf-8") if l.strip()]
     ver = (ledger[-1].get("verification") or "pending") if ledger else "pending"
-    due = (ledger[-1].get("verification_due") or "2026-12-28") if ledger else "2026-12-15"
+    due = (ledger[-1].get("verification_due") or "2026-12-28") if ledger else "2026-12-28"
 
     by_skill = {}
     for c in cards:

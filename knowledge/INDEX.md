@@ -33,6 +33,7 @@
 | `audit.py` | **每轮收尾必跑**：六项一致性审计 |
 | `scorecard.py` | 看哪个技能卡太少、验证是否到期 |
 | `conflict_scan.py` | 扫技能里是否还在教 `invalidated.json` 里的旧做法（cycle 收尾必跑） |
+| `date_consistency.py` | 判定日期一致性（唯一真源 = cohort verdict_schedule；扫出过期字面量）|
 | `weekly_checks.sh` | **周检一条命令**：审计/自检/冲突/时效/口径/判定窗口/GEO 节奏/来源链接 八项（`--quick` 跳过网络）|
 | `source_links_check.py` | 卡片来源链接可达性（A 级默认 / `--all` 全量）|
 | `kpi_preflight.py` | 报数前 6 项口径体检 |

@@ -3,7 +3,7 @@
 """signal.py — 验证窗口未到期时的「方向性读数」（不是判定）
 
 ## 为什么单独做
-12-15 才到期。在那之前如果完全不看数据，就无法尽早发现"改坏了"；
+判定日 12-28 才到期。在那之前如果完全不看数据，就无法尽早发现"改坏了"；
 但如果提前下结论，就是在编结果。所以本脚本只输出**方向**，并明确标注
 "不是 verdict，不能当验证结论"。
 
@@ -57,7 +57,7 @@ def main():
     print(f"  位次    : {b.get('position')} → {cur.get('avg_position_weighted')}")
     print(f"  询盘/日 : {(base.get('inquiries') or 0)/30:.2f} → 需查 D1（本脚本不判定）")
     print("\n  ⚠️ 这是**方向读数**，不是验证结论。样本极小（日均点击个位数），")
-    print("     单周波动可轻易产生 ±30%。判定请等 2026-12-15 跑 verify.py。")
+    print("     单周波动可轻易产生 ±30%。判定请等 2026-12-28 跑 verify.py。")
     # 记录到报告
     rep = os.path.join(KB, "reports", "2026-12-early-signal.md")
     os.makedirs(os.path.dirname(rep), exist_ok=True)
@@ -66,7 +66,7 @@ def main():
         f"- 基线：{base['date']}（{b.get('window')}）：点击/日 {bc:.2f} · 展示/日 {bi:.1f} · 位次 {b.get('position')}\n"
         f"- 当前：{start}~{end}：点击/日 {cc:.2f} · 展示/日 {ci:.1f} · 位次 {cur.get('avg_position_weighted')}\n"
         f"- 点击变化 {(cc/bc-1)*100:+.1f}% · 展示变化 {(ci/bi-1)*100:+.1f}%\n\n"
-        f"> 方向读数，不是验证结论。样本太小，判定等 2026-12-15。\n")
+        f"> 方向读数，不是验证结论。样本太小，判定等 2026-12-28。\n")
     print(f"\n  ✅ 已写 {os.path.relpath(rep, WS)}")
     return 0
 

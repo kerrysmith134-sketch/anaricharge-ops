@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""verify.py — 14 天验证与回滚判定（闭环最后一段，2026-12-15 到期执行）
+"""verify.py — 14 天验证与回滚判定（闭环最后一段，2026-12-28 到期执行）
 
 ## 为什么必须自动化
 "改完有没有用"如果靠感觉判断，就会陷入"改了就有用"的自我安慰。
@@ -115,7 +115,7 @@ def main():
     try:
         # 2026-12-02 修：到期日应与队列的 verdict_schedule 一致。
         # 原逻辑「基线日 + 14 天」= 12-15，但站点改动要到 12-13 才执行，
-        # 12-15 只有 2 天数据；队列已把窗口定为 12-13~12-26、数据齐备 12-28。
+        # 原 12-15 只有 2 天数据；队列已把窗口定为 12-13~12-26、数据齐备 12-28。
         due = dt.date.fromisoformat(base["date"]) + dt.timedelta(days=14)
         try:
             _sch = json.load(open(os.path.join(KB, "cohorts/2026-12.json"), encoding="utf-8"))

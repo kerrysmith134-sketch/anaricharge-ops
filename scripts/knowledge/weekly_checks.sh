@@ -27,6 +27,7 @@ run "旧信念冲突扫描" python3 scripts/knowledge/conflict_scan.py --strict
 run "知识时效" python3 scripts/knowledge/freshness.py
 run "数据口径体检" python3 scripts/knowledge/kpi_preflight.py
 run "判定窗口守卫" python3 scripts/knowledge/cohort_verify.py
+run "判定日期一致性" python3 scripts/knowledge/date_consistency.py
 run "GEO 采样节奏" python3 scripts/knowledge/geo_cadence.py
 if [ "${1:-}" != "--quick" ]; then
   run "来源链接（94 张卡）" python3 scripts/knowledge/source_links_check.py --all
