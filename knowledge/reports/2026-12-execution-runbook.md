@@ -204,3 +204,16 @@ bash scripts/tools/deploy-sync-check.sh
 `apply_cohort.py --apply` 现在默认目标为生产仓库时**拒绝执行**；
 沙箱演练必须 `--site-dir /tmp/<sandbox>/site`，生产执行入口 `execute_cohort.sh` 显式带
 `--i-know-this-is-prod`。周检含 `site_repo_guard.py`（冻结期内站点仓库必须干净）。
+
+## K. 执行后重提索引（2026-12-02 加）
+14 页改的都是 **title/meta**，发布后要通知搜索引擎重抓，否则新标题只能等自然重抓。
+
+`execute_cohort.sh` 已加第 6.5 步：
+```bash
+( cd 06-site/anari-new-site && node scripts/build-indexnow.js --submit )
+```
+- 该脚本**默认 dry-run**，只有 `--submit` 才真的提交
+- 设计为**永不阻塞**（网络错/4xx 只告警，退出码 0）——不会让执行流程失败
+- 手动补跑：`npm run indexnow:submit`
+
+沙箱实测（dry-run）：识别到 6 个 lastmod 变化的 URL 待提交。
