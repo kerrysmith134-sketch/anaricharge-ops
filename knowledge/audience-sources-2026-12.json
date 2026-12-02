@@ -1,0 +1,128 @@
+{
+ "month": "2026-12",
+ "collected_at": "2026-12-02",
+ "method": "① 我们 GEO 采样里实际出现的 13 个来源域（实测，见 geo-citations-ai.json）② 公开检索确认的行业媒体/协会/研究者（非实测）",
+ "segments": [
+  {
+   "segment": "CPO / 运营商",
+   "evidence_type": "observed_in_ai_citations",
+   "notes": "AI 引用里出现 teison（同行制造商）；（public_search） CPO 读 Driivz 博客、Inside EV Charging 通讯、electrive（德文）",
+   "sources": [
+    {
+     "domain": "driivz.com",
+     "evidence": "public_search"
+    },
+    {
+     "domain": "insideevcharging.com",
+     "evidence": "public_search"
+    },
+    {
+     "domain": "electrive.net",
+     "evidence": "public_search"
+    },
+    {
+     "domain": "teison.com",
+     "evidence": "geo_sample"
+    }
+   ]
+  },
+  {
+   "segment": "EPC / 安装商",
+   "evidence_type": "observed_in_ai_citations",
+   "notes": "AI 引用里 grid 簇出现施耐德/ABB 文档与部落格；EPC 靠厂商技术文档做选型",
+   "sources": [
+    {
+     "domain": "se.com",
+     "evidence": "geo_sample"
+    },
+    {
+     "domain": "search.abb.com",
+     "evidence": "geo_sample"
+    },
+    {
+     "domain": "resources.treehouse.pro",
+     "evidence": "geo_sample"
+    }
+   ]
+  },
+  {
+   "segment": "车队 / 物流",
+   "evidence_type": "general_industry",
+   "notes": "车队侧看充电项目时间线与「谁付变压器」这类实务指南；Smart Freight Centre 出 EV 部署指南",
+   "sources": [
+    {
+     "domain": "evchargegrid.com",
+     "evidence": "public_search"
+    },
+    {
+     "domain": "smartfreightcentre.org",
+     "evidence": "public_search"
+    },
+    {
+     "domain": "ayvens.com (Onwards)",
+     "evidence": "public_search"
+    },
+    {
+     "domain": "mass fleet advisor newsletter",
+     "evidence": "public_search"
+    }
+   ]
+  },
+  {
+   "segment": "市场/政策研究",
+   "evidence_type": "observed_in_ai_citations",
+   "notes": "market 簇的 AI 引用以机构文献与本地媒体为主；E-Mobility Europe 是欧洲行业协会（70+ 会员），发立场文件",
+   "sources": [
+    {
+     "domain": "documents1.worldbank.org",
+     "evidence": "geo_sample"
+    },
+    {
+     "domain": "link.springer.com",
+     "evidence": "geo_sample"
+    },
+    {
+     "domain": "emobilityeurope.org",
+     "evidence": "public_search"
+    },
+    {
+     "domain": "jordanpulse.com",
+     "evidence": "geo_sample"
+    },
+    {
+     "domain": "cambodianess.com",
+     "evidence": "geo_sample"
+    }
+   ]
+  },
+  {
+   "segment": "产品选型/采购",
+   "evidence_type": "observed_in_ai_citations",
+   "notes": "AI 引用里 product 簇全是同类制造商站；采购在比型号/功率/认证",
+   "sources": [
+    {
+     "domain": "beny.com",
+     "evidence": "geo_sample"
+    },
+    {
+     "domain": "tr.gresgying.global",
+     "evidence": "geo_sample"
+    },
+    {
+     "domain": "evb.com",
+     "evidence": "geo_sample"
+    },
+    {
+     "domain": "xinya-ee.com",
+     "evidence": "geo_sample"
+    }
+   ]
+  }
+ ],
+ "implications": [
+  "我们目前的 AI 可见度 = 0/9，而对手在『厂商文档（ABB/施耐德）』与『机构文献（World Bank/Springer）』两个位置最强 → 硬碰不可行",
+  "可打的缺口：『一手可核验数据』（我们已有 /data/findings-2026 带 Dataset JSON-LD）与『中市场本地化实务』（Jordan/Cambodia 这类本地媒体被引，说明地域性内容有位置）",
+  "社媒分发渠道应与上表一致：CPO→LinkedIn + Inside EV Charging 类通讯；车队→行业通讯；不要指望 Reddit 带 B2B 采购"
+ ],
+ "caveat": "只有 observed_in_ai_citations 的条目来自我们自己的实测数据；general_industry 条目来自公开检索，未验证这些渠道对我们的实际效果"
+}
