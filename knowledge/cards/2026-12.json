@@ -2470,9 +2470,9 @@
   {
    "id": "bounce_rate_redline_3pct",
    "domain": "online_marketing",
-   "claim": "冷邮件退信率 >3% 即红线：我们两个外联活动实测 6.67%（15 发 1 退）与 20.0%（15 发 3 退），远高于 3% 阈值；20% 意味着每 5 个地址有 1 个不存在——列表质量是当前最大浪费，不是文案。",
+   "claim": "退信率是「累计历史值」不是「当前列表风险」：send_health 的退信数来自活动 analytics（2026H2 15 发 1 退=6.67% · WAVE3 15 发 3 退=20%），而按 leads/list 查两活动现存 leads（5 / 14 条）**已无 status=-1 的退信线索**——退信地址已被 sweep 清出活动。结论：20% 说明历史地址质量差，但不代表现在还能发出的地址有问题。",
    "conditions": "任何冷邮件活动的发送后体检",
-   "falsifier": "若换用经双重验证（double opt-in 或 SMTP 探活）的列表后退信仍 >3%，说明问题在域名声誉而非列表",
+   "falsifier": "若新邀约的 leads 再次出现 status=-1，说明当前名单仍有账户级不存在地址；若换个 list 后累计退信率仍上升，则问题在来源渠道",
    "source": {
     "tier": "B",
     "publisher": "自查：send_health.py 体检（2026-12-02，PR-2026H2 与 WAVE3-MEDIA）",
@@ -2481,7 +2481,7 @@
     "role": "own_data",
     "accessed": "2026-12-02"
    },
-   "action": "发送前对列表做邮箱可达性验证；退信 >3% 立即停发修列表；把退信地址写入 suppression",
+   "action": "① 报退信率时注明「累计历史」；② 发新一批前先跑 bounce_sweep 看是否有status=-1 残留；③ 新名单用验证服务或 SMTP 探活，不要等退信后才知道",
    "metric": "退信率",
    "skill_target": [
     "email-enrichment",
@@ -2491,7 +2491,8 @@
    "durability": "time_sensitive",
    "review_due": "2027-06-02",
    "needs_review": false,
-   "added_at": "2026-12-02"
+   "added_at": "2026-12-02",
+   "review_note": "2026-12-02 核查：leads/list 已无 -1（bounce_sweep 清过），analytics 的退信数是累计值；两者不可混说"
   },
   {
    "id": "deliverability_needs_two_signals",
