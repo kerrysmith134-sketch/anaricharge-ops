@@ -15,7 +15,7 @@
 用法：python3 scripts/knowledge/distill_queue.py [--json]
 退出码：0（信息性）
 """
-import argparse, glob, json, os, re, sys
+import argparse, glob, io, json, os, re, sys
 from collections import Counter
 
 WS = "/Users/kerrychu/anari-charge-website"
@@ -38,13 +38,28 @@ def main():
         base = os.path.basename(p)[:-3]
         key = norm_url(base)
         distilled = any(key and (key in cu or cu in key) for cu in card_urls)
+        # 2026-12-03：判断这条来源是不是「索引/导航页」——那种蒸不出卡，不该算作欠债
+        try:
+            body = io.open(p, encoding="utf-8").read()
+        except Exception:
+            body = ""
+        prose = " ".join(body.split())
+        nav_hits = sum(prose.count(k) for k in ("Skip to main content", "Documentation", "Blog",
+                                                "Guides", "Resources", "Pricing", "Sign in", "Menu"))
+        # 更严：真正能蒸的页面要有「成段的论证句」——含 100 字以上的长句
+        long_sents = len([s for s in re.split(r"(?<=[.!?])\\s+", prose) if len(s) >= 100])
+        index_suspect = len(prose) < 6000 or nav_hits >= 6 or long_sents < 5
         rows.append({"file": os.path.relpath(p, WS), "date": os.path.basename(os.path.dirname(p)),
-                     "key": key, "distilled": distilled})
-    pending = [r for r in rows if not r["distilled"]]
+                     "key": key, "distilled": distilled, "index_suspect": index_suspect,
+                     "chars": len(prose)})
+    real_pending = [r for r in rows if not r["distilled"] and not r["index_suspect"]]
+    idx_skipped = [r for r in rows if not r["distilled"] and r["index_suspect"]]
+    pending = real_pending
     if a.json:
         print(json.dumps({"total": len(rows), "pending": pending}, ensure_ascii=False, indent=1))
         return 0
-    print(f"  已摄取 {len(rows)} 个来源 md · 已蒸馏 {len(rows)-len(pending)} · **待蒸馏 {len(pending)}**")
+    print(f"  已摄取 {len(rows)} 个来源 md · 已蒸馏 {len(rows)-len(real_pending)-len(idx_skipped)} · "
+          f"**可蒸馏待办 {len(real_pending)}** · 索引页跳过 {len(idx_skipped)}")
     by_date = Counter(r["date"] for r in pending)
     if by_date:
         print("   待蒸馏按日期：" + " · ".join(f"{k} {v}" for k, v in sorted(by_date.items())))
