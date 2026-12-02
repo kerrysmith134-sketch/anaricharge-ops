@@ -37,6 +37,7 @@ run "GEO 采样节奏" python3 scripts/knowledge/geo_cadence.py
 run "GEO 台账完整性" python3 scripts/knowledge/geo_ledger_check.py
 run "技能数字限定词（信息）" python3 scripts/knowledge/skill_numbers_audit.py
 run "D1 漏斗基线（样本守卫）" python3 scripts/knowledge/funnel_baseline.py
+run "询盘同意率（改版后）" python3 scripts/knowledge/consent_rate.py
 if [ "${1:-}" != "--quick" ]; then
   run "来源链接（94 张卡）" python3 scripts/knowledge/source_links_check.py --all
 else

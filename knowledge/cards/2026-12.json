@@ -2777,7 +2777,7 @@
     "role": "own_data",
     "accessed": "2026-12-03"
    },
-   "action": "① 询盘 KPI 只算 submissions 条数，不并入订阅数；② 培育序列只能用 consent=1 的地址；③ **下次询盘到达时记录其 consent 值**，作为改版效果的第一个数据点",
+   "action": "① 询盘 KPI 只算 submissions 条数，不并入订阅数；② 培育序列只能用 consent=1 的地址；③ **下次询盘到达时记录其 consent 值**，作为改版效果的第一个数据点 ④ 每：`python3 scripts/knowledge/consent_rate.py` 看改版后同意率",
    "metric": "consent=1 的占比",
    "skill_target": [
     "lifecycle-marketing-campaigns",
