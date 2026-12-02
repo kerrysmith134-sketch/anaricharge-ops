@@ -97,6 +97,7 @@
   "consent_mode_wait",
   "correlated_observations_inflate_n",
   "gsc_topic_coverage_gap",
+  "no_interaction_no_inp",
   "north_star_quantifies_value",
   "omtm_single_metric",
   "paid_search_causal_lift",
@@ -161,6 +162,7 @@
   "cloaking_prohibition",
   "crawlable_anchors",
   "four_jobs_of_seo",
+  "inp_replaced_fid",
   "programmatic_index_bloat",
   "seo_four_jobs_order",
   "tech_priority_by_impact",
@@ -168,6 +170,8 @@
  ],
  "team/web-perf": [
   "cwr_field_data_75",
-  "cwv_thresholds"
+  "cwv_thresholds",
+  "inp_replaced_fid",
+  "no_interaction_no_inp"
  ]
 }

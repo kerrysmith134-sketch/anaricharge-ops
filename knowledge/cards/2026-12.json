@@ -2142,6 +2142,58 @@
    "review_due": "2027-06-02",
    "needs_review": false,
    "added_at": "2026-12-02"
+  },
+  {
+   "id": "inp_replaced_fid",
+   "domain": "site_building",
+   "claim": "INP 已取代 FID 成为响应性核心指标：FID 只测首次交互的输入延迟，INP 监测全生命周期所有点击/触摸/键盘交互（取最长交互、每 50 次交互忽略 1 个离群值），阈值 ≤200ms 良好、>200–500ms 需改进、>500ms 差。",
+   "conditions": "评估交互响应性、决定是否把 FID 相关旧指标下线",
+   "falsifier": "若 Core Web Vitals 再次更换响应性指标（官方公告），本卡作废",
+   "source": {
+    "tier": "A",
+    "publisher": "web.dev（Google）《Interaction to Next Paint (INP)》2025-09-02 更新",
+    "url": "https://web.dev/articles/inp",
+    "published": "2025-09",
+    "role": "core_frame",
+    "accessed": "2026-12-02"
+   },
+   "action": "看板/门禁里凡出现 FID 一律替换为 INP；报告只用 75 分位（移动/桌面分开），不用单次 lab 值",
+   "metric": "INP p75",
+   "skill_target": [
+    "web-perf",
+    "technical-seo-audit"
+   ],
+   "risk": "low",
+   "durability": "time_sensitive",
+   "review_due": "2027-12-02",
+   "needs_review": false,
+   "added_at": "2026-12-02"
+  },
+  {
+   "id": "no_interaction_no_inp",
+   "domain": "site_building",
+   "claim": "页面若没有点击/触摸/键盘交互，浏览器不产生 INP 值（滚动、悬停不计入）；因此低交互站点可能根本没有 field INP，laboratory 的 TBT 只是代理指标、不能替代 INP。",
+   "conditions": "我们这种低流量/低交互企业站判断性能达标时",
+   "falsifier": "若站点接入 RUM 且交互足够产生 INP 样本，则可用真实 INP 判定",
+   "source": {
+    "tier": "A",
+    "publisher": "web.dev（Google）《Interaction to Next Paint (INP)》2025-09-02 更新",
+    "url": "https://web.dev/articles/inp",
+    "published": "2025-09",
+    "role": "tactical_supplement",
+    "accessed": "2026-12-02"
+   },
+   "action": "性能报告写「无 field INP 数据（交互样本不足）」，不要用 TBT 或 lab CWV 冒充「达标」；工具页等低交互页不纳入 CWV 评估",
+   "metric": "报告口径正确性",
+   "skill_target": [
+    "web-perf",
+    "marketing-measurement"
+   ],
+   "risk": "low",
+   "durability": "time_sensitive",
+   "review_due": "2027-12-02",
+   "needs_review": false,
+   "added_at": "2026-12-02"
   }
  ],
  "updated_at": "2026-12-02"
