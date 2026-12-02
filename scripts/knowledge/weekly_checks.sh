@@ -30,6 +30,7 @@ run "判定窗口守卫" python3 scripts/knowledge/cohort_verify.py
 run "判定日期一致性" python3 scripts/knowledge/date_consistency.py
 run "文档计数一致性" python3 scripts/knowledge/doc_counts_check.py
 run "来源核对覆盖（信息）" python3 scripts/knowledge/verify_coverage.py
+run "站点仓库干净（冻结期）" python3 scripts/knowledge/site_repo_guard.py
 run "反馈通道（未关闭项）" python3 scripts/knowledge/feedback.py list
 run "GEO 采样节奏" python3 scripts/knowledge/geo_cadence.py
 if [ "${1:-}" != "--quick" ]; then
