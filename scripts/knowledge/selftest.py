@@ -201,7 +201,19 @@ def main():
                          cwd=WS, capture_output=True, text=True, timeout=60)
     cases.append(("doc_counts_check 一致", _dc.returncode == 0))
 
-    # 14) 口径体检脚本可运行且无阻断项
+    # 14) safe_edit 必须能识别「未匹配」并失败（防假 ✅）
+    import tempfile as _tf
+    with _tf.NamedTemporaryFile("w", suffix=".md", delete=False, encoding="utf-8") as _f:
+        _f.write("alpha\n"); _p = _f.name
+    _r1 = subprocess.run(["python3", "scripts/knowledge/safe_edit.py", _p, "--old", "alpha", "--new", "ALPHA"],
+                         cwd=WS, capture_output=True, text=True, timeout=60)
+    _r2 = subprocess.run(["python3", "scripts/knowledge/safe_edit.py", _p, "--old", "zzz", "--new", "ZZZ"],
+                         cwd=WS, capture_output=True, text=True, timeout=60)
+    _ok = _r1.returncode == 0 and _r2.returncode == 1 and "ALPHA" in open(_p, encoding="utf-8").read()
+    os.unlink(_p)
+    cases.append(("safe_edit 防假✅", _ok))
+
+    # 15) 口径体检脚本可运行且无阻断项
     _pf = subprocess.run(["python3", "scripts/knowledge/kpi_preflight.py"],
                          cwd=WS, capture_output=True, text=True, timeout=180)
     cases.append(("kpi_preflight 无阻断项", _pf.returncode == 0))
