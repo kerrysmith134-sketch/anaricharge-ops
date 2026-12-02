@@ -36,6 +36,7 @@ run "反馈通道（未关闭项）" python3 scripts/knowledge/feedback.py list
 run "GEO 采样节奏" python3 scripts/knowledge/geo_cadence.py
 run "GEO 台账完整性" python3 scripts/knowledge/geo_ledger_check.py
 run "技能数字限定词（信息）" python3 scripts/knowledge/skill_numbers_audit.py
+run "D1 漏斗基线（样本守卫）" python3 scripts/knowledge/funnel_baseline.py
 if [ "${1:-}" != "--quick" ]; then
   run "来源链接（94 张卡）" python3 scripts/knowledge/source_links_check.py --all
 else
