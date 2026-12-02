@@ -1,0 +1,66 @@
+# 知识系统操作手册（2026-12-03）
+
+> 一页纸回答：**今天/本周/本月分别该跑什么，出问题查哪里。**
+> 制度细节见 `INDEX.md`；质量与局限见 `MECHANISM-LIMITS.md`。
+
+## 每天（1–2 分钟）
+```bash
+python3 scripts/knowledge/site_repo_guard.py        # 站点仓库是否被误改（冻结期必须干净）
+python3 scripts/knowledge/date_consistency.py       # 判定日期有没有漂
+```
+
+## 每周（10 分钟）
+```bash
+bash scripts/knowledge/weekly_checks.sh            # 19 项一次跑完（--quick 跳过网络）
+```
+| # | 检查 | 失败含义 |
+|---|---|---|
+| 1 | audit | 卡片/技能/台账不一致 |
+| 2 | selftest（17 例） | 护栏本身坏了 |
+| 3 | conflict_scan | 又在教已推翻的做法 |
+| 4 | freshness | 复核逾期 |
+| 5 | kpi_preflight | 报数口径有坑 |
+| 6 | cohort_verify | 判定窗口守卫 |
+| 7 | date_consistency | 日期漂移 |
+| 8 | feedback 未关闭项 | 有人提了反馈没处理 |
+| 9 | doc_counts | 交接单数字过期 |
+| 10 | verify_coverage | 来源核对覆盖率 |
+| 11 | status_freshness | 状态文件过期 |
+| 12 | site_repo_guard | 站点仓库脏 |
+| 13 | geo_ledger_check | GEO 台账缺 per_query |
+| 14 | skill_numbers_audit（粗筛）| 技能正文数字无限定词 |
+| 15 | funnel_baseline | D1 漏斗样本不足（会拒绝算比率）|
+| 16 | consent_rate | 询盘同意率（改版后）|
+| 17 | sources_consistency | 两个来源文件不一致 |
+| 18 | skill_binding_check | 绑定的卡没写进技能文件 |
+| 19 | 来源链接（--all 时）| 死链 |
+
+## 每月（30 分钟）
+1. **来源校准**（人工）：把 `sources.json` 里 1–3 个首页 URL 换成具体文章
+2. `python3 scripts/knowledge/distill_queue.py` → 确认「可蒸馏待办 ≥1」
+3. `python3 scripts/knowledge/cycle.py --month YYYY-MM` → 摄取→校验→索引→提案→审计→台账
+4. 蒸馏：从新文章提炼 1–3 张卡（**必须能逐句引用原文**）
+5. `python3 scripts/knowledge/cycle.py --month YYYY-MM --verify` 看到期
+
+## 关键日期（今年 12 月）
+| 日期 | 动作 | 入口 |
+|---|---|---|
+| **12-08** | GEO 第 8 次采样（脚本可能失效→人工清单）| `knowledge/data/geo-answers-2026-12-08.md` |
+| **12-13** | 执行 14 页补丁并发布（已授权）| `bash scripts/knowledge/execute_cohort.sh --apply --yes` |
+| 12-20 | 7 天方向（不判定）| `cohort_verdict.py --directional` |
+| **12-28** | 14 天机械判定 | `cohort_verdict.py --gsc <file>` |
+
+## 出问题时先查哪里
+| 现象 | 先看 |
+|---|---|
+| 数字与网页不一致 | `reports/2026-12-execution-runbook.md`（口径）+ `kpi_preflight` |
+| 脚本说 ✅ 但文件没变 | 用 `scripts/knowledge/safe_edit.py`（替换后回读）|
+| 判定日期不对 | `cohorts/2026-12.json` 的 `verdict_schedule` 是唯一真源 |
+| 不知道改哪个文件 | `scripts/knowledge/sources_consistency.py`（会打印 ingest 读哪个）|
+| 怀疑知识没生效 | `skill_binding_check.py`（绑定是否真写进技能）|
+| 判断"有效/无效" | **先看 `execution_audit.py`**；没执行就不能判失败 |
+
+## 三条铁律
+1. **空样本 ≠ 0**：无数据时说"未知"，不说"没有"（工具已内置守卫）
+2. **规则落在最近处**：写在文档里的规则=假设没人读；写进输出行/退出码才算数
+3. **改数据前先 grep 谁在读这个路径**（`sources.json` vs `sources_110.json` 的血泪）
