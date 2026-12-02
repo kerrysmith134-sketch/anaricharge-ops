@@ -36,6 +36,7 @@
 | `feedback.py` | **卡片反馈通道**：`add --card <id> --note "..."` 登记外部反馈并标 needs_review；`list` / `close` |
 | `reports/2026-12-card-quality-ledger.csv` | **98 张卡的质量台账**（id/域/tier/role/quality/是否核对/来源）|
 | `verify_coverage.py` | 来源核对覆盖率（A/B 级已核对 vs 未核对清单；避免重复核对）|
+| `status_freshness.py` | 两个 STATUS 文件的过期检查（mtime 主判据；>3 天提示）|
 | `safe_edit.py` | **替换后回读校验**的编辑器（原文不匹配即失败，防「假 ✅」）|
 | `site_repo_guard.py` | 冻结期内站点仓库必须干净（防「沙箱演练改生产」事故复现）|
 | `doc_counts_check.py` | 交接单/状态文档的卡数与绑定数是否与仓库一致（防交接单过期）|
