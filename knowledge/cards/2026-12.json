@@ -297,7 +297,10 @@
    "added_at": "2026-12-01",
    "durability": "time_sensitive",
    "review_due": "2026-12-27",
-   "needs_review": false
+   "needs_review": false,
+   "source_quality": "weak:page-mismatch",
+   "review_note": "2026-12-02 内容核对（sparktoro.com/blog）：这是**博客索引页**，没有「从受众实际关注的信息源出发」这一主张 → 标 page-mismatch（应挂具体文章）",
+   "reviewed_at": "2026-12-02"
   },
   {
    "id": "programmatic_index_bloat",
@@ -630,7 +633,7 @@
    "review_due": "2026-12-27",
    "needs_review": false,
    "source_quality": "partial",
-   "review_note": "2026-12-02 内容核对（SME social-media-marketing-strategy）：页面提到『five-step promotion plan… to handle objections and change people's mindset』——方向一致，但**不是「内容先映射疑虑」这一主张的原文**，只能算弱支持"
+   "review_note": "2026-12-02 内容核对（SME social-media-marketing-strategy）：页面提到『five-step promotion plan… to handle objections and change people's mindset』——方向一致，但**不是「内容先映射疑虑」这一主张的原文**，只能算弱支持 | 2026-12-02 结论：弱支持（SME 页只提 handle objections，非「内容先映射疑虑」）→ 保留 partial 标注，不升级为已核对"
   },
   {
    "id": "krug_cognitive_load",
@@ -691,7 +694,10 @@
    "added_at": "2026-12-01",
    "durability": "foundational",
    "review_due": "2028-12-02",
-   "needs_review": false
+   "needs_review": false,
+   "source_quality": "weak:blocked",
+   "review_note": " | 2026-12-02 核对：LinkedIn 帖子链接无法匿名抓取 → blocked；主张出自 Product-Led SEO 书",
+   "reviewed_at": "2026-12-02"
   },
   {
    "id": "ai_known_findable_trusted",
@@ -826,7 +832,9 @@
    "added_at": "2026-12-01",
    "durability": "foundational",
    "review_due": "2028-12-02",
-   "needs_review": false
+   "needs_review": false,
+   "review_note": "2026-12-02 内容核对（echai 站 Traction 摘要）：『Traction gives you all nineteen ways a startup can reach customers and a simple way (the Bullseye framework) to bet on two or three worth testing first』— 与卡片一致",
+   "reviewed_at": "2026-12-02"
   },
   {
    "id": "omtm_single_metric",
@@ -852,8 +860,8 @@
    "durability": "foundational",
    "review_due": "2028-12-02",
    "needs_review": false,
-   "source_quality": "ok:author-site",
-   "review_note": "2026-12-02 换源：GitHub 转载页 → 《Lean Analytics》作者官方站（web_fetch 200，首屏原话『Do you know your One Metric That Matters?』——卡片主张的 OMTM 概念即出自该书）。仍属书本层框架。"
+   "review_note": "2026-12-02 换源：GitHub 转载页 → 《Lean Analytics》作者官方站（web_fetch 200，首屏原话『Do you know your One Metric That Matters?』——卡片主张的 OMTM 概念即出自该书）。仍属书本层框架。 | 2026-12-02 核对：已换 leananalyticsbook.com 官方站（首屏原话含 One Metric That Matters）",
+   "reviewed_at": "2026-12-02"
   },
   {
    "id": "jtbd_over_persona",
@@ -907,7 +915,10 @@
    "added_at": "2026-12-01",
    "durability": "foundational",
    "review_due": "2028-12-02",
-   "needs_review": false
+   "needs_review": false,
+   "source_quality": "weak:page-mismatch",
+   "review_note": " | 2026-12-02 核对：URL 是 developers.google.com/search/docs **文档索引页**，无优先级公式主张 → 标 page-mismatch",
+   "reviewed_at": "2026-12-02"
   },
   {
    "id": "trend_not_single_week",
@@ -1047,7 +1058,10 @@
    "added_at": "2026-12-01",
    "durability": "foundational",
    "review_due": "2028-12-02",
-   "needs_review": false
+   "needs_review": false,
+   "source_quality": "weak:blocked",
+   "review_note": "2026-12-02 核对：supersummary 连续返回 **429**（反爬限流），无法读内容；主张出自《Contagious》STEPPS，属书本层。建议换出版社页或标书本框架",
+   "reviewed_at": "2026-12-02"
   },
   {
    "id": "smallest_viable_audience",
@@ -1073,7 +1087,10 @@
    "added_at": "2026-12-01",
    "durability": "foundational",
    "review_due": "2028-12-02",
-   "needs_review": false
+   "needs_review": false,
+   "source_quality": "weak:blocked",
+   "review_note": "2026-12-02 核对：Forbes 返回 **403**（反爬）；无法核对内容 → 标 blocked，主张属书本层",
+   "reviewed_at": "2026-12-02"
   },
   {
    "id": "one_guiding_sentence",
@@ -1099,7 +1116,10 @@
    "added_at": "2026-12-01",
    "durability": "foundational",
    "review_due": "2028-12-02",
-   "needs_review": false
+   "needs_review": false,
+   "source_quality": "weak:blocked",
+   "review_note": "2026-12-02 核对：supersummary **429** 无法读；主张出自《Everybody Writes》，属书本层",
+   "reviewed_at": "2026-12-02"
   },
   {
    "id": "north_star_quantifies_value",
@@ -1348,7 +1368,10 @@
    "added_at": "2026-12-01",
    "durability": "foundational",
    "review_due": "2028-12-02",
-   "needs_review": false
+   "needs_review": false,
+   "source_quality": "weak:blocked",
+   "review_note": "2026-12-02 核对：Campaign 返回 **403**；无法核对 → blocked。主张出自 Ogilvy《Confessions of an Advertising Man》",
+   "reviewed_at": "2026-12-02"
   },
   {
    "id": "caples_three_headline_classes",
@@ -2218,7 +2241,9 @@
    "durability": "time_sensitive",
    "review_due": "2027-06-02",
    "needs_review": false,
-   "added_at": "2026-12-02"
+   "added_at": "2026-12-02",
+   "review_note": " | 2026-12-02 复核：属 own_data（对被引页与 /cost/ 的字符/表格/价格计数），无外部原文可对",
+   "reviewed_at": "2026-12-02"
   },
   {
    "id": "correlated_observations_inflate_n",
@@ -2271,7 +2296,9 @@
    "durability": "time_sensitive",
    "review_due": "2027-03-02",
    "needs_review": false,
-   "added_at": "2026-12-02"
+   "added_at": "2026-12-02",
+   "review_note": " | 2026-12-02 复核：属 own_data（9 个目标查询的 AI 引用域名统计）；URL 是 Perplexity 查询页，不是文档",
+   "reviewed_at": "2026-12-02"
   },
   {
    "id": "brand_query_contamination",

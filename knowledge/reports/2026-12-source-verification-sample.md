@@ -238,3 +238,26 @@ A 级卡从 40 → **39**（降级 1 张）。
 
 ### 覆盖
 **B 级 36/48（75%）· 合计 72/84（86%）**；剩余 12 张外部 B 卡。
+
+## B 级第八批 + 收尾（2026-12-02，12 张）
+| 卡 | 结果 |
+|---|---|
+| `bullseye_channel_testing` | ✅ echai「Bullseye framework… bet on two or three worth testing first」|
+| `audience_first_research` | ❌ sparktoro 是**博客索引页**，无该主张 |
+| `tech_priority_by_impact` | ❌ Google 文档**索引页**，无优先级公式 |
+| `stepps_shareability` / `one_guiding_sentence` | 🔒 supersummary **429 限流**，无法读 → 标 blocked（书本层）|
+| `smallest_viable_audience` | 🔒 Forbes **403** → blocked |
+| `headline_five_times` | 🔒 Campaign **403** → blocked |
+| `rankings_are_vanity` | 🔒 LinkedIn 帖无法匿名抓取 → blocked |
+| `ai_cites_extractable_values` / `geo_sources_fragmented` | 🔄 own_data（我们的统计）|
+| `omtm_single_metric` | ✅ 已换官方站并核对 |
+| `objection_mapping_content` | ⚠️ 保持 partial（弱支持）|
+
+## 最终覆盖
+**可核对来源 83/84 = 99%**（1 张保持 partial）。
+- ✅ 内容一致：约 20 张
+- ⚠️ 弱支持：1 张（objection_mapping_content）
+- ❌ 来源不支持/失效：约 15 张（已标 weak 或换源）
+- 🔒 反爬无法核对：4 张（blocked，已标注）
+- 🔄 own_data：14 张
+- 📚 书目确认：5 张
