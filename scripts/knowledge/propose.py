@@ -138,12 +138,23 @@ def main():
         print("  该月无卡片，先跑 cards.py"); return 1
     outdir = os.path.join(PROP, dt.date.today().isoformat())
     os.makedirs(outdir, exist_ok=True)
+    # 2026-12-02：每次重新生成前清空当日目录，避免旧提案文件残留成「假待办」
+    for _f in os.listdir(outdir):
+        if _f.endswith(".md"):
+            os.remove(os.path.join(outdir, _f))
+    _purge_stale = True
+    # 2026-12-02：生成阶段排除已应用的卡（此前会重复提案 138 张已应用的卡）
+    _ap = os.path.join(WS, "knowledge/applied.json")
+    _applied = json.load(open(_ap, encoding="utf-8")) if os.path.exists(_ap) else {}
     by_skill = {}
     for c in cards:
         tgts = c["skill_target"]
         if isinstance(tgts, str):
             tgts = [tgts]
         for s in tgts:
+            _key = f"team/{s}"
+            if c["id"] in set(_applied.get(_key, [])):
+                continue          # 已应用，不再提案
             by_skill.setdefault(s, []).append(c)
     for skill, cs in sorted(by_skill.items()):
         if not resolve_skill(skill):
@@ -151,6 +162,12 @@ def main():
         body = section_for(cs)
         head = (f"<!-- 提案：{skill} · {dt.date.today().isoformat()} · 由 knowledge/propose.py 生成 -->\n"
                 f"<!-- 依据卡片：{', '.join(c['id'] for c in cs)} -->\n")
+        # 2026-12-02：无待应用卡时删除旧提案文件，避免目录里残留「看起来待办」的旧文件
+        if not cs:
+            _stale = os.path.join(outdir, f"{skill}.md")
+            if os.path.exists(_stale):
+                os.remove(_stale)
+            continue
         open(os.path.join(outdir, f"{skill}.md"), "w", encoding="utf-8").write(head + body)
         print(f"  ✅ 提案 {skill:<32} 依据 {len(cs)} 张卡")
     print(f"\n  提案目录：{os.path.relpath(outdir, WS)}（未写入 skill，需 --apply）")

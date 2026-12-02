@@ -1,0 +1,62 @@
+[
+ {
+  "domain": "site_building",
+  "tier": "A",
+  "name": "Google Search Central Docs",
+  "url": "https://developers.google.com/search/docs",
+  "http": 200,
+  "chars": 10828,
+  "content_hash": "a9ed930e3eedf1ae",
+  "fetched_at": "2026-12-02T08:47:08+00:00",
+  "status": "ok",
+  "dup": true
+ },
+ {
+  "domain": "site_building",
+  "tier": "A",
+  "name": "web.dev (Core Web Vitals)",
+  "url": "https://web.dev/articles/vitals",
+  "http": 200,
+  "chars": 16995,
+  "content_hash": "be0ddfa8b5565789",
+  "fetched_at": "2026-12-02T08:47:10+00:00",
+  "status": "ok",
+  "dup": true
+ },
+ {
+  "domain": "site_building",
+  "tier": "A",
+  "name": "Cloudflare Workers Docs",
+  "url": "https://developers.cloudflare.com/workers/",
+  "http": 200,
+  "chars": 11099,
+  "content_hash": "27ab9a821c5a37ed",
+  "fetched_at": "2026-12-02T08:47:10+00:00",
+  "status": "ok",
+  "dup": true
+ },
+ {
+  "domain": "site_building",
+  "tier": "B",
+  "name": "web.dev Blog",
+  "url": "https://web.dev/blog",
+  "http": 200,
+  "chars": 2572,
+  "content_hash": "b47ef00dce382312",
+  "fetched_at": "2026-12-02T08:47:12+00:00",
+  "status": "ok",
+  "dup": true
+ },
+ {
+  "domain": "site_building",
+  "tier": "B",
+  "name": "Smashing Magazine",
+  "url": "https://www.smashingmagazine.com/",
+  "http": 200,
+  "chars": 9218,
+  "content_hash": "022c3f7a9f5ba4e5",
+  "fetched_at": "2026-12-02T08:47:14+00:00",
+  "status": "ok",
+  "dup": true
+ }
+]

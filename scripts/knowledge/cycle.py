@@ -81,7 +81,7 @@ def main():
     # 知识时效审计：>24 个月（foundational >60）的卡需要复核才能继续指导动作
     code_fr, out_fr = run(["python3", "scripts/knowledge/freshness.py"])
     rec["steps"]["freshness_ok"] = (code_fr == 0)
-    _line = [l for l in out_fr.splitlines() if "时效分布" in l]
+    _line = [l for l in out_fr.splitlines() if ("年龄" in l and "复核" not in l)]
     print(f"  时效审计：{_line[0].strip() if _line else '完成'}")
 
     # 故障注入自检：确认护栏真能抓到坏输入
