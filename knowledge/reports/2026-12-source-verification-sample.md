@@ -180,3 +180,19 @@ A 级卡从 40 → **39**（降级 1 张）。
 
 → 已改 `role: own_data`，publisher 写成「自查：GSC/GA4（本团队实测，URL 为工具入口而非文档）」。
 理由：这些主张的依据是我们自己拉的数据，不是 Google 文档的表述；标成外部来源会让人误以为可以去文档里查证。
+
+## B 级抽查第五批（2026-12-02，4 张）
+| 卡 | 来源 | 核对 | 判定 |
+|---|---|---|---|
+| `jtbd_over_persona` | HBS 校友刊 Christensen 访谈 | 「what can I hire to do the job of an office?」| ✅ |
+| `visual_hierarchy_three_levers` | Refactoring UI 官方站 | 目录：Hierarchy is Everything / Size isn't everything / De-emphasize to emphasize / Labels are a last resort | ✅ |
+| `digital_pr_not_link_building` | Search Engine Journal | 标题即「Digital PR Is Not Link Building – 6 Habits To Drop」| ✅ |
+| `tech_priority_formula` | HTTP Archive 2024 SEO 章 | 该章只有数据，**没有优先级公式/backlog 说法** | ❌ 公式是自造 |
+
+### B 级累计（16 张已核对）
+| 结果 | 数量 |
+|---|---|
+| ✅ 一致 | 11 |
+| ⚠️ 弱支持 | 1 |
+| ❌ 来源不支持 | 4 |
+**当前问题率 25%（4/16）**，符合「泛主题文容易挂错」的判断。

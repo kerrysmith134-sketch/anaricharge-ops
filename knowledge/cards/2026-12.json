@@ -875,7 +875,9 @@
    "added_at": "2026-12-01",
    "durability": "foundational",
    "review_due": "2028-12-02",
-   "needs_review": false
+   "needs_review": false,
+   "review_note": "2026-12-02 内容核对（HBS 校友刊 Clay Christensen 访谈）：『When I have that job to be done… what can I hire to do the job of an office?』— 与「雇佣产品完成任务」一致",
+   "reviewed_at": "2026-12-02"
   },
   {
    "id": "tech_priority_by_impact",
@@ -955,7 +957,9 @@
    "added_at": "2026-12-01",
    "durability": "foundational",
    "review_due": "2028-12-02",
-   "needs_review": false
+   "needs_review": false,
+   "review_note": "2026-12-02 内容核对（Refactoring UI 官方站目录）：『Hierarchy is Everything / Size isn't everything / De-emphasize to emphasize / Labels are a last resort』— 与卡片三杠杆一致",
+   "reviewed_at": "2026-12-02"
   },
   {
    "id": "long_tail_precondition",
@@ -1301,7 +1305,10 @@
    "added_at": "2026-12-01",
    "durability": "time_sensitive",
    "review_due": "2026-12-15",
-   "needs_review": true
+   "needs_review": true,
+   "source_quality": "weak:page-mismatch",
+   "review_note": "2026-12-02 内容核对（HTTP Archive 2024 SEO 章）：该章是数据章节，**没有「影响页数×曝光×确定性」这个优先级公式，也没有 backlog 说法** → 公式是我们自己的构造，不该挂此 URL 作来源",
+   "reviewed_at": "2026-12-02"
   },
   {
    "id": "headline_five_times",
@@ -2062,7 +2069,9 @@
    "durability": "time_sensitive",
    "review_due": "2027-12-02",
    "needs_review": false,
-   "added_at": "2026-12-02"
+   "added_at": "2026-12-02",
+   "review_note": "2026-12-02 内容核对（SEJ 标题）：『Digital PR Is Not Link Building – 6 Habits To Drop』— 标题即卡片主张",
+   "reviewed_at": "2026-12-02"
   },
   {
    "id": "ai_overview_pos1_ctr_gap",
