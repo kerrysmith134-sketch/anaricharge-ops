@@ -14,10 +14,13 @@
 用法：python3 scripts/knowledge/date_consistency.py [--json]
 退出码：0 一致 / 1 发现过期字面量
 """
-import glob, json, os, re, sys
+import datetime as dt, glob, json, os, re, sys
 
 WS = "/Users/kerrychu/anari-charge-website"
 STALE = ("2026-12-15", "2026-12-27", "12-15", "12-27")
+# 2026-12-02 扩展：凡是含这些词的句子里出现**任何** 2026-12-xx 日期，
+# 只要不是真源判定日，就视为可疑（防止又冒出一个 12-16 / 12-20 之类）。
+KEYWORDS = ("判定", "验证到期", "观察窗口", "到期日", "judge", "verdict")
 ALLOW_MARKERS = ("原", "A-old", "已改", "历史", "修正", "旧", "→")
 
 
@@ -29,6 +32,16 @@ def main():
         print("  ❌ 队列缺少 verdict_schedule.verdict_14d")
         return 1
     short = f"{fg[5:7]}-{fg[8:10]}"          # 12-28
+    # 合法日期白名单：队列里所有明确字段 + 今天（注释里写「2026-12-02 修」不算漂移）
+    allowed_dates = set()
+    for k in ("starts_at", "window_end", "data_ready_at"):
+        v = (c.get("window") or {}).get(k)
+        if v:
+            allowed_dates.add(v)
+    for k, v in (sched or {}).items():
+        if isinstance(v, str) and v.startswith("2026-"):
+            allowed_dates.add(v)
+    allowed_dates.add(dt.date.today().isoformat())
     files = glob.glob(os.path.join(WS, "scripts/knowledge/*.py"))
     files += [os.path.join(WS, p) for p in (
         "knowledge/STATUS.md", "knowledge/HANDOVER-2026-12-02.md",
@@ -43,10 +56,19 @@ def main():
         for n, line in enumerate(open(f, encoding="utf-8", errors="ignore"), 1):
             if any(m in line for m in ALLOW_MARKERS):
                 continue
+            hit = None
             for s in STALE:
                 if s in line and s != short:
-                    bad.append((os.path.relpath(f, WS), n, line.strip()[:90]))
+                    hit = s
                     break
+            if hit is None and any(k in line for k in KEYWORDS):
+                for m in re.finditer(r"2026-(\d{2})-(\d{2})", line):
+                    cand = m.group(0)
+                    if cand not in allowed_dates:
+                        hit = cand
+                        break
+            if hit:
+                bad.append((os.path.relpath(f, WS), n, line.strip()[:90]))
     print(f"  判定日（真源）：{fg} · 扫描 {len(files)} 个文件")
     if bad:
         print(f"  ❌ 发现 {len(bad)} 处过期判定日期（没有变更说明）：")
