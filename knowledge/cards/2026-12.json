@@ -282,8 +282,8 @@
    "falsifier": "若无受众数据（新市场、无调研预算），只能先用小样本访谈/SERP 观察替代，不能假装有数据",
    "source": {
     "tier": "B",
-    "publisher": "SparkToro",
-    "url": "https://sparktoro.com/blog/",
+    "publisher": "SparkToro《Best Practices Are Meaningless Without Audience Research》",
+    "url": "https://sparktoro.com/blog/best-practices-are-meaningless-without-audience-research/",
     "published": "2026-11",
     "accessed": "2026-12-01",
     "role": "tactical_supplement"
@@ -298,8 +298,7 @@
    "durability": "time_sensitive",
    "review_due": "2026-12-27",
    "needs_review": false,
-   "source_quality": "weak:page-mismatch",
-   "review_note": "2026-12-02 内容核对（sparktoro.com/blog）：这是**博客索引页**，没有「从受众实际关注的信息源出发」这一主张 → 标 page-mismatch（应挂具体文章）",
+   "review_note": "2026-12-02 换源成功：原挂 sparktoro 博客索引页 → 改挂专文。原文『figuring out where your audience is hanging out online』+『stop asking what should I do and start asking what does this audience actually respond to』— 与卡片一致。",
    "reviewed_at": "2026-12-02"
   },
   {
@@ -898,11 +897,11 @@
    "falsifier": "小站（少于 30 页）逐条修即可，排序收益不明显",
    "source": {
     "tier": "B",
-    "publisher": "技术 SEO 实战手册 + Google Search Central",
+    "publisher": "自查：技术 SEO 优先级公式（我们的构造，非外部主张）",
     "url": "https://developers.google.com/search/docs",
     "published": "book-summary",
     "accessed": "2026-12-01",
-    "role": "core_frame"
+    "role": "own_data"
    },
    "action": "把现有审计项按”影响页数 × 曝光“重排，取前 3 项作为 12 月唯一技术工作",
    "metric": "加权位次",
@@ -916,7 +915,7 @@
    "review_due": "2028-12-02",
    "needs_review": false,
    "source_quality": "weak:page-mismatch",
-   "review_note": " | 2026-12-02 核对：URL 是 developers.google.com/search/docs **文档索引页**，无优先级公式主张 → 标 page-mismatch",
+   "review_note": "2026-12-02 结论：『影响页数 × 曝光 × 确定性』是我们自己的排序公式，HTTP Archive 只提供数据不提供公式 → 改 role=own_data，不冒充外部来源。",
    "reviewed_at": "2026-12-02"
   },
   {

@@ -275,3 +275,12 @@ A 级卡从 40 → **39**（降级 1 张）。
 失败案例：Hootsuite「social-media-consistency」页 **404** → 不硬换，`social_consistency_over_volume` 保持 page-mismatch。
 
 来源质量：一致 76 · 不支持 8 · 弱支持 1 · 反爬未核 5 · 书本层 7 · 死链 1。
+
+## 第二批换源（2026-12-02 晚，2 张）
+| 卡 | 处理 | 结果 |
+|---|---|---|
+| `audience_first_research` | sparktoro 博客索引页 → **SparkToro 专文** | ✅ 「where your audience is hanging out online」逐句对上 |
+| `tech_priority_by_impact` | 原挂 Google 文档索引页 → **改 role=own_data** | 🔄 公式「影响页数×曝光×确定性」是我们自造的，不能冒充外部来源 |
+
+来源质量：一致 77 · 不支持 6 · 弱支持 2 · 反爬未核 5 · 书本层 7 · 死链 1
+（不支持从 8 降到 6；弱支持 2 = objection_mapping + linkedin_b2b）
