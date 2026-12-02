@@ -47,6 +47,15 @@ python3 scripts/knowledge/geo_cadence.py --json
 ```
 
 ## 采样命令
+
+**第 8 次（12-08）必须带 per_query**（2026-12-02 加的硬要求）：
+```bash
+python3 scripts/metrics/geo_ai_layer.py --per-cluster 1 --save-answers
+python3 scripts/metrics/flywheel.py snapshot
+python3 scripts/knowledge/geo_ledger_check.py     # 必须 ✅（缺 per_query 会报）
+```
+理由：7 次历史采样里只有 1 次有 per_query —— 其余只能算"次数"（7），
+算不出"查询级命中率"（63）。第 8 次若再缺，8 周协议就只剩"7 次里被引 1 次"这一句话。
 ```bash
 python3 scripts/metrics/geo_ai_layer.py --per-cluster 1
 python3 scripts/metrics/flywheel.py snapshot       # 写历史（含 per_query）

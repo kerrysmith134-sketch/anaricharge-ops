@@ -34,6 +34,7 @@ run "站点仓库干净（冻结期）" python3 scripts/knowledge/site_repo_guar
 run "状态文件新鲜度（信息）" python3 scripts/knowledge/status_freshness.py
 run "反馈通道（未关闭项）" python3 scripts/knowledge/feedback.py list
 run "GEO 采样节奏" python3 scripts/knowledge/geo_cadence.py
+run "GEO 台账完整性" python3 scripts/knowledge/geo_ledger_check.py
 if [ "${1:-}" != "--quick" ]; then
   run "来源链接（94 张卡）" python3 scripts/knowledge/source_links_check.py --all
 else
