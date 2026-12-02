@@ -25,22 +25,22 @@
   },
   {
    "id": "s003",
-   "name": "Ahrefs Blog",
+   "name": "Ahrefs《Long-tail Keywords》专文",
    "kind": "blog",
    "domain": "seo_geo",
    "tier": "B",
-   "url": "https://ahrefs.com/blog/",
-   "url_status": "ok",
+   "url": "https://ahrefs.com/blog/long-tail-keywords/",
+   "url_status": "ok(2026-12-03 核实)",
    "added_at": "2026-12-01"
   },
   {
    "id": "s004",
-   "name": "Semrush Blog",
+   "name": "Hootsuite《Content distribution strategy》",
    "kind": "blog",
    "domain": "seo_geo",
    "tier": "B",
-   "url": "https://www.semrush.com/blog/",
-   "url_status": "ok",
+   "url": "https://blog.hootsuite.com/content-distribution-strategy/",
+   "url_status": "ok(2026-12-03 核实)",
    "added_at": "2026-12-01"
   },
   {
@@ -105,12 +105,12 @@
   },
   {
    "id": "s011",
-   "name": "SparkToro Blog",
+   "name": "SparkToro《Best Practices…Audience Research》",
    "kind": "blog",
    "domain": "social",
    "tier": "B",
-   "url": "https://sparktoro.com/blog/",
-   "url_status": "ok",
+   "url": "https://sparktoro.com/blog/best-practices-are-meaningless-without-audience-research/",
+   "url_status": "ok(2026-12-03 核实)",
    "added_at": "2026-12-01"
   },
   {
@@ -465,12 +465,12 @@
   },
   {
    "id": "s047",
-   "name": "Semrush 行业研究报告",
+   "name": "Growth Memo《AI Search Meta Analysis Q4 2026》",
    "kind": "paper",
    "domain": "seo_geo",
    "tier": "B",
-   "url": "https://www.semrush.com/blog/",
-   "url_status": "ok",
+   "url": "https://www.growth-memo.com/p/ai-search-meta-analysis-q4-2026",
+   "url_status": "ok(2026-12-03 核实)",
    "added_at": "2026-12-01"
   },
   {
