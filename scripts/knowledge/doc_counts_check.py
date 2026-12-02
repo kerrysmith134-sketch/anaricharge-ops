@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""doc_counts_check.py — 交接单/状态文档里的计数是否与仓库一致
+
+## 为什么（方法论第 8 条：规则落在最接近行动的地方）
+2026-12-02 我两次把 HANDOVER 的卡数/绑定数写错（93 vs 98、A 39 vs A 40）。
+HANDOVER 是「下一个会话的唯一入口」——数字错了，后面全错。
+
+## 检查
+从 knowledge/cards/2026-12.json 与 knowledge/applied.json 取真值，
+扫描 HANDOVER / STATUS 里的 `卡片 **N**`、`绑定 **M**`、`A 级 **X**` 字样并比对。
+
+用法：python3 scripts/knowledge/doc_counts_check.py
+退出码：0 一致 / 1 有不一致
+"""
+import json, os, re, sys
+
+WS = "/Users/kerrychu/anari-charge-website"
+DOCS = ["knowledge/HANDOVER-2026-12-02.md", "knowledge/STATUS.md"]
+
+
+def main():
+    cards = json.load(open(os.path.join(WS, "knowledge/cards/2026-12.json"), encoding="utf-8"))["cards"]
+    applied = json.load(open(os.path.join(WS, "knowledge/applied.json"), encoding="utf-8"))
+    truth = {
+        "cards": len(cards),
+        "a": sum(1 for c in cards if c["source"]["tier"] == "A"),
+        "bindings": sum(len(v) for v in applied.values()),
+    }
+    print(f"  真值：卡片 {truth['cards']} · A 级 {truth['a']} · 绑定 {truth['bindings']}")
+    bad = []
+    for rel in DOCS:
+        p = os.path.join(WS, rel)
+        if not os.path.exists(p):
+            continue
+        for n, line in enumerate(open(p, encoding="utf-8"), 1):
+            for pat, key, label in (
+                (r"卡\s*\|\s*\*\*(\d+)\*\*", "cards", "卡片"),
+                (r"卡片 \*\*(\d+)\*\*", "cards", "卡片"),
+                (r"A 级 \*\*(\d+)\*\*", "a", "A 级"),
+                (r"绑定 \*\*(\d+)\*\*", "bindings", "绑定"),
+            ):
+                for m in re.finditer(pat, line):
+                    val = int(m.group(1))
+                    if val != truth[key]:
+                        bad.append((rel, n, label, val, truth[key]))
+    if bad:
+        print(f"  ❌ {len(bad)} 处计数不一致：")
+        for rel, n, label, val, t in bad:
+            print(f"   {rel}:{n}  {label} 写 {val}，实际 {t}")
+        print("  → 改文档（不要改真值）")
+        return 1
+    print("  ✅ 文档计数与仓库一致")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -196,7 +196,12 @@ def main():
     # 12) 数据窗口不足时必须拒绝判定（--force 也不能绕过）
     cases.append(("cohort_verdict 拒收不完整窗口", verdict_coverage_guard()))
 
-    # 13) 口径体检脚本可运行且无阻断项
+    # 13) 文档计数检查器必须能跑通（真值一致时 exit 0）
+    _dc = subprocess.run(["python3", "scripts/knowledge/doc_counts_check.py"],
+                         cwd=WS, capture_output=True, text=True, timeout=60)
+    cases.append(("doc_counts_check 一致", _dc.returncode == 0))
+
+    # 14) 口径体检脚本可运行且无阻断项
     _pf = subprocess.run(["python3", "scripts/knowledge/kpi_preflight.py"],
                          cwd=WS, capture_output=True, text=True, timeout=180)
     cases.append(("kpi_preflight 无阻断项", _pf.returncode == 0))
