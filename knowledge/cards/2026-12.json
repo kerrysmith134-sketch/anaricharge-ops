@@ -23,7 +23,9 @@
    "added_at": "2026-12-01",
    "durability": "time_sensitive",
    "review_due": "2026-12-27",
-   "needs_review": false
+   "needs_review": false,
+   "reviewed_at": "2026-12-02",
+   "review_note": "2026-12-02 原文核对（spam-policies）：『Link spam is the practice of creating links to or from a site primarily for the purpose of manipulating search rankings』+ 买卖链接/过度交换示例 — 与卡片一致"
   },
   {
    "id": "scaled_content_abuse",
@@ -151,7 +153,9 @@
    "added_at": "2026-12-01",
    "durability": "time_sensitive",
    "review_due": "2026-12-27",
-   "needs_review": false
+   "needs_review": false,
+   "reviewed_at": "2026-12-02",
+   "review_note": "2026-12-02 原文核对（links-crawlable）：『Google can only crawl your link if it's an <a> HTML element with an href attribute』+ anchor text 应便于人与 Google 理解 — 与卡片一致"
   },
   {
    "id": "nofollow_usage",
@@ -176,7 +180,9 @@
    "added_at": "2026-12-01",
    "durability": "time_sensitive",
    "review_due": "2026-12-27",
-   "needs_review": false
+   "needs_review": false,
+   "reviewed_at": "2026-12-02",
+   "review_note": "2026-12-02 原文核对（links-crawlable）：『Use nofollow only when you don't trust the source, and not for every external link on your site』— 与卡片一致"
   },
   {
    "id": "ad_rank_components",
