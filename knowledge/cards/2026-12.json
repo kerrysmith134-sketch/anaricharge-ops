@@ -2089,6 +2089,31 @@
    "reviewed_at": "2026-12-02",
    "review_note": "复核：Hanley & Lippman-Hand 的 rule of three 是统计基础结论，不随算法/市场变化；本文用其解释「同批观察不独立」。保留。",
    "review_support": "https://pubmed.ncbi.nlm.nih.gov/6827763/"
+  },
+  {
+   "id": "geo_sources_fragmented",
+   "domain": "seo_geo",
+   "claim": "在我们 9 个目标查询上，AI 引用来源高度碎片化（13 个唯一域名，出现≥2 次的有 0 个）→ 进入门槛是逐查询相关性，不是某个霸主垄断。",
+   "conditions": "GEO 进入策略：判断该抢谁的位",
+   "falsifier": "若 8 周采样中出现同一域 ≥3 次（稳定主导者），本卡作废",
+   "source": {
+    "tier": "B",
+    "publisher": "自查：Perplexity 9 查询引用来源统计（2026-12-02 单次采样；明细 08-execution/geo/geo-citations-ai.json）",
+    "url": "https://www.perplexity.ai/search?q=how+much+does+a+120+kW+DC+fast+charging+station+cost",
+    "published": "2026-12",
+    "role": "tactical_supplement",
+    "accessed": "2026-12-02"
+   },
+   "action": "按簇分兵：市场/法规类打「可核验一手数据」；产品类打「型号页+结构化参数」；成本类打「数值密度」",
+   "metric": "AI 被引次数（同引擎同查询集）",
+   "skill_target": [
+    "geo-ai-visibility"
+   ],
+   "risk": "low",
+   "durability": "time_sensitive",
+   "review_due": "2027-03-02",
+   "needs_review": false,
+   "added_at": "2026-12-02"
   }
  ],
  "updated_at": "2026-12-02"
