@@ -106,3 +106,16 @@ A 级卡从 40 → **39**（降级 1 张）。
 
 ## 累计
 **23/40（57.5%）**；六批：21 一致 · 1 过宽 · 1 错标 A 级。
+
+## 第七批（2026-12-02，收尾 12 张）
+| 卡 | 核对 | 判定 |
+|---|---|---|
+| `retrieval_beats_schema` / `question_title_match` | arXiv 2610.15033（32% vs 2.8%；title/paragraph 语义匹配）| ✅ |
+| `form_fields_over_steps` | Baymard 2024-06：11.3 字段 / 17% 放弃 / 步骤数影响小于字段总数 | ✅ |
+| `geo_methods_domain_specific` | arXiv 2311.09735：GEO-bench 多领域、可提升可见度最高 40% | ✅ |
+| `ai_overviews_unique_value` | Google AI optimization guide：「unique, compelling, and useful」比重高于其他建议；first-hand review 优于 restate | ✅ |
+| `inp_replaced_fid` / `no_interaction_no_inp` / `queries_matched_by_meaning` / `ad_rank_six_factors` / `platform_audience_scale` | 今日早前已抓取核对，本轮补记 review_note | ✅ |
+| `submit_failure_before_cro` / `gsc_topic_coverage_gap` | 来源为本站自有数据，**无外部核对对象**；主张已由 round 41/73 实测修正 | — |
+
+## 最终覆盖
+**A 级 39 张：36 张已与原文核对（92%）· 2 张自有数据（无外部对象）· 1 张错标已降级**

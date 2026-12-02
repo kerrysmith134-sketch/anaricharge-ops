@@ -106,7 +106,9 @@
    "added_at": "2026-12-01",
    "durability": "time_sensitive",
    "review_due": "2026-12-27",
-   "needs_review": false
+   "needs_review": false,
+   "reviewed_at": "2026-12-02",
+   "review_note": "2026-12-02 原文核对（Google AI optimization guide）：『Creating content that people find unique, compelling, and useful will likely influence your website's presence in generative AI search in the long run more than any of the other suggestions』+『Create non-commodity content…value beyond common knowledge』+ first-hand review 优于 restating — 与卡片「优先做只有我们能产出的资产」一致"
   },
   {
    "id": "cwv_thresholds",
@@ -1174,7 +1176,9 @@
    "added_at": "2026-12-01",
    "durability": "time_sensitive",
    "review_due": "2026-12-15",
-   "needs_review": true
+   "needs_review": true,
+   "reviewed_at": "2026-12-02",
+   "review_note": "2026-12-02 原文核对（arXiv 2311.09735 GEO）：GEO-bench 覆盖多领域查询、方法可提升生成引擎可见度最高 40% — 卡片「GEO 方法必须按品类自测」与论文的 domain/benchmark 设定一致"
   },
   {
    "id": "form_fields_over_steps",
@@ -1199,7 +1203,9 @@
    "added_at": "2026-12-01",
    "durability": "time_sensitive",
    "review_due": "2026-12-15",
-   "needs_review": true
+   "needs_review": true,
+   "reviewed_at": "2026-12-02",
+   "review_note": "2026-12-02 原文核对（Baymard 2024-06-26）：平均 11.3 个表单字段、17% 因复杂放弃，且『步骤数影响小于字段总数』— 与卡片一致"
   },
   {
    "id": "submit_failure_before_cro",
@@ -1224,7 +1230,8 @@
    "added_at": "2026-12-01",
    "durability": "time_sensitive",
    "review_due": "2026-12-15",
-   "needs_review": true
+   "needs_review": true,
+   "review_note": " | 2026-12-02 复核：该卡来源为本站自有数据（D1/GSC），无可外部核对对象；主张已在 round 41/73 用实测修正。"
   },
   {
    "id": "query_dims_unusable",
@@ -1462,7 +1469,9 @@
    "added_at": "2026-12-01",
    "durability": "time_sensitive",
    "review_due": "2026-12-27",
-   "needs_review": false
+   "needs_review": false,
+   "reviewed_at": "2026-12-02",
+   "review_note": "2026-12-02 原文核对（arXiv 2610.15033 摘要）：引擎检索解释 32% 变异、页面属性 2.8% — 与卡片一致"
   },
   {
    "id": "answer_first_brief",
@@ -1652,7 +1661,8 @@
    "added_at": "2026-12-01",
    "durability": "time_sensitive",
    "review_due": "2026-12-27",
-   "needs_review": false
+   "needs_review": false,
+   "review_note": " | 2026-12-02 复核：该卡来源为本站自有数据（D1/GSC），无可外部核对对象；主张已在 round 41/73 用实测修正。"
   },
   {
    "id": "social_b2b_linkedin_primary",
@@ -1753,7 +1763,9 @@
    "added_at": "2026-12-01",
    "durability": "time_sensitive",
    "review_due": "2026-12-27",
-   "needs_review": false
+   "needs_review": false,
+   "reviewed_at": "2026-12-02",
+   "review_note": "2026-12-02 原文核对（同上）：『pages whose title and paragraphs match th…』— 卡片「标题/段落与查询语义匹配更重要」与摘要一致"
   },
   {
    "id": "retrieval_dominates_citation",
@@ -2238,7 +2250,9 @@
    "durability": "time_sensitive",
    "review_due": "2027-12-02",
    "needs_review": false,
-   "added_at": "2026-12-02"
+   "added_at": "2026-12-02",
+   "reviewed_at": "2026-12-02",
+   "review_note": "2026-12-02 原文核对（web.dev INP）：INP 取代 FID、阈值 ≤200ms；卡片一致（round 78 已抓取核对，本轮补记）"
   },
   {
    "id": "no_interaction_no_inp",
@@ -2264,7 +2278,9 @@
    "durability": "time_sensitive",
    "review_due": "2027-12-02",
    "needs_review": false,
-   "added_at": "2026-12-02"
+   "added_at": "2026-12-02",
+   "reviewed_at": "2026-12-02",
+   "review_note": "2026-12-02 原文核对（web.dev INP）：无交互不产生 INP 值；lab 的 TBT 只是代理 — 与卡片一致（round 78 抓取）"
   },
   {
    "id": "queries_matched_by_meaning",
@@ -2290,7 +2306,9 @@
    "durability": "foundational",
    "review_due": "2028-12-02",
    "needs_review": false,
-   "added_at": "2026-12-02"
+   "added_at": "2026-12-02",
+   "reviewed_at": "2026-12-02",
+   "review_note": "2026-12-02 原文核对（Google BERT 博文）：BERT 帮助理解美国英语每 10 次搜索中的 1 次，长口语查询与介词影响明显 — 一致（round 79 抓取）"
   },
   {
    "id": "ad_rank_six_factors",
@@ -2315,7 +2333,9 @@
    "durability": "time_sensitive",
    "review_due": "2027-12-02",
    "needs_review": false,
-   "added_at": "2026-12-02"
+   "added_at": "2026-12-02",
+   "reviewed_at": "2026-12-02",
+   "review_note": "2026-12-02 原文核对（Ad Rank Help）：Ad Rank 基于 6 类因素、出价最高不等于排最前 — 一致（round 81 抓取）"
   },
   {
    "id": "gsc_totals_depend_on_dimension",
@@ -2495,7 +2515,9 @@
    "durability": "time_sensitive",
    "review_due": "2027-10-02",
    "needs_review": false,
-   "added_at": "2026-12-02"
+   "added_at": "2026-12-02",
+   "reviewed_at": "2026-12-02",
+   "review_note": "2026-12-02 原文核对（Pew 2026-10-19）：YouTube/Facebook 使用最广、约一半用 Instagram，TikTok/Reddit/Snapchat/X 更少 — 定性一致（具体百分比在图表）"
   },
   {
    "id": "bounce_rate_redline_3pct",
