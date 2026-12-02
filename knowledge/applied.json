@@ -110,6 +110,7 @@
   "north_star_quantifies_value",
   "omtm_single_metric",
   "paid_search_causal_lift",
+  "platform_audience_scale",
   "platform_properties_in_search",
   "query_dims_unusable",
   "rankings_are_vanity",
@@ -163,6 +164,7 @@
  "team/social-distribution": [
   "audience_first_research",
   "mining_audience_conversations",
+  "platform_audience_scale",
   "platform_properties_in_search",
   "social_b2b_linkedin_primary",
   "social_consistency_over_volume",

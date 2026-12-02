@@ -2399,6 +2399,32 @@
    "review_due": "2027-03-02",
    "needs_review": false,
    "added_at": "2026-12-02"
+  },
+  {
+   "id": "platform_audience_scale",
+   "domain": "social",
+   "claim": "美国成年人社媒使用高度集中在少数平台：Pew（2026-10-19）指出 YouTube 与 Facebook 使用最广，约一半使用 Instagram，TikTok/Reddit/Snapchat/X 的使用比例更小——即 Reddit/Quora 这类社区不是大众触达渠道，不能用它衡量「社媒覆盖」。",
+   "conditions": "决定社媒资源分配、或解释「社媒没带来流量」时",
+   "falsifier": "若目标市场不是美国（我们是中东/非洲/中亚为主），该分布不适用，必须换对应市场的数据",
+   "source": {
+    "tier": "A",
+    "publisher": "Pew Research Center《Americans' Use of Social Media in 2026》(2026-10-19)",
+    "url": "https://www.pewresearch.org/internet/fact-sheet/social-media/",
+    "published": "2026-10",
+    "role": "core_frame",
+    "accessed": "2026-12-02"
+   },
+   "action": "社媒 KPI 不以「发帖数」或「Reddit/Quora 作答数」计；按平台受众规模与 B2B 意图分配，并把「平台外触达」与「站内点击」分开记",
+   "metric": "社媒带来的合格访问/询盘",
+   "skill_target": [
+    "social-distribution",
+    "marketing-measurement"
+   ],
+   "risk": "low",
+   "durability": "time_sensitive",
+   "review_due": "2027-10-02",
+   "needs_review": false,
+   "added_at": "2026-12-02"
   }
  ],
  "updated_at": "2026-12-02"
