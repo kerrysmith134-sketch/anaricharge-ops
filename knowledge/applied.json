@@ -193,6 +193,7 @@
   "four_jobs_of_seo",
   "gsc_totals_depend_on_dimension",
   "inp_replaced_fid",
+  "page_experience_not_gate",
   "programmatic_index_bloat",
   "seo_four_jobs_order",
   "tech_priority_by_impact",
@@ -202,6 +203,7 @@
   "cwr_field_data_75",
   "cwv_thresholds",
   "inp_replaced_fid",
-  "no_interaction_no_inp"
+  "no_interaction_no_inp",
+  "page_experience_not_gate"
  ]
 }

@@ -2839,6 +2839,32 @@
    "review_due": "2027-06-03",
    "needs_review": false,
    "added_at": "2026-12-03"
+  },
+  {
+   "id": "page_experience_not_gate",
+   "domain": "site_building",
+   "claim": "Page experience 不是入场门槛：Google 文档明确「Search 始终优先展示最相关的内容，即使页面体验较差」；页面体验在**有大量同类优质内容可选时**才成为差异因素。所以不该为 CWV 牺牲相关性，也不该把 CWV 当排名开关。",
+   "conditions": "决定是否为性能/体验大改、或解释「CWV 全绿但没流量」时",
+   "falsifier": "若某查询的竞品内容质量相当而仅 CWV 不同、且排名系统性差异，则页面体验权重需上调",
+   "source": {
+    "tier": "A",
+    "publisher": "Google Search Central《Understanding page experience in Google Search results》",
+    "url": "https://developers.google.com/search/docs/appearance/page-experience",
+    "published": "2026-12",
+    "role": "core_frame",
+    "accessed": "2026-12-03"
+   },
+   "action": "① 相关性/内容深度优先于 CWV；② CWV 只修真问题（LCP>2.5s、INP>200ms）；③ 报「CWV 全绿」时不能说成「排名该上去了」",
+   "metric": "CWV 通过率（Good 页占比）",
+   "skill_target": [
+    "technical-seo-audit",
+    "web-perf"
+   ],
+   "risk": "low",
+   "durability": "foundational",
+   "review_due": "2028-12-03",
+   "needs_review": false,
+   "added_at": "2026-12-03"
   }
  ],
  "updated_at": "2026-12-02"

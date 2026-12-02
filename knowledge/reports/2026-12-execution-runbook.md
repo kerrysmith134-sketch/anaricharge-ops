@@ -243,3 +243,15 @@ python3 scripts/gsc_pull.py --start 2026-11-03 --end 2026-11-30 --out /tmp/gsc-b
 
 若 12-13 前复核出现漂移，处理：更新 cohort 基线数值并在报告里注明"基线已重算"，
 **不改判定阈值**（阈值是预注册的一部分）。
+
+## N. 月度循环前置：来源校准（2026-12-03 加）
+`cycle.py` 抓的是 `knowledge/sources.json` 里的 URL。若里面是博客首页，抓回来只有导航，
+**蒸不出任何卡片**（实测：53 个来源 md → 可蒸馏 0）。
+
+所以每次跑 cycle 之前先做 3 件事：
+```bash
+python3 scripts/knowledge/sources_consistency.py   # 1) 看两个来源文件是否一致
+python3 scripts/knowledge/distill_queue.py          # 2) 看上次剩没剩真文章
+# 3) 人工：把 sources.json 里的首页 URL 换成具体文章（1-3 条），再跑 cycle
+```
+判据：`distill_queue` 显示「可蒸馏待办 ≥1」才值得跑 cycle；否则 cycle 只会增加索引页噪音。
