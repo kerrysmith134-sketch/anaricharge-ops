@@ -43,7 +43,15 @@ def main():
             by_skill.setdefault((rn, s), []).append(c)
 
     applied, changed = {}, 0
+    # 2026-12-02 加：技能段按来源可信度排序，让可验证的卡排前面。
+    # 原按 JSON 顺序，press-release 前 3 条恰好都是弱来源卡（读者先看到最不可靠的）。
+    def _rank(c):
+        q = str(c.get("source_quality") or "ok")
+        q_rank = 0 if q.startswith("ok") else (2 if ("page-mismatch" in q or "dead" in q) else 1)
+        tier_rank = {"A": 0, "B": 1, "C": 2}.get(c["source"].get("tier"), 3)
+        return (q_rank, tier_rank, str(c["id"]))
     for (rn, name), cs in sorted(by_skill.items()):
+        cs = sorted(cs, key=_rank)
         root = TEAM if rn == "team" else LEGACY
         p = os.path.join(WS, root, name, "SKILL.md")
         if not os.path.exists(p):
@@ -63,7 +71,15 @@ def main():
         lines = [HEADER, ""]
         for c in cs[:keep_n]:
             act = re.sub(r"\s+", " ", str(c.get("action", ""))).strip()[:100]
-            lines.append(f"- **{c['id']}**：{act}")
+            _q = str(c.get("source_quality") or "ok")
+            _tag = ""
+            if not _q.startswith("ok"):
+                if "page-mismatch" in _q: _tag = "〔来源与主张不符·别当证据〕"
+                elif "dead" in _q: _tag = "〔链接失效〕"
+                elif "blocked" in _q: _tag = "〔来源无法核对〕"
+                elif _q.startswith("partial"): _tag = "〔弱支持〕"
+                else: _tag = "〔书本层/聚合源·按框架用〕"
+            lines.append(f"- **{c['id']}**{_tag}：{act}")
         rest = cs[keep_n:]
         if rest:
             lines.append("- 其余：" + " / ".join(f"**{c['id']}**" for c in rest))
