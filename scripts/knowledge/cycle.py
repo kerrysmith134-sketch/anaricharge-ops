@@ -45,7 +45,7 @@ def main():
         print(f"  循环 {len(rows)} 次 · 待验证 {len(pend)} 次")
         for r in pend:
             # 2026-12-02 修：技能"验证"要等站点实验出结果（队列判定日），
-            # 不能按"应用日+14 天"——那样 12-15 就提示到期，而判定在 12-28。
+            # 不能按"应用日+14 天"（原 12-15 就提示到期），而判定在 12-28。
             due = (dt.date.fromisoformat(r["date"]) + dt.timedelta(days=14)).isoformat()
             try:
                 _c = json.load(open(os.path.join(KB, "cohorts/2026-12.json"), encoding="utf-8"))
