@@ -69,5 +69,12 @@
    },
    "conclusion": "11-11 后的『归零』主要是外部会话整体极少（7 个/20 天），不是 AI 渠道断裂"
   }
+ },
+ "analytics_visibility": {
+  "cause": "2026-11-11 上线 CMP（consent-boot.js，analytics_storage 默认 denied）",
+  "evidence": "11-12~11-29 GA4 外部会话 0 vs GSC 48 点击；11-03~11-11 比值 2.25",
+  "interpretation": "Consent Mode 预期行为：denied 时只发 cookieless ping，不进入会话报告；非代码故障",
+  "unverified": "未在浏览器用 DebugView 验证；同意接受率未测",
+  "decision_needed": "是否接受「GA4 会话不可见，改用 GSC+D1」，或优化同意文案提高接受率"
  }
 }

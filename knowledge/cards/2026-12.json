@@ -2378,9 +2378,9 @@
   {
    "id": "ga4_broken_check_against_gsc",
    "domain": "online_marketing",
-   "claim": "GA4 可能整体断采而没人发现：11-12~11-29 实测 GA4 外部会话 0，而 GSC 同期 48 次点击（比值从 2.25 掉到 0.00）。任何单一分析工具都必须与第二个独立数据源做量级对账，否则会把「管道断了」误读成「流量归零」。",
+   "claim": "GA4 会话在「默认 denied」的同意门禁下几乎不记录：11-11 上线 CMP（analytics_storage 默认 denied）后，11-12~11-29 GA4 外部会话 0，而 GSC 同期 48 次点击（比值 2.25→0.00）。这不是代码 bug，而是 Consent Mode 的预期行为（denied 时只发 cookieless ping，不产生会话）。教训：任何单一工具都要与第二数据源对账，否则会把「同意门禁」误读成「流量归零」或「管道故障」。",
    "conditions": "用 GA4/任一埋点做渠道与转化结论之前",
-   "falsifier": "若 GA4 修复后比值回到 0.5–1.5 且持续 7 天，说明本次为一次性故障；本卡仍保留作为对账要求",
+   "falsifier": "若同意接受率显著提升（例如 >50%）后 GA4 外部会话≈GSC 点击（比值 0.5–1.5），则本卡按「同意率决定可见度」表述；若修好仍为 0 才回到「采集故障」假设",
    "source": {
     "tier": "B",
     "publisher": "自查：GA4 Data API 与 GSC API 同窗口对账（2026-12-02）",
@@ -2389,7 +2389,7 @@
     "role": "own_data",
     "accessed": "2026-12-02"
    },
-   "action": "每周做一次「GA4 外部会话 / GSC 点击」比值检查；<0.3 或 >3 立刻查采集；GA4 断采期间只用 GSC+D1 报数",
+   "action": "① 报数用 GSC + D1，不依赖 GA4 会话；② 若要恢复 GA4 可见度，先量同意接受率（同意横幅点击/展示），再决定是否优化文案；③ 每周对账 GA4外部/GSC点击 比值",
    "metric": "比值稳定在 0.5–1.5",
    "skill_target": [
     "marketing-measurement"
