@@ -35,6 +35,10 @@
      "meta_len_ok": true,
      "checked_at": "2026-12-01"
     }
+   },
+   "question_evidence": {
+    "type": "impressions_only",
+    "source": "有展示（28d 89）但不知查询词"
    }
   },
   {
@@ -58,6 +62,10 @@
      "meta_len_ok": true,
      "checked_at": "2026-12-01"
     }
+   },
+   "question_evidence": {
+    "type": "impressions_only",
+    "source": "有展示（28d 113）但不知查询词"
    }
   },
   {
@@ -81,6 +89,10 @@
      "meta_len_ok": true,
      "checked_at": "2026-12-01"
     }
+   },
+   "question_evidence": {
+    "type": "impressions_only",
+    "source": "有展示（28d 63）但不知查询词"
    }
   },
   {
@@ -104,6 +116,10 @@
      "meta_len_ok": true,
      "checked_at": "2026-12-01"
     }
+   },
+   "question_evidence": {
+    "type": "impressions_only",
+    "source": "有展示（28d 24）但不知查询词"
    }
   },
   {
@@ -127,6 +143,10 @@
      "meta_len_ok": true,
      "checked_at": "2026-12-01"
     }
+   },
+   "question_evidence": {
+    "type": "impressions_only",
+    "source": "有展示（28d 67）但不知查询词"
    }
   },
   {
@@ -150,6 +170,10 @@
     },
     "old_title": "EV Fast Charging Station Cost 2026: 20–1200 kW Capex Guide",
     "old_meta": "DC fast charging station cost breakdown (20–1200 kW): equipment vs transformer upgrade vs civil works, Vulco ~70% upgrade savings &amp; free ROI tool."
+   },
+   "question_evidence": {
+    "type": "impressions_only",
+    "source": "有展示（28d 69）但不知查询词"
    }
   },
   {
@@ -173,6 +197,10 @@
     },
     "old_title": "ANARI OS &amp; N-Tech AI: O&amp;M Support Platform (2026)",
     "old_meta": "ANARI OS unifies CPMS, EMS and AI agents for 24/7 station control, <5s polling and $2-5k EMS savings, while N-Tech answers support in 90 seconds."
+   },
+   "question_evidence": {
+    "type": "impressions_only",
+    "source": "有展示（28d 66）但不知查询词"
    }
   },
   {
@@ -196,6 +224,10 @@
     },
     "old_title": "Buying EV Chargers from China: 2026 Sourcing Guide",
     "old_meta": "Buying EV chargers from China? How to evaluate a manufacturer in 2026: CE/UL/OCPP certification, factory audits, Buy America limits and the contract checklist."
+   },
+   "question_evidence": {
+    "type": "known",
+    "source": "第三方页面：中国厂商认证清单"
    }
   },
   {
@@ -219,6 +251,10 @@
     },
     "old_title": "Commercial, Fleet &amp; BESS EV Charging Solutions (2026)",
     "old_meta": "Turnkey EV charging solutions (20–1200 kW DC &amp; 120–418 kWh BESS) for public corridors, fleet depots &amp; weak grids across 22 countries. Free ROI tools."
+   },
+   "question_evidence": {
+    "type": "impressions_only",
+    "source": "有展示（28d 54）但不知查询词"
    }
   },
   {
@@ -242,6 +278,10 @@
     },
     "old_title": "Free EV Charger Selector: 20–1200 kW Spec Finder (2026)",
     "old_meta": "Interactive EV charger selector: match site type, dwell time &amp; grid limit to exact DC/BESS hardware across Castor, Pales, Aquila, Vulco &amp; Fora lines."
+   },
+   "question_evidence": {
+    "type": "impressions_only",
+    "source": "有展示（28d 48）但不知查询词"
    }
   },
   {
@@ -265,6 +305,10 @@
     },
     "old_title": "Israel EV Charging: Shared Garages, 40 °C and IEC Capacity",
     "old_meta": "Israel's EV share fell from 25% to 12% while charging access, not demand, became the limit. Heat and shared-building connections decide the site."
+   },
+   "question_evidence": {
+    "type": "impressions_only",
+    "source": "有展示（28d 43）但不知查询词"
    }
   },
   {
@@ -288,6 +332,10 @@
     },
     "old_title": "EV Charging Franchise vs Turnkey 2026: Fees &amp; 4 Models",
     "old_meta": "Franchise fees run $15k–$50k, first-site investment $100k–$500k+, plus 4–8% royalties for life. 2026 costs by country — and when turnkey beats the brand."
+   },
+   "question_evidence": {
+    "type": "known",
+    "source": "第三方页面：franchise vs turnkey 费用"
    }
   },
   {
@@ -311,6 +359,10 @@
      "meta_len_ok": true,
      "checked_at": "2026-12-02"
     }
+   },
+   "question_evidence": {
+    "type": "known",
+    "source": "第三方页面：变压器升级谁付钱"
    }
   },
   {
@@ -334,6 +386,10 @@
      "meta_len_ok": true,
      "checked_at": "2026-12-02"
     }
+   },
+   "question_evidence": {
+    "type": "known",
+    "source": "自身选题：LCFS 每 kWh 收益"
    }
   }
  ],
@@ -372,5 +428,19 @@
   "proposed_title": "DC Fast Chargers 20–1200 kW: Turnkey Site Delivery",
   "needs_user_approval": true
  },
- "baseline_clicks_28d": 3
+ "baseline_clicks_28d": 3,
+ "grouping_note": "12-15 判定按 question_evidence.type 分组：known（4 页）vs impressions_only（10 页）",
+ "subgroup_criteria": {
+  "known": {
+   "clicks_min_14d": 3,
+   "fp": "19%",
+   "fn": "17%"
+  },
+  "impressions_only": {
+   "clicks_min_14d": 4,
+   "fp": "8%",
+   "fn": "30%"
+  },
+  "note": "14 页合并判据仍是 ≥6 点击；分组只是诊断，不单独宣布 PASS/FAIL（分组功效不足，假阴 17–30%）"
+ }
 }
