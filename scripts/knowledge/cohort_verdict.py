@@ -73,6 +73,18 @@ def main():
         return 0
 
     d = json.load(open(a.gsc, encoding="utf-8"))
+    # 2026-12-02 加：数据文件必须覆盖完整观察窗口（12-13~12-26），
+    # 否则有人拿 5 天数据也能出 PASS/FAIL。
+    _wen = (c.get("window") or {}).get("window_end")
+    _wst = (c.get("window") or {}).get("starts_at")
+    if _wen and _wst:
+        w = d.get("window") or {}
+        s = w.get("start") or ""
+        e = w.get("end") or ""
+        if s and e and not (s <= _wst and e >= _wen):
+            print(f"  ⛔ window_coverage 不足：需要覆盖 {_wst}~{_wen}，该文件是 {s}~{e}")
+            print("     用 gsc_pull.py 拉完整窗口后再判定；--force 只能跳过日期守卫，不能跳过数据缺口")
+            return 0
     cur = {r["page"].replace("https://www.anaricharge.com", ""): r
            for r in d.get("pages", []) if r.get("page")}
     # 兼容带 / 前缀的键
