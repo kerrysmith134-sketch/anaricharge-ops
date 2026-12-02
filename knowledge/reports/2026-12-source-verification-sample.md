@@ -261,3 +261,17 @@ A 级卡从 40 → **39**（降级 1 张）。
 - 🔒 反爬无法核对：4 张（blocked，已标注）
 - 🔄 own_data：14 张
 - 📚 书目确认：5 张
+
+---
+
+## 换源修复（2026-12-02 晚，把「不支持」改成「正确来源」）
+| 卡 | 原（不支持）| 新来源 | 结果 |
+|---|---|---|---|
+| `long_tail_volume_threshold` | Ahrefs keyword-research | **Ahrefs 长尾专文** | ✅ 「low volume individually, but powerful in aggregate」逐句对上 |
+| `social_repurpose_one_asset` | Buffer 策略文 | **Hootsuite 分发文** | ✅ 「repurposing content… packaged in a way that feels native」|
+| `social_b2b_linkedin_primary` | SME 策略文 | **LinkedIn 官方营销页** | ⚠️ partial（「professional audience」支持受众定位，「主阵地」是推论）|
+
+**方法**：先 `web_search` 找专文，再 curl 200 + 关键词命中，才替换。
+失败案例：Hootsuite「social-media-consistency」页 **404** → 不硬换，`social_consistency_over_volume` 保持 page-mismatch。
+
+来源质量：一致 76 · 不支持 8 · 弱支持 1 · 反爬未核 5 · 书本层 7 · 死链 1。

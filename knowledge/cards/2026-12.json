@@ -530,8 +530,8 @@
    "falsifier": "若品类搜索总量本身极小（如超细分工业件），长尾聚合也不足，需要换渠道而非换词",
    "source": {
     "tier": "B",
-    "publisher": "Ahrefs",
-    "url": "https://ahrefs.com/blog/keyword-research/",
+    "publisher": "Ahrefs《Long-tail Keywords: What They Are and How to Get Search Traffic From Them》",
+    "url": "https://ahrefs.com/blog/long-tail-keywords/",
     "published": "2026-11",
     "accessed": "2026-12-01",
     "role": "tactical_supplement"
@@ -547,8 +547,7 @@
    "durability": "time_sensitive",
    "review_due": "2026-12-27",
    "needs_review": false,
-   "source_quality": "weak:page-mismatch",
-   "review_note": "2026-12-02 内容核对（Ahrefs keyword-research）：**页面没有「长尾聚合流量/低权重站起点」这一主张**（全文无 long tail）→ 该主张属经验总结，不应挂此 URL",
+   "review_note": "2026-12-02 换源成功：原挂 keyword-research 页（无该主张）→ 改挂 Ahrefs 长尾专文。原文『low volume individually, but powerful in aggregate』+『a lot less competitive』— 与卡片「聚合可观 + 竞争小」一致。",
    "reviewed_at": "2026-12-02"
   },
   {
@@ -1751,8 +1750,8 @@
    "falsifier": "若目标客户群体本身在视觉平台活跃（如面向车主的 B2C），本结论不适用",
    "source": {
     "tier": "B",
-    "publisher": "Social Media Examiner 公开方法论 + 我们的客户类型（CPO/EPC/车队）",
-    "url": "https://www.socialmediaexaminer.com/social-media-marketing-strategy/",
+    "publisher": "LinkedIn Marketing Solutions（官方产品页）",
+    "url": "https://business.linkedin.com/marketing-solutions/linkedin-pages",
     "published": "2026-11",
     "role": "tactical_supplement",
     "accessed": "2026-12-01"
@@ -1767,8 +1766,8 @@
    "durability": "time_sensitive",
    "review_due": "2026-12-27",
    "needs_review": false,
-   "source_quality": "weak:page-mismatch",
-   "review_note": "2026-12-02 内容核对（SME 策略文）：linkedin 仅出现在导航，「B2B 以 LinkedIn 为主阵地」不是该页主张 → 标 page-mismatch",
+   "source_quality": "partial",
+   "review_note": "2026-12-02 换源：原挂 SME 策略文（LinkedIn 仅导航出现）→ 改挂 LinkedIn 官方营销页。原话『Reach and engage a professional audience in the LinkedIn feed』支持「LinkedIn 面向职业受众」；但『B2B 应以 LinkedIn 为主阵地』是推论，非官方主张 → 标 partial。",
    "reviewed_at": "2026-12-02"
   },
   {
@@ -1779,8 +1778,8 @@
    "falsifier": "若已有专职内容团队且产能充足，可提高原创比例",
    "source": {
     "tier": "B",
-    "publisher": "Buffer 公开方法论（内容复用与分发）",
-    "url": "https://buffer.com/resources/social-media-marketing-strategy/",
+    "publisher": "Hootsuite《Content distribution strategy: A social-first framework》",
+    "url": "https://blog.hootsuite.com/content-distribution-strategy/",
     "published": "2026-11",
     "role": "tactical_supplement",
     "accessed": "2026-12-01"
@@ -1795,8 +1794,7 @@
    "durability": "time_sensitive",
    "review_due": "2026-12-27",
    "needs_review": false,
-   "source_quality": "weak:page-mismatch",
-   "review_note": "2026-12-02 内容核对（Buffer 策略文）：页面讲平台节奏与指标，**没有「一稿多用」这一主张**（one piece/single piece 均无）→ 标 page-mismatch",
+   "review_note": "2026-12-02 换源成功：原挂 Buffer 策略文（无一稿多用主张）→ 改挂 Hootsuite 分发文。原文『repurposing content for different social channels… Same content, but packaged in a way that feels native』— 与卡片一致。",
    "reviewed_at": "2026-12-02"
   },
   {
