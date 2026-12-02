@@ -34,6 +34,7 @@
 | `scorecard.py` | 看哪个技能卡太少、验证是否到期 |
 | `conflict_scan.py` | 扫技能里是否还在教 `invalidated.json` 里的旧做法（cycle 收尾必跑） |
 | `feedback.py` | **卡片反馈通道**：`add --card <id> --note "..."` 登记外部反馈并标 needs_review；`list` / `close` |
+| `verify_coverage.py` | 来源核对覆盖率（A/B 级已核对 vs 未核对清单；避免重复核对）|
 | `doc_counts_check.py` | 交接单/状态文档的卡数与绑定数是否与仓库一致（防交接单过期）|
 | `date_consistency.py` | 判定日期一致性（唯一真源 = cohort verdict_schedule；扫出过期字面量）|
 | `weekly_checks.sh` | **周检一条命令**：审计/自检/冲突/时效/口径/判定窗口/GEO 节奏/来源链接 八项（`--quick` 跳过网络）|
