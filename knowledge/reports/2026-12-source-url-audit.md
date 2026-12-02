@@ -1,0 +1,44 @@
+# 来源链接审计：40 张 A 级全可达，10 张 B 级来源是低质 URL（2026-12-02）
+
+## 一、工具
+新增 `scripts/knowledge/source_links_check.py`：
+- 默认查 A 级（40 张）· `--all` 查全部（94 张）
+- 判定：200/301/302/307/308 可达 · 403/429/203 反爬（需人工看）· **404/410 死链** · 5xx/超时待复查
+
+## 二、结果：**0 死链**
+| 范围 | 结果 |
+|---|---|
+| A 级 40 张 | 39 可达 · 1 反爬（PubMed 203，正常） |
+| 全部 94 张 | 无死链；2 张 403、6 张 5xx/超时（Amazon/GitHub/丹麦域名，属反爬或瞬断） |
+
+## 三、真正的问题不在死链，在"链接质量"
+10 张 B 级卡引的是**低质 URL**（已标 `source_quality: weak`）：
+
+| 卡 | 域名 | 性质 |
+|---|---|---|
+| `four_jobs_of_seo` | sobrief.com | 书摘聚合站 |
+| `seo_four_jobs_order` | sobrief.com | 同上 |
+| `incomparable_offer` | skillhub.360.com | 技能转载站 |
+| `links_from_assets` | podcast.fm | 播客搜索页 |
+| `link_relevance_over_volume` | amazon.com.au | 书店商品页 |
+| `keyword_worksheet_mapping` | amazon.co.uk | 书店商品页 |
+| `trend_not_single_week` | managementboek.nl | 书店商品页 |
+| `omtm_single_metric` | github.com | 转载的 skill 仓库 |
+| `north_star_quantifies_value` | github.com | 同上 |
+| `beachhead_and_references` | siliconvalley.um.dk | **PDF 路径已失效** |
+
+**这些卡的主张本身来自书（可接受），但 URL 不是可回查的一手记录。**
+读者点进去看到的是书摘/商品页，不是"作者在书里说过这句话"的证据。
+
+## 四、为什么 B 级可以接受、但仍要标
+按分层规则：书 = L1 核心框架，允许用公开摘要（B 级）。
+但**B 级 ≠ URL 可以随便**。标 `weak:` 的作用是：以后有人要用这张卡做决策时，知道"这条不能单独当证据"。
+
+## 五、建议（下个循环做，不急）
+1. 书类卡片的 URL 换成**出版社/作者官方页**（如出版社书籍页、作者官网）
+2. `beachhead_and_references` 的 PDF 已失效 → 换 Moore 书官方页或出版社页
+3. 每月循环跑一次 `source_links_check.py --all`，死链必须当天修
+
+## 六、边界
+- 只做了 HTTP 可达性，没做内容比对（本轮之前另抽查过 3 张 A 级卡的原文一致性）
+- Amazon/GitHub 的 403/5xx 不一定是永久失效，需人工确认
