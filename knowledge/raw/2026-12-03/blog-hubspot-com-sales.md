@@ -3,7 +3,7 @@
 - url: https://blog.hubspot.com/sales
 - domain: social
 - tier: B
-- fetched_at: 2026-12-02T23:24:10+00:00
+- fetched_at: 2026-12-02T23:43:25+00:00
 - chars: 11197
 - content_hash: 10d55f23b3b961f8
 

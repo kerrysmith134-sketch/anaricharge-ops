@@ -3,7 +3,7 @@
 - url: https://business.linkedin.com/marketing-solutions/blog
 - domain: social
 - tier: A
-- fetched_at: 2026-12-02T23:29:28+00:00
+- fetched_at: 2026-12-02T23:43:16+00:00
 - chars: 7860
 - content_hash: e0b76f0aeb7b77c0
 

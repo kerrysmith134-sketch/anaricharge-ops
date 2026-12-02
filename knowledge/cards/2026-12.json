@@ -2814,6 +2814,31 @@
    "review_due": "2027-06-03",
    "needs_review": false,
    "added_at": "2026-12-03"
+  },
+  {
+   "id": "scaling_vs_posting_more",
+   "domain": "social",
+   "claim": "「规模化社媒」不等于「发更多帖」：Hootsuite（2026-08）定义为**建立系统**——内容库、审批、模板、复用，让一个强想法产出多条内容；发更多是数量，规模化是系统。对低团队规模的公司，先做系统比提频更可持续。",
+   "conditions": "考虑提高发帖频率、或社媒产出跟不上时",
+   "falsifier": "若团队只有 1 人且内容质量已稳，系统化投入产出比可能低于直接提频——需按人时核算",
+   "source": {
+    "tier": "B",
+    "publisher": "Hootsuite《Scaling social media content in 2026》",
+    "url": "https://blog.hootsuite.com/scaling-social-media-content/",
+    "published": "2026-08",
+    "role": "tactical_supplement",
+    "accessed": "2026-12-03"
+   },
+   "action": "社媒 KPI 不只算发帖数：先建「1 个强想法 → 多平台改写」的复用链，再考虑提频；复用链没建起来之前不提频",
+   "metric": "每篇内容的触点复用数",
+   "skill_target": [
+    "social-distribution"
+   ],
+   "risk": "low",
+   "durability": "time_sensitive",
+   "review_due": "2027-06-03",
+   "needs_review": false,
+   "added_at": "2026-12-03"
   }
  ],
  "updated_at": "2026-12-02"
