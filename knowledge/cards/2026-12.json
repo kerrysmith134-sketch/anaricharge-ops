@@ -585,8 +585,8 @@
    "falsifier": "若有充足产能与素材（如视频团队），高频发布可放大效果，但一致性仍是前提",
    "source": {
     "tier": "B",
-    "publisher": "Buffer",
-    "url": "https://buffer.com/resources/social-media-marketing-strategy/",
+    "publisher": "Buffer《How to Grow on Social Media in 2026》(26 周 / 10 万+ 用户研究)",
+    "url": "https://buffer.com/resources/creator-growth-playbook/",
     "published": "2026-11",
     "accessed": "2026-12-01",
     "role": "tactical_supplement"
@@ -601,8 +601,7 @@
    "durability": "time_sensitive",
    "review_due": "2026-12-27",
    "needs_review": false,
-   "source_quality": "weak:page-mismatch",
-   "review_note": "2026-12-02 内容核对（Buffer 策略文）：**没有「一致性重于数量」的主张**（consistent 仅出现在竞品平台组合处）→ 主张属经验总结，不应挂此 URL",
+   "review_note": "2026-12-02 换源成功：原挂 Buffer 策略文（无该主张）→ 改挂 Buffer 增长研究。原文『26 weeks… more than 100K Buffer users… the creators who performed best weren't posting every day or chasing extreme volume. They were simply showing up regularly』— 与「一致性重于数量」一致。",
    "reviewed_at": "2026-12-02"
   },
   {
@@ -1378,9 +1377,9 @@
    "conditions": "标题与广告文案 A/B",
    "falsifier": "品牌广告无即时响应时无法用 keyed 测试衡量",
    "source": {
-    "tier": "B",
-    "publisher": "John Caples《Tested Advertising Methods》公开摘录",
-    "url": "http://archive.org/download/500-page-swipe-clayton-makepeace/QuickStart%20Copywriting%20System%20HD_text.pdf",
+    "tier": "A",
+    "publisher": "John Caples《Tested Advertising Methods》全文（Internet Archive 扫描本）",
+    "url": "https://archive.org/stream/tested-advertising-methods/Tested%20Advertising%20Methods_djvu.txt",
     "published": "book-summary",
     "role": "core_frame",
     "accessed": "2026-12-01"
@@ -1396,8 +1395,7 @@
    "durability": "foundational",
    "review_due": "2028-12-02",
    "needs_review": false,
-   "source_quality": "weak:dead-link",
-   "review_note": "2026-12-02 链接检查：archive.org 该 txt 返回 **404**（文件不存在）→ 卡片主张出自 Caples《Tested Advertising Methods》，但该 URL 不可达",
+   "review_note": "2026-12-02 换源成功并升级：原 archive.org txt **404** → 改挂该书全文扫描本。原文『The most effective headlines appeal to the reader's self-interest or give news』+『Self-interest. The best headlines…News. The next-best…Curiosity. The third-best』— 与卡片一致。因是一手全文可逐句引用，tier B→A。",
    "reviewed_at": "2026-12-02"
   },
   {

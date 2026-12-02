@@ -284,3 +284,17 @@ A 级卡从 40 → **39**（降级 1 张）。
 
 来源质量：一致 77 · 不支持 6 · 弱支持 2 · 反爬未核 5 · 书本层 7 · 死链 1
 （不支持从 8 降到 6；弱支持 2 = objection_mapping + linkedin_b2b）
+
+## 第三批换源（2026-12-02 晚，2 张，其中 1 张升 A）
+| 卡 | 原状态 | 新来源 | 结果 |
+|---|---|---|---|
+| `caples_three_headline_classes` | ⛔ 死链（archive.org txt 404）| **该书全文扫描本**（57 万字符可搜） | ✅ 逐句对上，**tier B→A** |
+| `social_consistency_over_volume` | ❌ 来源不含主张（Buffer 策略文）| **Buffer 26 周 / 10 万用户研究** | ✅ 「weren't posting every day or chasing extreme volume… simply showing up regularly」|
+
+### 关键点
+`caples` 这张从「死链」变成「A 级一手全文」——**同一本书，换了个可读的扫描本**。
+原文：「Self-interest. The best headlines… News. The next-best… Curiosity. The third-best」
+—— 卡片写的「自利最稳、好奇最弱」正是原文排序。
+
+来源质量：一致 77→79 · 不支持 6→5 · 死链 1→0。
+A 级卡 39→40（新增 1 张）。
