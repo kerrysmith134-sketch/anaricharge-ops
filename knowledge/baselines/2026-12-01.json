@@ -49,6 +49,25 @@
    }
   },
   "zero_since": "2026-11-11（之后 20 天为 0）",
-  "note": "9–10 月每月 7–14 个会话，11 月到 11-11 为止 7 个后归零；不是持续增长渠道，需观察"
+  "note": "9–10 月每月 7–14 个会话，11 月到 11-11 为止 7 个后归零；不是持续增长渠道，需观察",
+  "internal_noise": {
+   "window": "2026-11-03~11-11",
+   "sessions_total": 189,
+   "direct": 141,
+   "tagassistant": 21,
+   "google_organic": 17,
+   "chatgpt": 7,
+   "internal_share": "86%",
+   "after_11_12": {
+    "window": "2026-11-12~12-01",
+    "total_sessions": 7,
+    "breakdown": {
+     "tagassistant": 3,
+     "direct": 2,
+     "google": 2
+    }
+   },
+   "conclusion": "11-11 后的『归零』主要是外部会话整体极少（7 个/20 天），不是 AI 渠道断裂"
+  }
  }
 }

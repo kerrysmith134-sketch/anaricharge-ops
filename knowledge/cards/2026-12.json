@@ -2349,6 +2349,31 @@
    "review_due": "2027-03-02",
    "needs_review": false,
    "added_at": "2026-12-02"
+  },
+  {
+   "id": "ga4_internal_traffic_dominates",
+   "domain": "online_marketing",
+   "claim": "GA4 会话里 direct 与 tagassistant 占比极高：11-03~11-11 实测 141 direct + 21 tagassistant = 189 中的 86%，真实外部来源（google 17 / chatgpt 7）不足 14%。任何 GA4 渠道/转化率必须剔除这两类，否则会把自测与直接访问当成市场表现。",
+   "conditions": "用 GA4 比较渠道、计算转化率、或判断某渠道是否停止时",
+   "falsifier": "若团队停止自测且 GA4 过滤器覆盖，direct+tagassistant 占比落到 <20%，本卡影响减弱",
+   "source": {
+    "tier": "B",
+    "publisher": "自查：GA4 sessionSource×medium（2026-11-03~11-11，2026-12-02 拉取）",
+    "url": "https://analytics.google.com",
+    "published": "2026-12",
+    "role": "own_data",
+    "accessed": "2026-12-02"
+   },
+   "action": "报表分母先剔除 direct 与 tagassistant；报告同时给「外部会话数」；小样本（<30）不下渠道结论",
+   "metric": "渠道占比与转化率的真实性",
+   "skill_target": [
+    "marketing-measurement"
+   ],
+   "risk": "low",
+   "durability": "time_sensitive",
+   "review_due": "2027-06-02",
+   "needs_review": false,
+   "added_at": "2026-12-02"
   }
  ],
  "updated_at": "2026-12-02"
