@@ -1364,8 +1364,8 @@
    "durability": "foundational",
    "review_due": "2028-12-02",
    "needs_review": false,
-   "source_quality": "weak:blocked",
-   "review_note": "2026-12-02 浏览器核验：Campaign 页面可开但正文仅 853 字（付费墙/摘要），**取不到「标题阅读量是正文 5 倍」这句** → 仍无法核对；主张出自 Ogilvy《Confessions of an Advertising Man》",
+   "source_quality": "weak:book-layer（Campaign 付费墙；Ogilvy《Confessions》archive.org 借阅受限 401）",
+   "review_note": "2026-12-02 浏览器核验：Campaign 页面可开但正文仅 853 字（付费墙/摘要），**取不到「标题阅读量是正文 5 倍」这句** → 仍无法核对；主张出自 Ogilvy《Confessions of an Advertising Man》 | 2026-12-03 复核：archive.org 有两个扫描本但**借阅受限（下载 401）**；Campaign 有付费墙。主张是 Ogilvy 的经典论断（书本层），不是可回查的网页证据。",
    "reviewed_at": "2026-12-02"
   },
   {
