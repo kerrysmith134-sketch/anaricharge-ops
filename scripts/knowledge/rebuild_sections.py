@@ -49,7 +49,10 @@ def main():
         q = str(c.get("source_quality") or "ok")
         q_rank = 0 if q.startswith("ok") else (2 if ("page-mismatch" in q or "dead" in q) else 1)
         tier_rank = {"A": 0, "B": 1, "C": 2}.get(c["source"].get("tier"), 3)
-        return (q_rank, tier_rank, str(c["id"]))
+        # 2026-12-03：同质量同 tier 内**新的排前面**——否则当月新学的卡永远进不了前三，
+        # 读者只看到旧卡，学习闭环等于没生效。
+        added = str(c.get("added_at") or "")
+        return (q_rank, tier_rank, tuple(-ord(ch) for ch in added), str(c["id"]))
     for (rn, name), cs in sorted(by_skill.items()):
         cs = sorted(cs, key=_rank)
         root = TEAM if rn == "team" else LEGACY
