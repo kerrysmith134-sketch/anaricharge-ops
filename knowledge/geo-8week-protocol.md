@@ -65,3 +65,8 @@ python3 scripts/metrics/flywheel.py snapshot       # 写历史（含 per_query�
 - 只测 Perplexity；ChatGPT/Gemini/AI Overviews 未纳入（缺稳定脚本）
 - 11-26 那次被引无细节（历史只存计数），仍计入 1 但无法归因
 - 8 次采样只能给方向，**不能给趋势线**
+
+## 2026-12-03 就绪检查（12-08 前）
+`perplexity.ai/search?q=` 直达 URL 已取不到回答正文（只渲染侧栏）→ **第 8 次采样有失败风险**。
+处理顺序写在 `reports/2026-12-03-geo-sampler-readiness.md`：
+标准命令 → 手动输入路径 → 如实记录失败（不写空记录、不造 per_query）。
