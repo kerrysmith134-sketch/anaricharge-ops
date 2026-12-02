@@ -70,3 +70,14 @@ python3 scripts/metrics/flywheel.py snapshot       # 写历史（含 per_query�
 `perplexity.ai/search?q=` 直达 URL 已取不到回答正文（只渲染侧栏）→ **第 8 次采样有失败风险**。
 处理顺序写在 `reports/2026-12-03-geo-sampler-readiness.md`：
 标准命令 → 手动输入路径 → 如实记录失败（不写空记录、不造 per_query）。
+
+## 人工采样路径（12-08，脚本失效时的正式备用）
+1. 打开 `knowledge/data/geo-answers-2026-12-08.md`（17 条查询 + 记录表）
+2. 在自己的 Chrome 里逐条跑 Perplexity，填 `cited_our / mentioned_our / top_domains`
+3. 入库：
+```bash
+python3 scripts/knowledge/geo_manual_ingest.py --dry   # 先看会写入什么
+python3 scripts/knowledge/geo_manual_ingest.py         # 真写入（含 per_query）
+python3 scripts/knowledge/geo_ledger_check.py          # 必须 ✅
+```
+**规则**：空行=没跑，不入库；填了几条算几条（<5 条标 `partial`）。
