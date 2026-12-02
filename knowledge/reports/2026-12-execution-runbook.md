@@ -54,7 +54,15 @@ python3 scripts/knowledge/audit.py                      # 确认七项绿
 ```
 并在 `knowledge/LEDGER.jsonl` 对应轮次写 `verification: "failed"` + 原因。
 
-## B. 12-13 解冻后：零点击页修复（**用脚本，别手工**）
+## B. 12-13 解冻后：零点击页修复（**一条命令**）
+
+```bash
+bash scripts/knowledge/execute_cohort.sh            # dry-run：14 页校验 + 冻结状态
+bash scripts/knowledge/execute_cohort.sh --apply    # 真执行：应用→构建→门禁→发布→部署复核→执行证据
+```
+脚本自带：冻结期硬拒绝（--apply）、任一步失败即停、改前校验旧值、改后自验、自动备份。
+
+### 分步版（如果要人工逐步确认）
 
 **12-13 前可先做沙箱预演（隔离，不碰真站）**
 ```bash
