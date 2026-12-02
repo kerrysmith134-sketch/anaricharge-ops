@@ -53,6 +53,18 @@ def main():
     total_ext = sum(res[t]["external"] for t in res)
     total_ver = sum(res[t]["verified_external"] for t in res)
     print(f"\n  合计可核对 {total_ext} 张 · 已核对 {total_ver} = {total_ver/total_ext*100:.0f}%")
+    # 来源质量分布（2026-12-02 全量核对后加）
+    from collections import Counter as _C
+    q = _C()
+    for c in cards:
+        s = str(c.get("source_quality") or "ok")
+        if s.startswith("ok"): q["一致"] += 1
+        elif s.startswith("partial"): q["弱支持"] += 1
+        elif s.startswith("weak:page-mismatch"): q["不支持"] += 1
+        elif s.startswith("weak:blocked"): q["反爬未核"] += 1
+        elif s.startswith("weak:dead-link"): q["死链"] += 1
+        else: q["书本层/其他"] += 1
+    print("  来源质量：" + " · ".join(f"{k} {v}" for k, v in q.items()))
     if res["B"]["external"] and res["B"]["verified_external"] == 0:
         print("  B 级多为书本层（书摘），无原文可抓 —— 建议抽样核对书中原文而非 URL。")
     return 0
