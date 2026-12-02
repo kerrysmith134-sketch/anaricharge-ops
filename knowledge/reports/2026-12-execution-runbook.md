@@ -217,3 +217,14 @@ bash scripts/tools/deploy-sync-check.sh
 - 手动补跑：`npm run indexnow:submit`
 
 沙箱实测（dry-run）：识别到 6 个 lastmod 变化的 URL 待提交。
+
+## L. 线上标题核对（2026-12-02 加，执行链第 6.6 步）
+`deploy-sync-check` 只比整体指纹，**不看每个页面的标题**。若某页没部署成功或 CDN 未刷新，
+12-28 会把它算成「没变化」→ 误判补丁无效。
+
+```bash
+python3 scripts/knowledge/cohort_live_check.py --expect new   # 执行后必须 14/14 是新标题
+python3 scripts/knowledge/cohort_live_check.py --expect old   # 执行前应为 14/14 旧标题
+```
+实测（2026-12-02 执行前）：`--expect old` → **14/14 符合**；`--expect new` → 0/14（预期，
+说明工具能分辨两版）。带 3 次重试（/products/fora 有一次瞬时失败）。

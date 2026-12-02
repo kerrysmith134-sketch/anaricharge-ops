@@ -90,7 +90,10 @@ bash "$SITE/scripts/tools/deploy-sync-check.sh" || fail "线上与本地不一�
 step "6.5/7 IndexNow 重提（title 改了要让搜索引擎知道；失败不阻塞执行）"
 # 2026-12-02 加：14 页都是改 title，发布后要重提 URL，否则新标题靠自然重抓。
 # build-indexnow.js 默认 dry-run，--submit 才真提交；且设计为永不阻塞（网络错只告警）。
-( cd "$SITE" && node scripts/build-indexnow.js --submit ) || echo "  ⚠️ IndexNow 提交未完成（不阻塞，可稍后手动 npm run indexnow:submit）"
+( cd "$SITE" && node scripts/build-indexnow.js --submit )
+
+step "6.6/7 线上标题核对（14 页必须已是新标题；防止「以为改了、其实没上线」）"
+python3 scripts/knowledge/cohort_live_check.py --expect new || fail "线上标题与补丁不一致——先查部署/缓存，不要进入观察期" || echo "  ⚠️ IndexNow 提交未完成（不阻塞，可稍后手动 npm run indexnow:submit）"
 
 step "7/7 执行证据"
 python3 scripts/knowledge/execution_audit.py | tail -5
