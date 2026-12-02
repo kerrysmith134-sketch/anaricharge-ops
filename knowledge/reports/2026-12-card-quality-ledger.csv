@@ -1,0 +1,99 @@
+id,domain,tier,role,quality,verified,publisher,url
+link_spam_definition,link_building,A,tactical_supplement,一致,True,Google Search Central,https://developers.google.com/search/docs/essentials/spam-policies
+scaled_content_abuse,seo_geo,A,tactical_supplement,一致,True,Google Search Central,https://developers.google.com/search/docs/essentials/spam-policies
+people_first_content,seo_geo,A,tactical_supplement,一致,True,Google Search Central,https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+ai_overviews_unique_value,seo_geo,A,tactical_supplement,一致,True,Google Search Central,https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+cwv_thresholds,site_building,A,tactical_supplement,一致,True,web.dev,https://web.dev/articles/vitals
+crawlable_anchors,link_building,A,tactical_supplement,一致,True,Google Search Central,https://developers.google.com/search/docs/crawling-indexing/links-crawlable
+nofollow_usage,link_building,A,tactical_supplement,一致,True,Google Search Central,https://developers.google.com/search/docs/crawling-indexing/links-crawlable
+ad_rank_components,ads,A,tactical_supplement,一致,True,Google Ads Help,https://support.google.com/google-ads/answer/1722122
+search_intent_three_cs,keyword_strategy,B,tactical_supplement,一致,True,Ahrefs,https://ahrefs.com/blog/search-intent/
+consent_mode_wait,online_marketing,A,tactical_supplement,一致,True,Google Tag Platform,https://developers.google.com/tag-platform/security/guides/consent
+audience_first_research,social,B,tactical_supplement,一致,True,SparkToro《Best Practices Are Meaningless Without Audience Research》,https://sparktoro.com/blog/best-practices-are-meaningless-without-audience-research/
+programmatic_index_bloat,seo_geo,B,own_data,一致,True,自查推断（基于 sitemap 与索引覆盖的通行实践；非 Google 文档原文）,https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview
+cloaking_prohibition,seo_geo,A,tactical_supplement,一致,True,Google Search Central,https://developers.google.com/search/docs/essentials/spam-policies
+doorway_abuse,seo_geo,A,tactical_supplement,一致,True,Google Search Central,https://developers.google.com/search/docs/essentials/spam-policies
+keyword_stuffing,seo_geo,A,tactical_supplement,一致,True,Google Search Central,https://developers.google.com/search/docs/essentials/spam-policies
+site_reputation_abuse,seo_geo,A,tactical_supplement,一致,True,Google Search Central,https://developers.google.com/search/docs/essentials/spam-policies
+cwr_field_data_75,site_building,A,tactical_supplement,一致,True,web.dev,https://web.dev/articles/vitals
+consent_denied_default,online_marketing,A,tactical_supplement,一致,True,Google Tag Platform,https://developers.google.com/tag-platform/security/guides/consent
+ad_rank_quality_levers,ads,A,tactical_supplement,一致,True,Google Ads Help,https://support.google.com/google-ads/answer/1722122
+long_tail_volume_threshold,keyword_strategy,B,tactical_supplement,一致,True,Ahrefs《Long-tail Keywords: What They Are and How to Get Search Traffic,https://ahrefs.com/blog/long-tail-keywords/
+mining_audience_conversations,keyword_strategy,B,tactical_supplement,一致,True,Ahrefs,https://ahrefs.com/blog/keyword-research/
+social_consistency_over_volume,social,B,tactical_supplement,一致,True,Buffer《How to Grow on Social Media in 2026》(26 周 / 10 万+ 用户研究),https://buffer.com/resources/creator-growth-playbook/
+objection_mapping_content,social,B,tactical_supplement,弱支持,False,Social Media Examiner,https://www.socialmediaexaminer.com/social-media-marketing-strategy/
+krug_cognitive_load,site_building,B,core_frame,弱支持,True,"Steve Krug《Don't Make Me Think, Revisited》· Krug 第二定律（原文经 UserTesting ",https://www.nngroup.com/books/dont-make-me-think-revisited/
+rankings_are_vanity,seo_geo,B,core_frame,受阻未核,True,Eli Schwartz《Product-Led SEO》公开摘要,https://www.linkedin.com/posts/ahmedtheawan_product-led-seo-by-eli-schwartz-complete-activity-7432546659059814400-LJsK
+ai_known_findable_trusted,seo_geo,B,core_frame,一致,True,Chris McCarron《CITED》公开书评,https://www.gogochimp.com/blog/best-ai-seo-books-2026
+content_chunking_for_ai,seo_geo,B,core_frame,一致,True,Chris McCarron《CITED》公开书评,https://www.gogochimp.com/blog/best-ai-seo-books-2026
+awareness_levels,ads,B,core_frame,一致,True,Eugene Schwartz《Breakthrough Advertising》公开解读,https://blog.adbeat.com/5-levels-customer-awareness/
+storybrand_two_cta,online_marketing,B,core_frame,一致,True,Donald Miller《Building a StoryBrand》公开解读,https://www.impactplus.com/learn/what-is-the-storybrand-framework
+bullseye_channel_testing,online_marketing,B,core_frame,一致,True,Gabriel Weinberg《Traction》出版方简介,https://echai.ventures/startingup/from/portfolio-penguin-random-house
+omtm_single_metric,online_marketing,B,core_frame,一致,True,Alistair Croll《Lean Analytics》公开方法论摘要,https://leananalyticsbook.com/
+jtbd_over_persona,online_marketing,B,core_frame,一致,True,Clayton Christensen《Competing Against Luck》作者访谈,https://www.alumni.hbs.edu/news-insights/stories/clay-christensen-on-competing-against-luck
+tech_priority_by_impact,seo_geo,B,own_data,一致,True,自查：技术 SEO 优先级公式（我们的构造，非外部主张）,https://developers.google.com/search/docs
+trend_not_single_week,seo_geo,B,core_frame,书本层/聚合源,True,Eric Enge《The Art of SEO》出版方简介,https://www.managementboek.nl/boek/9781098102616
+visual_hierarchy_three_levers,site_building,B,core_frame,一致,True,Adam Wathan & Steve Schoger《Refactoring UI》官方目录,https://refactoringui.com/
+long_tail_precondition,seo_geo,B,core_frame,一致,True,Chris Anderson《The Long Tail》出版方简介,https://books.google.com.sg/books?id=-TEJHt3rB40C
+measure_every_ad,ads,B,core_frame,一致,True,Claude Hopkins《Scientific Advertising》Google Books 简介,https://books.google.com.sg/books?id=BTcqkImEB-MC
+stepps_shareability,social,B,core_frame,一致,True,Jonah Berger《Contagious》公开摘要,https://www.supersummary.com/contagious-jonah-berger/summary/
+smallest_viable_audience,online_marketing,B,core_frame,死链,True,Seth Godin《This Is Marketing》Forbes 访谈,https://www.forbes.com/sites/micahsolomon/2018/11/08/a-surprising-new-way-to-grow-your-business-the-seth-godin-interview/
+one_guiding_sentence,online_marketing,B,core_frame,一致,True,Ann Handley《Everybody Writes》公开摘要,https://www.supersummary.com/everybody-writes/summary/
+north_star_quantifies_value,online_marketing,B,core_frame,一致,True,Sean Ellis《Hacking Growth》公开方法论摘要,https://www.penguinrandomhouse.com/books/545936/hacking-growth-by-sean-ellis-founder-of-growthhackerscom-and-morgan-brown/9780451497215/
+beachhead_and_references,online_marketing,B,core_frame,一致,True,Geoffrey Moore《Crossing the Chasm》公开摘要,https://www.harpercollins.com/products/crossing-the-chasm-3rd-edition-geoffrey-a-moore
+ai_summary_click_collapse,seo_geo,A,tactical_supplement,一致,True,Pew Research Center（900 人浏览数据，2025-07）,https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/
+geo_methods_domain_specific,seo_geo,A,tactical_supplement,一致,True,arXiv 2311.09735 GEO: Generative Engine Optimization (KDD 2024),https://arxiv.org/abs/2311.09735
+form_fields_over_steps,site_building,A,tactical_supplement,一致,True,Baymard Institute（2024-06 结账字段研究）,https://baymard.com/blog/checkout-flow-average-form-fields
+submit_failure_before_cro,online_marketing,A,own_data,一致,True,我们的 D1 site_events 实测（2026-11-28：2 条 failure 均 detail=project_type，属前端,https://www.anaricharge.com/inquiry
+query_dims_unusable,online_marketing,A,own_data,一致,True,我们的 GSC 实测（2026-11-24）,https://www.anaricharge.com/
+tech_priority_formula,seo_geo,B,own_data,一致,True,HTTP Archive Web Almanac 2024 SEO + Google Search Central,https://almanac.httparchive.org/en/2024/seo
+headline_five_times,ads,B,core_frame,受阻未核,True,David Ogilvy《Ogilvy on Advertising》公开摘录,https://www.campaignlive.co.uk/article/excerpt-from-confessions-of-an-advertising-man/4bn6ppntqxzzx09xhzzt323542
+caples_three_headline_classes,ads,A,core_frame,一致,True,John Caples《Tested Advertising Methods》全文（Internet Archive 扫描本）,https://archive.org/stream/tested-advertising-methods/Tested%20Advertising%20Methods_djvu.txt
+aeo_multi_source_trust,seo_geo,B,tactical_supplement,书本层/聚合源,True,Rodrigo Stockebrand《Answer Engine Optimization》公开解读,https://www.twosetai.com/blogs/what-ai-engines-hear-when-a-founder-speaks/
+four_jobs_of_seo,seo_geo,B,core_frame,书本层/聚合源,True,Will Coombe《3 Months to No. 1》公开摘要,https://sobrief.com/books/3-months-to-no-1
+permission_three_tests,online_marketing,B,core_frame,一致,True,Seth Godin《Permission Marketing》公开解读,https://www.mailjet.com/blog/marketing/permission-based-marketing/
+incomparable_offer,ads,B,core_frame,书本层/聚合源,True,Alex Hormozi《$100M Offers》公开摘要,https://skillhub.360.com/skills/getagentseal/founder-playbook/100m-offers
+retrieval_beats_schema,seo_geo,A,tactical_supplement,一致,True,Chen & Koudas《What Drives AI Citations?》(arXiv 2610.15033),https://arxiv.org/abs/2610.15033
+answer_first_brief,seo_geo,B,tactical_supplement,一致,True,HubSpot Marketing Blog（2026-11-30，AEO content strategy）,https://blog.hubspot.com/marketing/aeo-content-strategy
+citation_without_brand,seo_geo,B,tactical_supplement,一致,True,Growth Memo（Kevin Indig，引用其 Semrush 合作研究）,https://www.growth-memo.com/p/ai-search-meta-analysis-q4-2026
+link_relevance_over_volume,link_building,B,core_frame,书本层/聚合源,True,Julien Coquet《Link Building Mastery》公开简介,https://www.amazon.com.au/Link-Building-Mastery-Authority-Backlinks/dp/B094VR58YP
+links_from_assets,link_building,B,core_frame,书本层/聚合源,True,Ross Hudgens《Generative Engine Optimization》公开访谈,https://podcast.fm/search-with-llm-visibility
+keyword_worksheet_mapping,keyword_strategy,B,core_frame,书本层/聚合源,True,Jason McDonald《SEO Workbook》公开简介,https://www.amazon.co.uk/SEO-Fitness-Workbook-Optimization-Success/dp/1492740918
+seo_four_jobs_order,keyword_strategy,B,core_frame,书本层/聚合源,True,Will Coombe《3 Months to No. 1》公开摘要,https://sobrief.com/books/3-months-to-no-1
+gsc_topic_coverage_gap,keyword_strategy,A,tactical_supplement,一致,False,我们的 GSC 实测（2026-11-24：查询词仅覆盖 41% 曝光）,https://www.anaricharge.com/
+social_b2b_linkedin_primary,social,B,tactical_supplement,弱支持,True,LinkedIn Marketing Solutions（官方产品页）,https://business.linkedin.com/marketing-solutions/linkedin-pages
+social_repurpose_one_asset,social,B,tactical_supplement,一致,True,Hootsuite《Content distribution strategy: A social-first framework》,https://blog.hootsuite.com/content-distribution-strategy/
+social_trust_before_conversion,social,B,tactical_supplement,书本层/聚合源,True,"Gary Vaynerchuk《Jab, Jab, Jab, Right Hook》+ 我方 11 月归因（社媒带来询盘 0）",https://www.buffer.com/resources/social-media-marketing-strategy/
+question_title_match,seo_geo,A,tactical_supplement,一致,True,"Chen & Koudas《What Drives AI Citations?》(arXiv 2610.15033)，158,099 条回答",https://arxiv.org/abs/2610.15033
+retrieval_dominates_citation,seo_geo,A,tactical_supplement,一致,True,Chen & Koudas《What Drives AI Citations?》(arXiv 2610.15033),https://arxiv.org/abs/2610.15033
+citation_absorption,seo_geo,A,tactical_supplement,一致,True,From Citation Selection to Citation Absorption (arXiv 2604.25707)，602 ,https://arxiv.org/abs/2604.25707
+geo_rewrites_can_degrade,seo_geo,A,tactical_supplement,一致,True,"SAGEO Arena (arXiv 2602.12187, KDD 2026)",https://arxiv.org/abs/2602.12187
+paid_search_causal_lift,ads,A,tactical_supplement,一致,True,"Blake, Nosko & Tadelis《Consumer Heterogeneity and Paid Search Effectiv",https://www.nber.org/papers/w20171
+anchor_text_precision,link_building,A,tactical_supplement,一致,True,The Importance of Anchor Text for Ad Hoc Search Revisited (2019) + Met,https://www2.kbs.uni-hannover.de/fileadmin/institut/pdf/webscience/2019/The_Importance_of_Anchor_Text_for_Ad_Hoc_Search_Revisited.pdf
+wiki_link_editorial_rules,link_building,A,tactical_supplement,一致,True,Predicting Links on Wikipedia with Anchor Text Information (SIGIR 2021,https://arxiv.org/abs/2105.11734
+query_intent_commercial_split,keyword_strategy,A,tactical_supplement,一致,True,"JointMap: Joint Query Intent Understanding (SIGIR 2020, arXiv 2005.137",https://arxiv.org/abs/2005.13783
+ai_mode_long_queries,seo_geo,A,tactical_supplement,一致,True,Google Search Central Blog《How to be heard within the AI search conver,https://developers.google.com/search/blog/2026/12/the-ai-search-conversation
+platform_properties_in_search,social,A,tactical_supplement,一致,True,Google Search Central Blog《How to be heard within the AI search conver,https://developers.google.com/search/blog/2026/12/the-ai-search-conversation
+digital_pr_not_link_building,link_building,B,tactical_supplement,一致,True,Search Engine Journal《Digital PR Is Not Link Building – 6 Habits To Dr,https://www.searchenginejournal.com/digital-pr-is-not-link-building-6-habits-to-drop/596210/
+ai_overview_pos1_ctr_gap,seo_geo,B,tactical_supplement,一致,True,Growth Memo Q4 2026 AI Search Meta Analysis（转述 Ahrefs 30 万关键词研究）,https://www.growth-memo.com/p/ai-search-meta-analysis-q4-2026
+ai_mode_reduces_clicks_18pp,seo_geo,B,tactical_supplement,一致,True,Growth Memo Q4 2026 AI Search Meta Analysis（Kevin Indig）,https://www.growth-memo.com/p/ai-search-meta-analysis-q4-2026
+wikipedia_did_5_45,seo_geo,B,tactical_supplement,一致,True,Khosravi & Yoganarasimhan（经 Growth Memo Q4 2026 综述转述）,https://www.growth-memo.com/p/ai-search-meta-analysis-q4-2026
+ai_cites_extractable_values,seo_geo,B,tactical_supplement,一致,True,自查：Perplexity 引用页结构 vs 我方页面（n=2，含 1 个反例）,https://www.gohoslf.com/blog/ev-charging-station-cost
+correlated_observations_inflate_n,online_marketing,A,core_frame,一致,True,"Hanley & Lippman-Hand (1983) JAMA 249:1743「If nothing goes wrong, is e",https://pubmed.ncbi.nlm.nih.gov/6827763/
+geo_sources_fragmented,seo_geo,B,tactical_supplement,一致,True,自查：Perplexity 9 查询引用来源统计（2026-12-02 单次采样；明细 08-execution/geo/geo-citat,https://www.perplexity.ai/search?q=how+much+does+a+120+kW+DC+fast+charging+station+cost
+brand_query_contamination,online_marketing,B,own_data,一致,True,自查：GSC Search Console（本团队实测，URL 为工具入口而非文档）,https://search.google.com/search-console
+inp_replaced_fid,site_building,A,core_frame,一致,True,web.dev（Google）《Interaction to Next Paint (INP)》2025-09-02 更新,https://web.dev/articles/inp
+no_interaction_no_inp,site_building,A,tactical_supplement,一致,True,web.dev（Google）《Interaction to Next Paint (INP)》2025-09-02 更新,https://web.dev/articles/inp
+queries_matched_by_meaning,keyword_strategy,A,core_frame,一致,True,"Google《Understanding searches better than ever before》(Pandu Nayak, 20",https://blog.google/products/search/search-language-understanding-bert/
+ad_rank_six_factors,ads,A,core_frame,一致,True,Google Ads Help《About Ad Rank》,https://support.google.com/google-ads/answer/1722122
+gsc_totals_depend_on_dimension,online_marketing,B,own_data,一致,True,自查：GSC Search Console（本团队实测，URL 为工具入口而非文档）,https://search.google.com/search-console
+cta_param_must_match_form_options,site_building,B,own_data,一致,True,自查：全站 460 个 inquiry?project_type= 链接与表单选项比对（2026-12-02）,https://www.anaricharge.com/inquiry
+free_text_country_needs_normalization,online_marketing,B,own_data,一致,True,自查：D1 submissions.payload 实际取值（2026-12-02，2 条）,https://www.anaricharge.com/inquiry
+ai_referral_already_material,seo_geo,B,own_data,一致,True,自查：GA4（本团队实测，URL 为工具入口而非文档）,https://analytics.google.com
+ga4_internal_traffic_dominates,online_marketing,B,own_data,一致,True,自查：GA4（本团队实测，URL 为工具入口而非文档）,https://analytics.google.com
+ga4_broken_check_against_gsc,online_marketing,B,own_data,一致,True,自查：GA4（本团队实测，URL 为工具入口而非文档）,https://analytics.google.com
+platform_audience_scale,social,A,core_frame,一致,True,Pew Research Center《Americans' Use of Social Media in 2026》(2026-10-19,https://www.pewresearch.org/internet/fact-sheet/social-media/
+bounce_rate_redline_3pct,online_marketing,B,own_data,一致,True,自查：send_health.py 体检（2026-12-02，PR-2026H2 与 WAVE3-MEDIA）,https://www.anaricharge.com/
+deliverability_needs_two_signals,online_marketing,B,own_data,一致,True,自查：send_health.py（2026-12-02）open=0 但 reply=12,https://www.anaricharge.com/
+reply_count_needs_triage,online_marketing,B,own_data,一致,True,自查：send_health.py + outreach_triage（2026-12-02）,https://www.anaricharge.com/
+hygiene_checks_not_deliverability,online_marketing,B,own_data,一致,True,自查：list_hygiene（56 地址 clean）+ send_health（退信 6.67%/20%）2026-12-02,https://www.anaricharge.com/
