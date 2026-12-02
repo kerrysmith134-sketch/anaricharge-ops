@@ -2548,9 +2548,9 @@
   {
    "id": "hygiene_checks_not_deliverability",
    "domain": "online_marketing",
-   "claim": "列表卫生检查 != 送达性验证：list_hygiene 实测 56 个地址「clean」（dup 3 / suppressed-active 0 / invalid 0 / stale 15），但同期两个活动退信率 6.67% 与 20.0%。说明格式与去重通过 ≠ 地址真实存在——bounce 只能靠 SMTP/MX 探活或验证服务发现。",
+   "claim": "列表卫生检查 != 送达性验证：list_hygiene 判 56 地址 clean（无 invalid/无 suppressed-active），DNS MX 检查也不过（34 邮箱 / 28 域名全部有 MX），但同期退信率 6.67% 与 20.0%。说明我们的退信是**账户级不存在**（域名有邮件服务但地址已删/从未存在），只有 SMTP 探活或第三方验证服务才能发现。",
    "conditions": "发信前判断列表是否可用时",
-   "falsifier": "若接入 SMTP 探活后退信率仍 >3%，说明问题在域名声誉或内容，不在地址真实性",
+   "falsifier": "若接入 SMTP 探活后退信率仍 >3%，说明问题在域名声誉或内容，而非地址真实性；若探活后发现大部分退信来自少数几个域名，则应改为按域名批量验证",
    "source": {
     "tier": "B",
     "publisher": "自查：list_hygiene（56 地址 clean）+ send_health（退信 6.67%/20%）2026-12-02",
@@ -2559,7 +2559,7 @@
     "role": "own_data",
     "accessed": "2026-12-02"
    },
-   "action": "发信前对高价值名单做 SMTP/MX 探活（或第三方验证）；「hygiene clean」只说明格式与去重没问题，不代表可送达",
+   "action": "① 发信前用第三方验证服务（或 SMTP RCPT 探活）过名单；② DNS MX 检查只能筛掉「域名不存在」一类，不能替代账户级验证；③ 对已退信地址立即写 suppression",
    "metric": "退信率",
    "skill_target": [
     "email-enrichment"
@@ -2568,7 +2568,8 @@
    "durability": "time_sensitive",
    "review_due": "2027-06-02",
    "needs_review": false,
-   "added_at": "2026-12-02"
+   "added_at": "2026-12-02",
+   "review_note": "2026-12-02 更新：DNS MX 检查（34 邮箱/28 域名）全部有 MX → 退信不是域名级问题，是账户级；DNS 检查保留为发信前低成本筛查，但不能当送达性结论。"
   }
  ],
  "updated_at": "2026-12-02"
