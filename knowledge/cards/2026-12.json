@@ -1180,9 +1180,9 @@
   {
    "id": "query_dims_unusable",
    "domain": "online_marketing",
-   "claim": "低流量站的 GSC 查询词维度被匿名化到不可用于 KPI（实测可见查询仅覆盖约 41% 曝光、97% 点击不可见）。",
-   "conditions": "所有 KPI 口径设计",
-   "falsifier": "若站点日点击超过 1000，查询词可见度显著提高，可部分使用",
+   "claim": "低流量站的 GSC 查询词维度被匿名化到不可用于 KPI：实测 6 次拉取中，可见查询只覆盖 **35.9%–44.1% 的曝光**、**86.4%–100% 的点击不可见**（28 天聚合：曝光 39.9%、点击 95.2% 不可见）。",
+   "conditions": "任何用查询维度做 KPI 或选题决策之前",
+   "falsifier": "若站点日均点击超过约 100 次（匿名化阈值以下），可见查询比例会显著上升，本卡失效",
    "source": {
     "tier": "A",
     "publisher": "我们的 GSC 实测（2026-11-24）",
@@ -1191,7 +1191,7 @@
     "accessed": "2026-12-01",
     "role": "own_data"
    },
-   "action": "KPI 只用页面维度或无维度总量；查询词仅作选题参考，报数必须写区间+拉取时点+dataState",
+   "action": "KPI 只用页面维度或无维度总量；查询维度仅作选题线索，且必须标注「覆盖率约 40% 曝光」；不得用查询维度算 CTR 或写「某词表现好/差」",
    "metric": "口径一致性",
    "skill_target": [
     "marketing-measurement"
@@ -1199,8 +1199,10 @@
    "risk": "low",
    "added_at": "2026-12-01",
    "durability": "time_sensitive",
-   "review_due": "2026-12-15",
-   "needs_review": true
+   "review_due": "2027-06-02",
+   "needs_review": true,
+   "reviewed_at": "2026-12-02",
+   "review_note": "复核：6 次周拉取实测曝光覆盖 35.9–44.1%、点击不可见 86.4–100%（28d 聚合 95.2%）；原卡写「97%」偏单窗口，已改为区间"
   },
   {
    "id": "tech_priority_formula",
