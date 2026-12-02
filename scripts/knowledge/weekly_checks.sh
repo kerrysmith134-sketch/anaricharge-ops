@@ -39,6 +39,7 @@ run "技能数字限定词（信息）" python3 scripts/knowledge/skill_numbers_
 run "D1 漏斗基线（样本守卫）" python3 scripts/knowledge/funnel_baseline.py
 run "询盘同意率（改版后）" python3 scripts/knowledge/consent_rate.py
 run "来源文件一致性" python3 scripts/knowledge/sources_consistency.py
+run "技能绑定完整性" python3 scripts/knowledge/skill_binding_check.py
 if [ "${1:-}" != "--quick" ]; then
   run "来源链接（94 张卡）" python3 scripts/knowledge/source_links_check.py --all
 else

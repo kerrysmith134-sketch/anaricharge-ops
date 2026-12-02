@@ -36,6 +36,7 @@
 | `feedback.py` | **卡片反馈通道**：`add --card <id> --note "..."` 登记外部反馈并标 needs_review；`list` / `close` |
 | `reports/2026-12-card-quality-ledger.csv` | **98 张卡的质量台账**（id/域/tier/role/quality/是否核对/来源）|
 | `verify_coverage.py` | 来源核对覆盖率（A/B 级已核对 vs 未核对清单；避免重复核对）|
+| `skill_binding_check.py` | 每张绑定卡是否真出现在技能文件（正反双向；防知识丢失）|
 | `sources_consistency.py` | 两个来源文件是否一致；**月度循环前置步骤**：先把首页 URL 换成具体文章 |
 | `distill_queue.py` | 可蒸馏待办（区分索引页与真文章）|
 | `geo_ledger_check.py` | 两个来源文件是否一致（`sources.json` 才是摄取源，`sources_110.json` 是登记册）|
