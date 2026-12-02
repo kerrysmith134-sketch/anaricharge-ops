@@ -33,6 +33,7 @@
 | `audit.py` | **每轮收尾必跑**：六项一致性审计 |
 | `scorecard.py` | 看哪个技能卡太少、验证是否到期 |
 | `conflict_scan.py` | 扫技能里是否还在教 `invalidated.json` 里的旧做法（cycle 收尾必跑） |
+| `geo_cadence.py` | GEO 8 周采样协议检查器：该不该采、剩几次、有效样本量提醒（见 `knowledge/geo-8week-protocol.md`） |
 | `freshness.py` | 时效审计：年龄（fresh/aging/stale）+ 复核状态（reviewed/scheduled/overdue）双维度 |
 | `rebuild_sections.py` | **改完卡片后必跑**：以卡片库为准重建技能索引（幂等，防台账漂移） |
 | `compact_sections.py` | 技能被知识淹没时（占比 >40%）：压缩为一行动作 + id |
