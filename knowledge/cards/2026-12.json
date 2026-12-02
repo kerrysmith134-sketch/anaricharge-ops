@@ -641,8 +641,8 @@
    "falsifier": "若页面是沉浸式长文，过度简化会让内容显得碎片化",
    "source": {
     "tier": "B",
-    "publisher": "Steve Krug《Don't Make Me Think》公开要点",
-    "url": "https://ixdf.org/literature/article/don-t-make-me-think-key-learning-points-ux-design-for-the-web",
+    "publisher": "Steve Krug《Don't Make Me Think, Revisited》· Krug 第二定律（原文经 UserTesting 官方样章 PDF 检索片段确认）",
+    "url": "https://www.nngroup.com/books/dont-make-me-think-revisited/",
     "published": "book-summary",
     "accessed": "2026-12-01",
     "role": "core_frame"
@@ -665,8 +665,8 @@
     }
    ],
    "reviewed_at": "2026-12-02",
-   "review_note": "2026-12-02 核对：引用 URL 返回 200，但内容已变成 ixdF 的文章列表/推荐位，**不再包含 Don't Make Me Think 的学习要点**。主张本身出自 Krug 书中「三次无需思考的点击优于一次需要思考的点击」，属书本层；该 URL 不可作为回查证据。",
-   "source_quality": "weak:page-mismatch（URL 200 但已不是该文章）"
+   "review_note": "2026-12-02 换源：原 ixdF 链接 200 但文章已换 → 改挂 NN/g 书目页。原文『three mindless, unambiguous clicks equal one click that requires thought』（Krug 第二定律）经 UserTesting 官方样章 PDF 的检索片段确认；但该 PDF 端点直接抓取返回 HTML 包装，**未取得 PDF 文本本身** → 标 partial，不冒充已逐句核对。",
+   "source_quality": "partial:book-quote"
   },
   {
    "id": "rankings_are_vanity",
