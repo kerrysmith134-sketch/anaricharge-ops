@@ -33,6 +33,17 @@ def pt_today():
     return dt.date.fromisoformat(m.group(0)) if m else dt.date.today()
 
 
+def summarize_segments(detail):
+    """按位次段聚合（4–7 / 8–15 / 其他）；detail 元素为 (url, base_imp, cur_imp, base_pos, cur_pos, clicks)"""
+    seg = {"4–7": [0, 0], "8–15": [0, 0], "其他": [0, 0]}
+    for u, bi, ci, bp, cp, k in detail:
+        key = "4–7" if bp and 4 <= bp <= 7 else ("8–15" if bp and 8 <= bp <= 15 else "其他")
+        seg[key][0] += ci
+        seg[key][1] += k
+    return {k: {"impressions": v[0], "clicks": v[1],
+                "ctr": (v[1] / v[0]) if v[0] else None} for k, v in seg.items() if v[0]}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cohort", default="knowledge/cohorts/2026-12.json")
@@ -86,6 +97,18 @@ def main():
     verdict = "PASS" if ((ok_ctr or ok_clicks) and not pos_bad) else "FAIL"
 
     print(f"  队列 {c['id']} · 观察 {start}~{end}（{observe} 天窗口）\n")
+    # 按位次段聚合（4–7 / 8–15 / 其他）——合并成一个 CTR 会掩盖段间差异
+    seg = {"4–7": [0, 0], "8–15": [0, 0], "其他": [0, 0]}
+    for u, bi, ci, bp, cp, k in detail:
+        key = "4–7" if bp and 4 <= bp <= 7 else ("8–15" if bp and 8 <= bp <= 15 else "其他")
+        seg[key][0] += ci; seg[key][1] += k
+    print("  | 位次段 | 当前展示 | 点击 | CTR |")
+    print("  |---|---|---|---|")
+    for k2, (i2, c2) in seg.items():
+        if i2 == 0:
+            continue
+        print(f"  | {k2} | {i2} | {c2} | {c2/i2*100:.2f}% |")
+    print()
     print("  | 页面 | 基线展示 | 当前展示 | 基线位次 | 当前位次 | 点击 |")
     print("  |---|---|---|---|---|---|")
     for u, bi, ci, bp, cp, k in detail:
