@@ -72,6 +72,15 @@ python3 scripts/gsc_pull.py --start <T-28> --end <T-2> --out 08-execution/daily/
 **不允许**：按"我觉得重要"临时加页、改阈值、缩短窗口。
 若规则产出不足 10 页，第二批作废（样本不足），改用内链/正文方向，**不硬凑**。
 
+## 五之二、执行授权（2026-12-03 用户确认）
+用户明确选择：**12-13 冻结结束后直接执行并发布**（14 页 title 补丁），不需要当天二次确认。
+执行入口固定为：
+```bash
+bash scripts/knowledge/execute_cohort.sh --apply
+```
+（含：冻结闸 → dry-run → 应用 → 构建 → 5 道门禁 → 发布 → 部署核对 → IndexNow → 线上标题核对 → 执行证据）
+**回滚路径已演练**（runbook J 节：git revert → 门禁 → 0 差异）。
+
 ## 六、失败时的止损
 - 一次 FAIL 不推翻整套知识：**同一公式在第二批再验一次**（两批都 FAIL 才停用）
 - 回滚走 `verify.py --rollback` + 121 条回滚清单，LEDGER 记 `failed`

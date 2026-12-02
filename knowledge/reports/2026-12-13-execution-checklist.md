@@ -1,0 +1,48 @@
+# 12-13 执行清单（用户已授权直接执行并发布）
+
+> 授权：2026-12-03 用户确认「直接执行并发布」（记于预注册「五之二」）。
+
+## 执行前（当天早上）
+```bash
+# 1) 冻结是否已解除（12-12 为最后一天 → 12-13 通过）
+python3 -c "import json,datetime as dt;d=json.load(open('ops/FREEZE.json'));print(d['end'], dt.date.today())"
+
+# 2) 站点仓库干净
+python3 scripts/knowledge/site_repo_guard.py
+
+# 3) 补丁仍可精确匹配（14/14）
+python3 scripts/knowledge/apply_cohort.py
+
+# 4) 基线复核（防止回溯定稿漂移）
+python3 scripts/gsc_pull.py --start 2026-11-03 --end 2026-11-30 --out /tmp/gsc-base-verify.json
+```
+
+## 执行（一条命令，含 9 个步骤）
+```bash
+bash scripts/knowledge/execute_cohort.sh --apply
+```
+步骤：冻结闸 → 补丁 dry-run → 应用（自动备份 /tmp/cohort-backup-*）→ 构建 →
+validate/check-facts/前端测试/入链审计 → publish.sh（分支检查+门禁+提交+推送+线上 200）→
+部署一致性复核 → IndexNow 重提 → 线上标题核对（14/14 新标题）→ 执行证据
+
+## 执行后立即核对
+```bash
+python3 scripts/knowledge/cohort_live_check.py --expect new     # 必须 14/14
+python3 scripts/knowledge/execution_audit.py                    # 队列补丁 14/14
+bash 06-site/anari-new-site/scripts/tools/deploy-sync-check.sh  # 0
+```
+
+## 若失败
+- 任一步 fail → 脚本即停，**不要跳步**
+- 已发布但页面异常 → 回滚（runbook J 节：`git revert` → 门禁 → publish → 0 差异）
+- 线上标题核对不过 → 先查 CDN 缓存/部署，**不进观察期**
+
+## 观察期与判定
+| 时间 | 动作 |
+|---|---|
+| 12-13 | 执行日（本清单） |
+| 12-20 | 7 天方向读数：`cohort_verdict.py --gsc <数据> --directional`（不判定） |
+| 12-26 | 14 天窗口结束 |
+| **12-28** | 判定：`cohort_verdict.py --gsc 08-execution/daily/gsc-cohort-2026-12-26.json` |
+
+**判定前不要看主判页的点击差异**（预注册要求：不提前偷看）。
