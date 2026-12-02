@@ -102,6 +102,7 @@
   "consent_mode_wait",
   "correlated_observations_inflate_n",
   "free_text_country_needs_normalization",
+  "ga4_broken_check_against_gsc",
   "ga4_internal_traffic_dominates",
   "gsc_topic_coverage_gap",
   "gsc_totals_depend_on_dimension",

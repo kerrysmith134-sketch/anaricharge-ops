@@ -2374,6 +2374,31 @@
    "review_due": "2027-06-02",
    "needs_review": false,
    "added_at": "2026-12-02"
+  },
+  {
+   "id": "ga4_broken_check_against_gsc",
+   "domain": "online_marketing",
+   "claim": "GA4 可能整体断采而没人发现：11-12~11-29 实测 GA4 外部会话 0，而 GSC 同期 48 次点击（比值从 2.25 掉到 0.00）。任何单一分析工具都必须与第二个独立数据源做量级对账，否则会把「管道断了」误读成「流量归零」。",
+   "conditions": "用 GA4/任一埋点做渠道与转化结论之前",
+   "falsifier": "若 GA4 修复后比值回到 0.5–1.5 且持续 7 天，说明本次为一次性故障；本卡仍保留作为对账要求",
+   "source": {
+    "tier": "B",
+    "publisher": "自查：GA4 Data API 与 GSC API 同窗口对账（2026-12-02）",
+    "url": "https://analytics.google.com",
+    "published": "2026-12",
+    "role": "own_data",
+    "accessed": "2026-12-02"
+   },
+   "action": "每周做一次「GA4 外部会话 / GSC 点击」比值检查；<0.3 或 >3 立刻查采集；GA4 断采期间只用 GSC+D1 报数",
+   "metric": "比值稳定在 0.5–1.5",
+   "skill_target": [
+    "marketing-measurement"
+   ],
+   "risk": "high",
+   "durability": "time_sensitive",
+   "review_due": "2027-03-02",
+   "needs_review": false,
+   "added_at": "2026-12-02"
   }
  ],
  "updated_at": "2026-12-02"
