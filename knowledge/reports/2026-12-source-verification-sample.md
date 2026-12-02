@@ -33,3 +33,20 @@
 - 只抽查 3 张（link_building 域），其余 37 张 A 级卡未逐句核对
 - 核对靠抓取页面文本，未处理页面改版后的措辞微调
 - 建议：每次月度循环抽查 3 张不同域的 A 级卡（滚动覆盖）
+
+---
+
+## 第二批抽查（2026-12-02，另外 3 张 A 级卡，跨 3 个域）
+
+| 卡 | 域 | 原文核对 | 判定 |
+|---|---|---|---|
+| `consent_denied_default` | online_marketing | Google tag-platform consent 指南示例：default 时四参数全 `denied`（含 ad_user_data / ad_personalization）| ✅ 一致 |
+| `retrieval_dominates_citation` | seo_geo | arXiv 2610.15033 摘要：引擎检索解释 **32%** 变异、页面属性 **2.8%** | ✅ 一致 |
+| `query_intent_commercial_split` | keyword_strategy | arXiv 2005.13783（JointMap）摘要：联合建模意图层级+类目；**1.5%（2019 年 3,300 万条）为非商业意图** | ⚠️ **主张已收紧** |
+
+### 第三张为什么收紧
+原卡写「意图层级可从查询日志中学习」——论文实际是**联合建模查询意图层级与商品类目**，
+并给出"非商业意图占 1.5%"这个具体事实。原写法比论文宽，已改成与摘要一致的表述。
+
+## 累计覆盖率
+6/40 张 A 级卡已与原文核对（15%）。建议每月滚动抽查 3 张不同域。

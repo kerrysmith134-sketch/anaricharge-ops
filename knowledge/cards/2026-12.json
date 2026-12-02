@@ -462,7 +462,9 @@
    "added_at": "2026-12-01",
    "durability": "time_sensitive",
    "review_due": "2026-12-27",
-   "needs_review": false
+   "needs_review": false,
+   "reviewed_at": "2026-12-02",
+   "review_note": "2026-12-02 原文核对（tag-platform consent guide）：示例为 consent default 四参数全 denied（ad_storage/ad_user_data/ad_personalization/analytics_storage）— 与卡片一致"
   },
   {
    "id": "ad_rank_quality_levers",
@@ -1752,7 +1754,9 @@
    "added_at": "2026-12-01",
    "durability": "time_sensitive",
    "review_due": "2026-12-27",
-   "needs_review": false
+   "needs_review": false,
+   "reviewed_at": "2026-12-02",
+   "review_note": "2026-12-02 原文核对（arXiv 2610.15033 摘要）：引擎检索解释 32% 变异、页面属性 2.8% — 与卡片一致"
   },
   {
    "id": "citation_absorption",
@@ -1893,7 +1897,7 @@
   {
    "id": "query_intent_commercial_split",
    "domain": "keyword_strategy",
-   "claim": "查询意图可分为商业与非商业两类，且意图层级可从查询日志中学习；把两类混在同一内容策略里会同时做不好。",
+   "claim": "JointMap（SIGIR 2020）把查询意图层级与商品类目联合建模以提升查询理解；论文指出电商查询中约 1.5%（2019 年 3,300 万条）为非商业意图（折扣、营业时间、安装指南等），需与商业意图分开处理。",
    "conditions": "选题的商业意图分层",
    "falsifier": "若品类检索量极小（每词每月个位数），意图分层没有统计意义，只能靠人工判断",
    "source": {
@@ -1916,7 +1920,7 @@
    "review_due": "2029-12-02",
    "needs_review": false,
    "reviewed_at": "2026-12-02",
-   "review_note": "复核：商业/非商业意图分层是检索基本框架（非算法细节），保留并升为 foundational。",
+   "review_note": "2026-12-02 原文核对（arXiv 2005.13783 摘要）：JointMap 联合建模意图层级+类目；1.5% 非商业意图。原卡写法「可从查询日志学习意图层级」较宽，已按摘要收紧",
    "review_support": "https://developers.google.com/search/docs/appearance/page-experience"
   },
   {
