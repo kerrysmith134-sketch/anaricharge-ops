@@ -2233,10 +2233,10 @@
    "falsifier": "若某页品牌词占比高但仍有正常 CTR（说明用户确实在找我们），则不适用；或查询维度覆盖率显著提升后重算发现占比失真",
    "source": {
     "tier": "B",
-    "publisher": "自查：GSC page×query 维度 843 行 / 201 页（2026-11-02~11-29）",
+    "publisher": "自查：GSC Search Console（本团队实测，URL 为工具入口而非文档）",
     "url": "https://search.google.com/search-console",
     "published": "2026-12",
-    "role": "tactical_supplement",
+    "role": "own_data",
     "accessed": "2026-12-02"
    },
    "action": "选页规则加一条：可见查询里品牌/他站词占比 ≥40% 的页，先从「改标题机会」里剔除，单列为品牌错配问题（站点归属/命名/301 层面的事，不是文案的事）",
@@ -2249,7 +2249,8 @@
    "durability": "time_sensitive",
    "review_due": "2027-06-02",
    "needs_review": false,
-   "added_at": "2026-12-02"
+   "added_at": "2026-12-02",
+   "review_note": " | 2026-12-02 复核：来源是我们自己从 GSC Search Console 拉的数据，URL 只是工具入口；已改 role=own_data，避免被当成外部文献。"
   },
   {
    "id": "inp_replaced_fid",
@@ -2370,7 +2371,7 @@
    "falsifier": "若 Google 修复该差异（两种维度结果一致），本卡作废",
    "source": {
     "tier": "B",
-    "publisher": "自查：GSC API 三种维度对照（空/date/page，2026-12-02）",
+    "publisher": "自查：GSC Search Console（本团队实测，URL 为工具入口而非文档）",
     "url": "https://search.google.com/search-console",
     "published": "2026-12",
     "role": "own_data",
@@ -2386,7 +2387,8 @@
    "durability": "time_sensitive",
    "review_due": "2027-06-02",
    "needs_review": false,
-   "added_at": "2026-12-02"
+   "added_at": "2026-12-02",
+   "review_note": " | 2026-12-02 复核：来源是我们自己从 GSC Search Console 拉的数据，URL 只是工具入口；已改 role=own_data，避免被当成外部文献。"
   },
   {
    "id": "cta_param_must_match_form_options",
@@ -2448,7 +2450,7 @@
    "falsifier": "若 12 月整月仍为 0，说明是偶发而非渠道（需查 /about 抓取与内容变更）；若 12 月恢复到 ≥5，则本卡按「月度 5–15 会话」表述",
    "source": {
     "tier": "B",
-    "publisher": "自查：GA4 sessionSource 28 天 + D1 attr_last.referrer（2026-12-02）",
+    "publisher": "自查：GA4（本团队实测，URL 为工具入口而非文档）",
     "url": "https://analytics.google.com",
     "published": "2026-12",
     "role": "own_data",
@@ -2464,7 +2466,8 @@
    "durability": "time_sensitive",
    "review_due": "2027-03-02",
    "needs_review": false,
-   "added_at": "2026-12-02"
+   "added_at": "2026-12-02",
+   "review_note": " | 2026-12-02 复核：来源是我们自己从 GA4 拉的数据，URL 只是工具入口；已改 role=own_data，避免被当成外部文献。"
   },
   {
    "id": "ga4_internal_traffic_dominates",
@@ -2474,7 +2477,7 @@
    "falsifier": "若团队停止自测且 GA4 过滤器覆盖，direct+tagassistant 占比落到 <20%，本卡影响减弱",
    "source": {
     "tier": "B",
-    "publisher": "自查：GA4 sessionSource×medium（2026-11-03~11-11，2026-12-02 拉取）",
+    "publisher": "自查：GA4（本团队实测，URL 为工具入口而非文档）",
     "url": "https://analytics.google.com",
     "published": "2026-12",
     "role": "own_data",
@@ -2489,7 +2492,8 @@
    "durability": "time_sensitive",
    "review_due": "2027-06-02",
    "needs_review": false,
-   "added_at": "2026-12-02"
+   "added_at": "2026-12-02",
+   "review_note": " | 2026-12-02 复核：来源是我们自己从 GA4 拉的数据，URL 只是工具入口；已改 role=own_data，避免被当成外部文献。"
   },
   {
    "id": "ga4_broken_check_against_gsc",
@@ -2499,7 +2503,7 @@
    "falsifier": "若同意接受率显著提升（例如 >50%）后 GA4 外部会话≈GSC 点击（比值 0.5–1.5），则本卡按「同意率决定可见度」表述；若修好仍为 0 才回到「采集故障」假设",
    "source": {
     "tier": "B",
-    "publisher": "自查：GA4 Data API 与 GSC API 同窗口对账（2026-12-02）",
+    "publisher": "自查：GA4（本团队实测，URL 为工具入口而非文档）",
     "url": "https://analytics.google.com",
     "published": "2026-12",
     "role": "own_data",
@@ -2514,7 +2518,8 @@
    "durability": "time_sensitive",
    "review_due": "2027-03-02",
    "needs_review": false,
-   "added_at": "2026-12-02"
+   "added_at": "2026-12-02",
+   "review_note": " | 2026-12-02 复核：来源是我们自己从 GA4 拉的数据，URL 只是工具入口；已改 role=own_data，避免被当成外部文献。"
   },
   {
    "id": "platform_audience_scale",

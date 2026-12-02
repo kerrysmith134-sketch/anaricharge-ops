@@ -172,3 +172,11 @@ A 级卡从 40 → **39**（降级 1 张）。
 - 书摘聚合站与主题相近的博客（Buffer、ixdF、keyword-research 页）：**容易挂错链接**
 
 → 修正我上一轮的判断：B 级不是整体不可靠，而是**「泛泛主题文」这一子类不可靠**。
+
+## 顺带修正：5 张卡把「工具入口」当成了外部来源
+`brand_query_contamination` / `gsc_totals_depend_on_dimension` / `ai_referral_already_material` /
+`ga4_internal_traffic_dominates` / `ga4_broken_check_against_gsc`
+原来 link 指向 `search.google.com/search-console` 或 `analytics.google.com`（**应用首页，不是文档**）。
+
+→ 已改 `role: own_data`，publisher 写成「自查：GSC/GA4（本团队实测，URL 为工具入口而非文档）」。
+理由：这些主张的依据是我们自己拉的数据，不是 Google 文档的表述；标成外部来源会让人误以为可以去文档里查证。
