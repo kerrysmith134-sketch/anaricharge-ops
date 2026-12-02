@@ -110,9 +110,26 @@ def verdict_probe(clicks_each, expect):
         json.dump({"pages": pages}, f)
         path = f.name
     try:
-        r = subprocess.run(["python3", "scripts/knowledge/cohort_verdict.py", "--gsc", path],
+        r = subprocess.run(["python3", "scripts/knowledge/cohort_verdict.py", "--gsc", path, "--force"],
                            cwd=WS, capture_output=True, text=True, timeout=120)
         return f"判定：**{expect}**" in r.stdout
+    finally:
+        os.unlink(path)
+
+
+def verdict_window_guard():
+    """未到 verdict_schedule.verdict_14d 时，cohort_verdict 不得输出 PASS/FAIL。"""
+    import tempfile
+    c = json.load(open(os.path.join(KB, "cohorts/2026-12.json"), encoding="utf-8"))
+    pages = [{"page": "https://www.anaricharge.com" + u, "impressions": 60,
+              "clicks": 2, "position": 6} for u in c["primary_group"]["pages"]]
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as f:
+        json.dump({"pages": pages}, f)
+        path = f.name
+    try:
+        r = subprocess.run(["python3", "scripts/knowledge/cohort_verdict.py", "--gsc", path],
+                           cwd=WS, capture_output=True, text=True, timeout=120)
+        return "未到判定日" in r.stdout and "判定：**PASS**" not in r.stdout
     finally:
         os.unlink(path)
 
@@ -156,7 +173,10 @@ def main():
     cases.append(("cohort_verdict PASS 路径", verdict_probe(clicks_each=1, expect="PASS")))
     cases.append(("cohort_verdict FAIL 路径", verdict_probe(clicks_each=0, expect="FAIL")))
 
-    # 11) 口径体检脚本可运行且无阻断项
+    # 11) 判定窗口守卫：未到判定日必须拒绝出 PASS/FAIL
+    cases.append(("cohort_verdict 未到期拒绝判定", verdict_window_guard()))
+
+    # 12) 口径体检脚本可运行且无阻断项
     _pf = subprocess.run(["python3", "scripts/knowledge/kpi_preflight.py"],
                          cwd=WS, capture_output=True, text=True, timeout=180)
     cases.append(("kpi_preflight 无阻断项", _pf.returncode == 0))

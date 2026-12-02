@@ -46,9 +46,22 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--gsc", default="")
     ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--directional", action="store_true", help="未到判定日时只看方向（不带 PASS/FAIL）")
+    ap.add_argument("--force", action="store_true", help="未到判定日强行出结论（会在输出标注预览）")
     a = ap.parse_args()
 
     c = json.load(open(COHORT, encoding="utf-8"))
+    # 2026-12-02 加：判定窗口守卫（预注册要求「窗口不缩」）。
+    # 之前只有 cohort_verify 有守卫，cohort_verdict 会在第 2 天就出 PASS/FAIL。
+    sched = c.get("verdict_schedule") or {}
+    verdict_day = sched.get("verdict_14d")
+    if verdict_day and a.gsc and not (getattr(a, "force", False) or getattr(a, "directional", False)):
+        today = dt.date.today()
+        if today < dt.date.fromisoformat(verdict_day):
+            print(f"  ⛔ 未到判定日：{verdict_day}（今天 {today}，还差 {(dt.date.fromisoformat(verdict_day)-today).days} 天）")
+            print("     预注册规定「窗口不缩」——提前判定会让结论无效。")
+            print("     只看方向请用 --directional；确需预览请加 --force（不会改口径但会标注）。")
+            return 0
     pg = c["primary_group"]
     thr = pg["criteria"]["clicks_min_14d"]
     if a.dry or not a.gsc:
@@ -88,6 +101,11 @@ def main():
         print(f"   {t}: 页 {s['pages']} · 展示 {s['impressions']} · 点击 {s['clicks']} · CTR {s['ctr']*100:.2f}%")
 
     verdict = "PASS" if s_pri["clicks"] >= thr else "FAIL"
+    if verdict_day and dt.date.today() < dt.date.fromisoformat(verdict_day):
+        if getattr(a, "directional", False):
+            print(f"\n  📐 方向读数（非判定；判定日 {verdict_day}）：primary 点击 {s_pri['clicks']} / 阈值 {thr}")
+            return 0
+        print(f"\n  ⚠️ 预览模式（未到 {verdict_day}）：下面结论**不可作为判定**")
     print(f"\n  判定：**{verdict}**（primary 点击 {s_pri['clicks']} / 阈值 {thr}）")
     if verdict == "FAIL":
         print("   → 先看分组诊断：known 组动、impressions_only 组不动 ⇒ 措辞问题；两组都不动 ⇒ 公式无效")
