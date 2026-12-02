@@ -73,3 +73,23 @@
 ## 累计覆盖率
 **11/40 张 A 级卡已与原文核对（27.5%）**。
 四批结果：10 一致 · 1 主张过宽（已收紧）。
+
+## 第五批抽查（2026-12-02，同一文档覆盖 6 张卡）
+Google《Spam policies》一页覆盖 6 张卡，逐条核对：
+
+| 卡 | 原文 | 判定 |
+|---|---|---|
+| `scaled_content_abuse` | 「Scaled content abuse is when many pages are generated for the primary purpose of manipulating search rankings and not helping users」| ✅ |
+| `cloaking_prohibition` | 「presenting different content to users and search engines with the intent to manipulate search rankings」| ✅ |
+| `doorway_abuse` | 「sites or pages created to rank for specific, similar search queries… lead users to intermediate pages」| ✅ |
+| `keyword_stuffing` | 「filling a web page with keywords… appear in a list or group, unnaturally, or out of context」| ✅ |
+| `site_reputation_abuse` | 该页列其为禁止做法（仅列举，无独立定义段）| ⚠️ 页面仅列举 |
+| **`programmatic_index_bloat`** | **该页没有这个主张**（sitemap 只在导航出现）| ❌ **降级 B** |
+
+### 本轮最重要的一条
+`programmatic_index_bloat` 原引 spam-policies 页，但那页**根本没有「sitemap 摊薄抓取预算」这个说法**——
+这是**我们的推断，却被标成了 A 级外部来源**。已降级为 B（own/inferred），并在 claim 里写明「非 Google 文档明文」。
+
+## 累计
+**17/40（42.5%）**；五批：15 一致 · 1 过宽 · 1 错标 A 级 · 1 页面仅列举。
+A 级卡从 40 → **39**（降级 1 张）。
