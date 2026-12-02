@@ -39,7 +39,10 @@ def main():
         dur = c.get("durability", "time_sensitive")
         y = year_of(c["source"].get("published"))
         if y is None:
-            age, months = "undated", None
+            # 2026-12-03：书籍摘要卡 published="book-summary" 无版本年份 → 单独归类，
+            # 不混进 undated（否则看着像漏填，其实无从得知）
+            age = "undated_book" if str(c["source"].get("published")) == "book-summary" else "undated"
+            months = None
         else:
             months = (TODAY.year - y) * 12 + TODAY.month - 1
             fresh_lim, stale_lim = (36, 60) if dur == "foundational" else (12, 24)
@@ -65,7 +68,9 @@ def main():
                          ensure_ascii=False, indent=1))
         return 0
     ca, cr = Counter(r["age"] for r in rows), Counter(r["review"] for r in rows)
-    print(f"  年龄：fresh {ca['fresh']} · aging {ca['aging']} · stale {ca['stale']} · undated {ca['undated']}（共 {len(rows)}）")
+    print(f"  年龄：fresh {ca['fresh']} · aging {ca['aging']} · stale {ca['stale']} · "
+          f"undated {ca['undated']} · **undated_book {ca.get('undated_book', 0)}**"
+          f"（书籍无版本年份，无从计算年龄；共 {len(rows)}）")
     print(f"  复核：reviewed {cr['reviewed']} · scheduled {cr['scheduled']} · overdue {cr['overdue']} · unplanned {cr['unplanned']}")
     if actionable:
         print(f"\n  ⛔ 复核逾期（必须先复核才能继续指导动作）—— {len(actionable)} 张：")
