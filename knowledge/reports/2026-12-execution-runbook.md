@@ -176,3 +176,31 @@ bash scripts/knowledge/weekly_checks.sh --quick  # 跳过网络检查
 2026-12-02 实跑：**八项全通过**。
 覆盖：七项一致性审计 · 故障注入自检(15) · 旧信念冲突扫描 · 时效 · 口径体检 ·
 判定窗口守卫 · GEO 采样节奏 · 来源链接（0 死链，10 张 weak 已标）。
+
+## J. 回滚路径（2026-12-02 **已演练通过**）
+如果 12-13 的 14 页补丁上线后出问题（KPI 反向、或页面异常），按此回滚：
+
+```bash
+cd 06-site/anari-new-site
+git revert --no-edit <补丁提交>       # 或 git revert HEAD
+npm run build
+node validate.js && node scripts/check-facts.js && node --test tests/site.test.js
+SCOPE="site/" bash scripts/tools/publish.sh "回滚：14 页 title 恢复" site/
+bash scripts/tools/deploy-sync-check.sh
+```
+
+### 演练结果（2026-12-02，/tmp/rb-git 克隆沙箱）
+| 步骤 | 结果 |
+|---|---|
+| 应用 14 页补丁 | ✅ 14 文件改动 |
+| 构建 + validate + facts + tests | ✅ 全过 |
+| `git revert --no-edit HEAD` | ✅ 干净回滚 |
+| 回滚后再跑构建与三项门禁 | ✅ 全过 |
+| **与原始基线的差异** | **0 文件** |
+
+**结论：回滚路径可用，且能回到与提交前完全一致的状态。**
+
+### 一个护栏（今天新增）
+`apply_cohort.py --apply` 现在默认目标为生产仓库时**拒绝执行**；
+沙箱演练必须 `--site-dir /tmp/<sandbox>/site`，生产执行入口 `execute_cohort.sh` 显式带
+`--i-know-this-is-prod`。周检含 `site_repo_guard.py`（冻结期内站点仓库必须干净）。
