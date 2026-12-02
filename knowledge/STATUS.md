@@ -17,7 +17,9 @@
 ```
 基线 → 摄取 → 卡片校验 → 索引重建 → 提案 → 时效 → 故障自检 → 冲突扫描 → 审计 → 台账
 ```
-16 个脚本；`audit` 七项 · `selftest` **12/12** · `conflict_scan` 0 残留（7 条被推翻信念）· `rebuild` 幂等。
+16 个脚本；`audit` 七项 · `selftest` **13/13** · `conflict_scan` 0 残留（7 条被推翻信念）· `rebuild` 幂等。
+
+**判定前三步**：`kpi_preflight.py`（口径体检）→ `cohort_verdict.py`（机械判定）→ `execution_audit.py`（执行证据）。
 
 **12-15 判定用机械脚本**：`python3 scripts/knowledge/cohort_verdict.py --gsc <新数据>`（规则读 cohort JSON，不临场改口径）。
 
