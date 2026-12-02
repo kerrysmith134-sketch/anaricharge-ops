@@ -127,7 +127,9 @@
    "added_at": "2026-12-01",
    "durability": "time_sensitive",
    "review_due": "2026-12-27",
-   "needs_review": false
+   "needs_review": false,
+   "reviewed_at": "2026-12-02",
+   "review_note": "2026-12-02 原文核对（web.dev vitals）：LCP ≤2.5s、INP ≤200ms、CLS ≤0.1，且以 75 分位测量 — 与卡片一致"
   },
   {
    "id": "crawlable_anchors",
@@ -1835,7 +1837,7 @@
    "review_due": "2029-12-02",
    "needs_review": false,
    "reviewed_at": "2026-12-02",
-   "review_note": "复核：增量性（incrementality）原理未变；Google Ads 仍在文档中建议用实验/对照衡量（Ad Rank 与转化口径改动不影响因果结论）。结论保留，按 foundational 36 个月复核。",
+   "review_note": "2026-12-02 原文核对（NBER w20171 摘要）：eBay 大规模田野实验；品牌词广告无可测短期收益；非品牌词仅新/低频用户受正向影响，高频用户不受影响且占大部分花费 → 平均回报为负。与卡片一致",
    "review_support": "https://support.google.com/google-ads/answer/1722122"
   },
   {
