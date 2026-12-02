@@ -652,7 +652,8 @@
     }
    ],
    "reviewed_at": "2026-12-02",
-   "review_note": " | 反馈处理：自测通过，关闭（无实质修改）"
+   "review_note": "2026-12-02 核对：引用 URL 返回 200，但内容已变成 ixdF 的文章列表/推荐位，**不再包含 Don't Make Me Think 的学习要点**。主张本身出自 Krug 书中「三次无需思考的点击优于一次需要思考的点击」，属书本层；该 URL 不可作为回查证据。",
+   "source_quality": "weak:page-mismatch（URL 200 但已不是该文章）"
   },
   {
    "id": "rankings_are_vanity",

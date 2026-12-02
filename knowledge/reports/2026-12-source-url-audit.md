@@ -62,3 +62,10 @@ weak：10 → **7 张**（已换源 3 张：beachhead / north_star / omtm）
 剩余 7 张：trend_not_single_week · four_jobs_of_seo · seo_four_jobs_order · incomparable_offer ·
 link_relevance_over_volume · links_from_assets · keyword_worksheet_mapping
 （O'Reilly 系 403；作者站未找到；Amazon 系反爬——不猜、不编）
+
+## 十、链接检查的盲区：200 ≠ 内容匹配（2026-12-02 发现）
+`source_links_check.py` 只判 HTTP 状态。实测 `krug_cognitive_load` 的 ixdF 链接返回 **200**，
+但打开已是文章列表/推荐位，**原文章内容不在了**。
+
+→ 已标 `source_quality: weak:page-mismatch`，并在 `MECHANISM-LIMITS.md` 记录为检查盲区。
+→ 若要做完整核对，必须**比对内容**（A 级已逐条做；B 级尚未）。
