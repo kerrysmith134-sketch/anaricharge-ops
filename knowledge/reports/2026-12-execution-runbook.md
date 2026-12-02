@@ -56,8 +56,17 @@ python3 scripts/knowledge/audit.py                      # 确认七项绿
 
 ## B. 12-13 解冻后：零点击页修复（**用脚本，别手工**）
 
+**12-13 前可先做沙箱预演（隔离，不碰真站）**
 ```bash
-python3 scripts/knowledge/apply_cohort.py            # dry-run：先看 12 页能不能改
+rsync -a --delete --exclude=.git 06-site/anari-new-site/ /tmp/site-gate-test/
+python3 scripts/knowledge/apply_cohort.py --apply --site-dir /tmp/site-gate-test/site
+cd /tmp/site-gate-test && node --test tests/site.test.js && node validate.js && node scripts/check-facts.js
+```
+2026-12-02 已实测：14 页补丁在沙箱里 **35/35 通过、validate 327 页 0 error**，
+并借此发现「meta/og/twitter description 必须三者一致」这条隐藏约束（脚本已修）。
+
+```bash
+python3 scripts/knowledge/apply_cohort.py            # dry-run：先看 14 页能不能改
 python3 scripts/knowledge/apply_cohort.py --apply    # 真写（自动备份到 /tmp/cohort-backup-<ts>/）
 ```
 

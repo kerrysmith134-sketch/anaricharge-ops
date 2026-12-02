@@ -62,8 +62,14 @@ def main():
         new = new.replace(f'property="og:title" content="{old_t}"', f'property="og:title" content="{new_t}"')
         new = new.replace(f'name="twitter:title" content="{old_t}"', f'name="twitter:title" content="{new_t}"')
         if old_m and old_m in new:
+            # 站点测试要求 meta / og:description / twitter:description 三者一致，
+            # 只改 meta 会导致 Wave 6 测试红（2026-12-02 沙箱实测发现）
             new = new.replace(f'<meta name="description" content="{old_m}"',
                               f'<meta name="description" content="{new_m}"')
+            new = new.replace(f'property="og:description" content="{old_m}"',
+                              f'property="og:description" content="{new_m}"')
+            new = new.replace(f'name="twitter:description" content="{old_m}"',
+                              f'name="twitter:description" content="{new_m}"')
         if new == t:
             stats["failed"].append((p["url"], "无任何替换发生")); continue
         # 后验（在内存里）
