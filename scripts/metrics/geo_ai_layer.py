@@ -26,7 +26,20 @@ import urllib.parse
 WS = "/Users/kerrychu/anari-charge-website"
 QS = os.path.join(WS, "08-execution", "geo", "query-set.json")
 OUT = os.path.join(WS, "08-execution", "geo", "geo-citations-ai.json")
+RUNS = os.path.join(WS, "08-execution", "geo", "geo-ai-runs.jsonl")
 OURS = ("anaricharge.com", "anari energy")
+# 我们的数据集 DOI。GEO 的判据不是"品牌被提及"，而是"数据集/页面被列为来源"。
+DOI = "10.5281/zenodo.24039549"
+DOI_RECORD = "24039549"
+
+# 读回答与链接。Perplexity 的 sources 比正文晚渲染：命中阈值后再等 3 秒并合并链接，
+# 否则会把"已引用但来源还没画出"记成 0（2026-11-26 Q16 首轮就差点漏掉）。
+READ_JS = """
+const t=(document.body.innerText||'');
+const links=[...document.querySelectorAll('a[href^="http"]')].map(a=>a.href)
+  .filter(h=>!/perplexity\\.ai|google\\.com|apple\\.com|chrome/i.test(h));
+return JSON.stringify({len:t.length, links:[...new Set(links)].slice(0,40), txt:t.slice(0,6000)});
+"""
 
 sys.path.insert(0, os.path.join(WS, "scripts", "browser"))
 from wb import WB, cleanup_all  # noqa: E402
@@ -63,26 +76,18 @@ def ask(wb, query_text, wait=45):
     # 等回答出现（有 <a href="http 且正文变长）
     while time.time() - t0 < wait:
         time.sleep(4)
-        st = wb.eval("""
-        const t=(document.body.innerText||'');
-        const links=[...document.querySelectorAll('a[href^="http"]')].map(a=>a.href)
-          .filter(h=>!/perplexity\\.ai|google\\.com|apple\\.com|chrome/i.test(h));
-        return JSON.stringify({len:t.length, links:[...new Set(links)].slice(0,40),
-                               txt:t.slice(0,6000)});
-        """)
+        st = wb.eval(READ_JS)
         try:
             st = json.loads(st)
         except Exception:  # noqa: BLE001
             continue
         if st.get("len", 0) > 1200 and st.get("links"):
-            return st.get("txt", ""), st.get("links", [])
+            time.sleep(3)                      # 等 sources 渲染完
+            st2 = json.loads(wb.eval(READ_JS))
+            merged = list(dict.fromkeys((st.get("links") or []) + (st2.get("links") or [])))
+            return st2.get("txt") or st.get("txt", ""), merged
     try:
-        st = json.loads(wb.eval("""
-        const t=(document.body.innerText||'');
-        const links=[...document.querySelectorAll('a[href^="http"]')].map(a=>a.href)
-          .filter(h=>!/perplexity\\.ai|google\\.com|apple\\.com|chrome/i.test(h));
-        return JSON.stringify({len:t.length, links:[...new Set(links)].slice(0,40), txt:t.slice(0,6000)});
-        """))
+        st = json.loads(wb.eval(READ_JS))
         return st.get("txt", ""), st.get("links", [])
     except Exception:  # noqa: BLE001
         return "", []
@@ -103,8 +108,15 @@ def main():
         for q in queries:
             txt, links = ask(wb, q["q"])
             low = (txt or "").lower()
-            cited = any(o in low for o in OURS) or any(
-                any(o in (l or "").lower() for o in ("anaricharge", "anariev")) for l in links)
+            # 三个判据必须分开记：11-17 把"提及"当"被引用"，报出虚假的 4/4。
+            mentioned = any(o in low for o in OURS)
+            our_sources = [l for l in links
+                           if any(o in (l or "").lower()
+                                  for o in ("anaricharge", "anari energy", "anariev"))]
+            cited_in_sources = bool(our_sources)
+            doi_cited = any(
+                DOI in (l or "") or DOI_RECORD in (l or "") for l in links) or DOI in low
+            cited = bool(mentioned or cited_in_sources)
             # 回答里出现的来源域名（=该抢的位置）
             domains = []
             for l in links:
@@ -114,12 +126,19 @@ def main():
             rival = [d for d in dict.fromkeys(domains) if not any(o in d for o in ("anaricharge", "anariev"))]
             row = {"id": q.get("id"), "cluster": q.get("cluster"), "q": q["q"],
                    "engine": a.engine, "cited": bool(cited),
+                   "mentioned": bool(mentioned),
+                   "cited_in_sources": bool(cited_in_sources),
+                   "our_sources": our_sources[:5],
+                   "doi_cited": bool(doi_cited),
                    "answer_chars": len(txt or ""),
                    "sources": rival[:12],
                    "checked_at": dt.datetime.now().isoformat(timespec="seconds")}
             rows.append(row)
-            print(f"  {'✅' if cited else '❌'} {row['id']} [{row['cluster']}] {q['q'][:52]} "
+            print(f"  {'✅' if cited_in_sources else '❌'} {row['id']} [{row['cluster']}] {q['q'][:52]} "
                   f"| 回答 {row['answer_chars']} 字 | 来源 {len(rival)} 个"
+                  f" | 列入来源 {'✅' if cited_in_sources else '❌'} · 提及 {'✅' if mentioned else '❌'}"
+                  f" · DOI {'✅' if doi_cited else '❌'}"
+                  + (f" | 我们: {', '.join(our_sources[:2])}" if our_sources else "")
                   + (f" | 前3: {', '.join(rival[:3])}" if rival else ""))
 
         old = []
@@ -134,9 +153,19 @@ def main():
                    "checked_at": dt.datetime.now().isoformat(timespec="seconds"),
                    "rows": merged}
         json.dump(payload, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        # 每轮一行的追加台账：旧文件只保留"每个查询最后一次"，会抹掉趋势。
+        snap = {"checked_at": payload["checked_at"], "engine": a.engine,
+                "panel": [r["id"] for r in rows],
+                "checked": len(rows),
+                "cited_in_sources": sum(1 for r in rows if r["cited_in_sources"]),
+                "mentioned": sum(1 for r in rows if r["mentioned"]),
+                "doi_cited": sum(1 for r in rows if r["doi_cited"])}
+        with open(RUNS, "a", encoding="utf-8") as f:
+            f.write(json.dumps(snap, ensure_ascii=False) + "\n")
         n = len(rows)
-        c = sum(1 for r in rows if r["cited"])
-        print(f"\n本轮：{c}/{n} 被引用 | 写入 {OUT}")
+        c = sum(1 for r in rows if r["cited_in_sources"])
+        m = sum(1 for r in rows if r["mentioned"])
+        print(f"\n本轮：列入来源 {c}/{n} · 提及 {m}/{n} | 写入 {OUT} 与 {RUNS}")
     finally:
         try:
             cleanup_all(verbose=False)

@@ -145,6 +145,133 @@ def _first_commit(relfile, cache):
     return val or None
 
 
+def position_by_age(gsc_pages, day):
+    """位次按页龄拆分（2026-11-26）：新页排得深会拖坏全站位次，必须分开看。
+    返回 mature_ge14d / new_lt14d 的 {pages, impressions, clicks, position}。
+    """
+    cache = {}
+    try:
+        cache = json.load(open(AGE_CACHE, encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        cache = {}
+    per = {}
+    for r in gsc_pages:
+        u = (r.get("page") or "").replace("http://", "https://")
+        key = u.replace("https://www.anaricharge.com", "")
+        key = key.split("?")[0].split("#")[0].rstrip("/") or "/"
+        entry = per.setdefault(key, {"imp": 0, "clicks": 0, "w": 0.0})
+        imp = int(r.get("impressions") or 0)
+        entry["imp"] += imp
+        entry["clicks"] += int(r.get("clicks") or 0)
+        entry["w"] += imp * float(r.get("position") or 0)
+    out = {}
+    for label, want_new in (("mature_ge14d", False), ("new_lt14d", True)):
+        pages = imp = clicks = w = 0
+        for path, e in per.items():
+            relfile = _page_file(path)
+            fd = _first_commit(relfile, cache) if relfile else None
+            age = None
+            if fd:
+                try:
+                    age = (day - dt.date.fromisoformat(fd)).days
+                except Exception:  # noqa: BLE001
+                    age = None
+            is_new = True if age is None else age < 14
+            if is_new != want_new:
+                continue
+            pages += 1; imp += e["imp"]; clicks += e["clicks"]; w += e["w"]
+        out[label] = {"pages": pages, "impressions": imp, "clicks": clicks,
+                      "position": round(w / imp, 2) if imp else None}
+    return out
+
+
+def position_quality(cur_rows, prev_rows):
+    """位次质量的「固定队列 + 分簇 + 构成分解」（2026-11-26 归因后加入）。
+
+    为什么不用单一加权位次：全站「曝光加权位次」会被产能污染——markets pSEO 页
+    每天新增，位次 40–70 的曝光占比上升，即使所有老页都进步，加权均值也会变差。
+    11-26 归因实测：加权位次 +4.27 里 +4.09 来自曝光构成（mix），/blog/ 内容页
+    同期 19.58→18.29（变好）。
+
+    返回：三队列（both/entrants/exits）的加权位次与中位数、both 的
+    「自身位次变化 + 曝光构成变化」分解（应满足 own + mix = delta）、按路径前缀分簇。
+    """
+    def norm(u):
+        u = (u or "").replace("http://", "https://").replace("https://www.anaricharge.com", "")
+        return u.split("?")[0].split("#")[0].rstrip("/") or "/"
+
+    def index(rows):
+        out = {}
+        for r in rows:
+            page = r.get("page")
+            if not page and r.get("keys"):
+                page = r["keys"][0]
+            k = norm(page)
+            e = out.setdefault(k, {"i": 0, "c": 0, "w": 0.0})
+            imp = int(r.get("impressions") or 0)
+            e["i"] += imp
+            e["c"] += int(r.get("clicks") or 0)
+            e["w"] += imp * float(r.get("position") or 0)
+        return out
+
+    cur, prev = index(cur_rows), index(prev_rows)
+    both = set(cur) & set(prev)
+    ent = set(cur) - set(prev)
+    ex = set(prev) - set(cur)
+
+    def wpos(d, keys):
+        den = sum(d[k]["i"] for k in keys)
+        return round(sum(d[k]["w"] for k in keys) / den, 2) if den else None
+
+    def med(d, keys):
+        vals = [d[k]["w"] / d[k]["i"] for k in keys if d[k]["i"]]
+        vals.sort()
+        if not vals:
+            return None
+        n = len(vals)
+        return round(vals[n // 2] if n % 2 else (vals[n // 2 - 1] + vals[n // 2]) / 2, 2)
+
+    res = {"cohorts": {}, "prefixes": {}, "note": (
+        "both=两窗口都有曝光的固定队列（看它，别看全站加权）；"
+        "entrants/exits=新进/退出曝光；前缀分簇用于区分 pSEO 与内容页。"
+        "加权=曝光加权，median=页面中位数（不被曝光结构放大）。")}
+    for name, keys, d in (("both", both, cur), ("entrants", ent, cur), ("exits", ex, prev)):
+        if keys:
+            res["cohorts"][name] = {"pages": len(keys),
+                                    "impressions": sum(d[k]["i"] for k in keys),
+                                    "weighted_position": wpos(d, keys),
+                                    "median_position": med(d, keys)}
+
+    if both:
+        imp_r = sum(cur[k]["i"] for k in both)
+        rb, pb = wpos(cur, both), wpos(prev, both)
+        own = sum(cur[k]["i"] * (cur[k]["w"] / max(cur[k]["i"], 1) - prev[k]["w"] / max(prev[k]["i"], 1))
+                  for k in both) / imp_r if imp_r else 0
+        mix = (sum(cur[k]["i"] * (prev[k]["w"] / max(prev[k]["i"], 1)) for k in both) / imp_r - pb) if imp_r else 0
+        res["decomposition_both"] = {"recent_weighted_position": rb, "prior_weighted_position": pb,
+                                     "delta": round((rb or 0) - (pb or 0), 2),
+                                     "own_position_change": round(own, 2),
+                                     "impression_mix_effect": round(mix, 2),
+                                     "check_sum": round(own + mix, 2)}
+
+    for pref in ("/blog/", "/markets/", "/products/", "/turnkey/", "/solutions/",
+                 "/cost/", "/regulations/", "/cases/", "/tools/", "/academy/"):
+        keys = [k for k in both if k.startswith(pref)]
+        if not keys:
+            continue
+        a, b = wpos(prev, keys), wpos(cur, keys)
+        res["prefixes"][pref] = {
+            "pages": len(keys),
+            "impressions_prior": sum(prev[k]["i"] for k in keys),
+            "impressions_recent": sum(cur[k]["i"] for k in keys),
+            "weighted_position_prior": a, "weighted_position_recent": b,
+            "delta": round((b or 0) - (a or 0), 2),
+            "median_position_prior": med(prev, keys), "median_position_recent": med(cur, keys),
+        }
+    res["verdict"] = {"blog_delta": (res["prefixes"].get("/blog/") or {}).get("delta"),
+                      "rule": "位次目标看 /blog/ 与 both 队列中位数；markets 与商业页单列观察。"}
+    return res
+
 def cohort_block(gsc_pages, day, days, want_cache=False):
     """按页面龄分层：页数 / 展示 / 点击 / 页均展示（折算月）。
 
@@ -243,8 +370,12 @@ def cohort_block(gsc_pages, day, days, want_cache=False):
     return res
 
 
-def build(day, days, raw_path):
-    end = day - dt.timedelta(days=1)
+def build(day, days, raw_path, lag_days=2, end_override=None):
+    # 2026-11-24 口径修订：GSC 最近 1-2 天未定稿，窗口末端留 T+2；
+    # 日期边界按属性时区 America/Los_Angeles（不是本地时区）。
+    # end_override：运行日（本地日期，用于命名）与属性时区「今天」差一天时，
+    # 显式指定窗口末端，避免为了对齐窗口去谎报 lag_days。
+    end = dt.date.fromisoformat(end_override) if end_override else day - dt.timedelta(days=lag_days)
     start = end - dt.timedelta(days=days - 1)
     c_end = start - dt.timedelta(days=1)
     c_start = c_end - dt.timedelta(days=days - 1)
@@ -260,6 +391,9 @@ def build(day, days, raw_path):
         "property": "sc-domain:anaricharge.com",
         "ga4": "G-MT63H5Q8EV",
         "window": {"start": _iso(start), "end": _iso(end), "days": days},
+        "method": {"property_tz": "America/Los_Angeles", "lag_days": lag_days,
+                   "data_state": "all",
+                   "note": "窗口末端留 T+2 定稿；日期边界按 GSC 属性时区"},
         "raw_gsc_file": os.path.relpath(raw_path, WS),
     }
 
@@ -322,8 +456,23 @@ def build(day, days, raw_path):
         except Exception as e:  # noqa: BLE001
             raw["ga4_error"] = "%s: %s" % (type(e).__name__, str(e)[:200])
 
-    pages = raw.get("pages") or []
+    pages_raw = raw.get("pages") or []
+    # 2026-11-26 KPI 口径净化：剔除已 301 的旧 URL（GSC 仍会记它们的展示/位次）
+    try:
+        import kpi_hygiene as _kh
+        pages, _excluded = _kh.split_redirected(pages_raw)
+        _excl_impr = sum((r.get("impressions") or 0) for r in _excluded)
+    except Exception:  # noqa: BLE001
+        pages, _excluded, _excl_impr = pages_raw, [], 0
     page_totals = raw.get("page_totals") or totals(pages)
+
+    # 口径可复现：把 gsc_pull 的 method（dataState/属性时区/拉取时点）与 daily 原样带进看板
+    if isinstance(raw.get("method"), dict):
+        out["method"].update(raw["method"])
+    if raw.get("daily"):
+        out["daily"] = raw["daily"]
+        out["daily_note"] = ("来自 gsc_pull.py 的 date 维度序列（dataState=all）。"
+                             "与页面维度 KPI 不完全相等，KPI 以页面维度为准。")
 
     # --- 数据 finalize 边界：按 date 维度看 API 最后返回的是哪天 ---
     effective_end = None
@@ -350,14 +499,29 @@ def build(day, days, raw_path):
             "（GSC 聚合/匿名化差异：日期维度行之和通常略低于页面维度总量），"
             "KPI 以页面维度为准。")
 
-    # --- 主体 KPI（页面维度）---
+    # --- 主体 KPI（无维度总量）---
+    # 2026-11-28 口径修订：headline 改用**无维度总量**。
+    # 原因：页面维度合计受长尾页阈值效应放大且随窗口漂移 —— 同一周实测
+    # page-dim 2,379 vs date/nodim 1,936（+23%），另一周只差 +3%，
+    # 于是「本周 vs 上周」会凭空出现 −13% 的假跌。nodim 与 date 维度自洽、
+    # 也与 GSC 网页总数一致，适合当 KPI；页面维度保留做逐页分析。
+    nd_total = totals(gp.gsc([], _iso(start), _iso(end), 1000, at))
     out.update({
-        "clicks": page_totals.get("clicks"),
-        "impressions": page_totals.get("impressions"),
-        "ctr": page_totals.get("ctr"),
-        "avg_position_weighted": page_totals.get("avg_position_weighted"),
+        "clicks": nd_total.get("clicks"),
+        "impressions": nd_total.get("impressions"),
+        "ctr": nd_total.get("ctr"),
+        "avg_position_weighted": nd_total.get("avg_position_weighted"),
+        "kpi_basis": "no-dimension total（与 GSC 网页一致；页面维度仅用于逐页分析）",
+        "page_dimension": {"clicks": page_totals.get("clicks"),
+                           "impressions": page_totals.get("impressions"),
+                           "ctr": page_totals.get("ctr"),
+                           "avg_position_weighted": page_totals.get("avg_position_weighted")},
         "pages_with_impressions": raw.get("pages_with_impressions"),
         "pages_scanned": len(pages),
+        "position_split": position_by_age(pages, day),
+        "kpi_hygiene": {"excluded_redirect_pages": len(_excluded),
+                        "excluded_redirect_impressions": _excl_impr,
+                        "note": "已剔除 301 源 URL（GSC 残留展示/差位次会拖坏加权位次）"},
         "top_pages": sorted(pages, key=lambda p: -(p.get("impressions") or 0))[:10],
     })
     # 向后兼容：W19 老字段名 position = 加权平均位次（W1 消费时两个名字都能用）
@@ -386,7 +550,7 @@ def build(day, days, raw_path):
     # 交叉核对：同一窗口的无维度总量。两者都符合 §3 口径，但 GSC 聚合后数值不同。
     # 本看板统一用页面维度（与历史 north-star 序列一致），差额只作提示、不参与计算。
     try:
-        nd = totals(gp.gsc([], _iso(start), _iso(end), 1000, at))
+        nd = nd_total
         out["cross_check"] = {
             "no_dimension_total": {"clicks": nd["clicks"],
                                    "impressions": nd["impressions"],
@@ -394,9 +558,8 @@ def build(day, days, raw_path):
                                    "avg_position_weighted": nd["avg_position_weighted"]},
             "page_dimension_total": {"clicks": page_totals.get("clicks"),
                                      "impressions": page_totals.get("impressions")},
-            "note": ("GSC 同一窗口两种汇总方式数值不同（无维度 < 页面维度，疑似"
-                     "查询匿名化在聚合层过滤所致）。本看板用页面维度：它不丢行、"
-                     "且与历史 north-star 序列一致；差额不影响趋势方向判读。"),
+            "note": ("无维度总量与 date 维度自洽，作为 KPI；页面维度合计会被长尾"
+                     "阈值效应放大且逐窗口漂移（实测同期 +3% ~ +23%），只用于逐页分析。"),
         }
     except Exception as e:  # noqa: BLE001
         out.setdefault("errors", []).append("无维度总量核对失败: %s" % str(e)[:160])
@@ -434,10 +597,13 @@ def build(day, days, raw_path):
             f, by_date = {}, {}
             for row in r.get("rows", []):
                 ev = row["dimensionValues"][0]["value"]
-                day = row["dimensionValues"][1]["value"]
+                # 注意：这里**不能**用 day 作循环变量——它会把 build() 的日期参数
+                # 覆盖成字符串，导致后面的 cohort 页龄分层全部落到 unknown-age、
+                # 周序列拉取报 'str' object has no attribute 'weekday'（2026-11-22 修）。
+                dayk = row["dimensionValues"][1]["value"]
                 v = int(row["metricValues"][0]["value"])
                 f[ev] = f.get(ev, 0) + v
-                by_date.setdefault(day, {})[ev] = by_date.setdefault(day, {}).get(ev, 0) + v
+                by_date.setdefault(dayk, {})[ev] = by_date.setdefault(dayk, {}).get(ev, 0) + v
             out["ga4_funnel_inquiry_page"] = f or None
             out["ga4_funnel_by_date"] = dict(sorted(by_date.items())) or None
             out["ga4_funnel_note"] = (
@@ -455,7 +621,7 @@ def build(day, days, raw_path):
         out["auth"]["ga4"] = "no_rows"
 
     # --- 28 天环比（页面维度，重算；不用 gsc_pull 的查询词维度 compare）---
-    cmp_rows = gp.gsc(["page"], _iso(c_start), _iso(c_end), 1000, at)
+    cmp_rows = gp.gsc([], _iso(c_start), _iso(c_end), 1000, at)
     cmp_tot = totals(cmp_rows)
     out["compare"] = {
         "window": {"start": _iso(c_start), "end": _iso(c_end), "days": days},
@@ -463,8 +629,8 @@ def build(day, days, raw_path):
         "change_pct": diff_stats(
             {k: out[k] for k in ("clicks", "impressions", "ctr", "avg_position_weighted")},
             cmp_tot),
-        "note": "环比按页面维度重算；gsc_pull.py 的 compare 字段是查询词维度，"
-                "按 §3 口径不用于 KPI。",
+        "note": "环比按无维度总量重算（与 headline 同口径）；gsc_pull.py 的 compare "
+                "字段是查询词维度，按 §3 口径不用于 KPI。",
     }
 
     # --- 衍生指标①：有曝光但 0 点击（展示 ≥ 40）---
@@ -491,8 +657,8 @@ def build(day, days, raw_path):
         out.setdefault("errors", []).append("cohort 计算失败: %s" % str(e)[:160])
 
     # --- 衍生指标②：本周 vs 上周（任务书字面窗口）---
-    wk = totals(gp.gsc(["page"], _iso(wk_start), _iso(wk_end), 1000, at))
-    pw = totals(gp.gsc(["page"], _iso(pw_start), _iso(pw_end), 1000, at))
+    wk = totals(gp.gsc([], _iso(wk_start), _iso(wk_end), 1000, at))
+    pw = totals(gp.gsc([], _iso(pw_start), _iso(pw_end), 1000, at))
     wow = {
         "current": {"window": {"start": _iso(wk_start), "end": _iso(wk_end)}, **wk},
         "previous": {"window": {"start": _iso(pw_start), "end": _iso(pw_end)}, **pw},
@@ -507,8 +673,8 @@ def build(day, days, raw_path):
     if effective_end:
         ce, cs = effective_end, effective_end - dt.timedelta(days=6)
         pe, ps = cs - dt.timedelta(days=1), cs - dt.timedelta(days=7)
-        c7 = totals(gp.gsc(["page"], _iso(cs), _iso(ce), 1000, at))
-        p7 = totals(gp.gsc(["page"], _iso(ps), _iso(pe), 1000, at))
+        c7 = totals(gp.gsc([], _iso(cs), _iso(ce), 1000, at))
+        p7 = totals(gp.gsc([], _iso(ps), _iso(pe), 1000, at))
         comp = {
             "current": {"window": {"start": _iso(cs), "end": _iso(ce)}, **c7},
             "previous": {"window": {"start": _iso(ps), "end": _iso(pe)}, **p7},
@@ -518,6 +684,18 @@ def build(day, days, raw_path):
                                         - (p7["avg_position_weighted"] or 0), 2),
             "note": "只用 API 已 finalize 的日期，同口径 7v7；周环比判读以本块为准。",
         }
+    if comp:
+        try:
+            c_rows = gp.shape(gp.gsc(["page"], _iso(cs), _iso(ce), 1000, at), ["page"])
+            p_rows = gp.shape(gp.gsc(["page"], _iso(ps), _iso(pe), 1000, at), ["page"])
+            out["derived"]["position_quality"] = position_quality(c_rows, p_rows)
+            out["derived"]["position_quality"]["windows"] = {
+                "recent": {"start": _iso(cs), "end": _iso(ce)},
+                "prior": {"start": _iso(ps), "end": _iso(pe)},
+            }
+        except Exception as e:  # noqa: BLE001
+            out.setdefault("errors", []).append("position_quality 计算失败: %s" % str(e)[:160])
+
     out["derived"]["week_over_week"] = {
         "as_requested": wow,
         "comparable_finalized": comp,
@@ -533,7 +711,15 @@ def build(day, days, raw_path):
             for i in range(8):
                 ws = cur_monday - dt.timedelta(weeks=i)
                 we = ws + dt.timedelta(days=6)
-                wsum = totals(gp.gsc(["page"], _iso(ws), _iso(we), 1000, at))
+                # 还没到数据边界（GSC T+2 延迟）的「未来周」不写进序列：
+                # 否则消费方（build_site_dashboard）会把 0 当成「本周归零」。
+                if ws > effective_end:
+                    continue
+                # 2026-11-28：周窗口不能越过看板窗口末端（T+2）。否则 API 会把
+                # 11-26/11-27 这类未定稿日也拉进来，最新一周被高估
+                # （实测 11-23 周：截至 11-25 是 1,145 曝光，拉到 11-29 变 1,854）。
+                wq_end = min(we, end)
+                wsum = totals(gp.gsc([], _iso(ws), _iso(wq_end), 1000, at))
                 weeks.append({
                     "week_start": _iso(ws), "week_end": _iso(we),
                     "complete": we <= effective_end,
@@ -580,9 +766,13 @@ def build(day, days, raw_path):
         out["inquiries_d1"] = {"available": True, "total": r.get("n") or 0,
                                "consent_1": r.get("c1") or 0,
                                "consent_0": r.get("c0") or 0}
-    except Exception as e:  # noqa: BLE001
+    except (Exception, SystemExit) as e:  # noqa: BLE001
+        # 2026-11-27：d1_query 在认证失效时抛 SystemExit（不是 Exception），
+        # 不接住的话整个看板文件都写不出来 —— 一个次要指标拖垮主产出。
         out["inquiries_d1"] = {"available": False,
                                "error": "%s: %s" % (type(e).__name__, str(e)[:200]),
+                               "retry_suggestion": ("wrangler OAuth 过期需人工 `npx wrangler login`；"
+                                                    "或在 Cloudflare 建含 Account>D1>Read 的 token 存到 .secrets/cf_token"),
                                "note": "D1 不可读时询盘数未知，不能当 0 报。"}
 
     # 向后兼容总字段：W19/W1 的「询盘」一项（D1 / GA4 / Brevo 分列，不合并）
@@ -610,16 +800,22 @@ def build(day, days, raw_path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--day", default=dt.date.today().isoformat(),
-                    help="运行日（看板文件名用）；数据窗口 = 前一天往前 N 天")
+    from zoneinfo import ZoneInfo
+    pt_today = dt.datetime.now(ZoneInfo("America/Los_Angeles")).date()
+    ap.add_argument("--day", default=pt_today.isoformat(),
+                    help="运行日（GSC 属性时区 America/Los_Angeles）")
     ap.add_argument("--days", type=int, default=28)
+    ap.add_argument("--lag-days", type=int, default=2,
+                    help="窗口末端相对运行日后退天数（默认 2 = T+2 定稿）")
+    ap.add_argument("--end", default=None,
+                    help="显式指定窗口末端（YYYY-MM-DD，属性时区口径）；给了就不再用 day-lag")
     a = ap.parse_args()
 
     day = dt.date.fromisoformat(a.day)
     raw_path = os.path.join(DAILY, "gsc-%s.json" % day.strftime("%Y%m%d"))
     os.makedirs(DAILY, exist_ok=True)
 
-    dash = build(day, a.days, raw_path)
+    dash = build(day, a.days, raw_path, a.lag_days, a.end)
     out_path = os.path.join(DAILY, "dashboard-%s.json" % _iso(day))
     json.dump(dash, open(out_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("WROTE", out_path)
@@ -655,6 +851,15 @@ def main():
         print("WoW(finalized):", json.dumps(
             wow["comparable_finalized"]["change_pct"], ensure_ascii=False))
     ws = dash.get("weekly_series") or []
+    pq = (dash.get("derived") or {}).get("position_quality") or {}
+    if pq.get("cohorts"):
+        c = pq["cohorts"]; b = (c.get("both") or {})
+        dec = pq.get("decomposition_both") or {}
+        blog = (pq.get("prefixes") or {}).get("/blog/") or {}
+        print("position_quality: both %s 页 / 中位 %s / 加权 %s | 分解 Δ%s = 自身 %s + mix %s | /blog/ Δ%s（中位 %s→%s）"
+              % (b.get("pages"), b.get("median_position"), b.get("weighted_position"),
+                 dec.get("delta"), dec.get("own_position_change"), dec.get("impression_mix_effect"),
+                 blog.get("delta"), blog.get("median_position_prior"), blog.get("median_position_recent")))
     print("weekly_series:", "%d weeks（%s..%s）" % (
         len(ws), ws[0]["week_start"] if ws else "-", ws[-1]["week_end"] if ws else "-"))
     print("inquiries_d1:", json.dumps(dash.get("inquiries_d1"), ensure_ascii=False))

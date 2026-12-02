@@ -161,10 +161,15 @@ def collect(day):
                                            "index-coverage*.json")),
                     key=os.path.getmtime, reverse=True):
         base = os.path.basename(p)
-        if "full" not in base:
-            continue
         d = jload(p) or {}
-        if d.get("scope") in (None, "full"):
+        # 2026-11-24 修复：scope=full 但文件名不含 "full" 的审计（如 index-coverage-20261123.json）此前被跳过，
+        # 导致看板一直显示 11-20 的 82.5%。改为以 JSON 内 scope 为准，文件名只做兜底。
+        # 2026-11-26：接受「scope=full」或「覆盖 ≥90% sitemap 的近全量审计（scope=partial）」，
+        # 否则 11-26 的 304/312 审计（scope=partial）会被跳过，看板又退回旧日期。
+        _insp = d.get("inspected") or 0
+        _sm = d.get("sitemap_urls") or 0
+        near_full = bool(_sm) and _insp >= 0.9 * _sm
+        if d.get("scope") == "full" or (d.get("scope") is None and "full" in base) or near_full:
             audit, audit_file = d, base
             break
 
@@ -352,8 +357,8 @@ def collect(day):
                 "brevo_error": None if brevo.get("ok") else brevo.get("error")},
         "site_health": site_health,
         "commits": commits,
-        "gap": build_gap(sitemap_urls, indexed_pct, d1.get("total"),
-                         out_ns.get("sent_total"), domains.get("domains")),
+        "gap": build_gap(sitemap_urls, indexed_pct, d1.get("total"), _outreach_actions_total(out_ns),
+                         domains.get("domains")),
         "sources": {
             "gsc": "sc-domain:anaricharge.com（GSC 官方 API，页面维度）",
             "ga4": "G-MT63H5Q8EV（GA4 Data API）",
@@ -372,6 +377,15 @@ def collect(day):
     return data
 
 
+def _outreach_actions_total(out_ns):
+    """M1 外联 KPI（2026-11-25 重定义）：优先用 outreach-ledger 的有效动作总数，退回冷邮件实发数。"""
+    try:
+        sys.path.insert(0, os.path.join(WS, "scripts", "metrics"))
+        import outreach_actions as oa
+        return oa.summarize(oa.load_rows())["total"]
+    except Exception:  # noqa: BLE001
+        return out_ns.get("sent_total")
+
 def build_gap(indexable, coverage_pct, inquiries, outreach_sent, referring):
     def row(key, label, value, target, note, better="high"):
         status = "no_data"
@@ -388,7 +402,7 @@ def build_gap(indexable, coverage_pct, inquiries, outreach_sent, referring):
             "Google 已收录 / 已检查", "high"),
         row("B.inquiries", "真实询盘（D1）", inquiries, 1,
             "M1 校准目标 = 1", "high"),
-        row("C.outreach_sent", "外联已发送", outreach_sent, 60,
+        row("C.outreach_actions", "外联有效动作（邮件+媒体+客稿）", outreach_sent, 40,
             "11-10 起三波窗口", "high"),
         row("C.referring_domains", "引用域", referring, 5,
             "dofollow 更值钱", "high"),

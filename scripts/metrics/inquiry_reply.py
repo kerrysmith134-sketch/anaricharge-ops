@@ -172,8 +172,17 @@ def cmd_list():
     return 0
 
 
-def cmd_log(channel, note):
-    rec = {"date": dt.date.today().isoformat(), "channel": channel,
+def cmd_log(channel, note, direction="inbound"):
+    """登记 D1 之外的高意向**对话**。
+
+    2026-11-23 修：只允许登记**客户发起**的对话（inbound）。我方主动发出的回信/报价
+    不属于"对话"，写进来会让这个度量虚高（当天实际发生过一次：把给 Camille 的回信
+    记成了对话，已删除）。如需留痕，写到对应线索的台账或分诊文档里。
+    """
+    if direction != "inbound":
+        print("只登记客户发起的对话（inbound）。我方发出的回信请记在线索台账/分诊文档，不要写这里。")
+        return 1
+    rec = {"date": dt.date.today().isoformat(), "channel": channel, "direction": direction,
            "note": note, "logged_at": dt.datetime.now().isoformat(timespec="seconds")}
     os.makedirs(os.path.dirname(CONV), exist_ok=True)
     with open(CONV, "a", encoding="utf-8") as f:
@@ -190,6 +199,8 @@ def main():
     d.add_argument("--id", default="")
     sub.add_parser("list")
     lg = sub.add_parser("log")
+    lg.add_argument("--direction", default="inbound", choices=["inbound", "outbound"],
+                    help="只登记客户发起的对话（inbound）；outbound 会被拒绝")
     lg.add_argument("--channel", default="other",
                     choices=["whatsapp", "email", "phone", "linkedin", "other"])
     lg.add_argument("--note", default="")
@@ -199,7 +210,7 @@ def main():
     if a.cmd == "list":
         return cmd_list()
     if a.cmd == "log":
-        return cmd_log(a.channel, a.note)
+        return cmd_log(a.channel, a.note, getattr(a, "direction", "inbound"))
     ap.print_help()
     return 0
 

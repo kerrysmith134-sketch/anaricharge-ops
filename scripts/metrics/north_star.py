@@ -56,10 +56,16 @@ def refresh_gsc(start, end, path):
 
 
 def load_gsc(day, days, refresh):
+    """2026-11-30 修：与看板/GSC 网页对齐 —— 窗口末端留 T+2（属性时区未定稿）。
+
+    旧实现 end=day（当天），把最近 1–2 天未定稿数据算进来，导致 north_star 的
+    organic（58/8,462）与 GSC 网页/看板（57/7,450）对不上；用户当场指出"数据不对"。
+    """
     path = gsc_path(day)
     if refresh or not os.path.exists(path):
-        end = day
-        start = (dt.date.fromisoformat(day) - dt.timedelta(days=days - 1)).isoformat()
+        end_d = dt.date.fromisoformat(day) - dt.timedelta(days=2)
+        end = end_d.isoformat()
+        start = (end_d - dt.timedelta(days=days - 1)).isoformat()
         ok, err = refresh_gsc(start, end, path)
         if not ok:
             return None, "gsc_pull 失败: %s" % err
@@ -131,8 +137,39 @@ def main():
         "errors": [],
     }
 
-    # 1) 自然搜索
-    if gsc:
+    # 1) 自然搜索 —— 2026-11-30 起以看板为唯一口径（看板数字已逐项对齐 GSC 网页）
+    dash_path = os.path.join(WS, "08-execution", "daily", "dashboard-%s.json" % day)
+    dash = None
+    if os.path.exists(dash_path):
+        try:
+            dash = json.load(open(dash_path, encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            dash = None
+    if dash and dash.get("clicks") is not None:
+        pt = {"clicks": dash.get("clicks"), "impressions": dash.get("impressions"),
+              "ctr": dash.get("ctr"), "avg_position_weighted": dash.get("avg_position_weighted")}
+        pages = gsc.get("pages") or [] if gsc else []
+        try:
+            import kpi_hygiene as _kh
+            pages, _excluded = _kh.split_redirected(pages)
+        except Exception:  # noqa: BLE001
+            _excluded = []
+        zero_click = [p for p in pages
+                      if (p.get("impressions") or 0) >= 40 and (p.get("clicks") or 0) == 0]
+        ns["sections"]["organic"] = {
+            "clicks": pt["clicks"], "impressions": pt["impressions"],
+            "ctr_pct": pt["ctr"], "avg_position_weighted": pt["avg_position_weighted"],
+            "pages_with_impressions": dash.get("pages_with_impressions"),
+            "zero_click_pages_ge40": len(zero_click),
+            "zero_click_list": [p.get("page") for p in zero_click[:20]],
+            "top_pages": sorted(pages, key=lambda p: -(p.get("impressions") or 0))[:10],
+        }
+        ns["sections"]["_organic_source"] = "dashboard-%s.json（已对齐 GSC 网页）" % day
+        if gsc:
+            ev = {list(e.keys())[0]: list(e.values())[0]
+                  for e in (gsc.get("ga4_events") or []) if isinstance(e, dict)}
+            ns["sections"]["ga4_events"] = ev
+    elif gsc:
         pt = gsc.get("page_totals") or {}
         pages = gsc.get("pages") or []
         try:  # 2026-11-26：剔除已 301 的旧 URL，避免残留展示把位次拖坏

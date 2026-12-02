@@ -27,6 +27,7 @@ import os
 import sys
 
 WS = "/Users/kerrychu/anari-charge-website"
+FAIL_MARK = os.path.join(WS, "08-execution", "metrics", "d1-unavailable.json")
 STATE = os.path.join(WS, "08-execution", "metrics", "inquiry-alert-state.json")
 LOGDIR = os.path.join(WS, "08-execution", "inquiry")
 
@@ -51,7 +52,10 @@ def fetch_rows():
         return d1q.query(
             "SELECT submission_id, email, form_type, consent, status, created_at, "
             "content_path FROM submissions ORDER BY created_at DESC LIMIT 50"), None
-    except Exception as e:  # noqa: BLE001
+    except (Exception, SystemExit) as e:  # noqa: BLE001
+        # 注意：d1_query 在凭据失效时 raise SystemExit(...)，SystemExit 不是 Exception，
+        # 不显式接住会直接穿透 main()（2026-11-27 实测：退出码 1 + 一段 wrangler 原文，
+        # 既没有统一告警格式、也不写 d1-unavailable 标记）。
         try:
             import d1_query as d1q
             c = d1q.cache_get("recent")
@@ -90,7 +94,17 @@ def main():
     if rows is None:
         msg = "⚠️ 询盘告警无法检查 D1：%s" % err
         print(msg if not a.json else json.dumps({"ok": False, "error": msg}, ensure_ascii=False))
-        return 0
+        # 2026-11-27 改：以前 return 0，等于"检查失败也报成功"——询盘守夜是北极星最后一公里，
+        # 静默失败比报错危险得多（D1 凭据失效时 4 个档位会连续显示"无新询盘"）。
+        # 现在：写一个持久标记 + 非零退出，让 watchdog / 日报 / 排期档位必须看见。
+        try:
+            os.makedirs(os.path.dirname(FAIL_MARK), exist_ok=True)
+            json.dump({"at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+                       "error": str(err)[:300]},
+                      open(FAIL_MARK, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        except Exception:  # noqa: BLE001
+            pass
+        return 2
 
     new, stale = [], []
     for r in rows:

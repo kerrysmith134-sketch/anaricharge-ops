@@ -578,8 +578,14 @@ def geo_ai_stats():
     # 旧实现直接取最近一次 → KPI 在 4 和 0 之间跳，H-08 因此被误判为"确认后又崩"。
     # 现在维护 run 历史，KPI 取最近 3 次采样的**中位数**；不足 2 次只报观测值。
     hist_p = os.path.join(WS, "08-execution", "geo", "geo-citations-ai-history.jsonl")
+    # 2026-12-02：历史只存了计数，导致 11-26 唯一一次「被引 1」无法归属到查询（细节已被覆盖）。
+    # 现在同时存每个查询的被引状态，便于事后做相关性分析（GEO 8 周验证协议需要）。
     run = {"checked_at": d.get("checked_at"), "engine": d.get("engine"),
-           "checked": len(rows), "cited": cited_now}
+           "checked": len(rows), "cited": cited_now,
+           "per_query": [{"q": r.get("q"), "cluster": r.get("cluster"),
+                          "cited": bool(r.get("cited")), "mentioned": bool(r.get("mentioned")),
+                          "sources": r.get("sources") or r.get("cited_sources") or []}
+                         for r in rows]}
     runs = []
     try:
         if os.path.exists(hist_p):
@@ -981,6 +987,10 @@ def compute_kpis(snap, state):
         v = vals.get(key)
         target = spec.get("target")
         status, detail = "no_data", ""
+        # 2026-11-30：M1 重定义后旧 KPI 必须能"退役"，否则会永远以 behind 出现在缺口里，
+        # 让团队去追一个已经放弃的口径（C.outreach_sent 60 封 ↔ C.outreach_actions 40 个）
+        if spec.get("deprecated"):
+            status, detail = "deprecated", (spec.get("deprecated_note") or "已退役")
         is_proxy = (key == "B.inquiries" and d1_count is None
                     and proxy.get("generate_lead") is not None)
         if v is None:
@@ -989,6 +999,8 @@ def compute_kpis(snap, state):
         elif is_proxy:
             status = "proxy"
             detail = "代理口径（GA4 generate_lead，含测试）；D1 为准"
+        elif status == "deprecated":
+            pass
         elif target is None:
             status = "tracking"
         elif spec.get("direction") == "higher":
@@ -1177,10 +1189,10 @@ FIX = {
                               "② 中期建议把 Worker 变主后端（现在主后端是 Web3Forms 第三方，Worker 只是 sendBeacon 副发）"),
     "C.prospect_pool_ready": ("build", "目标池 ready 未达标 → 继续每周三发现并换路径补抓（/editorial 等）；"
                                        "同时检查 ready 是否卡在『已就绪但没发首触』"),
-    "A.index_coverage_pct": ("strengthen", "收录未达标 → 每日把 GSC 请求索引配额打满（8–10 条/次），"
-                                          "优先 unknown to Google，再重提 sitemap；不靠继续堆页"),
-    "C.referring_domains": ("method", "引用域卡死 → 停『以量换链』（Quora 回链连续被过滤），"
-                                     "改用数据资产换编辑性引用（/data 数据表 + DOI）"),
+    "A.index_coverage_pct": ("strengthen", "收录已达标 → 转『保位』：每周一次 --scope full 全量审计（覆盖 ≥90% 自动算全量）"
+                                          "+ 每日配额点未收录页；跌破 90 才回到冲刺节奏"),
+    "C.referring_domains": ("method", "引用域卡死且编辑投稿被『AI 写稿』判死（4 投 0 收录、2 家明拒）→ "
+                                     "改两条：人工客稿（Kerry 亲写）或数据集/目录型引用（不看编辑判断）；先拿后者"),
     "B.high_intent_conversations": ("build", "高意向对话恒 0/不可测 → 给 WhatsApp/来电一条进 CRM 的入口，"
                                              "让自动源能看见，而不是继续要求人工填台账"),
     "C.social_drafts_ready": ("build", "待确认草稿恒 0 是结构性的（Quora 已授权直发）→ "
