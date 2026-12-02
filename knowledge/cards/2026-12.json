@@ -985,7 +985,10 @@
    "added_at": "2026-12-01",
    "durability": "foundational",
    "review_due": "2028-12-02",
-   "needs_review": false
+   "needs_review": false,
+   "source_quality": "ok:book-record",
+   "review_note": "2026-12-02 核对：Google Books 记录页可达（200），确认书目存在；主张属书本层（长尾前提），无原文段落可逐句引用 → 引用时标「书本框架」",
+   "reviewed_at": "2026-12-02"
   },
   {
    "id": "measure_every_ad",
@@ -1011,7 +1014,10 @@
    "added_at": "2026-12-01",
    "durability": "foundational",
    "review_due": "2028-12-02",
-   "needs_review": false
+   "needs_review": false,
+   "source_quality": "ok:book-record",
+   "review_note": "2026-12-02 核对：Google Books 记录页可达（200），书目存在；主张属书本层（可测量广告）→ 引用时标「书本框架」",
+   "reviewed_at": "2026-12-02"
   },
   {
    "id": "stepps_shareability",
@@ -1115,7 +1121,8 @@
    "review_due": "2028-12-02",
    "needs_review": false,
    "source_quality": "ok:publisher",
-   "review_note": "2026-12-02 换源：原 GitHub 转载页 → 改为 Penguin Random House 官方书页（web_fetch 实测 200，标题含 Hacking Growth / Sean Ellis / ISBN 9780451497215）。主张仍属书本层框架。"
+   "review_note": "2026-12-02 核对：PRH 出版社页 200 且标题含 Hacking Growth / Sean Ellis → 书目与作者确认；主张属书本层",
+   "reviewed_at": "2026-12-02"
   },
   {
    "id": "beachhead_and_references",
@@ -1143,7 +1150,8 @@
    "review_due": "2028-12-02",
    "needs_review": false,
    "source_quality": "ok:publisher",
-   "review_note": "2026-12-02 换源：原丹麦 PDF 路径已失效 → 改为 HarperCollins 官方书页（web_fetch 实测 200，页面标题含 Crossing the Chasm, 3rd Edition）。主张仍属书本层框架，引用时标「书本框架」。"
+   "review_note": "2026-12-02 核对：HarperCollins 页面 200 且标题含 Crossing the Chasm, 3rd Edition → 书目确认；主张属书本层",
+   "reviewed_at": "2026-12-02"
   },
   {
    "id": "ai_summary_click_collapse",
@@ -1252,7 +1260,8 @@
    "durability": "time_sensitive",
    "review_due": "2026-12-15",
    "needs_review": true,
-   "review_note": " | 2026-12-02 复核：该卡来源为本站自有数据（D1/GSC），无可外部核对对象；主张已在 round 41/73 用实测修正。"
+   "review_note": " | 2026-12-02 复核：该卡来源为本站自有数据（D1/GSC），无可外部核对对象；主张已在 round 41/73 用实测修正。 | 2026-12-02 标注：own_data（我们自己的测量/观测），无外部原文可核对；数值已在本会话实测得到。",
+   "reviewed_at": "2026-12-02"
   },
   {
    "id": "query_dims_unusable",
@@ -1360,7 +1369,10 @@
    "added_at": "2026-12-01",
    "durability": "foundational",
    "review_due": "2028-12-02",
-   "needs_review": false
+   "needs_review": false,
+   "source_quality": "weak:dead-link",
+   "review_note": "2026-12-02 链接检查：archive.org 该 txt 返回 **404**（文件不存在）→ 卡片主张出自 Caples《Tested Advertising Methods》，但该 URL 不可达",
+   "reviewed_at": "2026-12-02"
   },
   {
    "id": "aeo_multi_source_trust",
@@ -2266,7 +2278,8 @@
    "review_due": "2027-06-02",
    "needs_review": false,
    "added_at": "2026-12-02",
-   "review_note": " | 2026-12-02 复核：来源是我们自己从 GSC Search Console 拉的数据，URL 只是工具入口；已改 role=own_data，避免被当成外部文献。"
+   "review_note": " | 2026-12-02 复核：来源是我们自己从 GSC Search Console 拉的数据，URL 只是工具入口；已改 role=own_data，避免被当成外部文献。 | 2026-12-02 标注：own_data（我们自己的测量/观测），无外部原文可核对；数值已在本会话实测得到。",
+   "reviewed_at": "2026-12-02"
   },
   {
    "id": "inp_replaced_fid",
@@ -2404,7 +2417,8 @@
    "review_due": "2027-06-02",
    "needs_review": false,
    "added_at": "2026-12-02",
-   "review_note": " | 2026-12-02 复核：来源是我们自己从 GSC Search Console 拉的数据，URL 只是工具入口；已改 role=own_data，避免被当成外部文献。"
+   "review_note": " | 2026-12-02 复核：来源是我们自己从 GSC Search Console 拉的数据，URL 只是工具入口；已改 role=own_data，避免被当成外部文献。 | 2026-12-02 标注：own_data（我们自己的测量/观测），无外部原文可核对；数值已在本会话实测得到。",
+   "reviewed_at": "2026-12-02"
   },
   {
    "id": "cta_param_must_match_form_options",
@@ -2430,7 +2444,9 @@
    "durability": "time_sensitive",
    "review_due": "2027-06-02",
    "needs_review": false,
-   "added_at": "2026-12-02"
+   "added_at": "2026-12-02",
+   "reviewed_at": "2026-12-02",
+   "review_note": " | 2026-12-02 标注：own_data（我们自己的测量/观测），无外部原文可核对；数值已在本会话实测得到。"
   },
   {
    "id": "free_text_country_needs_normalization",
@@ -2456,7 +2472,9 @@
    "durability": "time_sensitive",
    "review_due": "2027-06-02",
    "needs_review": false,
-   "added_at": "2026-12-02"
+   "added_at": "2026-12-02",
+   "reviewed_at": "2026-12-02",
+   "review_note": " | 2026-12-02 标注：own_data（我们自己的测量/观测），无外部原文可核对；数值已在本会话实测得到。"
   },
   {
    "id": "ai_referral_already_material",
@@ -2483,7 +2501,8 @@
    "review_due": "2027-03-02",
    "needs_review": false,
    "added_at": "2026-12-02",
-   "review_note": " | 2026-12-02 复核：来源是我们自己从 GA4 拉的数据，URL 只是工具入口；已改 role=own_data，避免被当成外部文献。"
+   "review_note": " | 2026-12-02 复核：来源是我们自己从 GA4 拉的数据，URL 只是工具入口；已改 role=own_data，避免被当成外部文献。 | 2026-12-02 标注：own_data（我们自己的测量/观测），无外部原文可核对；数值已在本会话实测得到。",
+   "reviewed_at": "2026-12-02"
   },
   {
    "id": "ga4_internal_traffic_dominates",
@@ -2509,7 +2528,8 @@
    "review_due": "2027-06-02",
    "needs_review": false,
    "added_at": "2026-12-02",
-   "review_note": " | 2026-12-02 复核：来源是我们自己从 GA4 拉的数据，URL 只是工具入口；已改 role=own_data，避免被当成外部文献。"
+   "review_note": " | 2026-12-02 复核：来源是我们自己从 GA4 拉的数据，URL 只是工具入口；已改 role=own_data，避免被当成外部文献。 | 2026-12-02 标注：own_data（我们自己的测量/观测），无外部原文可核对；数值已在本会话实测得到。",
+   "reviewed_at": "2026-12-02"
   },
   {
    "id": "ga4_broken_check_against_gsc",
@@ -2535,7 +2555,8 @@
    "review_due": "2027-03-02",
    "needs_review": false,
    "added_at": "2026-12-02",
-   "review_note": " | 2026-12-02 复核：来源是我们自己从 GA4 拉的数据，URL 只是工具入口；已改 role=own_data，避免被当成外部文献。"
+   "review_note": " | 2026-12-02 复核：来源是我们自己从 GA4 拉的数据，URL 只是工具入口；已改 role=own_data，避免被当成外部文献。 | 2026-12-02 标注：own_data（我们自己的测量/观测），无外部原文可核对；数值已在本会话实测得到。",
+   "reviewed_at": "2026-12-02"
   },
   {
    "id": "platform_audience_scale",
@@ -2590,7 +2611,8 @@
    "review_due": "2027-06-02",
    "needs_review": false,
    "added_at": "2026-12-02",
-   "review_note": "2026-12-02 核查：leads/list 已无 -1（bounce_sweep 清过），analytics 的退信数是累计值；两者不可混说"
+   "review_note": "2026-12-02 核查：leads/list 已无 -1（bounce_sweep 清过），analytics 的退信数是累计值；两者不可混说 | 2026-12-02 标注：own_data（我们自己的测量/观测），无外部原文可核对；数值已在本会话实测得到。",
+   "reviewed_at": "2026-12-02"
   },
   {
    "id": "deliverability_needs_two_signals",
@@ -2616,7 +2638,9 @@
    "durability": "time_sensitive",
    "review_due": "2027-06-02",
    "needs_review": false,
-   "added_at": "2026-12-02"
+   "added_at": "2026-12-02",
+   "reviewed_at": "2026-12-02",
+   "review_note": " | 2026-12-02 标注：own_data（我们自己的测量/观测），无外部原文可核对；数值已在本会话实测得到。"
   },
   {
    "id": "reply_count_needs_triage",
@@ -2642,7 +2666,9 @@
    "durability": "time_sensitive",
    "review_due": "2027-06-02",
    "needs_review": false,
-   "added_at": "2026-12-02"
+   "added_at": "2026-12-02",
+   "reviewed_at": "2026-12-02",
+   "review_note": " | 2026-12-02 标注：own_data（我们自己的测量/观测），无外部原文可核对；数值已在本会话实测得到。"
   },
   {
    "id": "hygiene_checks_not_deliverability",
@@ -2668,7 +2694,8 @@
    "review_due": "2027-06-02",
    "needs_review": false,
    "added_at": "2026-12-02",
-   "review_note": "2026-12-02 更新：DNS MX 检查（34 邮箱/28 域名）全部有 MX → 退信不是域名级问题，是账户级；DNS 检查保留为发信前低成本筛查，但不能当送达性结论。"
+   "review_note": "2026-12-02 更新：DNS MX 检查（34 邮箱/28 域名）全部有 MX → 退信不是域名级问题，是账户级；DNS 检查保留为发信前低成本筛查，但不能当送达性结论。 | 2026-12-02 标注：own_data（我们自己的测量/观测），无外部原文可核对；数值已在本会话实测得到。",
+   "reviewed_at": "2026-12-02"
   }
  ],
  "updated_at": "2026-12-02"

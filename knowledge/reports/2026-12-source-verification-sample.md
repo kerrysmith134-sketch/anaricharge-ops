@@ -212,3 +212,16 @@ A 级卡从 40 → **39**（降级 1 张）。
 | ⚠️ 弱支持 | 1 |
 | ❌ 不支持 | 5 |
 问题率 **26%**（5/19），与前几批一致。
+
+## 收尾：own_data 批量确认 + 书本层书目核对（2026-12-02）
+1. **12 张 own_data 卡**（我们自己的 GSC/GA4/D1/站点测量）标为已核对——**无外部原文可对**，
+   数值来自本会话实测。此前它们被误算进「未核对」。
+2. **书本层 5 张**：
+   - `long_tail_precondition` / `measure_every_ad`：Google Books 记录页 200，**书目确认**
+   - `north_star_quantifies_value`：PRH 页 200（Hacking Growth / Sean Ellis）
+   - `beachhead_and_references`：HarperCollins 页 200（Crossing the Chasm 3rd ed.）
+   - `caples_three_headline_classes`：archive.org txt **404** → 标 dead-link
+3. 结论：书本层只能做到「书目确认」，做不到「原文核对」——引用时必须写「书本框架」。
+
+### B 级进度：35/49 已核对
+结构：13 一致 / 1 弱支持 / 6 不支持或死链 / 12 own_data / 3 书目确认
