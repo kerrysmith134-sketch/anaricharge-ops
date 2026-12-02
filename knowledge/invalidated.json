@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-01",
+ "updated_at": "2026-12-02",
  "note": "已被一手证据推翻的旧信念。conflict_scan.py 会扫技能正文，发现仍在教这些做法就报警。",
  "invalidated": [
   {
@@ -61,12 +61,15 @@
   },
   {
    "id": "submit_failure_as_abandonment",
-   "date": "2026-12-02",
    "belief": "submit_failure 次数 = 用户放弃次数，可用来衡量表单流失",
-   "why_wrong": "invalid 事件在浏览器校验失败时触发，包括我们代码已切回第一步并提示挽回的情况；且 D1 事件表仅 172 行（11-26 起），与 GA4 计数不同步",
-   "evidence": "site/assets/js/h/inline/inquiry-2.*.js 的 invalid 监听 + inquiry-steps.js 的挽回逻辑；D1 site_events 2 行 vs GA4 6 次",
-   "correct_practice": "submit_failure 只作「校验拦截次数」；真实放弃率需会话级序列（当前测不了）；事件计数以 GA4 为准，D1 只做佐证",
-   "pattern": "指标名 vs 指标真实含义不一致"
+   "status": "invalidated",
+   "correct": "submit_failure 只作「校验拦截次数」；真实放弃率需会话级事件序列（当前埋点做不到）；事件计数以 GA4 为准，D1 只做佐证",
+   "patterns": [
+    "放弃率",
+    "流失率",
+    "表单流失",
+    "submit_failure.{0,12}(放弃|流失)"
+   ]
   }
  ]
 }

@@ -41,10 +41,15 @@ def main():
                 body = t[:i] + t[end:]
             else:
                 body = t
+            # 带更正标记的行不算冲突（否则写「见 2026-12 更正」也会被自己抓到）
+            ALLOW_MARKERS = ("更正", "起改为", "不可当", "已作废", "不再成立", "错误口径")
+            lines = body.split("\n")
             for iv in inv:
                 for pat in iv["patterns"]:
                     for m in re.finditer(pat, body, re.I):
                         line = body[:m.start()].count("\n") + 1
+                        if line - 1 < len(lines) and any(mk in lines[line - 1] for mk in ALLOW_MARKERS):
+                            continue
                         hits.append((root, name, line, iv["id"], m.group(0)[:60]))
     if not hits:
         print(f"  ✅ 未发现「已推翻做法」残留（检查 {len(inv)} 条旧信念 × {len(ROOTS)} 个技能库）")
