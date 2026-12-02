@@ -57,7 +57,7 @@ def main():
     _w = c.get("window", {})
     created = dt.date.fromisoformat(_w.get("starts_at") or c.get("created_at") or "2026-12-01")
     observe = c.get("window", {}).get("observe_days", 14)
-    due = created + dt.timedelta(days=observe)
+    due = dt.date.fromisoformat(c.get('verdict_schedule',{}).get('verdict_14d')) if c.get('verdict_schedule',{}).get('verdict_14d') else created + dt.timedelta(days=observe)
     today = pt_today()
     if today < due and not a.force:
         print(f"  ⏳ 队列观察期未满：创建 {created}，到期 {due}（还有 {(due-today).days} 天）")
@@ -65,7 +65,16 @@ def main():
         return 0
 
     end = today - dt.timedelta(days=2)          # GSC T+2
-    start = created + dt.timedelta(days=1)
+    start = dt.date.fromisoformat(str(c["window"]["starts_at"])) if c["window"].get("starts_at") else created
+    # 2026-12-02 修：窗口必须覆盖完整 observe_days 天；T+2 会把窗口压短（原实现 12-27 只够 12 天）
+    _wen = c["window"].get("window_end")
+    if _wen:
+        window_end = dt.date.fromisoformat(_wen)
+        if end < window_end:
+            print(f"  ⛔ 数据未齐：需覆盖到 {window_end}（14 天），当前可用数据末日 {end}（还差 {(window_end-end).days} 天，GSC T+2）")
+            print(f"  → 数据齐备日 {c.get('verdict_schedule',{}).get('verdict_14d')}；提前判定会让窗口缩水")
+            return 0
+        end = window_end
     if start > end:
         print(f"  ⏳ 尚无观察数据：观察窗口起点 {start} 晚于可用数据末日 {end}")
         print("  → 队列改动还没开始（或还没到 T+2 可用），判定需等数据积累")
