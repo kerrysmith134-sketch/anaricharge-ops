@@ -2297,6 +2297,32 @@
    "review_due": "2027-06-02",
    "needs_review": false,
    "added_at": "2026-12-02"
+  },
+  {
+   "id": "free_text_country_needs_normalization",
+   "domain": "online_marketing",
+   "claim": "询盘的国家字段是自由文本 input（实测存在 'Sénégal ' 带尾空格），任何按国家聚合/比较必须先 strip + 大小写归一 + 别名映射，否则同一国家会被算成两个。",
+   "conditions": "按国家统计询盘分布、按市场匹配 ICP、把国家写进 CRM 之前",
+   "falsifier": "若表单改成 ISO 国家下拉（枚举固定），本卡不再适用",
+   "source": {
+    "tier": "B",
+    "publisher": "自查：D1 submissions.payload 实际取值（2026-12-02，2 条）",
+    "url": "https://www.anaricharge.com/inquiry",
+    "published": "2026-12",
+    "role": "own_data",
+    "accessed": "2026-12-02"
+   },
+   "action": "读国家字段一律 strip + casefold；聚合前过别名表；写回保留原值但另存归一化字段",
+   "metric": "国家分布的准确性",
+   "skill_target": [
+    "marketing-measurement",
+    "icp-persona"
+   ],
+   "risk": "low",
+   "durability": "time_sensitive",
+   "review_due": "2027-06-02",
+   "needs_review": false,
+   "added_at": "2026-12-02"
   }
  ],
  "updated_at": "2026-12-02"

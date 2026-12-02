@@ -72,6 +72,7 @@
   "trend_not_single_week"
  ],
  "team/icp-persona": [
+  "free_text_country_needs_normalization",
   "jtbd_over_persona",
   "smallest_viable_audience"
  ],
@@ -98,6 +99,7 @@
   "consent_denied_default",
   "consent_mode_wait",
   "correlated_observations_inflate_n",
+  "free_text_country_needs_normalization",
   "gsc_topic_coverage_gap",
   "gsc_totals_depend_on_dimension",
   "no_interaction_no_inp",
