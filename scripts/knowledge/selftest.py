@@ -75,6 +75,31 @@ def conflict_probe(expect_hit):
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+def exec_script_paths_ok():
+    """静态检查 execute_cohort.sh 里引用的仓库内路径是否都存在。
+
+    起因：2026-12-02 我写脚本时把 publish.sh 写成 WS 根下的 scripts/tools/，
+    实际在 06-site/anari-new-site/scripts/tools/ —— 12-13 会在「已写入文件后」才失败。
+    """
+    import re
+    sh = os.path.join(WS, "scripts/knowledge/execute_cohort.sh")
+    if not os.path.exists(sh):
+        return True
+    src = open(sh, encoding="utf-8").read()
+    site = "06-site/anari-new-site"
+    refs = set(re.findall(r"\$SITE/([A-Za-z0-9_./-]+)", src))
+    refs |= set(re.findall(r"(?<![$\w/])scripts/(?:knowledge|tools)/[A-Za-z0-9_.-]+", src))
+    missing = []
+    for r in refs:
+        path = os.path.join(WS, site, r) if r in {x for x in refs} and not r.startswith("scripts/knowledge") else os.path.join(WS, r)
+        # 两处都可能：先按 $SITE 解析，再按 WS 根
+        if not (os.path.exists(os.path.join(WS, site, r)) or os.path.exists(os.path.join(WS, r))):
+            missing.append(r)
+    if missing:
+        print("    缺失路径:", missing)
+    return not missing
+
+
 def main():
     cases = []
 
@@ -107,7 +132,10 @@ def main():
     # 8) 冲突扫描：带更正标记的行应被豁免（否则写更正也会被自己抓）
     cases.append(("更正标记行应豁免", conflict_probe(expect_hit=False)))
 
-    # 9) verify 判定逻辑自检
+    # 9) 执行脚本引用的路径必须都存在（12-13 当天不能因为路径错而失败）
+    cases.append(("execute_cohort 引用路径都存在", exec_script_paths_ok()))
+
+    # 10) verify 判定逻辑自检
     r = subprocess.run(["python3", "scripts/knowledge/verify.py", "--selftest"],
                        cwd=WS, capture_output=True, text=True, timeout=120)
     cases.append(("verify 判定逻辑 3/3", r.returncode == 0))

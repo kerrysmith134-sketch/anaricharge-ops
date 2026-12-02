@@ -82,10 +82,10 @@ MSG="fix(seo): 零点击队列 14 页——标题/描述改为回答真问题（
 - 由 apply_cohort.py 生成，改前校验旧值、改后自验，备份在 /tmp/cohort-backup-*
 
 预期（28 天）：+20–25 点击；判定见 12-15 队列验证（14 天 ≥6 点击）"
-SCOPE="site/" bash scripts/tools/publish.sh "$MSG" site/ || fail "发布失败"
+SCOPE="site/" bash "$SITE/scripts/tools/publish.sh" "$MSG" site/ || fail "发布失败"
 
 step "6/7 部署一致性复核"
-bash scripts/tools/deploy-sync-check.sh || fail "线上与本地不一致（部署未完成）"
+bash "$SITE/scripts/tools/deploy-sync-check.sh" || fail "线上与本地不一致（部署未完成）"
 
 step "7/7 执行证据"
 python3 scripts/knowledge/execution_audit.py | tail -5
