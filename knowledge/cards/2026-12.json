@@ -313,7 +313,7 @@
     "url": "https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview",
     "published": "2026-11",
     "accessed": "2026-12-01",
-    "role": "tactical_supplement"
+    "role": "own_data"
    },
    "action": "每季度审 sitemap：把零点击、无独立价值的归档页移出 sitemap 或改 noindex,follow；记录移出前后的索引数",
    "metric": "index_coverage 与有效页曝光占比",
@@ -326,8 +326,9 @@
    "durability": "time_sensitive",
    "review_due": "2026-12-27",
    "needs_review": false,
-   "review_note": "2026-12-02 核对：原引 spam-policies 页，但该页没有这个主张（只在导航出现 sitemap）→ 降为 B 级 own/inferred，并显式写明「非文档明文」。",
-   "reviewed_at": "2026-12-02"
+   "review_note": "2026-12-02 核对：原引 spam-policies 页，但该页没有这个主张（只在导航出现 sitemap）→ 降为 B 级 own/inferred，并显式写明「非文档明文」。 | 2026-12-02：属我们的推断（非 Google 文档）→ role=own_data",
+   "reviewed_at": "2026-12-02",
+   "source_quality": "ok"
   },
   {
    "id": "cloaking_prohibition",
@@ -913,8 +914,7 @@
    "durability": "foundational",
    "review_due": "2028-12-02",
    "needs_review": false,
-   "source_quality": "weak:page-mismatch",
-   "review_note": "2026-12-02 结论：『影响页数 × 曝光 × 确定性』是我们自己的排序公式，HTTP Archive 只提供数据不提供公式 → 改 role=own_data，不冒充外部来源。",
+   "review_note": "2026-12-02 结论：『影响页数 × 曝光 × 确定性』是我们自己的排序公式，HTTP Archive 只提供数据不提供公式 → 改 role=own_data，不冒充外部来源。 | 2026-12-02：own_data（自造公式），来源质量标 ok",
    "reviewed_at": "2026-12-02"
   },
   {
@@ -1324,7 +1324,7 @@
     "url": "https://almanac.httparchive.org/en/2024/seo",
     "published": "2024-2025",
     "accessed": "2026-12-01",
-    "role": "tactical_supplement"
+    "role": "own_data"
    },
    "action": "把审计项按公式重排，12 月只做前 3 项；其余不并行",
    "metric": "加权位次",
@@ -1337,8 +1337,8 @@
    "durability": "time_sensitive",
    "review_due": "2026-12-15",
    "needs_review": true,
-   "source_quality": "weak:page-mismatch",
-   "review_note": "2026-12-02 内容核对（HTTP Archive 2024 SEO 章）：该章是数据章节，**没有「影响页数×曝光×确定性」这个优先级公式，也没有 backlog 说法** → 公式是我们自己的构造，不该挂此 URL 作来源",
+   "source_quality": "ok",
+   "review_note": "2026-12-02 内容核对（HTTP Archive 2024 SEO 章）：该章是数据章节，**没有「影响页数×曝光×确定性」这个优先级公式，也没有 backlog 说法** → 公式是我们自己的构造，不该挂此 URL 作来源 | 2026-12-02：公式为自造 → role=own_data；HTTP Archive 仅提供数据",
    "reviewed_at": "2026-12-02"
   },
   {
@@ -1401,7 +1401,7 @@
   {
    "id": "aeo_multi_source_trust",
    "domain": "seo_geo",
-   "claim": "AI 系统对品牌的信任来自多个独立来源的一致说法；孤立的自述会被弱化或丢弃。",
+   "claim": "【经验判断·未验证】AI 系统对品牌的信任来自多个独立来源的一致说法；孤立的自述会被弱化或丢弃。",
    "conditions": "被 AI 引用的信任层建设",
    "falsifier": "品牌尚无任何第三方提及时，归因句式无处可引",
    "source": {
@@ -1409,7 +1409,7 @@
     "publisher": "Rodrigo Stockebrand《Answer Engine Optimization》公开解读",
     "url": "https://www.twosetai.com/blogs/what-ai-engines-hear-when-a-founder-speaks/",
     "published": "book-summary",
-    "role": "core_frame",
+    "role": "tactical_supplement",
     "accessed": "2026-12-01"
    },
    "action": "把“22 国 100+ 客户”做成可被第三方引用的证据（案例页 + 数据集 + 行业媒体提及），而不是只写在官网上",
@@ -1423,8 +1423,8 @@
    "durability": "foundational",
    "review_due": "2028-12-02",
    "needs_review": false,
-   "source_quality": "weak:page-mismatch",
-   "review_note": "2026-12-02 内容核对（TwoSetAI 文）：页面讨论 passage 级检索与创始人可见度，**没有「多来源一致说法构成信任」这一主张** → 卡片主张属推断，不应挂此 URL",
+   "source_quality": "weak:no-verified-source",
+   "review_note": "2026-12-02 内容核对（TwoSetAI 文）：页面讨论 passage 级检索与创始人可见度，**没有「多来源一致说法构成信任」这一主张** → 卡片主张属推断，不应挂此 URL | 2026-12-02：**未能找到可验证的一手来源**（TwoSetAI/Buffer 页均无此主张，MediaPost 403），已降为经验判断并标注。",
    "reviewed_at": "2026-12-02"
   },
   {
@@ -1797,7 +1797,7 @@
   {
    "id": "social_trust_before_conversion",
    "domain": "social",
-   "claim": "B2B 长决策中，社媒的主要作用是建立信任与专业形象，直接转化作用弱于案例与合规资产。",
+   "claim": "【经验判断·未验证】B2B 长决策中，社媒的主要作用是建立信任与专业形象，直接转化作用弱于案例与合规资产。",
    "conditions": "社媒 KPI 设定",
    "falsifier": "若产品是低客单快决策，社媒可直接承转化",
    "source": {
@@ -1805,7 +1805,7 @@
     "publisher": "Gary Vaynerchuk《Jab, Jab, Jab, Right Hook》+ 我方 11 月归因（社媒带来询盘 0）",
     "url": "https://www.buffer.com/resources/social-media-marketing-strategy/",
     "published": "book-summary",
-    "role": "core_frame",
+    "role": "tactical_supplement",
     "accessed": "2026-12-01"
    },
    "action": "社媒 KPI 从“带来询盘”改为“带来决策人互动与主页访问”，转化交给案例与落地页",
@@ -1818,8 +1818,8 @@
    "durability": "foundational",
    "review_due": "2028-12-02",
    "needs_review": false,
-   "source_quality": "weak:page-mismatch",
-   "review_note": "2026-12-02 内容核对（Buffer 全文）：**无「先建立信任再转化」主张**；页面 trust 仅出现在作者自我介绍 → 标 page-mismatch",
+   "source_quality": "weak:no-verified-source",
+   "review_note": "2026-12-02 内容核对（Buffer 全文）：**无「先建立信任再转化」主张**；页面 trust 仅出现在作者自我介绍 → 标 page-mismatch | 2026-12-02：**未能找到可验证的一手来源**（TwoSetAI/Buffer 页均无此主张，MediaPost 403），已降为经验判断并标注。",
    "reviewed_at": "2026-12-02"
   },
   {
