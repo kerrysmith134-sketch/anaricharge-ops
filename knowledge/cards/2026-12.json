@@ -2327,9 +2327,9 @@
   {
    "id": "ai_referral_already_material",
    "domain": "seo_geo",
-   "claim": "AI 搜索已是我们的实际渠道：GA4 近 28 天 chatgpt.com 带来 6 个会话（google 自然 16、direct 142），且唯一一个 6/6 合格的 SAL（Novekta，塞内加尔）来源就是 chatgpt.com——其 referrer 为 /about?utm_source=chatgpt.com。",
+   "claim": "AI 搜索确实会带来真实访客，但不是稳定增长渠道：GA4 90 天 AI 来源 28 会话（chatgpt 25 / copilot 3），按月 9月7 · 10月14 · 11月7（截至 11-11）· 12月0；**11-11 之后 20 天为 0**。其中 11-11 的访客提交了唯一一个 6/6 SAL（Novekta），来源 referrer=/about?utm_source=chatgpt.com。",
    "conditions": "评估 GEO/AI 渠道是否值得投入时",
-   "falsifier": "若 UTM 被剥离（用户复制链接）或 GA4 采样导致来源不可见，会话数会低估；若 8 周内 chatgpt.com 会话归零且无新增 AI 来源线索，说明不可持续",
+   "falsifier": "若 12 月整月仍为 0，说明是偶发而非渠道（需查 /about 抓取与内容变更）；若 12 月恢复到 ≥5，则本卡按「月度 5–15 会话」表述",
    "source": {
     "tier": "B",
     "publisher": "自查：GA4 sessionSource 28 天 + D1 attr_last.referrer（2026-12-02）",
@@ -2338,7 +2338,7 @@
     "role": "own_data",
     "accessed": "2026-12-02"
    },
-   "action": "把「AI 来源会话数」列为主 KPI 之一（chatgpt/perplexity/gemini 等 sessionSource），与 GSC 点击并列看；GEO 采样只作诊断不求全",
+   "action": "把「AI 来源会话」作观察指标（不列为主 KPI 直到连续 4 周 >0）；若连续 4 周为 0，先查 /about 是否仍被抓取、UTM 是否被剥离，再谈内容改造",
    "metric": "AI 来源会话数 & 其中的询盘数",
    "skill_target": [
     "geo-ai-visibility",

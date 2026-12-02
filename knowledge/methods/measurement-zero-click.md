@@ -87,3 +87,10 @@ GSC 28 天实测（本站 308 页）：
 D1 `submissions` 2 条（11-10 Uruguay / 11-11 Novekta）· GA4 `generate_lead` 净口径 **1 条**。
 **实测漏计 1/2**：11-10 那条在 GA4 完全没有事件（可能 sessionStorage 失效/同意门禁/回跳失败，无法确认）。
 → 报询盘数只用 D1；GA4 只能看方向，且要知道它可能少报一半。
+
+### 7. AI 来源会话：可测但会归零（2026-12-02）
+`python3 scripts/knowledge/ai_referral_kpi.py`（GA4 date×sessionSource，AI 来源过滤）
+实测：90 天 28 会话（chatgpt 25 / copilot 3），按月 9月7 · 10月14 · 11月7 · **12月0**；
+**11-11 之后 20 天为 0**。
+→ 它是"真实存在但可能间断"的渠道，不能因 28 天看到 6 个就当成增长曲线；
+   也不能因某周 0 就判"AI 无效"（UTM 会被剥离）。观察窗口至少 4 周。
