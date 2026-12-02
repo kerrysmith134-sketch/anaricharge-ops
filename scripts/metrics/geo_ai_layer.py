@@ -98,6 +98,8 @@ def main():
     ap.add_argument("--per-cluster", type=int, default=0)
     ap.add_argument("--ids", default="")
     ap.add_argument("--engine", default="perplexity")
+    ap.add_argument("--save-answers", action="store_true",
+                    help="把回答正文存进 row.answer（吸收分析需要；默认关）")
     a = ap.parse_args()
 
     queries = pick(a, load_queries())
@@ -131,6 +133,7 @@ def main():
                    "our_sources": our_sources[:5],
                    "doi_cited": bool(doi_cited),
                    "answer_chars": len(txt or ""),
+                     "answer": ((txt or "")[:6000] if getattr(a, "save_answers", False) else ""),
                    "sources": rival[:12],
                    "checked_at": dt.datetime.now().isoformat(timespec="seconds")}
             rows.append(row)
