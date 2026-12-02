@@ -253,7 +253,7 @@
    "change": "位次 10.5 但 0 点击；'sourcing guide' 太泛，改成 9 条可执行检查",
    "patch": {
     "file": "blog/buying-ev-chargers-from-china.html",
-    "new_title": "Buying EV Chargers From China: 9-Point RFQ Check",
+    "new_title": "Buying EV Chargers From China: 9 Pitfalls to Check",
     "new_meta": "Nine checks before you sign with a Chinese EV charger manufacturer: certification scope, OCPP level, module brand, spare parts, warranty terms and audit rights.",
     "why": "位次 10.5 但 0 点击；'sourcing guide' 太泛，改成 9 条可执行检查",
     "validated": {
@@ -265,7 +265,8 @@
      "checked_at": "2026-12-02"
     },
     "old_title": "Buying EV Chargers from China: 2026 Sourcing Guide",
-    "old_meta": "Buying EV chargers from China? How to evaluate a manufacturer in 2026: CE/UL/OCPP certification, factory audits, Buy America limits and the contract checklist."
+    "old_meta": "Buying EV chargers from China? How to evaluate a manufacturer in 2026: CE/UL/OCPP certification, factory audits, Buy America limits and the contract checklist.",
+    "title_basis": "依据 page×query 实测查询短语改写（2026-12-02）"
    },
    "question_evidence": {
     "type": "known",
@@ -419,7 +420,7 @@
    "patch": {
     "file": "blog/transformer-upgrade-ev-charging.html",
     "old_title": "EV Transformer Upgrade Cost (2026): $40k–$150k &amp; 6–18 Mo",
-    "new_title": "Transformer Upgrade Cost for EV Charging: Who Pays?",
+    "new_title": "Transformer Upgrade Cost: Who Pays for a New Site?",
     "old_meta": "Who pays for a transformer upgrade on a new EV charging site — utility or developer? What triggers it, the $40k–$150k+ range, and four ways to avoid it.",
     "new_meta": "Who pays for a transformer upgrade on an EV charging site, what it costs ($40k–$150k) and how long the utility takes (6–18 months) — with a decision table.",
     "why": "位次 5.1 但 CTR 0.71%（281 展示仅 2 点击）；现标题堆数字与月份，没回答『谁付钱』这个真问题",
@@ -430,7 +431,8 @@
      "no_dup_in_site": true,
      "meta_len_ok": true,
      "checked_at": "2026-12-02"
-    }
+    },
+    "title_basis": "依据 page×query 实测查询短语改写（2026-12-02）"
    },
    "question_evidence": {
     "type": "known",
@@ -452,7 +454,7 @@
    "patch": {
     "file": "blog/ev-charging-carbon-credits-lcfs.html",
     "old_title": "EV Charging Carbon Credits: LCFS Revenue Guide 2026",
-    "new_title": "LCFS Revenue for EV Charging: Per-kWh Payout in 2026",
+    "new_title": "How to Monetize EV Charging Credits: LCFS Payout",
     "old_meta": "LCFS credits pay EV charging operators roughly $0.06 per kWh at 2026 prices averaging $70/MT. Who qualifies, the new metering rules, and how to register.",
     "new_meta": "What LCFS credits actually pay EV charging operators per kWh in 2026, which states qualify, and the reporting steps required to claim the revenue.",
     "why": "位次 14.6、CTR 0.44%（229 展示仅 1 点击）；现标题偏『指南』，改成直接给 per-kWh 收益",
@@ -463,7 +465,8 @@
      "no_dup_in_site": true,
      "meta_len_ok": true,
      "checked_at": "2026-12-02"
-    }
+    },
+    "title_basis": "依据 page×query 实测查询短语改写（2026-12-02）"
    },
    "question_evidence": {
     "type": "known",
