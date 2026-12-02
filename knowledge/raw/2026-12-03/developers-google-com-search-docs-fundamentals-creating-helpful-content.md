@@ -3,7 +3,7 @@
 - url: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
 - domain: seo_geo
 - tier: A
-- fetched_at: 2026-12-02T23:21:25+00:00
+- fetched_at: 2026-12-02T23:31:21+00:00
 - chars: 23323
 - content_hash: 479bf586989bd553
 

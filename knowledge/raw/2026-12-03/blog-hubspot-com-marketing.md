@@ -3,7 +3,7 @@
 - url: https://blog.hubspot.com/marketing
 - domain: online_marketing
 - tier: B
-- fetched_at: 2026-12-02T23:21:49+00:00
+- fetched_at: 2026-12-02T23:31:33+00:00
 - chars: 12559
 - content_hash: 7892df78076e5bcd
 

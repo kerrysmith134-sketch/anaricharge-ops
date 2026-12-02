@@ -3,7 +3,7 @@
 - url: https://developers.google.com/tag-platform/security/guides/consent
 - domain: online_marketing
 - tier: A
-- fetched_at: 2026-12-02T23:21:46+00:00
+- fetched_at: 2026-12-02T23:31:31+00:00
 - chars: 25393
 - content_hash: 42cf2b27a838a688
 

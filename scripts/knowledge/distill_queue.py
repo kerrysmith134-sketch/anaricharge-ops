@@ -48,7 +48,8 @@ def main():
                                                 "Guides", "Resources", "Pricing", "Sign in", "Menu"))
         # 更严：真正能蒸的页面要有「成段的论证句」——含 100 字以上的长句
         long_sents = len([s for s in re.split(r"(?<=[.!?])\\s+", prose) if len(s) >= 100])
-        index_suspect = len(prose) < 6000 or nav_hits >= 6 or long_sents < 5
+        # nav_hits 在长文里也会命中（页面含导航区）→ 只在正文短时才用它
+        index_suspect = len(prose) < 6000 or long_sents < 5 or (nav_hits >= 10 and len(prose) < 15000)
         rows.append({"file": os.path.relpath(p, WS), "date": os.path.basename(os.path.dirname(p)),
                      "key": key, "distilled": distilled, "index_suspect": index_suspect,
                      "chars": len(prose)})

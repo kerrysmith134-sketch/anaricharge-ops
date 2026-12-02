@@ -3,7 +3,7 @@
 - url: https://www.marketingsherpa.com/
 - domain: online_marketing
 - tier: B
-- fetched_at: 2026-12-02T23:21:57+00:00
+- fetched_at: 2026-12-02T23:31:41+00:00
 - chars: 3428
 - content_hash: 1f5056ae4d69669b
 

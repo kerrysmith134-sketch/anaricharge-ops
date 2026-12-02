@@ -1,7 +1,7 @@
 {
  "version": 2,
- "updated_at": "2026-12-01",
- "count": 114,
+ "updated_at": "2026-12-03",
+ "count": 116,
  "sources": [
   {
    "id": "s001",
@@ -1142,6 +1142,26 @@
    "url": "https://blogs.bing.com/webmaster",
    "url_status": "ok",
    "added_at": "2026-12-01"
+  },
+  {
+   "id": "src-115",
+   "name": "Buffer《How to Grow on Social Media 2026》(26 周/10 万+用户研究)",
+   "kind": "article",
+   "domain": "social",
+   "tier": "B",
+   "url": "https://buffer.com/resources/creator-growth-playbook/",
+   "url_status": "ok(2026-12-03 核实)",
+   "added_at": "2026-12-03"
+  },
+  {
+   "id": "src-116",
+   "name": "LinkedIn Marketing Solutions（官方产品页）",
+   "kind": "article",
+   "domain": "social",
+   "tier": "B",
+   "url": "https://business.linkedin.com/marketing-solutions/linkedin-pages",
+   "url_status": "ok(2026-12-03 核实)",
+   "added_at": "2026-12-03"
   }
  ]
 }
