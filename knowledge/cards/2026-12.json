@@ -2518,6 +2518,32 @@
    "review_due": "2027-06-02",
    "needs_review": false,
    "added_at": "2026-12-02"
+  },
+  {
+   "id": "reply_count_needs_triage",
+   "domain": "online_marketing",
+   "claim": "外联的「回复数」不等于「待办数」：我们两个活动共 12 条回复，看起来是最高优先级，但 triage 显示 0 条 pending（36 条 declined、3 条已转人工）。直接按回复数报警会造成假警报，浪费注意力。",
+   "conditions": "外联体检报告出现 reply>0 时",
+   "falsifier": "若 triage 工具不可用（连不上邮件/API），则只能按回复数保守报警并注明未 triage",
+   "source": {
+    "tier": "B",
+    "publisher": "自查：send_health.py + outreach_triage（2026-12-02）",
+    "url": "https://www.anaricharge.com/",
+    "published": "2026-12",
+    "role": "own_data",
+    "accessed": "2026-12-02"
+   },
+   "action": "先跑 triage 再定优先级：有 pending 才升级为最高优先级；全是 declined/handed-off 就只记录",
+   "metric": "真实待处理回复数",
+   "skill_target": [
+    "press-release",
+    "marketing-measurement"
+   ],
+   "risk": "low",
+   "durability": "time_sensitive",
+   "review_due": "2027-06-02",
+   "needs_review": false,
+   "added_at": "2026-12-02"
   }
  ],
  "updated_at": "2026-12-02"
