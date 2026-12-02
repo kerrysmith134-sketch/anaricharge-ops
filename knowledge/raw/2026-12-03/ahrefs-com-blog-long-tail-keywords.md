@@ -3,7 +3,7 @@
 - url: https://ahrefs.com/blog/long-tail-keywords/
 - domain: seo_geo
 - tier: B
-- fetched_at: 2026-12-02T23:31:25+00:00
+- fetched_at: 2026-12-02T23:41:44+00:00
 - chars: 23251
 - content_hash: f9a001c515af3327
 

@@ -2789,6 +2789,31 @@
    "needs_review": false,
    "added_at": "2026-12-03",
    "review_note": "2026-12-03 核对表单现状：site/inquiry.html 的 consent 文案已是价值交换式（2026 DC 成本区间表 + 部署笔记，optional 未勾）。两条询盘均早于该改版，故 consent=0 不能归因于当前表单。"
+  },
+  {
+   "id": "ghost_citations_61pct",
+   "domain": "seo_geo",
+   "claim": "多数 AI 引用是「幽灵引用」：Growth Memo × Semrush 的 3,981 次域名出现中，**61.7% 只被引用、未被点名品牌**；13.2% 既引用也点名；25.1% 只点名不引用。因此「被 AI 引用」不能等同于「品牌被记住」，两者要分开测。",
+   "conditions": "评估 AI 可见度、或判断 GEO 是否带来品牌认知时",
+   "falsifier": "若在我们自己的 8 周采样里「被引且被点名」占比明显高于 13.2%，说明本行业品类不同，按实测修正",
+   "source": {
+    "tier": "B",
+    "publisher": "Growth Memo《AI Search Meta Analysis Q4 2026》(Kevin Indig × Semrush 研究)",
+    "url": "https://www.growth-memo.com/p/ai-search-meta-analysis-q4-2026",
+    "published": "2026-10",
+    "role": "tactical_supplement",
+    "accessed": "2026-12-03"
+   },
+   "action": "GEO 指标拆两个：①被引用（来源列表出现我们的域名）②被点名（正文提到 ANARI）。只做①会让品牌认知看起来比实际好",
+   "metric": "被点名率（mentioned/checked）",
+   "skill_target": [
+    "geo-ai-visibility"
+   ],
+   "risk": "medium",
+   "durability": "time_sensitive",
+   "review_due": "2027-06-03",
+   "needs_review": false,
+   "added_at": "2026-12-03"
   }
  ],
  "updated_at": "2026-12-02"
