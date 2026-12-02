@@ -119,3 +119,15 @@ A 级卡从 40 → **39**（降级 1 张）。
 
 ## 最终覆盖
 **A 级 39 张：36 张已与原文核对（92%）· 2 张自有数据（无外部对象）· 1 张错标已降级**
+
+---
+
+## B 级内容抽查（2026-12-02，4 张）
+| 卡 | 来源 | 内容核对 | 判定 |
+|---|---|---|---|
+| `storybrand_two_cta` | ImpactPlus StoryBrand 文 | 「A primary ("direct") CTA… A secondary ("transitional") CTA – a lower-commitment option」| ✅ 一致 |
+| `awareness_levels` | Adbeat | 「5 States of Awareness: Most-aware / Product Aware / Solution Aware / Problem Aware / Unaware」| ✅ 一致（卡片顺序相反，集合相同）|
+| `search_intent_three_cs` | Ahrefs | 「three Cs of search intent」+ Content type / Format / Content angle | ✅ 一致 |
+| `krug_cognitive_load` | ixdF | 200 但**内容已换**（文章列表）| ❌ 标 page-mismatch |
+
+**B 级内容核对：3 通过 / 1 失败（75%）**；A 级此前 37 张内容核对仅 2 个问题（95% 通过）。

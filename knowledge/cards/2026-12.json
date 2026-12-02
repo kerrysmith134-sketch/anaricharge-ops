@@ -243,7 +243,9 @@
    "added_at": "2026-12-01",
    "durability": "time_sensitive",
    "review_due": "2026-12-27",
-   "needs_review": false
+   "needs_review": false,
+   "reviewed_at": "2026-12-02",
+   "review_note": "2026-12-02 内容核对（Ahrefs search-intent 文）：明确『three Cs of search intent』+ 分节 1. Content type / 2.（格式）/ 3. Content angle — 与卡片「内容类型、格式、角度」一致"
   },
   {
    "id": "consent_mode_wait",
@@ -755,7 +757,9 @@
    "added_at": "2026-12-01",
    "durability": "foundational",
    "review_due": "2028-12-02",
-   "needs_review": false
+   "needs_review": false,
+   "reviewed_at": "2026-12-02",
+   "review_note": "2026-12-02 内容核对（Adbeat 文）：『5 States of Awareness…Most-aware / Product Aware / Solution Aware / Problem Aware / Unaware』— 与卡片五级一致（顺序相反但集合相同）"
   },
   {
    "id": "storybrand_two_cta",
@@ -781,7 +785,9 @@
    "added_at": "2026-12-01",
    "durability": "foundational",
    "review_due": "2028-12-02",
-   "needs_review": false
+   "needs_review": false,
+   "reviewed_at": "2026-12-02",
+   "review_note": "2026-12-02 内容核对（ImpactPlus StoryBrand 文）：『A primary (“direct”) CTA… A secondary (“transitional”) CTA – a lower-commitment option』— 与卡片一致"
   },
   {
    "id": "bullseye_channel_testing",
