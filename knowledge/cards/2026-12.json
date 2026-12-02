@@ -1540,7 +1540,9 @@
    "added_at": "2026-12-01",
    "durability": "time_sensitive",
    "review_due": "2026-12-27",
-   "needs_review": false
+   "needs_review": false,
+   "reviewed_at": "2026-12-02",
+   "review_note": "2026-12-02 内容核对（Growth Memo「AI Search Meta Analysis Q4 2026」，Kevin Indig）：原文『Being cited and being named are two different things. An AI answer can link to a page without mentioning the brand』— 与卡片一致"
   },
   {
    "id": "link_relevance_over_volume",
@@ -2086,7 +2088,9 @@
    "durability": "time_sensitive",
    "review_due": "2027-12-02",
    "needs_review": false,
-   "added_at": "2026-12-02"
+   "added_at": "2026-12-02",
+   "reviewed_at": "2026-12-02",
+   "review_note": "2026-12-02 内容核对（Growth Memo「AI Search Meta Analysis Q4 2026」，Kevin Indig）：『position-one CTR for keywords showing an AI Overview was 1.6% in December 2025, compared with a modeled 3.7% without an Overview, a 58% relative gap』— 数字全对"
   },
   {
    "id": "ai_mode_reduces_clicks_18pp",
@@ -2112,7 +2116,9 @@
    "durability": "time_sensitive",
    "review_due": "2027-12-02",
    "needs_review": false,
-   "added_at": "2026-12-02"
+   "added_at": "2026-12-02",
+   "reviewed_at": "2026-12-02",
+   "review_note": "2026-12-02 内容核对（Growth Memo「AI Search Meta Analysis Q4 2026」，Kevin Indig）：『forcing searches into AI Mode reduced external click-through by 18.8 percentage points』+『77.6% of task sessions produced no external visit』— 一致"
   },
   {
    "id": "wikipedia_did_5_45",
@@ -2137,7 +2143,9 @@
    "durability": "time_sensitive",
    "review_due": "2027-12-02",
    "needs_review": false,
-   "added_at": "2026-12-02"
+   "added_at": "2026-12-02",
+   "reviewed_at": "2026-12-02",
+   "review_note": "2026-12-02 内容核对（Growth Memo「AI Search Meta Analysis Q4 2026」，Kevin Indig）：『difference-in-differences… 5.45% reduction in English Wikipedia external-search referrals… German Wikipedia as the comparison』— 一致"
   },
   {
    "id": "ai_cites_extractable_values",

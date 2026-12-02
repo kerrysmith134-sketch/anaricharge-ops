@@ -149,3 +149,26 @@ A 级卡从 40 → **39**（降级 1 张）。
 
 **对比 A 级：37 张里 2 个问题（5.4%）。B 级问题率是 A 级的 7 倍。**
 原因：A 级挂的是论文/官方文档（内容稳定、主张明确）；B 级挂的是博客文（主题相近就贴上，没有逐句对应）。
+
+## B 级抽查第四批（2026-12-02，Growth Memo 一篇覆盖 4 张）
+来源：Kevin Indig《AI Search Meta Analysis Q4 2026》，逐项核对数字：
+
+| 卡 | 原文 | 判定 |
+|---|---|---|
+| `citation_without_brand` | 「Being cited and being named are two different things. An AI answer can link to a page without mentioning the brand」| ✅ |
+| `ai_overview_pos1_ctr_gap` | 「position-one CTR… was **1.6%** in December 2025, compared with a modeled **3.7%** without an Overview, a **58%** relative gap」| ✅ 三个数字全对 |
+| `ai_mode_reduces_clicks_18pp` | 「reduced external click-through by **18.8 percentage points**」+「**77.6%** of task sessions produced no external visit」| ✅ |
+| `wikipedia_did_5_45` | 「difference-in-differences… **5.45%** reduction in English Wikipedia external-search referrals… German Wikipedia as the comparison」| ✅ |
+
+### B 级抽样累计（12 张）
+| 结果 | 数量 |
+|---|---|
+| ✅ 内容一致 | 8 |
+| ⚠️ 弱支持 | 1 |
+| ❌ 来源不支持（page-mismatch）| 3 |
+
+**分来源看差异极大**：
+- 有具体数字/明确表述的文章（Growth Memo、Ahrefs、ImpactPlus）：**准确率高**
+- 书摘聚合站与主题相近的博客（Buffer、ixdF、keyword-research 页）：**容易挂错链接**
+
+→ 修正我上一轮的判断：B 级不是整体不可靠，而是**「泛泛主题文」这一子类不可靠**。
