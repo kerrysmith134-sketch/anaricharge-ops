@@ -68,6 +68,14 @@
 → 所以"闭环可复跑"目前指：**自动部分可复跑，人工部分会积压**。
 清单工具：`python3 scripts/knowledge/distill_queue.py`（只列缺口，不自动造卡）。
 
+**进一步查了那 12 个为什么蒸不出来**：它们基本都是**博客/文档首页**——
+`knowledge/sources_110.json` 里 114 个来源中 **18 个 URL 指向 blog 首页**
+（ahrefs.com/blog、sparktoro.com/blog、web.dev/blog…）。首页只有导航与列表，
+没有可提炼的主张，所以蒸馏环节天然卡住。
+
+**这不是"人懒"，是摄取源选错了粒度。** 修法：把来源从"博客首页"换成"具体文章 URL"，
+或让 `ingest.py` 支持从首页再抓 top-N 文章链接。
+
 ## 七、这套机制没有覆盖的东西
 1. ~~没有用户反馈回路~~ → **2026-12-02 已补**：`scripts/knowledge/feedback.py`
    用法：`feedback.py add --card <id> --note "客户说 X 不成立" --by kerry`
