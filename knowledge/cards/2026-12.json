@@ -2736,6 +2736,32 @@
    "added_at": "2026-12-02",
    "review_note": "2026-12-02 更新：DNS MX 检查（34 邮箱/28 域名）全部有 MX → 退信不是域名级问题，是账户级；DNS 检查保留为发信前低成本筛查，但不能当送达性结论。 | 2026-12-02 标注：own_data（我们自己的测量/观测），无外部原文可核对；数值已在本会话实测得到。",
    "reviewed_at": "2026-12-02"
+  },
+  {
+   "id": "d1_pageview_includes_self",
+   "domain": "online_marketing",
+   "claim": "D1 第一方 page_view 不能当真实访问量：11-26~12-02 共 187 条，国家分布 US 59 / **TZ 35（本会话操作者）** / SG 28 / CN 15 / JP 8 / IN 7 / EC 7 / GB 4 —— 含自测与基建流量；同期 form_start 只有 1。拿它算漏斗转化率会得出假结论。",
+   "conditions": "用 D1 事件算漏斗/转化时",
+   "falsifier": "若接入 bot 过滤与内网 IP 排除后，page_view 与 GSC 点击量级接近（2-5/天），则该指标可用",
+   "source": {
+    "tier": "B",
+    "publisher": "自查：d1_query site_events（2026-12-03）",
+    "url": "https://www.anaricharge.com/",
+    "published": "2026-12",
+    "role": "own_data",
+    "accessed": "2026-12-03"
+   },
+   "action": "D1 page_view 只用于「事件是否在记录」的健康检查；访问量用 GSC 点击；询盘用 submissions 行数",
+   "metric": "询盘（D1 submissions）",
+   "skill_target": [
+    "cro-inquiry",
+    "marketing-measurement"
+   ],
+   "risk": "low",
+   "durability": "time_sensitive",
+   "review_due": "2027-06-03",
+   "needs_review": false,
+   "added_at": "2026-12-03"
   }
  ],
  "updated_at": "2026-12-02"

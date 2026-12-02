@@ -46,6 +46,17 @@ def main():
         print("  ⚠️ 查不到 site_events（或 D1 不可用）")
         return 0
     n = {r["name"]: int(r["n"]) for r in rows}
+    # 2026-12-03 加：page_view 含自测与基建流量——先看国家分布再谈漏斗
+    crows = q(f"SELECT country, COUNT(*) n FROM site_events WHERE name='page_view' "
+              f"AND created_at >= datetime('now','-{a.days} days') GROUP BY country ORDER BY n DESC LIMIT 8")
+    if crows:
+        mix = {r["country"]: int(r["n"]) for r in crows}
+        print(f"  page_view 国家分布（前 8）：{mix}")
+        own = sum(v for k, v in mix.items() if k in ("TZ",))
+        if own:
+            print(f"   ⚠️ 其中 {own} 条来自 TZ（本会话所在时区/操作者）——"
+                  f"**D1 page_view 不能当真实访问量**")
+
     first = min((r.get("first") or "") for r in rows)
     last = max((r.get("last") or "") for r in rows)
     print(f"  D1 site_events · 最近 {a.days} 天 · {first[:10]} ~ {last[:10]}")

@@ -20,6 +20,7 @@
  ],
  "team/cro-inquiry": [
   "cta_param_must_match_form_options",
+  "d1_pageview_includes_self",
   "form_fields_over_steps",
   "keyword_stuffing",
   "krug_cognitive_load",
@@ -103,6 +104,7 @@
   "consent_denied_default",
   "consent_mode_wait",
   "correlated_observations_inflate_n",
+  "d1_pageview_includes_self",
   "deliverability_needs_two_signals",
   "free_text_country_needs_normalization",
   "ga4_broken_check_against_gsc",
