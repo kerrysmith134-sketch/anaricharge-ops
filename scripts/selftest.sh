@@ -17,10 +17,16 @@ run() {
     FAIL=1
   fi
 }
+# 2026-11-25 修：下面有几处调用 OK/BAD，但脚本里从没定义过这两个命令
+# → 每次跑都打 `OK: command not found`，那 3 项检查等于静默跳过（永远不算失败）。
+ok()  { printf "  ✅ %-40s\n" "$1"; }
+bad() { printf "  ❌ %-40s\n" "$1"; FAIL=1; }
 
 echo "=== 度量链路 ==="
 run "north_star.py（每日看板）"      python3 scripts/metrics/north_star.py
 run "flywheel.py status（KPI）"      python3 scripts/metrics/flywheel.py status
+run "kpi_freshness（KPI 是否冻在旧文件）"  python3 scripts/metrics/kpi_freshness.py
+run "anari 插件规则冒烟"              node plugins/anari-marketing-ops/test/smoke.mjs
 run "flywheel.py propose（下一步）"  python3 scripts/metrics/flywheel.py propose
 run "opportunity_rank.py（机会）"    python3 scripts/metrics/opportunity_rank.py
 run "geo_check.py（GEO 基线）"       python3 scripts/metrics/geo_check.py summary
@@ -61,16 +67,16 @@ fi
 echo
 echo "=== 每日询盘摘要（可发信，仅 dry）==="
 if python3 scripts/metrics/inquiry_digest.py --dry >/dev/null 2>&1; then
-  OK "inquiry_digest.py（dry）"
+  ok "inquiry_digest.py（dry）"
 else
-  BAD "inquiry_digest.py"
+  bad "inquiry_digest.py"
 fi
 
 echo "=== 外联频道互斥锁 ==="
 if python3 scripts/outbound/channel_lock.py status outbound >/dev/null 2>&1; then
-  OK "channel_lock（并行会话互斥）"
+  ok "channel_lock（并行会话互斥）"
 else
-  BAD "channel_lock"
+  bad "channel_lock"
 fi
 
 echo "=== 工作区对账 ==="
@@ -80,9 +86,9 @@ run "verify-takeover.py"             python3 scripts/verify-takeover.py
 echo
 echo "=== 发布纪律（分支守卫）==="
 if [ -x 06-site/anari-new-site/scripts/hooks/pre-push ] && [ -x 06-site/anari-new-site/scripts/tools/publish.sh ]; then
-  OK "pre-push 分支守卫 + publish.sh（唯一发布入口）"
+  ok "pre-push 分支守卫 + publish.sh（唯一发布入口）"
 else
-  BAD "发布纪律脚本缺失或不可执行"
+  bad "发布纪律脚本缺失或不可执行"
 fi
 
 echo "=== 站点质量门 ==="

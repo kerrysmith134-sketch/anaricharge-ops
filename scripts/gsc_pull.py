@@ -17,6 +17,10 @@ import urllib.request
 SECRETS = "/Users/kerrychu/Documents/kimi/workspace/.secrets/gsc-oauth.json"
 GSC_SITE = "sc-domain%3Aanaricharge.com"
 GA4_PROPERTY = "553998974"  # G-MT63H5Q8EV
+# GSC 的日期边界用属性时区（不是本地/北京时区）。2026-11-24 查证：
+# 线上 Performance 页默认区间是"最近 3 个月"，且包含未定稿的 fresh 数据；
+# API 不传 dataState 时默认只返回 final（比网页少最近 2-3 天）。
+PROPERTY_TZ = "America/Los_Angeles"
 
 
 def _load():
@@ -39,10 +43,12 @@ def access_token(d=None):
         return json.load(r)["access_token"]
 
 
-def gsc(dimensions, start, end, row_limit=1000, at=None, filters=None):
+def gsc(dimensions, start, end, row_limit=1000, at=None, filters=None, data_state="all"):
     at = at or access_token()
     body = {"startDate": start, "endDate": end,
             "dimensions": dimensions, "rowLimit": row_limit}
+    if data_state:
+        body["dataState"] = data_state
     if filters:
         body["dimensionFilterGroups"] = [{"filters": filters}]
     req = urllib.request.Request(
@@ -92,6 +98,10 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--compare-start")
     ap.add_argument("--compare-end")
+    ap.add_argument("--data-state", default="all", choices=["all", "final"],
+                    help="all=含未定稿 fresh（与 GSC 网页一致，默认）；final=只取定稿")
+    ap.add_argument("--tz", default=PROPERTY_TZ,
+                    help="GSC 属性时区（默认 America/Los_Angeles，日期边界以此为准）")
     a = ap.parse_args()
 
     result = {"generated_at": dt.datetime.now().astimezone().isoformat(),
@@ -107,11 +117,29 @@ def main():
         return 1
 
     try:
-        rq = gsc(["query"], a.start, a.end, 1000, at)
-        rp = gsc(["page"], a.start, a.end, 1000, at)
-        rq7 = gsc(["query"], a.end, a.end, 1000, at)
+        ds = a.data_state
+        rq = gsc(["query"], a.start, a.end, 1000, at, data_state=ds)
+        rp = gsc(["page"], a.start, a.end, 1000, at, data_state=ds)
+        rd = gsc(["date"], a.start, a.end, 1000, at, data_state=ds)
+        rq7 = gsc(["query"], a.end, a.end, 1000, at, data_state=ds)
         result["queries"] = shape(rq, ["query"])
         result["pages"] = shape(rp, ["page"])
+        result["daily"] = shape(rd, ["date"])
+        from zoneinfo import ZoneInfo
+        import datetime as _dt
+        pt_today = _dt.datetime.now(ZoneInfo(a.tz)).date().isoformat()
+        result["method"] = {
+            "data_state": ds,
+            "property_tz": a.tz,
+            "pulled_at_property_tz": _dt.datetime.now(ZoneInfo(a.tz)).isoformat(timespec="seconds"),
+            "property_today": pt_today,
+            "note": "GSC 日期边界按属性时区；网页默认区间是最近 3 个月且含 fresh 数据，"
+                    "与任意自定义区间不可直接对比；同一区间隔几天再拉会因回溯定稿而变大。",
+        }
+        if a.end >= pt_today:
+            result["method"]["warning"] = (
+                "end=%s 已达到/超过属性时区今天(%s)：最后 1-2 天是未定稿数据，" % (a.end, pt_today)
+                + "窗口实际有效数据更短；要做 KPI 请把 end 设为属性时区前天或更早。")
         result["query_totals"] = totals(rq)
         result["page_totals"] = totals(rp)
         result["pages_with_impressions"] = sum(1 for p in result["pages"] if p["impressions"] > 0)

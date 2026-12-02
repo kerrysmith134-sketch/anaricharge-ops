@@ -105,6 +105,10 @@ def cmd_list():
         if m.get("link"):
             print(f"     回链: {m['link']}")
         print(f"     正文 {len(it['body'])} 字，开头：{it['body'][:70].replace(chr(10),' ')}")
+        # 2026-11-22：Quora 不解析 markdown，正文里的 ** 会按字面显示（实测 16/24 条中招）。
+        # 这里只提示不拦截，避免打断既有发布流程。
+        if "**" in it["body"]:
+            print("     ⚠️ 正文含 ** —— 发布时会自动去掉（Quora 不解析 markdown）")
         print()
     print("发布： python3 scripts/community/approval.py publish <id> [id...]  |  publish --all")
     return 0
@@ -186,6 +190,7 @@ def cmd_status():
             if line.strip():
                 n_log += 1
     print(f"待发 {len(its)} 条 | 已发布文件 {len(pubs)} 个 | 日志 {n_log} 条"
+          + f" | 今日已发 {today_published()}/{DAILY_CAP}"
           + (f" | ⚠️ 待人工核 {len(unc)} 条（uncertain/，不会自动重发）" if unc else ""))
     return 0
 
@@ -322,6 +327,14 @@ def _quarantine(it, why):
     return dst
 
 
+def strip_bold(body):
+    """去掉 markdown 粗体标记。Quora 不解析 markdown，** 会按字面显示（2026-11-22 实测）。
+
+    发布前统一做，保证"上线内容一定干净"；只删 **，不改文字。
+    """
+    return (body or "").replace("**", "")
+
+
 def publish_one(it, dry=False):
     m = it["meta"]
     url = m.get("question_url") or ""
@@ -331,9 +344,27 @@ def publish_one(it, dry=False):
         return True, "dry-run（未提交）"
     if not ensure_bridge():
         return False, "WebBridge 守护进程不可用（502/未起）——已重试 3 次，未能发布"
+    clean = strip_bold(it["body"])
+    stripped = clean != it["body"]
+    it["body"] = clean
     cmd = [sys.executable, OPS, "quora-answer", url, "--text", it["body"],
            "--confirm", "--submit"]
-    r = subprocess.run(cmd, cwd=WS, capture_output=True, text=True, timeout=300)
+    try:
+        r = subprocess.run(cmd, cwd=WS, capture_output=True, text=True, timeout=300)
+    except subprocess.TimeoutExpired:
+        # 2026-11-30：ops.py 卡死超时会把整个 approval 打崩，且状态不明。
+        # 不猜——先独立复核页面：在线就归档，不确定就进 uncertain，绝不重发。
+        okv, whyv, ans_url = False, "未复核", ""
+        try:
+            okv, whyv, ans_url = verify_published(url, it["body"])
+        except Exception as e:  # noqa: BLE001
+            whyv = "复核异常 %s" % type(e).__name__
+        if okv:
+            _archive_and_log(it, ans_url, "ops.py 超时(300s)，页面复核确认已发布（%s）" % whyv)
+            return True, "已发布（ops.py 超时，页面复核确认在线）"
+        _quarantine(it, "ops.py 超时(300s)；复核=%s" % whyv)
+        return False, "结果不确定（ops.py 超时）：%s；已移入 uncertain/，不会自动重发" % whyv
+
     out = r.stdout or ""
     # 坑（2026-11-08 实测）：ops.py 的 quora-answer 即使返回 status=blocked 也 exit 0，
     # 只看 returncode 会把"登录态失效、根本没发出去"报成"已发布"——我们真的这样誤报过一次。
@@ -366,7 +397,8 @@ def publish_one(it, dry=False):
             whyv = "复核异常 %s" % type(e).__name__
         if okv:
             _archive_and_log(it, ans_url,
-                             f"ops.py 报 {status or 'error'}，独立复核三证确认已发布（{whyv}）")
+                             f"ops.py 报 {status or 'error'}，独立复核三证确认已发布（{whyv}）"
+                             + ("；发布前已去 **" if stripped else ""))
             return True, "已发布（ops.py 报失败，页面复核确认在线）"
         if hard_err or status in ("", "error", "submitted_unverified"):
             _quarantine(it, f"status={status or 'error'} why={why} verify={whyv}")
@@ -385,7 +417,8 @@ def publish_one(it, dry=False):
                 break
     except Exception:  # noqa: BLE001
         pass
-    _archive_and_log(it, answer_url, "batch-approval via approval.py")
+    _archive_and_log(it, answer_url, "batch-approval via approval.py"
+                     + ("（发布前已去 **）" if stripped else ""))
     return True, "已发布"
 
 
@@ -402,17 +435,96 @@ def cmd_publish(ids, dry=False):
         if not target:
             print("没有匹配的 id。用 list 查看可用 id。")
             return 2
+    n_today = today_published()
+    if n_today >= DAILY_CAP:
+        print("拒绝发布：今日已发 %d 条 Quora（上限 %d/天，skill 纪律）" % (n_today, DAILY_CAP))
+        print("如确需超限，请先由用户明确指示，并说明为什么今天要多发一条。")
+        return 3
     done = answered_urls()
     target = [it for it in target
               if (it["meta"].get("question_url") or "").rstrip("/") not in done]
     ok = bad = 0
     for it in target:
+        if "**" in it["body"]:
+            print(f"  ⚠️ {it['id']} 正文含 ** —— 发布前自动去掉")
         good, msg = publish_one(it, dry)
         print(("  ✅ " if good else "  ❌ ") + it["id"] + " — " + msg)
         ok += 1 if good else 0
         bad += 0 if good else 1
     print(f"\n发布 {ok} 条 | 失败 {bad} 条")
     return 0 if bad == 0 else 1
+
+
+DAILY_CAP = 2  # skill：Quora 纯干货 1–2 条/天
+
+
+def today_published(day=None):
+    """当日已发布的条数（quora-log 里 status=published）。"""
+    day = day or str(dt.date.today())
+    n = 0
+    if os.path.exists(LOG):
+        for line in open(LOG, encoding="utf-8"):
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                r = json.loads(line)
+            except Exception:  # noqa: BLE001
+                continue
+            if r.get("date") == day and (r.get("status") or "") == "published":
+                n += 1
+    return n
+
+
+def cmd_new(argv):
+    """新建草稿：唯一文件名 + 同题查重（2026-11-25 撞车事故后加）。
+
+    事故：两个并行档位都用 q-20261124-1.md，后写的覆盖先写的。
+    现在 id = q-YYYYMMDD-<owner>-<seq>，且同题已在队列/已答过时直接拒绝。
+    """
+    def arg(name, default=None):
+        if name in argv:
+            i = argv.index(name)
+            if i + 1 < len(argv):
+                return argv[i + 1]
+        return default
+
+    question = (arg("--question") or "").strip()
+    if not question:
+        raise SystemExit("用法: new --question <url> [--text-file f | --text 'x'] [--link url] [--owner p6] [--platform quora]")
+    platform = arg("--platform", "quora")
+    link = arg("--link", "") or ""
+    owner = re.sub(r"[^a-z0-9]", "", (arg("--owner", "p6") or "p6").lower()) or "p6"
+    if arg("--text-file"):
+        body = open(arg("--text-file"), encoding="utf-8").read().strip()
+    else:
+        body = (arg("--text") or "").strip()
+    if not body:
+        raise SystemExit("正文为空")
+
+    q = question.rstrip("/")
+    for it in items():
+        if (it["meta"].get("question_url") or "").rstrip("/") == q:
+            print("拒绝：该问题已在待发队列（%s）" % it["id"])
+            return 3
+    if q in answered_urls():
+        print("拒绝：该问题已答过（quora-log.jsonl 有 published 记录）")
+        return 3
+
+    day = dt.date.today().strftime("%Y%m%d")
+    seq = 1
+    while True:
+        did = "q-%s-%s-%d" % (day, owner, seq)
+        path = os.path.join(PEND, did + ".md")
+        if not os.path.exists(path):
+            break
+        seq += 1
+    meta = {"platform": platform, "question_url": question, "link": link,
+            "created": str(dt.date.today()), "owner": owner}
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(json.dumps(meta, ensure_ascii=False) + "\n\n" + body + "\n")
+    print("已写入 %s（%d 字）" % (os.path.basename(path), len(body)))
+    return 0
 
 
 def main():
@@ -426,11 +538,13 @@ def main():
         if not its:
             print("队列为空。"); return 0
         return preflight(its)
+    if a == "new":
+        return cmd_new(sys.argv[2:])
     if a == "publish":
         dry = "--dry" in sys.argv
         ids = [x for x in sys.argv[2:] if not x.startswith("--")]
         return cmd_publish(ids, dry)
-    raise SystemExit("用法: list | status | preflight | publish <id...|--all> [--dry]")
+    raise SystemExit("用法: list | status | preflight | new | publish <id...|--all> [--dry]")
 
 
 if __name__ == "__main__":

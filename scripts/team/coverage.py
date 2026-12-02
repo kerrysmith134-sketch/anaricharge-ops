@@ -39,7 +39,11 @@ STRONG = {
 # 任务里写明这些守卫 = 合规（不代发、等授权、只出草稿）
 GUARDS = [r"不代发", r"不(?:直接)?发送", r"不(?:直接)?发布", r"不(?:直接)?发帖",
           r"不投放", r"不互动", r"只读", r"等用户授权", r"逐次(?:人工)?确认",
-          r"草稿", r"待审", r"不代注册", r"授权后再", r"需用户(?:确认|授权)"]
+          r"草稿", r"待审", r"不代注册", r"授权后再", r"需用户(?:确认|授权)",
+          # 2026-11-22 补：档位提示词常用英文写边界（A27 社媒分发的 "No autonomous public
+          # publish except explicitly pre-approved"），旧 GUARDS 只认中文 → 误报越权。
+          r"no autonomous", r"pre-?approved", r"except explicitly",
+          r"human approval", r"only after (?:human )?approval", r"await(?:ing)? approval"]
 # 任务标题 → Agent 映射（人工核定，宁缺不猜）
 TASK_AGENT = [
     (r"总编排", "A00"), (r"进度播报", "A00"), (r"增长脉冲", "A00"),
@@ -80,11 +84,17 @@ def staffing_report(roster):
         f"· planned {g('planned',0)} · blocked {g('blocked',0)} "
         f"· gap {g('gap',0)} · none {g('none',0)}",
     ]
-    gaps = [a for a in roster["agents"] if a["staffing_status"] in ("gap", "planned")]
+    gaps = [a for a in roster["agents"] if a["staffing_status"] == "gap"]
+    planned = [a for a in roster["agents"] if a["staffing_status"] == "planned"]
     if gaps:
         lines.append("真缺口（应做未做）：")
         for a in gaps:
             lines.append(f"  ❌ {a['agent_id']} {a['name']} — {a['artifact']}")
+    if planned:
+        # planned = 已批准但按规矩不启动（如 A30 付费搜索：用户要求单次开启需确认）
+        lines.append("已规划未启动（不是缺口）：")
+        for a in planned:
+            lines.append(f"  ⏸ {a['agent_id']} {a['name']} — {a['artifact']}")
     lines.append("按 Guild：")
     from collections import Counter
     c = Counter((a["guild"], a["staffing_status"]) for a in roster["agents"])
@@ -98,7 +108,7 @@ def staffing_report(roster):
 def permission_check(roster, tasks):
     """只报"强指令 + 无授权守卫"的组合，避免报警疲劳。"""
     by_id = {a["agent_id"]: a for a in roster["agents"]}
-    problems, guarded, checked = [], 0, 0
+    problems, soft, guarded, checked = [], [], 0, 0
     for t in tasks:
         title = t.get("title") or ""
         prompt = t.get("prompt") or ""
@@ -118,6 +128,13 @@ def permission_check(roster, tasks):
         if has_guard:
             guarded += 1
             continue
+        # 2026-11-22：边界里已声明守卫、但任务提示词没复述 → 记为 soft（提示，不算越权）。
+        # 依据：A27 社媒分发的 roster 边界写着 "No autonomous public publish except explicitly
+        # pre-approved"，提示词只提"自动发布"未复述边界；这不是越权，是提示词没写全。
+        if expected and any(re.search(g, expected) for g in GUARDS):
+            soft.append({"task": title, "agent": agent_id or "未映射",
+                         "hits": [h[1] for h in hits], "boundary": expected[:90]})
+            continue
         problems.append({
             "task": title,
             "agent": agent_id or "未映射",
@@ -125,7 +142,7 @@ def permission_check(roster, tasks):
             "hits": [h[1] for h in hits],
             "boundary": (expected or "（未映射/无边界）")[:90],
         })
-    return checked, problems, guarded
+    return checked, problems, guarded, soft
 
 
 def main():
@@ -135,12 +152,15 @@ def main():
     roster = load_roster()
     tasks = load_schedule()
     lines = staffing_report(roster)
-    checked, problems, guarded = permission_check(roster, tasks)
+    checked, problems, guarded, soft = permission_check(roster, tasks)
     lines.append("")
     lines.append(f"权限合规：扫描 {checked} 个已排期档位 → "
                  + ("✅ 无越权" if not problems
                     else f"⚠️ {len(problems)} 处强指令缺授权守卫")
                  + f"（{guarded} 个含守卫已跳过）")
+    for p in soft:
+        lines.append(f"  ℹ️ [{p.get('agent')}] {p.get('task')} 提到「{'/'.join(p.get('hits') or [])}」，"
+                     f"边界已声明守卫但提示词未复述（不算越权）")
     for p in problems:
         hits = p.get("hits") or []
         actions = p.get("actions") or []

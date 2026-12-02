@@ -26,6 +26,7 @@ import datetime
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 import urllib.error
@@ -195,12 +196,25 @@ def request_one(url, skip_indexed=False):
     return res
 
 
+def activate_chrome():
+    """把 Chrome 拉到前台。2026-11-26 实测：后台窗口里的 GSC 标签会被 Chrome 节流，
+    `no_input` / `timeout` 全是这个原因；激活后同一批 URL 5/5 成功。
+    非 macOS 或 osascript 不可用时静默跳过（不影响主流程）。"""
+    try:
+        subprocess.run(["osascript", "-e", 'tell application "Google Chrome" to activate'],
+                       capture_output=True, timeout=10)
+        time.sleep(1.5)
+    except Exception:  # noqa: BLE001
+        pass
+
+
 def main():
     args = [a for a in sys.argv[1:] if a != "--skip-indexed"]
     skip = "--skip-indexed" in sys.argv
     if not args:
         print(__doc__)
         return 2
+    activate_chrome()
     os.makedirs(OUT_DIR, exist_ok=True)
     log = os.path.join(OUT_DIR, "index-requests-%s.jsonl" % TODAY)
     results = {}
@@ -228,6 +242,15 @@ def main():
         with open(log, "a") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
         print("   RESULT:", res, "| shot:", shot, flush=True)
+        # 2026-11-25：配额耗尽就停，不再对剩余 URL 逐个试（连续打只会制造噪音，
+        # 且每个 URL 都要开/关一次标签）。剩余 URL 留在 PENDING 队列等下一个窗口。
+        if res == "quota":
+            rest = args[i + 1:]
+            if rest:
+                print("   quota → 停止本轮，跳过 %d 个：%s" % (len(rest), ", ".join(rest)), flush=True)
+                for u in rest:
+                    results[u] = "skipped_after_quota"
+            break
     print("\n== SUMMARY ==")
     for u, r in results.items():
         print(" ", r, u)

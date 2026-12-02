@@ -52,6 +52,37 @@ def quora_question(url):
         " body:document.body.innerText.slice(0,3000)}")
 
 
+def _verify_quora_published(wb, canon, text):
+    """重载问题页判定「是否真的发出去了」。返回 (ok, verify_dict)。
+
+    2026-11-28 两天的实测背景：
+      - 提交是**异步**的：编辑器可能一直不关，隔 2 分钟 permalink 才生效；
+      - 问题页的答案列表常把自己的正文折叠 → 看不到 snippet **不等于**没发。
+    所以判据改成 **横幅 或 片段** 二选一，并分三轮退避（10s / 40s / 60s）；
+    "Try again" 错误页只跳过本轮，不当成失败。
+    """
+    first_line = [ln.strip() for ln in text.split("\n") if len(ln.strip()) > 40][:1]
+    snippet = first_line[0][:50] if first_line else text.strip()[:50]
+    verdict = {}
+    for wait_s in (10, 40, 60):
+        wb.nav(canon, new_tab=False)
+        time.sleep(wait_s)
+        body = wb.text() or ""
+        verdict = {
+            "body_has_snippet": snippet in body,
+            "answered_banner": "you've written an answer" in body.lower(),
+            "permalink_found": "/answer/" in body,
+            "body_len": len(body),
+            "url": wb.url(),
+            "try_again": "Try again" in body[:400],
+        }
+        if verdict["try_again"]:
+            continue
+        if verdict["answered_banner"] or verdict["body_has_snippet"]:
+            break
+    return (bool(verdict.get("answered_banner") or verdict.get("body_has_snippet")), verdict)
+
+
 def quora_post_answer(question_url, text, confirm=False, submit=False):
     """在指定问题下写回答。
 
@@ -83,6 +114,13 @@ def quora_post_answer(question_url, text, confirm=False, submit=False):
     time.sleep(6)
 
     # 1) 页面可用性：轮询等 Answer 入口。
+    # 2026-11-28：**已答过**时必须先退出 —— 入口会消失、只剩 "You've written an answer"，
+    # 按老逻辑会报"没有入口"，然后有人重试 → 同一题重复回答。先认横幅。
+    if wb.eval(r"""return /you've written an answer/i.test(document.body.innerText);"""):
+        result["status"] = "already_answered"
+        result["hint"] = "该问题下已有本账号回答（横幅命中），未发布、未重复"
+        return result
+
     # 2026-11-08 实测第三种失败形态：Quora 被限流时返回"Try again"错误页
     # （有 h1 但没有 Answer 入口、也没有"does not have any answers yet"）——
     # 这时需要点 Try again / 重载，而不是判定"未登录"。
@@ -90,7 +128,8 @@ def quora_post_answer(question_url, text, confirm=False, submit=False):
     for i in range(6):
         has_entry = wb.eval(r"""
           var norm=function(s){return (s||'').replace(/\s+/g,' ').trim();};
-          var re=/^(Answer|回答)(\s*·\s*\d+)?$/;
+          // 2026-11-27：有草稿时 Quora 把入口换成 "Edit draft · N"，也是合法入口
+          var re=/^(Answer|回答)(\s*·\s*\d+)?$|^Edit draft/i;
           return Array.from(document.querySelectorAll('[role=button],button,a,span,div'))
             .some(function(e){return re.test(norm(e.innerText));});
         """)
@@ -120,7 +159,7 @@ def quora_post_answer(question_url, text, confirm=False, submit=False):
     path_before = wb.eval("return location.pathname;") or ""
     clicked_btn = wb.eval(r"""
       var norm=function(s){return (s||'').replace(/\s+/g,' ').trim();};
-      var re=/^(Answer|回答)(\s*·\s*\d+)?$/;
+      var re=/^(Answer|回答)(\s*·\s*\d+)?$|^Edit draft/i;
       var cand=Array.from(document.querySelectorAll('[role=button],button,a'))
         .filter(function(e){
           if(!re.test(norm(e.innerText))) return false;
@@ -136,7 +175,11 @@ def quora_post_answer(question_url, text, confirm=False, submit=False):
       });
       var el=cand[0];
       var clickable=el.closest('[role=button],button')||el;
-      clickable.click();
+      // 2026-11-26：普通 .click() 有时不弹编辑器（实测 Chicago 那题两次 blocked）；
+      // 派发完整 pointer 序列后稳定打开（同 Gmail 发送按钮的坑）。
+      ['pointerdown','mousedown','pointerup','mouseup','click'].forEach(function(t){
+        clickable.dispatchEvent(new MouseEvent(t,{bubbles:true,cancelable:true,view:window}));
+      });
       return 'clicked:'+(clickable.tagName||'')+':'+norm(el.innerText);
     """)
     editors = 0
@@ -162,6 +205,15 @@ def quora_post_answer(question_url, text, confirm=False, submit=False):
         return result
 
     # 3) 写正文（insertText 让编辑器状态同步）
+    # 2026-11-27：入口可能是 "Edit draft"，编辑器里已有草稿正文 —— 先清空再写，
+    # 否则 insertText 会把新正文追加到旧草稿后面（变成两遍）。
+    wb.eval("""
+      var ed=document.querySelector('[contenteditable=true]');
+      ed.focus();
+      document.execCommand('selectAll');
+      document.execCommand('delete');
+    """)
+    time.sleep(1)
     wb.eval("""
       var ed=document.querySelector('[contenteditable=true]');
       ed.focus();
@@ -185,45 +237,126 @@ def quora_post_answer(question_url, text, confirm=False, submit=False):
         result["hint"] = "已填入编辑器但未点 Post；加 --submit 才提交"
         return result
 
-    # 4) 提交：模态内优先
-    clicked = wb.eval("""
-      var dlg=document.querySelector('[role=dialog]');
-      var scope=dlg||document;
-      var b=Array.from(scope.querySelectorAll('[role=button],button'))
-        .filter(function(e){var s=(e.innerText||'').trim();return s==='Post'||s==='发布'||s==='Submit';});
-      if(!b.length) return 'no-post-btn';
-      b[b.length-1].click(); return 'clicked';
-    """)
-    result["submit_click"] = clicked
-    time.sleep(10)
+    # 4) 提交（2026-11-27 重写）。新版回答器有三道门，实测记录见
+    #    08-execution/tech/2026-11-27-quora-credential-gate.md：
+    #    ① Post 可能 disabled —— 先看是不是"回答凭据"没选（凭据是一次性设置）；
+    #    ② 正文里的裸 URL 会让 Post 恒 disabled（无任何提示）→ 摘掉裸链接再提交；
+    #    ③ 提交优先用扩展层真实点击（isTrusted）；旧草稿上合成事件点不动。
+    def _btn_state():
+        return wb.eval("""
+          var p=Array.from(document.querySelectorAll('[role=button],button'))
+            .filter(function(e){var s=(e.innerText||'').trim();
+              return s==='Post'||s==='发布'||s==='Submit';});
+          if(!p.length) return 'no-post-btn';
+          return p[p.length-1].disabled ? 'disabled' : 'enabled';
+        """)
 
-    # 5) 验证：重载**canonical** 问题页（`/unanswered/` 回答后会重定向到正式 URL）。
-    # 2026-11-09 修正两处 fail-open / fail-quiet：
-    #   - 原来只看 `no_answer_placeholder_gone` → "Try again" 错误页也满足 → 会把
-    #     "没发出去" 误报成 published（11-08 就是这样誤报的）；
-    #   - 原来只等 10s，答案尚未传播时只拿得到错误页 → 误报 submitted_unverified。
-    # 现在：错误页重试 4 轮 + 三证判据（正文片段 + (答案横幅 或 /answer/ permalink)）。
-    canon = question_url.replace("/unanswered/", "/")
-    body = ""
-    for _ in range(4):
-        wb.nav(canon, new_tab=False)
-        time.sleep(10)
-        body = wb.text() or ""
-        if len(body) > 1500 and "Try again" not in body[:400]:
+    state = _btn_state()
+    result["post_state_initial"] = state
+
+    if state == "disabled":
+        # 打开凭据面板：有凭据就 Done（选中已有的），没有则如实中止
+        wb.eval("""
+          var c=Array.from(document.querySelectorAll('[role=button],button'))
+            .filter(function(e){return /^Choose credential$/i.test((e.innerText||'').trim());});
+          if(c.length) c[0].click();
+        """)
+        time.sleep(3)
+        has_cred = wb.eval("""
+          var ds=Array.from(document.querySelectorAll('[role=dialog]'));
+          var d=ds.length? ds[ds.length-1] : null;
+          var t=d ? (d.innerText||'') : '';
+          return /YOUR CREDENTIALS/i.test(t) && !/No Credentials/i.test(t);
+        """)
+        result["credential_available"] = bool(has_cred)
+        wb.eval("""
+          var b=Array.from(document.querySelectorAll('[role=button],button'))
+            .filter(function(e){return (e.innerText||'').trim()==='Done';});
+          if(b.length) b[b.length-1].click();
+        """)
+        time.sleep(3)
+        state = _btn_state()
+
+    # 裸 URL 会让 Post 恒灰：摘掉（链接交给首评，账号不亏）
+    if state == "disabled" and "http" in text:
+        stripped = wb.eval("""
+          var ed=document.querySelector('[contenteditable=true]');
+          if(!ed) return -1;
+          var t=(ed.innerText||'').replace(/https?:\\/\\/\\S+/g,'').replace(/[ \\t]{2,}/g,' ').trim();
+          ed.focus();
+          document.execCommand('selectAll');
+          document.execCommand('insertText', false, t);
+          ed.dispatchEvent(new InputEvent('input',{bubbles:true,inputType:'insertText'}));
+          return (ed.innerText||'').length;
+        """)
+        result["link_stripped"] = True
+        result["editor_chars_after_strip"] = stripped
+        time.sleep(2)
+        state = _btn_state()
+
+    result["post_state"] = state
+    if state == "disabled":
+        result["status"] = "blocked"
+        result["reason"] = ("Post 一直是 disabled：多为该账号还没有回答凭据"
+                            "（Choose credential → Add a credential，一次性设置），"
+                            "或正文仍含裸 URL。已按 tech/2026-11-27-quora-credential-gate.md 处理过，仍未解锁")
+        return result
+
+    # 真实点击优先：从无障碍树取 Post 的 ref，用扩展点击（isTrusted）
+    clicked = None
+    ref = None
+    try:
+        snap = wb.snapshot() or {}
+
+        def _walk(node, acc):
+            if isinstance(node, list):
+                for x in node:
+                    _walk(x, acc)
+                return
+            if not isinstance(node, dict):
+                return
+            acc.append(node)
+            for k in ("children", "nodes"):
+                if node.get(k):
+                    _walk(node.get(k), acc)
+
+        acc = []
+        _walk(snap.get("tree") or snap, acc)
+        for n in acc:
+            if n.get("role") == "button" and (n.get("name") or "").strip() in ("Post", "发布", "Submit"):
+                ref = n.get("ref")
+        if ref:
+            wb.click(ref)
+            clicked = "real_click"
+    except Exception as e:  # noqa: BLE001 — 退回合成事件，不因点击方式失败而中止
+        result["real_click_error"] = str(e)[:200]
+
+    if not clicked:
+        clicked = wb.eval("""
+          var dlg=document.querySelector('[role=dialog]');
+          var scope=dlg||document;
+          var b=Array.from(scope.querySelectorAll('[role=button],button'))
+            .filter(function(e){var s=(e.innerText||'').trim();
+              return s==='Post'||s==='发布'||s==='Submit';});
+          if(!b.length) return 'no-post-btn';
+          b[b.length-1].click(); return 'synth_click';
+        """)
+    result["submit_click"] = clicked
+
+    # 等编辑器关闭（提交成功的直接信号），最多 ~24s；没关也走下面的三证
+    for _ in range(8):
+        time.sleep(3)
+        if not wb.eval("return !!document.querySelector('[contenteditable=true]');"):
             break
-    first_line = [ln.strip() for ln in text.split("\n") if len(ln.strip()) > 40][:1]
-    snippet = first_line[0][:50] if first_line else text.strip()[:50]
-    banner = "you've written an answer" in body.lower()
-    result["verify"] = {
-        "body_has_snippet": snippet in body,
-        "answered_banner": banner,
-        "permalink_found": "/answer/" in body,
-        "body_len": len(body),
-        "url": wb.url(),
-    }
-    ok = result["verify"]["body_has_snippet"] and (
-        banner or result["verify"]["permalink_found"])
+
+    # 5) 验证（逻辑抽到 _verify_quora_published，便于单独回归）
+    canon = question_url.replace("/unanswered/", "/")
+    ok, verdict = _verify_quora_published(wb, canon, text)
+    result["verify"] = verdict
     result["status"] = "published" if ok else "submitted_unverified"
+    if not ok:
+        result["hint"] = ("提交是异步的：先隔 2 分钟重载 /answer/ 或问题页看，"
+                          "确认没发出去再考虑重发；编辑器不关 ≠ 失败")
     return result
 
 

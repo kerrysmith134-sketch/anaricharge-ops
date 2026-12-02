@@ -84,6 +84,19 @@ class WB:
         try:
             with urllib.request.urlopen(req, timeout=self.timeout) as r:
                 payload = json.load(r)
+        except urllib.error.HTTPError as e:
+            # 2026-11-23：daemon 对工具错误返回 HTTP 502 + JSON 错误体（如
+            # "session ... has no tab"）。以前这里直接报 "bridge unreachable"，把真因藏了，
+            # 排查时会误以为是桥接挂了。先读 body，能解析就抛出真实错误。
+            try:
+                payload = json.load(e)
+                err = payload.get("error") or {}
+                raise WBError("%s: %s" % (err.get("code", "error"),
+                                          (err.get("message") or "")[:300]))
+            except WBError:
+                raise
+            except Exception:  # noqa: BLE001
+                raise WBError("bridge unreachable: %s (daemon 起了吗？%s start)" % (e, BIN))
         except urllib.error.URLError as e:
             raise WBError("bridge unreachable: %s (daemon 起了吗？%s start)" % (e, BIN))
         if not payload.get("ok"):
@@ -227,12 +240,20 @@ def cmd_hygiene():
     before = tabs_summary()
     n = cleanup_all(verbose=True)
     after = tabs_summary()
-    remaining = sum(s["count"] for s in after)
-    print("复核：清理前 %d 个 → 清理后 %d 个" % (
-        sum(s["count"] for s in before), remaining))
+    stale = [s for s in after if not _session_live(s["session"])]
+    live = [s for s in after if s not in stale]
+    remaining = sum(s["count"] for s in live)
+    total_after = sum(s["count"] for s in after)
+    stale_n = sum(s["count"] for s in stale)
+    print("复核：清理前 %d 个 → 清理后 %d 个%s" % (
+        sum(s["count"] for s in before), total_after,
+        ("（其中 %d 个扩展侧死登记，已忽略）" % stale_n) if stale_n else ""))
+    if stale:
+        for s in stale:
+            print("   ℹ️ 死登记 %-12s %d 个 %s" % (s["session"], s["count"], s["titles"][:2]))
     if remaining:
         print("⚠️ 仍有 %d 个标签未清理，人工检查：" % remaining)
-        for s in after:
+        for s in live:
             print("   %-14s %d 个 %s" % (s["session"], s["count"], s["titles"][:2]))
         return 1
     print("✅ 浏览器已清空")
@@ -280,6 +301,23 @@ def tabs_summary():
         except Exception:  # noqa: BLE001
             pass
     return out
+
+
+def _session_live(s):
+    """会话是否还能执行命令。
+
+    为什么要这个：扩展在 daemon/浏览器重启后偶尔留下**死登记**——`list_tabs` 还能列出
+    （如 2026-11-22 的 2 个 `login.brevo.com`），但所有命令都报 "has no tab"，
+    实际上标签早被（人或浏览器）关掉了。不识别它，`hygiene` 就会天天误报"未清理"。
+    判据：命令报 has no tab → 死登记；其他异常（桥接抖动）按"活的"处理，宁严勿松。
+    """
+    try:
+        WB(session=s).eval("return 1;")
+        return True
+    except WBError as e:
+        return "has no tab" not in str(e)
+    except Exception:  # noqa: BLE001
+        return True
 
 
 def cleanup_all(verbose=True):
@@ -343,7 +381,7 @@ def main():
         else:
             for r in out:
                 icon = "✅" if r.get("logged_in") else "❌"
-                print(f"{icon} {r['session']:12s} {r.get('title', '')[:40]:42s} {r['landed_url'][:60]}")
+                print(f"{icon} {r['session']:12s} {r.get('title', '')[:40]:42s} {r.get('landed_url', '')[:60]}")
         # 2026-11-07 修：status 会为每个平台各开一个标签，检查完从不关闭 ——
         # 这是标签堆积的真正主因（每次调用漏 5 个）。检查属只读动作，收尾即关。
         closed = cleanup_all(verbose=False)

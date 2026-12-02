@@ -16,6 +16,7 @@
 ## 用法
   python3 scripts/tools/gmail_send.py --to a@b.com --subject "Re: ..." --body-file /tmp/body.txt
   python3 scripts/tools/gmail_send.py --to a@b.com --subject "..." --body-file ... --dry   # 只填充不发
+  python3 scripts/tools/gmail_send.py ... --attach path/to/a.docx [--attach b.pdf]          # 带附件
   python3 scripts/tools/gmail_send.py ... --force   # 24h 内已发过仍强制再发（默认拒绝）
 退出码：0 已发送 / 1 失败
 """
@@ -47,6 +48,8 @@ def main():
     ap.add_argument("--subject", required=True)
     ap.add_argument("--body-file", required=True)
     ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--attach", action="append", default=[],
+                    help="附件路径（可多次）。docx/pdf/png；用页面内 DataTransfer 注入，不需要 CDP")
     ap.add_argument("--cc", default="")
     ap.add_argument("--force", action="store_true",
                     help="24h 内已向同一地址发过时仍强制发送（默认拒绝）")
@@ -114,8 +117,50 @@ def main():
         if not str(r).startswith("ok:"):
             return 1
         time.sleep(1)
+        # 4) 附件（2026-11-26 新增：此前 gmail_send 不支持附件，导致「全文投稿」卡了 3 天）
+        # 原理：页面内构造 File → DataTransfer → 赋给 compose 的 input[type=file][name=Filedata]
+        # → 派发 change。实测附件芯片立即出现，不需要 CDP / 系统级输入权限。
+        if a.attach:
+            import base64
+            mimes = {".docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                     ".pdf": "application/pdf", ".png": "image/png", ".jpg": "image/jpeg",
+                     ".jpeg": "image/jpeg", ".xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}
+            files = []
+            for f in a.attach:
+                if not os.path.exists(f):
+                    print(f"  ❌ 附件不存在：{f}")
+                    return 1
+                ext = os.path.splitext(f)[1].lower()
+                files.append({"name": os.path.basename(f),
+                              "type": mimes.get(ext, "application/octet-stream"),
+                              "b64": base64.b64encode(open(f, "rb").read()).decode()})
+            r = wb.js("""(function(list){
+              var inp=document.querySelector('input[type=file][name=Filedata]')||document.querySelector('input[type=file]');
+              if(!inp) return 'no_input';
+              var dt=new DataTransfer();
+              list.forEach(function(rec){
+                var bin=atob(rec.b64), n=bin.length, u8=new Uint8Array(n);
+                for(var i=0;i<n;i++){u8[i]=bin.charCodeAt(i);}
+                dt.items.add(new File([u8], rec.name, {type:rec.type}));
+              });
+              inp.files=dt.files;
+              inp.dispatchEvent(new Event('change',{bubbles:true}));
+              return 'set:'+inp.files.length;
+            })(%s)""" % json.dumps(files))
+            print(f"  附件: {r} ({len(files)} 个)")
+            if not str(r).startswith("set:"):
+                return 1
+            time.sleep(3)
+            names = [f["name"] for f in files]
+            chk = wb.js("""(function(ns){
+              var t=(document.body.innerText||'');
+              return ns.filter(function(n){return t.indexOf(n)>=0;});
+            })(%s)""" % json.dumps(names))
+            print(f"  附件芯片: {chk}/{len(names)}")
+            if len(chk or []) != len(names):
+                return 1
         if a.dry:
-            print("  [dry] 已填充，不发送")
+            print("  [dry] 已填充（含附件），不发送")
             return 0
         # 4) 发送
         r = wb.eval(REAL_CLICK + """
