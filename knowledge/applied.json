@@ -48,6 +48,7 @@
   "ai_mode_reduces_clicks_18pp",
   "ai_overview_pos1_ctr_gap",
   "ai_overviews_unique_value",
+  "ai_referral_already_material",
   "ai_summary_click_collapse",
   "answer_first_brief",
   "citation_absorption",
@@ -90,6 +91,7 @@
  "team/marketing-measurement": [
   "ai_mode_reduces_clicks_18pp",
   "ai_overview_pos1_ctr_gap",
+  "ai_referral_already_material",
   "ai_summary_click_collapse",
   "beachhead_and_references",
   "brand_query_contamination",

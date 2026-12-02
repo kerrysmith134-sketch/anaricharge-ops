@@ -25,5 +25,16 @@
   "checked_at": "2026-12-02T04:07:30",
   "source": "08-execution/geo/geo-citations-ai.json",
   "note": "9 个目标查询中我们完全缺席；历史采样之一曾出现 1 次引用（中位数 0）"
+ },
+ "ai_referrals": {
+  "source": "GA4 sessionSource，28 天（2026-11-04~2026-12-01，property TZ）",
+  "chatgpt_com_sessions": 6,
+  "bing_sessions": 2,
+  "comparison": {
+   "google_organic_sessions": 16,
+   "direct": 142,
+   "tagassistant_self_test": 24
+  },
+  "note": "chatgpt.com 是除 direct/google 外最大的来源；它带来了唯一一个 6/6 SAL（Novekta）"
  }
 }
