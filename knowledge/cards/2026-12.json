@@ -2245,6 +2245,32 @@
    "review_due": "2027-12-02",
    "needs_review": false,
    "added_at": "2026-12-02"
+  },
+  {
+   "id": "gsc_totals_depend_on_dimension",
+   "domain": "online_marketing",
+   "claim": "GSC 的总量取决于请求维度：同一区间，无维度（空列表）与页面维度结果不同——实测 11-02~11-29 为 60 点击 / 7,844 展示 vs 62 / 8,795；逐周差 +0~+2 点击、+163 展示/周（约 5–9% 展示）。两者不可混用。",
+   "conditions": "报站点 CTR/曝光总量，或与历史快照对比时",
+   "falsifier": "若 Google 修复该差异（两种维度结果一致），本卡作废",
+   "source": {
+    "tier": "B",
+    "publisher": "自查：GSC API 三种维度对照（空/date/page，2026-12-02）",
+    "url": "https://search.google.com/search-console",
+    "published": "2026-12",
+    "role": "own_data",
+    "accessed": "2026-12-02"
+   },
+   "action": "KPI 固定用页面维度（与 62/8,795 基线同口径）；报告写清维度；不要跨维度比较数字",
+   "metric": "CTR/曝光的可比性",
+   "skill_target": [
+    "marketing-measurement",
+    "technical-seo-audit"
+   ],
+   "risk": "low",
+   "durability": "time_sensitive",
+   "review_due": "2027-06-02",
+   "needs_review": false,
+   "added_at": "2026-12-02"
   }
  ],
  "updated_at": "2026-12-02"
