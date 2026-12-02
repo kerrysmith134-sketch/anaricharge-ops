@@ -2061,6 +2061,34 @@
    "review_due": "2027-06-02",
    "needs_review": false,
    "added_at": "2026-12-02"
+  },
+  {
+   "id": "correlated_observations_inflate_n",
+   "domain": "online_marketing",
+   "claim": "同批次采集的多个观察（同一次 AI 采样里的 9 个查询、同一天的多个页面）共享环境因素，不能按独立样本算置信区间：61 个这样的观察，真实有效样本量接近批次数（7）。",
+   "conditions": "对低命中率事件（AI 引用、零点击页）做区间估计时",
+   "falsifier": "若各查询间的结果确实独立（例如不同引擎、不同市场分别采样且无共享检索环境），则不适用",
+   "source": {
+    "tier": "A",
+    "publisher": "Hanley & Lippman-Hand (1983) JAMA 249:1743「If nothing goes wrong, is everything all right?」+ 标准分层抽样理论",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/6827763/",
+    "published": "1983",
+    "role": "core_frame",
+    "accessed": "2026-12-02"
+   },
+   "action": "报区间前先问「这些观察是一次采的还是多次采的」；按批次数报样本量，或明确写「观察 61、有效样本 7」",
+   "metric": "区间估计的可信度",
+   "skill_target": [
+    "marketing-measurement"
+   ],
+   "risk": "low",
+   "durability": "foundational",
+   "review_due": "2029-12-02",
+   "needs_review": false,
+   "added_at": "2026-12-02",
+   "reviewed_at": "2026-12-02",
+   "review_note": "复核：Hanley & Lippman-Hand 的 rule of three 是统计基础结论，不随算法/市场变化；本文用其解释「同批观察不独立」。保留。",
+   "review_support": "https://pubmed.ncbi.nlm.nih.gov/6827763/"
   }
  ],
  "updated_at": "2026-12-02"

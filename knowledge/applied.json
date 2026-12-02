@@ -92,6 +92,7 @@
   "citation_without_brand",
   "consent_denied_default",
   "consent_mode_wait",
+  "correlated_observations_inflate_n",
   "gsc_topic_coverage_gap",
   "north_star_quantifies_value",
   "omtm_single_metric",
