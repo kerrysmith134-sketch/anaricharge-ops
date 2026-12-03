@@ -70,6 +70,20 @@ def main():
         total_ok += len(ok)
         print(f"  ingest[{d}] 入库 {len(ok)} 篇（exit {code}）")
     rec["steps"]["ingest_pages"] = total_ok
+    # 2026-12-03：摄取质量守卫——抓回来的多是索引页时，蒸馏一无所获，
+    # 旧流程会为凑卡硬造卡（本周清掉的 24 张来源错标卡即此来源）。
+    try:
+        _q = json.loads(run(["python3", "scripts/knowledge/distill_queue.py", "--json"])[1])
+        _pend = len(_q.get("pending") or [])
+        _all = _q.get("total") or 0
+        if _all and _pend == 0:
+            print(f"  ⚠️ 摄取质量差：{_all} 个来源 md，**可蒸馏待办 0**（多半全是索引页）"
+                  f" → 本轮不应写卡；先把 sources.json 里的首页 URL 换成具体文章")
+            rec["steps"]["ingest_quality"] = "poor(no-distillable)"
+        else:
+            rec["steps"]["ingest_quality"] = f"ok(distillable={_pend})"
+    except Exception as _e:
+        rec["steps"]["ingest_quality"] = f"unknown({str(_e)[:40]})"
 
     cards_path = os.path.join(KB, "cards", f"{a.month}.json")
     os.environ["CARDS_ENFORCE_LAYERS"] = "1"   # 完整卡库校验时强制分层规则

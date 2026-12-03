@@ -3,7 +3,7 @@
 - url: https://developers.google.com/search/blog
 - domain: seo_geo
 - tier: A
-- fetched_at: 2026-12-02T23:41:42+00:00
+- fetched_at: 2026-12-03T11:46:23+00:00
 - chars: 84524
 - content_hash: d318fa8411d56f36
 
