@@ -295,11 +295,21 @@ def main():
         sys.path.insert(0, os.path.join(WS, "scripts", "metrics"))
         import d1_query as _d1
         rows = _d1.query(
-            "SELECT name, COUNT(*) AS n FROM site_events"
-            " WHERE created_at >= datetime('now','-7 days') GROUP BY name")
+            "SELECT name,"
+            " SUM(CASE WHEN is_bot=0 THEN 1 ELSE 0 END) AS human,"
+            " SUM(CASE WHEN is_bot=1 THEN 1 ELSE 0 END) AS bot,"
+            " SUM(CASE WHEN is_bot IS NULL THEN 1 ELSE 0 END) AS unknown"
+            " FROM site_events WHERE created_at >= datetime('now','-7 days')"
+            " GROUP BY name")
+        human, bot, unk = {}, {}, {}
+        for r in rows or []:
+            human[r["name"]] = r.get("human") or 0
+            bot[r["name"]] = r.get("bot") or 0
+            unk[r["name"]] = r.get("unknown") or 0
         ns["sections"]["first_party"] = {
             "available": True, "window_days": 7,
-            "by_name": {r["name"]: r["n"] for r in (rows or [])},
+            "human": human, "bot": bot, "unknown": unk,
+            "by_name": {k: human[k] + bot.get(k, 0) + unk.get(k, 0) for k in human},
         }
     except Exception as e:  # noqa: BLE001
         ns["sections"]["first_party"] = {"available": False, "error": str(e)[:160]}
@@ -466,10 +476,12 @@ def main():
           (d1.get("total"), d1.get("consent_1"), d1.get("consent_0")))
     fp = ns["sections"].get("first_party") or {}
     if fp.get("available"):
-        b = fp.get("by_name") or {}
-        print("第一方事件 page_view %s | form_start %s | submit_attempt %s | fallback %s（7 天）" % (
-            b.get("page_view", 0), b.get("form_start", 0),
-            b.get("submit_attempt", 0), b.get("fallback_sent", 0)))
+        h = fp.get("human") or {}
+        bt = fp.get("bot") or {}
+        u = fp.get("unknown") or {}
+        print("第一方事件 page_view 人 %s / bot %s / 未分类 %s | 人 form_start %s | 人 submit_attempt %s（7 天）" % (
+            h.get("page_view", 0), bt.get("page_view", 0), u.get("page_view", 0),
+            h.get("form_start", 0), h.get("submit_attempt", 0)))
     rd = ns["sections"].get("referring_domains") or {}
     print("引用域    %s 个（dofollow %s）：%s" %
           (rd.get("domains"), rd.get("follow_domains"), ", ".join(rd.get("list") or []) or "—"))
