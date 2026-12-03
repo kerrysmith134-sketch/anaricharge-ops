@@ -40,7 +40,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=int, default=30)
     a = ap.parse_args()
-    rows = q(f"SELECT name, COUNT(*) n, MIN(created_at) first, MAX(created_at) last "
+    # 2026-12-03：D1 新增 is_bot（UA 粗分类）与 form_name 两列 → 漏斗只算「非 bot」，
+    # 但部署前的行 is_bot 为 NULL（未分类），单独计数，不混进"人类"。
+    rows = q(f"SELECT name, COUNT(*) n, SUM(COALESCE(is_bot,0)) bots, "
+             f"SUM(CASE WHEN is_bot IS NULL THEN 1 ELSE 0 END) unclassified, "
+             f"MIN(created_at) first, MAX(created_at) last "
              f"FROM site_events WHERE created_at >= datetime('now','-{a.days} days') GROUP BY name")
     if not rows:
         print("  ⚠️ 查不到 site_events（或 D1 不可用）")
@@ -60,12 +64,19 @@ def main():
     first = min((r.get("first") or "") for r in rows)
     last = max((r.get("last") or "") for r in rows)
     print(f"  D1 site_events · 最近 {a.days} 天 · {first[:10]} ~ {last[:10]}")
+    bots = {r["name"]: int(r.get("bots") or 0) for r in rows}
+    unc = {r["name"]: int(r.get("unclassified") or 0) for r in rows}
     for k in ("page_view", "form_start", "submit_attempt", "generate_lead", "submit_failure"):
-        print(f"   {k:<16} {n.get(k, 0)}")
+        tot = n.get(k, 0)
+        b = bots.get(k, 0); u = unc.get(k, 0)
+        human = tot - b - u
+        print(f"   {k:<16} 总 {tot:<4} · bot {b:<3} · 未分类(部署前) {u:<4} → **非 bot {human}**")
     print()
     print("  分层通过率：")
+    # 2026-12-03：比率只用「非 bot 且已分类」的计数；未分类（部署前）不算人类
+    human = {k: n.get(k, 0) - bots.get(k, 0) - unc.get(k, 0) for k in n}
     for top, bot in LAYERS:
-        t, b = n.get(top, 0), n.get(bot, 0)
+        t, b = human.get(top, 0), human.get(bot, 0)
         if t < MIN_N:
             print(f"   {top} → {bot}: ⛔ 样本不足（入口 {t} < {MIN_N}），不算比率")
             continue
