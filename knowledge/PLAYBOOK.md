@@ -38,6 +38,9 @@ bash scripts/knowledge/weekly_checks.sh            # 19 项一次跑完（--quic
 ## 每月（30 分钟）
 1. **来源校准**（人工）：把 `sources.json` 里 1–3 个首页 URL 换成具体文章
 2. `python3 scripts/knowledge/distill_queue.py` → 确认「可蒸馏待办 ≥1」
+   - **cycle.py 自带守卫**：若本轮「可蒸馏待办 = 0」，会在 ingest 步打印
+     「摄取质量差 … 本轮不应写卡」并把 `ingest_quality=poor` 写进台账
+     （防被「≥10 张卡」指标逼着硬造卡）
 3. `python3 scripts/knowledge/cycle.py --month YYYY-MM` → 摄取→校验→索引→提案→审计→台账
 4. 蒸馏：从新文章提炼 1–3 张卡（**必须能逐句引用原文**）
 5. `python3 scripts/knowledge/cycle.py --month YYYY-MM --verify` 看到期
