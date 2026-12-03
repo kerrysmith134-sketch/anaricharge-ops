@@ -11,7 +11,7 @@
 - `mentioned_our`：回答正文里有没有提到 ANARI/Anari/安纳瑞（有=1）
 - `top_domains`：来源里出现的前 3 个域名（逗号分隔）
 
-## 查询清单（17 条；**至少跑 9 条**，每个 cluster 至少 2 条）
+## 查询清单（20 条 · 每簇 5 条；**至少跑 9 条**，每个 cluster 至少 2 条）
 
 | id | cluster | 查询 | cited_our | mentioned_our | top_domains |
 |---|---|---|---|---|---|

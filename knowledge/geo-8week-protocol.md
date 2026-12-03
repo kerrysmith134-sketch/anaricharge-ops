@@ -72,7 +72,7 @@ python3 scripts/metrics/flywheel.py snapshot       # 写历史（含 per_query�
 标准命令 → 手动输入路径 → 如实记录失败（不写空记录、不造 per_query）。
 
 ## 人工采样路径（12-08，脚本失效时的正式备用）
-1. 打开 `knowledge/data/geo-answers-2026-12-08.md`（17 条查询 + 记录表）
+1. 打开 `knowledge/data/geo-answers-2026-12-08.md`（**20 条查询**：cost/grid/market/product 各 5 条 + 记录表）
 2. 在自己的 Chrome 里逐条跑 Perplexity，填 `cited_our / mentioned_our / top_domains`
 3. 入库：
 ```bash
