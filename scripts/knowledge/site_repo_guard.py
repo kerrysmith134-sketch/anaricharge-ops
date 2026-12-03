@@ -41,6 +41,16 @@ def main():
             print(f"   · {l}")
         if active:
             print("  ⛔ 冻结期内站点仓库有未提交改动——这是 2026-12-02 事故的形态，必须还原或说明")
+            print("     若这些文件是**并行团队正在写**（看 mtime 是否几分钟内），"
+                  "等他们提交后再跑；**不要替他们 commit**（R12/R14）")
+            for l in dirty[:3]:
+                f = l.split()[-1]
+                try:
+                    import os as _os, datetime as _dt
+                    mt = _dt.datetime.fromtimestamp(_os.path.getmtime(os.path.join(SITE, f)))
+                    print(f"     · {f} · mtime {mt:%H:%M}")
+                except Exception:
+                    pass
             return 1
         print("  ⚠️ 非冻结期，允许存在改动（执行/发布窗口），仅提示")
     else:
