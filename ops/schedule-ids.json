@@ -1,0 +1,400 @@
+{
+ "captured_at": "2026-12-04",
+ "source": "schedule_list 全量快照",
+ "total": 56,
+ "items": [
+  {
+   "id": "schedule-d1078a0c-75e1-454f-98a0-7a2f05a9e1a2",
+   "title": "每日团队管理与派单（R1）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=DAILY",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-095a1661-bf5d-4d5b-b1e5-108c4c04f62e",
+   "title": "浏览器卫生巡检（每 4 小时）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=DAILY;INTERVAL=1;BYHOUR=8,12,16,20,23;BYMINUTE=20",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-821b8593-f885-49b4-b73d-e7c980e89685",
+   "title": "部署守卫（每天 3 次：09:00 / 15:00 / 21:00）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=DAILY;BYHOUR=9,15,21;BYMINUTE=0",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-48b5bcf4-027a-45e2-93aa-109be6be2558",
+   "title": "表单询盘守夜（R6，每日 4 次告警 + SLA）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=DAILY;BYHOUR=9,13,17,21;BYMINUTE=17",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-28613153-91be-4478-854a-1cbbea4f13be",
+   "title": "新询盘 Gmail 兜底通知（每天 4 次，与守夜对齐）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=DAILY;BYHOUR=9,13,17,21;BYMINUTE=20",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-29a1d8db-772d-44fa-a7e0-234cd69237d4",
+   "title": "每日工作总结（发到本会话）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=DAILY",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-a9005889-8606-45dc-9630-5ac62b020cfc",
+   "title": "每日简报（仪表盘格式 · 中国时间 23:30 前送达）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=DAILY",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-8b94b5e1-3491-406c-a573-6aba52e6d7b2",
+   "title": "外联发信后体检（工作日 22:05）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;UNTIL=20261205T000000Z",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-fe2b5851-8d38-405a-b12f-43652abe83f7",
+   "title": "Gmail 预热邮件清理（每天 08:40）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=DAILY",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-e1378196-cf11-4713-af17-931946138c69",
+   "title": "看板刷新（R6，GSC/GA4 官方 API）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=DAILY",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-5aea2952-d0bb-4875-8270-1e84714d7117",
+   "title": "并行团队每日交接单（09:05）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=DAILY;BYHOUR=9;BYMINUTE=5",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-8d50f79e-4bcb-4f65-8835-11dd6b41cc71",
+   "title": "每日进度播报（发到本会话）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=DAILY",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-837cfcec-8061-4657-9191-5cf91304f629",
+   "title": "每日询盘摘要（09:20 → kerry@anaricharge.com）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=DAILY",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-25763395-e753-4fea-b45b-3dbb3f6c3f7c",
+   "title": "内容主编（R3，2026-11-30 起恢复生产；闸门不过不开例外）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=WEEKLY;BYDAY=TU,WE,TH,FR,SA",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-ef731484-8682-4eec-9f51-88ddf24adec7",
+   "title": "位次监控（A18，每周六）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=WEEKLY;BYDAY=SA",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-d2f9d3f9-e151-4d91-91bf-21ca221a501b",
+   "title": "内容档 #2（2026-11-30 起恢复：每日第二篇；之前刷新）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=DAILY",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-fd1bd4b1-082f-4130-8919-8b23239ebe95",
+   "title": "每日增长脉冲（每天一件推进北极星的事）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=DAILY",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-52b0d084-96f0-4c40-b900-0a33d7e2d03d",
+   "title": "内容验收 + 索引提交（E1）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=DAILY",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-6d16da44-8380-4b41-b3d0-93289698b362",
+   "title": "内容档 #3（2026-11-30 起恢复：每日第三篇；之前实测）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=DAILY",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-502a013b-c3b4-4dae-81be-bd7476cb615f",
+   "title": "社区引流 / 社媒（R5，Quora + Reddit）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=DAILY",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-f0576653-840d-44bc-86c7-723e6a99cb4d",
+   "title": "GSC 请求编入索引（每日 16:30 北京，≤5 个）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=DAILY",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-fc8a1568-c149-4f0e-9097-ba3e5cf585d6",
+   "title": "社媒分发（P6，LinkedIn/Quora/Reddit 一稿多用）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=DAILY",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-5e5d6f04-4774-49a6-9cf4-06ecf1985dd8",
+   "title": "关键词策略师（E5，周日选题队列）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=WEEKLY;BYDAY=SU",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-c00e2ec4-0dbb-480f-bd02-292a1edb1fda",
+   "title": "周度独立门禁验证（verifier，周日 22:40）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=WEEKLY;BYDAY=SU",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-786fb043-955c-4deb-9718-667ff8712e1d",
+   "title": "周运营总编排（R1 增长操盘手）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=WEEKLY;BYDAY=MO",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-74e5b711-4869-4674-83eb-ce4c2f2280e6",
+   "title": "技术 SEO 巡检 + 收录覆盖（R2）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=WEEKLY;BYDAY=MO",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-129ebd8a-0d16-4f0c-8d03-8b87962b130c",
+   "title": "送达率与抑制（A13，每周一）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=WEEKLY;BYDAY=MO",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-90e0cafb-81de-4cd9-9a24-3d7a69ad97ba",
+   "title": "广告小额验证（A33，≤$100/月，需授权）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=WEEKLY;BYDAY=MO",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-64b5e246-e09c-401f-8219-e5e20906f41a",
+   "title": "数据飞轮复盘与团队自进化（每周一 20:00）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=WEEKLY;BYDAY=MO",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-5c574de9-e9c7-431d-adcb-6e4249e69350",
+   "title": "每周营销复盘与插队裁决（R1）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=WEEKLY;BYDAY=MO",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-86b1c05d-514d-44d1-9ef9-97bec446a673",
+   "title": "程序化 SEO（2026-11-30 起恢复批量页）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=WEEKLY;BYDAY=TU",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-0fc0c28c-1ec4-4419-90d1-a1476a55dbbb",
+   "title": "营销外联（Marketing Outbound：PR/媒体/投稿/合作）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=WEEKLY;BYDAY=TU,FR",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-3c4c14ea-e317-4301-b7bc-13fb8a5ae514",
+   "title": "GEO / AI 可见度（P4，两层测量）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=WEEKLY;BYDAY=TU,TH",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-ddab4c70-052a-4e59-b652-b4dd2a4cd0d9",
+   "title": "案例研究工厂（2026-11-30 起恢复：每周 1 篇）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=WEEKLY;BYDAY=TU",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-9cf9ed74-5ad4-4ab2-b80d-ab659fd574e8",
+   "title": "页面工厂（2026-11-30 起恢复生成）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=WEEKLY;BYDAY=WE",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-43caec01-5ddd-4c33-9612-d75ffb67e115",
+   "title": "外链资产化推进（Pod C，每周）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=WEEKLY;BYDAY=WE",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-47f5708b-f09d-4ed3-9742-205808f086c3",
+   "title": "内链网络与孤儿页治理（P3）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=WEEKLY;BYDAY=WE",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-04493417-ff80-4ebe-8483-588c06240510",
+   "title": "法规监测（A04，每周三）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=WEEKLY;BYDAY=WE",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-c9c5fbd0-781d-493c-83f4-a161e63e2d95",
+   "title": "渠道开发（区域集成商/EPC 名单）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=WEEKLY;BYDAY=WE",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-0f15afe7-a637-4b40-b932-1e459c3e850d",
+   "title": "CRO 转化优化与询盘链路诊断（P5）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=WEEKLY;BYDAY=TH",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-d4802806-270b-459d-a52e-577801bb3a8a",
+   "title": "生命周期培育（A32，每周四）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=WEEKLY;BYDAY=TH",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-7c417340-f9f4-4df6-9784-7fd0935ab71f",
+   "title": "竞品情报（A05，每周四）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=WEEKLY;BYDAY=TH",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-20b3230c-fdf1-499a-a7b8-46e1573f4569",
+   "title": "飞轮中间裁决（周四 20:00 · 检查上轮动作完成率）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=WEEKLY;BYDAY=TH",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-0739aecf-9410-4d5d-b358-c07fc1458f95",
+   "title": "项目招标信号（A06，每周五）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=WEEKLY;BYDAY=FR",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-c445c15d-3d89-45e9-9740-2ec5c3806004",
+   "title": "存量刷新与内链加固（Pod A，机会排序驱动）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=WEEKLY;BYDAY=FR",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-269cec5f-4efa-4cbf-8f08-f4186d0f9bb9",
+   "title": "社媒监听（A28，每周五）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=WEEKLY;BYDAY=FR",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-b327fdc4-2279-4c50-9608-f7ead89c80db",
+   "title": "月度策略复盘（A01，每月 15 日）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=MONTHLY;BYMONTHDAY=15",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-72038f99-677a-4ac6-aab0-e2d9e95f341b",
+   "title": "会话治理巡检（每月 1 日）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=MONTHLY;BYMONTHDAY=1",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-bdfef363-aef0-46ad-9e5f-c90f9d521915",
+   "title": "知识循环（每月 1 日 · 一域做透 → skill 迭代）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=MONTHLY;BYMONTHDAY=1;BYHOUR=10;BYMINUTE=0",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-e6465c9d-9f0f-4948-81ff-d9e8efc279fe",
+   "title": "月度归因结账（A37，每月 1 日）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=MONTHLY;BYMONTHDAY=1",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-c43f4018-3c4d-4c05-b2f0-c1cee034af15",
+   "title": "Quora Add Link 与真实点击验证（一次性，带频道锁）",
+   "status": "ended",
+   "rrule": "RRULE:FREQ=DAILY;COUNT=1",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-0f96bd4b-1b6f-4fe7-83f9-cae1df84ad14",
+   "title": "Quora 提交链路验证（一次性：先验证再发 P0）",
+   "status": "ended",
+   "rrule": "RRULE:FREQ=DAILY;COUNT=1",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-ae64a921-0a64-43ef-bc90-7b11189b45fd",
+   "title": "执行 P6 LinkedIn 一次性分发（并网时间线帖 + UTM 首评）",
+   "status": "ended",
+   "rrule": "RRULE:FREQ=DAILY;COUNT=1",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-9874356d-e85b-457e-9377-c6ca29761141",
+   "title": "执行 A28 本周监听单（一次性：Quora 1 答 + Reddit 备稿）",
+   "status": "ended",
+   "rrule": "RRULE:FREQ=DAILY;COUNT=1",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-e25cf318-9330-4ce1-9714-fd6e5469bc27",
+   "title": "执行 11 页零点击队列补丁（12-13）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=DAILY;COUNT=1",
+   "target_kind": "session"
+  },
+  {
+   "id": "schedule-9125b72a-7d51-4a93-a9f1-f114fde4acb5",
+   "title": "队列 14 天判定（12-28）",
+   "status": "active",
+   "rrule": "RRULE:FREQ=DAILY;COUNT=1",
+   "target_kind": "session"
+  }
+ ],
+ "note": "2026-12-04 由 schedule_list 全量抓取 + 手动补入当日新建的 2 条一次性任务"
+}

@@ -121,6 +121,13 @@ def cmd_post(args):
     if not str(ins).startswith("chars:") or int(str(ins).split(":")[1]) < len(text) * 0.9:
         print(json.dumps({"status": "aborted", "reason": "编辑器写入不完整：%s" % ins}, ensure_ascii=False))
         return 4
+    # 2026-12-03：1,414 字符的帖子发出去才发现超了 skill 目标（800–1,200）。
+    # 长度闸：>1,200 警告；要发得显式 --long。
+    if len(text) > 1200:
+        print("⚠️ 正文 %d 字符，超过 skill 目标 1,200（建议先删一轮）" % len(text))
+        if args.post and not getattr(args, "long", False):
+            print("已拦截：如确实要发长文，加 --long 重跑。")
+            return 7
     if not args.post:
         print(json.dumps({"status": "dry_run", "chars": len(text)}, ensure_ascii=False))
         return 0
@@ -197,7 +204,7 @@ def cmd_check(args):
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
-    p = sub.add_parser("post"); p.add_argument("--text-file", required=True); p.add_argument("--post", action="store_true")
+    p = sub.add_parser("post"); p.add_argument("--text-file", required=True); p.add_argument("--post", action="store_true"); p.add_argument("--long", action="store_true")
     c = sub.add_parser("comment"); c.add_argument("--url", required=True); c.add_argument("--text-file", required=True); c.add_argument("--post", action="store_true")
     k = sub.add_parser("check"); k.add_argument("--url", required=True); k.add_argument("--snippet", required=True)
     args = ap.parse_args()

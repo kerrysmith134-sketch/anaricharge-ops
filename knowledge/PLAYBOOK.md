@@ -11,7 +11,7 @@ python3 scripts/knowledge/date_consistency.py       # 判定日期有没有漂
 
 ## 每周（10 分钟）
 ```bash
-bash scripts/knowledge/weekly_checks.sh            # 22 项一次跑完（--quick 跳过网络）
+bash scripts/knowledge/weekly_checks.sh            # 23 项一次跑完（--quick 跳过网络）
 ```
 | # | 检查 | 失败含义 |
 |---|---|---|
@@ -36,7 +36,8 @@ bash scripts/knowledge/weekly_checks.sh            # 22 项一次跑完（--quic
 | 19 | 队列数字一致性 | 文档里的页数/阈值与 cohort JSON 不符 |
 | 20 | 队列补丁可应用性 | 队列页被第三方改过（旧标题不再匹配）|
 | 21 | 文档链接存在性 | PLAYBOOK/INDEX 里写的脚本或链接失效 |
-| 22 | 来源链接（--all 时）| 死链 |
+| 22 | 排期 tier 台账完整性 | 新建排期没登记 tier（违反 R14）|
+| 23 | 来源链接（--all 时）| 死链 |
 
 ## 想知道「三条目标到哪了」
 ```bash

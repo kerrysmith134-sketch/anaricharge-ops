@@ -217,11 +217,18 @@ def adjust(b):
     for t in b["tasks"]:
         if t["status"] != "open" or not t.get("expect_metric"):
             continue
+        cur = m.get(t["expect_metric"])
+        if cur is None:
+            continue
+        # 2026-12-04 修：先记基线，只有"当前 ≤ 基线"才算无效（旧逻辑把 34→36 的改善误判成无效）
+        if "baseline" not in t:
+            t["baseline"] = cur
+            continue
         try:
             age = (dt.date.today() - dt.date.fromisoformat(t.get("started", m["date"]))).days
         except Exception:
             continue
-        if age >= 7 and m.get(t["expect_metric"]) is not None:
+        if age >= 7 and cur <= t["baseline"]:
             t["status"] = "review"
             t["effect_none"] = "%s 未见改善（%s）" % (t["expect_metric"], m.get(t["expect_metric"]))
             changes.append("标记无效 %s：%s" % (t["id"], t["effect_none"]))
