@@ -115,6 +115,19 @@ def main():
     except Exception:
         freeze_lines = []
     md += freeze_lines
+    # 2026-12-04：实验保护清单——队列页在观察期内不许改 title/meta
+    try:
+        _c = json.load(open(os.path.join(WS, "knowledge/cohorts/2026-12.json"), encoding="utf-8"))
+        _pages = [p for p in _c.get("pages", []) if p.get("patch") and not p.get("excluded")]
+        if _pages:
+            md += ["", "## 🚫 请勿改动这些页面（A/B 实验进行中）", "",
+                   f"以下 {len(_pages)} 页是 12-13 起的标题实验对象，观察期到 2026-12-26，判定日 12-28。"
+                   f"期间改 title / meta description / h1 会让实验失效（12-04 已因此排除 3 页）。", ""]
+            for _p in _pages:
+                md.append(f"- `{_p[chr(39)+chr(117)+chr(114)+chr(108)+chr(39)]}`" if False else "- `" + str(_p.get("url")) + "`")
+            md += ["", "若确需改动，请先在交接单回执写明理由，我们会同步调整实验设计。"]
+    except Exception:
+        pass
     md += ["", "## 五、常用判据" if freeze_lines else "## 四、常用判据", "",
            "| 判据 | 命令 | 期望 |", "|---|---|---|",
            "| 执行位 | `git ls-files -s scripts/hooks/pre-push` | `100755` |",
