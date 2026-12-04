@@ -22,7 +22,7 @@
 ## 二、必须等 12-13 解冻（改站点）
 | 卡 | 动作 | 已就绪？ |
 |---|---|---|
-| 零点击页标题/描述 | 14 页补丁 | ✅ `execute_cohort.sh` |
+| 零点击页标题/描述 | 11 页补丁（原 14）| ✅ `execute_cohort.sh` |
 | `ai_overviews_unique_value` | 补可被引用的自有数据集页 | 已有 /data/findings-2026（Dataset JSON-LD 实测存在） |
 | `keyword_stuffing` | 内容门禁加关键词密度检查 | ❌ 需新增门禁 |
 | `cwv_thresholds` | 三条阈值写进发布门禁 | ❌ 需新增门禁 |

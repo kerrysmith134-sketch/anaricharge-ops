@@ -10,7 +10,7 @@ python3 -c "import json,datetime as dt;d=json.load(open('ops/FREEZE.json'));prin
 # 2) 站点仓库干净
 python3 scripts/knowledge/site_repo_guard.py
 
-# 3) 补丁仍可精确匹配（14/14）
+# 3) 补丁仍可精确匹配（11/11）
 python3 scripts/knowledge/apply_cohort.py
 
 # 4) 基线复核（防止回溯定稿漂移）
@@ -23,7 +23,7 @@ bash scripts/knowledge/execute_cohort.sh --apply --yes   # --yes：用户已预�
 ```
 步骤：冻结闸 → 补丁 dry-run → 应用（自动备份 /tmp/cohort-backup-*）→ 构建 →
 validate/check-facts/前端测试/入链审计 → publish.sh（分支检查+门禁+提交+推送+线上 200）→
-部署一致性复核 → IndexNow 重提 → 线上标题核对（14/14 新标题）→ 执行证据
+部署一致性复核 → IndexNow 重提 → 线上标题核对（11/11 新标题）→ 执行证据
 
 ## 两点已核实（2026-12-03）
 - `--apply --yes` 参数受支持，**不会卡在交互确认**（脚本 `YES=1` 跳过 read）

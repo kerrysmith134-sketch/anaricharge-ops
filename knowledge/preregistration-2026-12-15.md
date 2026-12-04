@@ -77,7 +77,7 @@ python3 scripts/gsc_pull.py --start <T-28> --end <T-2> --out 08-execution/daily/
 若规则产出不足 10 页，第二批作废（样本不足），改用内链/正文方向，**不硬凑**。
 
 ## 五之二、执行授权（2026-12-03 用户确认）
-用户明确选择：**12-13 冻结结束后直接执行并发布**（14 页 title 补丁），不需要当天二次确认。
+用户明确选择：**12-13 冻结结束后直接执行并发布**（11 页 title 补丁；原 14，12-04 排除 3），不需要当天二次确认。
 执行入口固定为：
 ```bash
 bash scripts/knowledge/execute_cohort.sh --apply

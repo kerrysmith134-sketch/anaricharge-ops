@@ -49,7 +49,7 @@ bash scripts/knowledge/weekly_checks.sh            # 19 项一次跑完（--quic
 | 日期 | 动作 | 入口 |
 |---|---|---|
 | **12-08** | GEO 第 8 次采样（脚本可能失效→人工清单）| `knowledge/data/geo-answers-2026-12-08.md` |
-| **12-13** | 执行 14 页补丁并发布（已授权）| `bash scripts/knowledge/execute_cohort.sh --apply --yes` |
+| **12-13** | 执行 11 页补丁并发布（已授权）| `bash scripts/knowledge/execute_cohort.sh --apply --yes` |
 | 12-20 | 7 天方向（不判定）| `cohort_verdict.py --directional` |
 | **12-28** | 14 天机械判定 | `cohort_verdict.py --gsc <file>` |
 
