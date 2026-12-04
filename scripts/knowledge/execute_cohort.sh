@@ -69,7 +69,14 @@ step "2.5/7 更新 dateModified（改过的 11 页必须 bump）"
 # 2026-12-04 加：npm run build 只跑 add-date-modified --write（仅补缺失日期），
 # **不会** bump 已存在日期。改过 title 却不 bump dateModified →
 # ① 页面自述日期与新标题不符 ② sitemap lastmod 不变 ③ 搜索引擎没有"这页变了"信号。
-( cd "$SITE" && node scripts/add-date-modified.js --bump-changed --write ) || fail "dateModified 更新失败"
+EXPECT_BUMP=$(python3 -c "import json;c=json.load(open('knowledge/cohorts/2026-12.json',encoding='utf-8'));print(len([p for p in c['pages'] if p.get('patch') and not p.get('excluded')]))")
+BUMP_OUT=$( cd "$SITE" && node scripts/add-date-modified.js --bump-changed --write ) || fail "dateModified 更新失败"
+echo "$BUMP_OUT" | tail -3
+BUMP_N=$(echo "$BUMP_OUT" | sed -n 's/.*bump WRITE: \([0-9]\+\) 页.*/\1/p' | head -1)
+if [ -z "$BUMP_N" ] || [ "$BUMP_N" -lt "$EXPECT_BUMP" ]; then
+  fail "dateModified 只 bump 了 ${BUMP_N:-0} 页（应 $EXPECT_BUMP 页）——apply 是否真的改了文件？sitemap 的 lastmod 会不对"
+fi
+echo "  ✅ bump $BUMP_N/$EXPECT_BUMP 页"
 
 step "3/7 构建（会同步 .md 镜像与 sitemap）"
 ( cd "$SITE" && npm run build ) || fail "构建失败"
