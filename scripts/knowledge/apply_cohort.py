@@ -116,6 +116,11 @@ def main():
         print('   SCOPE="site/" bash scripts/tools/publish.sh --msg-file <msg> site/')
     else:
         print("  （dry-run：未写任何文件；确认无误后加 --apply）")
+    # 2026-12-04：全部 skipped（如 --site-dir 传错）必须非零退出，
+    # 否则调用方会以为"执行成功"，继续发布一堆没改的页。
+    if stats["ok"] == 0 and pages:
+        print("  ❌ 0 页被应用（检查 --site-dir 是否指向 site/ 目录）")
+        return 1
     return 0 if not (stats["missing_old"] or stats["failed"]) else 1
 
 

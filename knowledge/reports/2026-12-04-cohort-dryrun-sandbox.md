@@ -30,4 +30,6 @@
 python3 scripts/knowledge/apply_cohort.py --apply --i-know-this-is-prod --site-dir /tmp/wt-sim/site
 ```
 第一次我传了仓库根 → 脚本报「文件不存在」但**不退出非零**（11 页全 skipped 却继续打印下一步）。
-**建议**：若 stats.ok==0 应直接 exit 1。已列入 TODO（不在这轮改，避免动执行脚本）。
+**已修（2026-12-04 同轮）**：`stats.ok == 0 and pages` → 打印
+「❌ 0 页被应用（检查 --site-dir 是否指向 site/ 目录）」并 **exit 1**。
+实测：传错 `--site-dir` → exit 1；正常 dry-run → exit 0；执行器 dry-run 路径不受影响。
