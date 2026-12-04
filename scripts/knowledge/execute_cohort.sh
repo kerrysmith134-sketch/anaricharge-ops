@@ -33,11 +33,15 @@ if [ "$APPLY" -eq 0 ]; then
   echo "  （dry-run：冻结期内允许检查，不做任何写入）"
   WAS_FROZEN=1
 fi
-python3 - <<'PY' || { [ "$APPLY" -eq 0 ] && echo "  ⚠️ 冻结期内只允许 dry-run，检查继续" || fail "冻结检查失败"; }
+COHORT_APPLY="$APPLY" python3 - <<'PY' || { [ "$APPLY" -eq 0 ] && echo "  ⚠️ 冻结期内只允许 dry-run，检查继续" || fail "冻结检查失败"; }
 import json, datetime as dt, sys
 d=json.load(open("ops/FREEZE.json",encoding="utf-8"))
 import os
-# 2026-12-04：允许用 FREEZE_TODAY 覆盖"今天"，仅为演练冻结闸（默认取真实日期）
+# 2026-12-04：允许用 FREEZE_TODAY 覆盖"今天"，仅为演练冻结闸（默认取真实日期）。
+# 但 --apply 时禁止使用——演练开关不能绕开生产冻结（2026-12-04 事故）。
+if os.environ.get("FREEZE_TODAY") and os.environ.get("COHORT_APPLY") == "1":
+    print("  ⛔ 检测到 FREEZE_TODAY + --apply：演练开关不允许用于生产执行。")
+    sys.exit(1)
 end=dt.date.fromisoformat(d["end"])
 today=dt.date.fromisoformat(os.environ.get("FREEZE_TODAY") or dt.date.today().isoformat())
 print(f"  冻结区间 {d['start']} ~ {d['end']} · active={d.get('active')} · 今天 {today}")
@@ -72,7 +76,7 @@ step "2.5/7 更新 dateModified（改过的 11 页必须 bump）"
 EXPECT_BUMP=$(python3 -c "import json;c=json.load(open('knowledge/cohorts/2026-12.json',encoding='utf-8'));print(len([p for p in c['pages'] if p.get('patch') and not p.get('excluded')]))")
 BUMP_OUT=$( cd "$SITE" && node scripts/add-date-modified.js --bump-changed --write ) || fail "dateModified 更新失败"
 echo "$BUMP_OUT" | tail -3
-BUMP_N=$(echo "$BUMP_OUT" | sed -n 's/.*bump WRITE: \([0-9]\+\) 页.*/\1/p' | head -1)
+BUMP_N=$(echo "$BUMP_OUT" | grep -oE 'bump WRITE: [0-9]+ 页' | grep -oE '[0-9]+' | head -1)
 if [ -z "$BUMP_N" ] || [ "$BUMP_N" -lt "$EXPECT_BUMP" ]; then
   fail "dateModified 只 bump 了 ${BUMP_N:-0} 页（应 $EXPECT_BUMP 页）——apply 是否真的改了文件？sitemap 的 lastmod 会不对"
 fi
