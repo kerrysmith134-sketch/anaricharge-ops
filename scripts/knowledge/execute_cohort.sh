@@ -36,7 +36,10 @@ fi
 python3 - <<'PY' || { [ "$APPLY" -eq 0 ] && echo "  ⚠️ 冻结期内只允许 dry-run，检查继续" || fail "冻结检查失败"; }
 import json, datetime as dt, sys
 d=json.load(open("ops/FREEZE.json",encoding="utf-8"))
-end=dt.date.fromisoformat(d["end"]); today=dt.date.today()
+import os
+# 2026-12-04：允许用 FREEZE_TODAY 覆盖"今天"，仅为演练冻结闸（默认取真实日期）
+end=dt.date.fromisoformat(d["end"])
+today=dt.date.fromisoformat(os.environ.get("FREEZE_TODAY") or dt.date.today().isoformat())
 print(f"  冻结区间 {d['start']} ~ {d['end']} · active={d.get('active')} · 今天 {today}")
 if d.get("active") and today <= end:
     print(f"  ⛔ 仍在冻结期内（解冻 {d['end']} 次日），拒绝执行。")

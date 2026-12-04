@@ -55,6 +55,8 @@ def main():
             continue
         if os.path.basename(f) == "date_consistency.py":
             continue      # 本文件自带旧日期字面量（列表本身）
+        if os.path.basename(f) == "selftest.py":
+            continue      # 合成测试窗口（12-13~12-26 等）是测试数据，不是文档漂移
         for n, line in enumerate(open(f, encoding="utf-8", errors="ignore"), 1):
             if any(m in line for m in ALLOW_MARKERS):
                 continue

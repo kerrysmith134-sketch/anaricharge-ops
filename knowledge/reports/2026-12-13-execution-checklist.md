@@ -23,6 +23,18 @@ bash scripts/knowledge/execute_cohort.sh --apply --yes   # --yes：用户已预�
 ```
 步骤：冻结闸 → 补丁 dry-run → 应用（自动备份 /tmp/cohort-backup-*）→ 构建 →
 validate/check-facts/前端测试/入链审计 → publish.sh（分支检查+门禁+提交+推送+线上 200）→
+## 冻结闸自检（12-13 当天第一条就要看到这句）
+执行脚本第 0 步应打印：
+```
+冻结区间 2026-11-29 ~ 2026-12-12 · active=True · 今天 2026-12-13
+✅ 已过冻结期
+```
+若显示「仍在冻结期内」→ **立刻停**，说明系统日期不对或 FREEZE.json 被改。
+
+演练过（2026-12-04，用 `FREEZE_TODAY` 覆盖日期，未写入任何文件）：
+- `FREEZE_TODAY=2026-12-13` → 「✅ 已过冻结期」→ 走到 2/7 dry-run
+- `FREEZE_TODAY=2026-12-12` → 「⛔ 仍在冻结期内」→ 只允许 dry-run
+
 部署一致性复核 → IndexNow 重提 → 线上标题核对（11/11 新标题）→ 执行证据
 
 ## 两点已核实（2026-12-03）
