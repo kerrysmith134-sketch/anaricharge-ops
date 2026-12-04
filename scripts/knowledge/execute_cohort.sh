@@ -65,6 +65,12 @@ fi
 step "2/7 应用补丁（自动备份）"
 python3 scripts/knowledge/apply_cohort.py --apply --i-know-this-is-prod || fail "应用失败"   # 本脚本是 12-13 的受控生产执行入口（含冻结闸+人工确认），故显式放行
 
+step "2.5/7 更新 dateModified（改过的 11 页必须 bump）"
+# 2026-12-04 加：npm run build 只跑 add-date-modified --write（仅补缺失日期），
+# **不会** bump 已存在日期。改过 title 却不 bump dateModified →
+# ① 页面自述日期与新标题不符 ② sitemap lastmod 不变 ③ 搜索引擎没有"这页变了"信号。
+( cd "$SITE" && node scripts/add-date-modified.js --bump-changed --write ) || fail "dateModified 更新失败"
+
 step "3/7 构建（会同步 .md 镜像与 sitemap）"
 ( cd "$SITE" && npm run build ) || fail "构建失败"
 
