@@ -53,7 +53,8 @@ def main():
         return 2
 
     c = json.load(open(COHORT, encoding="utf-8"))
-    pages = [p for p in c["pages"] if p.get("patch")]
+    # 2026-12-04：排除页（executed: excluded=true）不再纳入执行/校验
+    pages = [p for p in c["pages"] if p.get("patch") and not p.get("excluded")]
     if only:
         pages = [p for p in pages if p["url"] in only]
 

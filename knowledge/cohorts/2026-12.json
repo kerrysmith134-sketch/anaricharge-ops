@@ -82,7 +82,8 @@
     "brand_impressions": 49,
     "brand_share": 0.98,
     "brand_query_risk": true
-   }
+   },
+   "excluded": true
   },
   {
    "url": "/products/",
@@ -314,7 +315,8 @@
     "brand_impressions": 12,
     "brand_share": 0.8,
     "brand_query_risk": true
-   }
+   },
+   "excluded": true
   },
   {
    "url": "/tools/charger-selector",
@@ -447,7 +449,8 @@
     "brand_impressions": 0,
     "brand_share": 0.0,
     "brand_query_risk": false
-   }
+   },
+   "excluded": true
   },
   {
    "url": "/blog/ev-charging-carbon-credits-lcfs",
@@ -494,8 +497,8 @@
  "planned_execution": "2026-12-13（冻结解除后），2 页/天",
  "execution_ready": true,
  "execution_note": "补丁已按站点测试规则预校验（标题 47–60、≠H1、无弱品牌后缀、全站不重复、meta 140–160）；12-13 直接替换即可",
- "pages_count": 14,
- "baseline_impressions_28d": 1241,
+ "pages_count": 11,
+ "baseline_impressions_28d": 793,
  "expansion_note": "2026-12-02 从 5 页扩到 12 页：功效分析显示 5 页 14 天窗口测不出 1.5% 级效果，扩大队列以提高功效",
  "expected_increment": {
   "basis": "按位次保守 CTR 曲线（1–3:10% · 4–5:4.5% · 6–7:2.8% · 8–10:1.6% · 11–15:0.9%）折算 clean 8 页",
@@ -526,7 +529,7 @@
   "status": "不建议纳入（改标题无法修复品牌错配）",
   "note": "2026-12-02 复核：上一轮把它估成 +8.8 点击/28 天，该估计基于含品牌词的曝光，作废"
  },
- "baseline_clicks_28d": 3,
+ "baseline_clicks_28d": 1,
  "grouping_note": "12-15 判定按 question_evidence.type 分组：known（4 页）vs impressions_only（10 页）",
  "subgroup_criteria": {
   "known": {
@@ -550,7 +553,6 @@
    "/cost/",
    "/blog/buying-ev-chargers-from-china",
    "/markets/israel",
-   "/blog/transformer-upgrade-ev-charging",
    "/blog/ev-charging-carbon-credits-lcfs"
   ],
   "count": 8,
@@ -566,10 +568,8 @@
  "brand_query_group": {
   "definition": "可见查询里 >=40% 是 anariev.com / anari charger 等他站或品牌词",
   "pages": [
-   "/about",
    "/products/",
    "/turnkey/anari-os",
-   "/solutions/",
    "/tools/charger-selector",
    "/blog/ev-charging-station-franchise"
   ],
@@ -603,5 +603,29 @@
    "impressions": 9201,
    "position": 20.15
   }
- }
+ },
+ "excluded_pages": [
+  {
+   "url": "/about",
+   "commit": "dbb3432a",
+   "at": "2026-12-04 04:06",
+   "reason": "并行团队存量刷新 batch4 改了 title（买家词）；且该页 98% 可见查询为品牌词",
+   "recorded_at": "2026-12-04"
+  },
+  {
+   "url": "/solutions/",
+   "commit": "dbb3432a",
+   "at": "2026-12-04 04:06",
+   "reason": "并行团队存量刷新 batch4 改了 title（买家词）",
+   "recorded_at": "2026-12-04"
+  },
+  {
+   "url": "/blog/transformer-upgrade-ev-charging",
+   "commit": "3e6d3687",
+   "at": "2026-12-04 03:29",
+   "reason": "并行团队把 title 改为合并角度（谁付钱+成本/等待期），已覆盖本补丁想表达的两个角度",
+   "recorded_at": "2026-12-04"
+  }
+ ],
+ "execution_ready_note": "2026-12-04 排除 3 页（1 主判 + 2 品牌）后：可执行 11 页，主判 7 / 品牌 4"
 }
