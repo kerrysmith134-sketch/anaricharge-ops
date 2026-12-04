@@ -69,8 +69,28 @@ def main():
 
     d, src = latest_gsc()
     win = d.get("window") or {}
+    # 2026-12-04：实验保护——A/B 观察期内，把队列页从"可改 title"候选里剔除。
+    # 起因：Pod A 的每周五「存量刷新」档位会按本脚本输出改 ≤3 页 title，
+    # 而 12-13~12-26 观察期横跨两个周五（12-18、12-25），一旦改到队列页，
+    # 12-28 的判定就作废。此处按 cohort JSON 动态判断，窗口结束后自动恢复。
+    protected = set()
+    try:
+        _c = json.load(open(os.path.join(WS, "knowledge/cohorts/2026-12.json"), encoding="utf-8"))
+        _w = _c.get("window") or {}
+        _s, _e = _w.get("starts_at"), _w.get("window_end")
+        import datetime as _dt
+        _today = _dt.date.today().isoformat()
+        if _s and _e and _s <= _today <= _e:
+            protected = {x["url"] for x in _c.get("pages", []) if x.get("patch") and not x.get("excluded")}
+            print(f"  🚫 A/B 观察期（{_s}~{_e}）：{len(protected)} 个队列页已从建议中剔除")
+    except Exception as _e:
+        pass
+
     rows = []
     for p in d.get("pages") or []:
+        _u = (p.get("page") or "").replace("https://www.anaricharge.com", "")
+        if protected and _u in protected:
+            continue
         imp = p.get("impressions") or 0
         if imp < a.min_imp:
             continue
