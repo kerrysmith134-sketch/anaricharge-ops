@@ -1,0 +1,72 @@
+# 日程交接卡：12-08 / 12-13 / 12-20 / 12-28（任何会话都能照做）
+
+> **为什么有这个文件**：这四步不能依赖"某个会话还在跑"。
+> 若负责的会话已结束，新会话（或人）照本文件即可执行，无需读历史对话。
+
+## 一、12-08 · GEO 第 8 次采样（人工，约 30 分钟）
+1. 用**自己的 Chrome** 打开 `perplexity.ai`（登录态）；备选 Google 搜索（有 AI Overview 时）
+2. 打开 `knowledge/data/geo-answers-2026-12-08.md`，按表跑 **≥9 条**（每簇 ≥2）
+3. 每条记三字段（判据已写死在该文件顶部）：`cited_our` / `mentioned_our` / `top_domains`
+   - 看不到来源列表 → 写 `?`（未知），**不要写 0**
+   - 该查询没有 AI 回答 → `top_domains` 写 `no_ai_answer`
+4. 入库：
+   ```bash
+   python3 scripts/knowledge/geo_manual_ingest.py --dry     # 先看解析
+   python3 scripts/knowledge/geo_manual_ingest.py           # 再写入
+   python3 scripts/knowledge/geo_ledger_check.py            # 台账检查
+   ```
+**验收**：`geo-citations-ai-history.jsonl` 新增 1 条，`checked ≥9`，`partial=false`。
+
+## 二、12-13 · 执行 11 页补丁（已获用户授权，一条命令）
+```bash
+bash scripts/knowledge/execute_cohort.sh --apply --yes
+```
+**必须逐项看到**（缺任何一条就停，不要重试）：
+| 步 | 期望 |
+|---|---|
+| 0 | `今天 2026-12-13` + `✅ 已过冻结期` |
+| 1 | `计划 11 页 · 可改 11 · 后验通过 11` |
+| 2 | 应用成功（备份在 `/tmp/cohort-backup-*`）|
+| 2.5 | `✅ bump 11/11 页` |
+| 3-4 | build 通过 + 五道门禁全绿（`--test` 35/35、validate 0 error、facts PASS、入链、ci-static）|
+| 5 | `✅ 发布完成：<sha>` |
+| 6 | `线上已同步` |
+| 6.6 | 线上 11 页标题核对 `符合 11` |
+| 7 | 执行证据（`0/11` → `11/11`）|
+
+**之后**：`python3 scripts/knowledge/execution_audit.py` 应显示 `11/11`。
+**若失败**：不要手工修；回滚见 runbook J 节（`git revert <sha>` + 门禁复跑）。
+
+## 三、12-20 · 7 天方向读数（**不判定**）
+```bash
+END=$(TZ=America/Los_Angeles date -v-2d +%F); START=2026-12-13
+python3 scripts/gsc_pull.py --start $START --end $END --out 08-execution/daily/gsc-cohort-$(date +%F).json
+python3 scripts/knowledge/cohort_verdict.py --gsc 08-execution/daily/gsc-cohort-$(date +%F).json --directional
+```
+**只写方向，不写 PASS/FAIL**（脚本会带 `📐 方向读数（非判定）`）。
+
+## 四、12-28 · 14 天机械判定
+```bash
+# 1) 拉完整窗口
+python3 scripts/gsc_pull.py --start 2026-12-13 --end 2026-12-26 --out 08-execution/daily/gsc-cohort-2026-12-26.json
+# 2) 窗口内变更登记（谁动过队列页）
+python3 scripts/knowledge/cohort_contamination_check.py --since 2026-12-13 --until 2026-12-26
+# 3) 判定（阈值 ≥6；5 = 数据不足）
+python3 scripts/knowledge/cohort_verdict.py --gsc 08-execution/daily/gsc-cohort-2026-12-26.json
+# 4) 若 FAIL/INSUFFICIENT → 按查询类型分层再定性（runbook O 节）
+python3 scripts/knowledge/cohort_query_mix.py --start 2026-12-13 --end 2026-12-26
+```
+**判读规则（写死）**：
+- ≥6 点击 → PASS（假阳 2%）
+- 5 点击 → **数据不足**，不写 PASS/FAIL
+- ≤4 → **未测出（统计力 55%）**，不写「公式无效」
+- 窗口内被改过 title/meta 的页 → 从主判剔除；剔除后 <5 页 → 只能写「数据不足」
+
+## 五、做完之后（每次都要）
+1. 会话里用 `python3 scripts/knowledge/objective_status.py` 出证据，再写结论
+2. 结论写进 `knowledge/reports/2026-12-28-verdict.md`（或当天日期）
+3. 更新 `knowledge/STATUS.md` 与本文档的「已完成」标记
+4. 记 run log
+
+## 六、如果日期已过还没做
+补做也可以，但要**如实写「补做，非当日」**，并在报告里给出实际执行时间——判定结论的可信度取决于数据窗口，不是补做时间。

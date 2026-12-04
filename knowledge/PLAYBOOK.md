@@ -56,6 +56,8 @@ python3 scripts/knowledge/objective_status.py
 5. `python3 scripts/knowledge/cycle.py --month YYYY-MM --verify` 看到期
 
 ## 关键日期（今年 12 月）
+
+> 四步的完整操作+验收标准在 [`HANDOFF-DATES.md`](HANDOFF-DATES.md)——**任何会话都能照做**，不依赖当前会话还在跑。
 | 日期 | 动作 | 入口 |
 |---|---|---|
 | **12-08** | GEO 第 8 次采样（脚本可能失效→人工清单）| `knowledge/data/geo-answers-2026-12-08.md` |
