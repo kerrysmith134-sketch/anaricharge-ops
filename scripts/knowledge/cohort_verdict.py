@@ -113,13 +113,24 @@ def main():
         s = summarize(grp, cur)
         print(f"   {t}: 页 {s['pages']} · 展示 {s['impressions']} · 点击 {s['clicks']} · CTR {s['ctr']*100:.2f}%")
 
-    verdict = "PASS" if s_pri["clicks"] >= thr else "FAIL"
+    # 2026-12-04：若判定落在「阈值下一档」且统计力不足（7 页/396 曝光，假阴 45%），
+    # 按预注册五之三判「数据不足」，不判 PASS。
+    underpowered_band = thr - 1
+    if s_pri["clicks"] >= thr:
+        verdict = "PASS"
+    elif s_pri["clicks"] == underpowered_band:
+        verdict = "INSUFFICIENT"
+    else:
+        verdict = "FAIL"
     if verdict_day and dt.date.today() < dt.date.fromisoformat(verdict_day):
         if getattr(a, "directional", False):
             print(f"\n  📐 方向读数（非判定；判定日 {verdict_day}）：primary 点击 {s_pri['clicks']} / 阈值 {thr}")
             return 0
         print(f"\n  ⚠️ 预览模式（未到 {verdict_day}）：下面结论**不可作为判定**")
     print(f"\n  判定：**{verdict}**（primary 点击 {s_pri['clicks']} / 阈值 {thr}）")
+    if verdict == "INSUFFICIENT":
+        print("   → **数据不足**：点击落在阈值下一档；7 页/396 曝光下假阴 45%，"
+              "不能判「公式无效」。若要结论，延长窗口到 21 天（见预注册五之三）")
     if verdict == "FAIL":
         print("   → 先看分组诊断：known 组动、impressions_only 组不动 ⇒ 措辞问题；两组都不动 ⇒ 公式无效")
         print("   → 回滚前先跑 execution_audit.py 确认「确实执行过」")

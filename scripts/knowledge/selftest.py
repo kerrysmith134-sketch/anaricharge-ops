@@ -134,6 +134,28 @@ def verdict_window_guard():
         os.unlink(path)
 
 
+def verdict_insufficient_band():
+    """点击 = 阈值-1 时应判 INSUFFICIENT，不判 FAIL（7 页统计力不足）。"""
+    import tempfile
+    c = json.load(open(os.path.join(KB, "cohorts/2026-12.json"), encoding="utf-8"))
+    prim = c["primary_group"]["pages"]
+    thr = c["success_criteria"]["cohort_clicks_min"]
+    rows = [{"page": "https://www.anaricharge.com" + p["url"], "impressions": 60,
+             "clicks": 0, "position": 6} for p in c["pages"] if not p.get("excluded")]
+    for r in rows:
+        if r["page"].endswith(prim[0]):
+            r["clicks"] = thr - 1
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as f:
+        json.dump({"window": {"start": "2026-12-13", "end": "2026-12-26"}, "pages": rows}, f)
+        path = f.name
+    try:
+        r = subprocess.run(["python3", "scripts/knowledge/cohort_verdict.py", "--gsc", path, "--force"],
+                           cwd=WS, capture_output=True, text=True, timeout=120)
+        return "INSUFFICIENT" in r.stdout and "FAIL" not in r.stdout.split("INSUFFICIENT")[-1][:20]
+    finally:
+        os.unlink(path)
+
+
 def verdict_coverage_guard():
     """给 cohort_verdict 一个只覆盖 5 天的数据文件，必须被拒（即使 --force）。"""
     import tempfile
@@ -192,6 +214,7 @@ def main():
 
     # 11) 判定窗口守卫：未到判定日必须拒绝出 PASS/FAIL
     cases.append(("cohort_verdict 未到期拒绝判定", verdict_window_guard()))
+    cases.append(("cohort_verdict 阈值下一档判 INSUFFICIENT", verdict_insufficient_band()))
 
     # 12) 数据窗口不足时必须拒绝判定（--force 也不能绕过）
     cases.append(("cohort_verdict 拒收不完整窗口", verdict_coverage_guard()))
