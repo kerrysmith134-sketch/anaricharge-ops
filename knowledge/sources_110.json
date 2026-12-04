@@ -1,7 +1,7 @@
 {
  "version": 2,
  "updated_at": "2026-12-03",
- "count": 128,
+ "count": 129,
  "sources": [
   {
    "id": "s001",
@@ -1273,6 +1273,13 @@
    "tier": "B",
    "domain": "site_building",
    "_note": "2026-12-04 加：krug_cognitive_load 换源（原书页 404）"
+  },
+  {
+   "name": "Ahrefs《Keyword Cannibalization》",
+   "url": "https://ahrefs.com/blog/keyword-cannibalization/",
+   "tier": "B",
+   "domain": "keyword_strategy",
+   "_note": "2026-12-04 加：keyword_worksheet_mapping 换源"
   }
  ],
  "_note": "【来源登记册】记录我们认可的全部来源与其 url_status。**ingest.py 不读这个文件**。真正被摄取的是 knowledge/sources.json（精选子集）。改 URL 前先确认改的是哪个。"

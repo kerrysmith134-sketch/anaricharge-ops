@@ -1661,11 +1661,11 @@
    "falsifier": "若站点页面数极少（<20），映射关系可临时口头维护",
    "source": {
     "tier": "B",
-    "publisher": "Jason McDonald《SEO Workbook》公开简介",
-    "url": "https://www.amazon.co.uk/SEO-Fitness-Workbook-Optimization-Success/dp/1492740918",
-    "published": "book-summary",
-    "accessed": "2026-12-01",
-    "role": "core_frame"
+    "publisher": "Ahrefs《Keyword Cannibalization: What It (Really) Is & How to Fix It》",
+    "url": "https://ahrefs.com/blog/keyword-cannibalization/",
+    "published": "2024",
+    "accessed": "2026-12-04",
+    "role": "tactical_supplement"
    },
    "action": "建立 keyword→URL 单值映射表并纳入门禁：同一主词出现两个页面即报错",
    "metric": "蚕食页数（自查）",
@@ -1678,9 +1678,9 @@
    "durability": "foundational",
    "review_due": "2028-12-02",
    "needs_review": false,
-   "source_quality": "weak:书店商品页",
-   "review_note": "2026-12-02 链接检查：URL 为书摘聚合/书店/转载页，非一手记录。主张属书本层（L1）框架，引用时标注「书本摘要，非实测」；不要用作单独证据。 | 2026-12-02 结论：来源为聚合站/书店/播客搜索页，**不可回查原文**；主张属书本层，保留 weak 标记，引用时须写「书本框架，非实测」。",
-   "reviewed_at": "2026-12-02"
+   "source_quality": "ok",
+   "review_note": "2026-12-02 链接检查：URL 为书摘聚合/书店/转载页，非一手记录。主张属书本层（L1）框架，引用时标注「书本摘要，非实测」；不要用作单独证据。 | 2026-12-02 结论：来源为聚合站/书店/播客搜索页，**不可回查原文**；主张属书本层，保留 weak 标记，引用时须写「书本框架，非实测」。 | 2026-12-04 换源：原为书店商品页（无法回查）→ Ahrefs 关键词蚕食专题（实测 200·18,930 字·标题与主张一致：多页争同一批词会互相稀释排名）。",
+   "reviewed_at": "2026-12-04"
   },
   {
    "id": "seo_four_jobs_order",
