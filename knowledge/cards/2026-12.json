@@ -1632,11 +1632,11 @@
    "falsifier": "若已有强势媒体关系（记者主动采访），模板化问题不适用",
    "source": {
     "tier": "B",
-    "publisher": "Ross Hudgens《Generative Engine Optimization》公开访谈",
-    "url": "https://podcast.fm/search-with-llm-visibility",
-    "published": "book-summary",
-    "accessed": "2026-12-01",
-    "role": "core_frame"
+    "publisher": "Ahrefs《12 Link Builders Share Strategies That Work in 2024》",
+    "url": "https://ahrefs.com/blog/link-building-strategies/",
+    "published": "2024-05",
+    "accessed": "2026-12-04",
+    "role": "tactical_supplement"
    },
    "action": "外链动作改为「生产 1 个可被引用的数据/工具 → 定向告知 10 个相关媒体」，而不是群发投稿信",
    "metric": "被链接的数据页数",
@@ -1649,9 +1649,9 @@
    "durability": "foundational",
    "review_due": "2028-12-02",
    "needs_review": false,
-   "source_quality": "weak:播客搜索页",
-   "review_note": "2026-12-02 链接检查：URL 为书摘聚合/书店/转载页，非一手记录。主张属书本层（L1）框架，引用时标注「书本摘要，非实测」；不要用作单独证据。 | 2026-12-02 结论：来源为聚合站/书店/播客搜索页，**不可回查原文**；主张属书本层，保留 weak 标记，引用时须写「书本框架，非实测」。",
-   "reviewed_at": "2026-12-02"
+   "source_quality": "ok",
+   "review_note": "2026-12-02 链接检查：URL 为书摘聚合/书店/转载页，非一手记录。主张属书本层（L1）框架，引用时标注「书本摘要，非实测」；不要用作单独证据。 | 2026-12-02 结论：来源为聚合站/书店/播客搜索页，**不可回查原文**；主张属书本层，保留 weak 标记，引用时须写「书本框架，非实测」。 | 2026-12-04 换源：原为播客搜索页（无法核对）→ 换成 Ahrefs 链接建设专题（实测 200、正文 10.3 万字符、含 link building/strategy）。",
+   "reviewed_at": "2026-12-04"
   },
   {
    "id": "keyword_worksheet_mapping",

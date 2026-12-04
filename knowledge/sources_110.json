@@ -1,7 +1,7 @@
 {
  "version": 2,
  "updated_at": "2026-12-03",
- "count": 125,
+ "count": 126,
  "sources": [
   {
    "id": "s001",
@@ -1252,6 +1252,13 @@
    "url": "https://blog.hubspot.com/sales",
    "url_status": "ok(2026-12-03 摄取清单补登)",
    "added_at": "2026-12-03"
+  },
+  {
+   "name": "Ahrefs《12 Link Builders Share Strategies That Work in 2024》",
+   "url": "https://ahrefs.com/blog/link-building-strategies/",
+   "tier": "B",
+   "domain": "link_building",
+   "_note": "2026-12-04 加：替换 links_from_assets 卡的原无效来源（播客搜索页）"
   }
  ],
  "_note": "【来源登记册】记录我们认可的全部来源与其 url_status。**ingest.py 不读这个文件**。真正被摄取的是 knowledge/sources.json（精选子集）。改 URL 前先确认改的是哪个。"
