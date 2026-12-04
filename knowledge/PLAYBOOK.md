@@ -11,7 +11,7 @@ python3 scripts/knowledge/date_consistency.py       # 判定日期有没有漂
 
 ## 每周（10 分钟）
 ```bash
-bash scripts/knowledge/weekly_checks.sh            # 23 项一次跑完（--quick 跳过网络）
+bash scripts/knowledge/weekly_checks.sh            # 23 项；网络检查若超 7 天未跑则自动补跑
 ```
 | # | 检查 | 失败含义 |
 |---|---|---|

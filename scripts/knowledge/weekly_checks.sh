@@ -45,10 +45,19 @@ run "D1 漏斗基线（样本守卫）" python3 scripts/knowledge/funnel_baselin
 run "询盘同意率（改版后）" python3 scripts/knowledge/consent_rate.py
 run "来源文件一致性" python3 scripts/knowledge/sources_consistency.py
 run "技能绑定完整性" python3 scripts/knowledge/skill_binding_check.py
-if [ "${1:-}" != "--quick" ]; then
-  run "来源链接（94 张卡）" python3 scripts/knowledge/source_links_check.py --all
+# 2026-12-04：网络检查不再"想起来才跑"。若上次全量超过 7 天（或从未跑过），
+# 即使传了 --quick 也强制跑一次，并记录时间戳。防死链长期潜伏。
+STATE=knowledge/.last-full-checks
+DAYS_SINCE=99
+if [ -f "$STATE" ]; then
+  DAYS_SINCE=$(( ( $(date +%s) - $(date -j -f "%Y-%m-%d" "$(cat "$STATE")" +%s 2>/dev/null || echo 0) ) / 86400 ))
+fi
+if [ "${1:-}" != "--quick" ] || [ "$DAYS_SINCE" -ge 7 ]; then
+  [ "${1:-}" = "--quick" ] && echo "  ℹ️ 上次全量检查 ${DAYS_SINCE} 天前 → 本次强制跑网络检查"
+  run "来源链接（全量）" python3 scripts/knowledge/source_links_check.py --all
+  date +%F > "$STATE"
 else
-  echo "  ⏭  来源链接检查（--quick 跳过）"
+  echo "  ⏭  来源链接检查（${DAYS_SINCE} 天前跑过全量；--quick 跳过）"
 fi
 
 echo
