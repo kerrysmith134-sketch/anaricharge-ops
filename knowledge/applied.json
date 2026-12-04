@@ -95,7 +95,8 @@
   "wiki_link_editorial_rules"
  ],
  "team/lifecycle-marketing-campaigns": [
-  "inquiry_consent_zero_blocks_marketing"
+  "inquiry_consent_zero_blocks_marketing",
+  "nurture_blocked_by_consent_gap"
  ],
  "team/marketing-measurement": [
   "ai_mode_reduces_clicks_18pp",

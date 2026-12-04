@@ -2893,6 +2893,31 @@
    "review_due": "2027-06-04",
    "needs_review": false,
    "added_at": "2026-12-04"
+  },
+  {
+   "id": "nurture_blocked_by_consent_gap",
+   "domain": "online_marketing",
+   "claim": "培育序列的瓶颈不在内容而在**订阅入口**：截至 2026-12-04，Brevo `Inquiry Nurture` 列表 0 订阅者，D1 两条真实询盘 consent 均为 0（且都早于 11-13 同意文案改版）。在拿到第一条 consent=1 之前，写更多培育邮件没有意义。",
+   "conditions": "要启用培育/邮件序列、或评估生命周期营销投入时",
+   "falsifier": "若 12-13 后新询盘的 consent 仍长期为 0（连续 5 条），说明问题在页面/合规口径而非文案位置，需重做同意设计",
+   "source": {
+    "tier": "B",
+    "publisher": "ANARI 自有数据（Brevo 列表 + D1 submissions + 站点文案核对）",
+    "url": "https://www.anaricharge.com/inquiry",
+    "published": "2026-12-04",
+    "role": "own_data",
+    "accessed": "2026-12-04"
+   },
+   "action": "① 培育序列只维护草稿，不建自动化、不发信；② 先把询盘成功页的勾选项挪到「提交后你会收到什么」下方并写「不勾也能收到回复」；③ 验收看下一条询盘 consent 是否为 1",
+   "metric": "consent=1 的询盘条数（当前 0/2）",
+   "skill_target": [
+    "lifecycle-marketing-campaigns"
+   ],
+   "risk": "low",
+   "durability": "time_sensitive",
+   "review_due": "2027-03-04",
+   "needs_review": false,
+   "added_at": "2026-12-04"
   }
  ],
  "updated_at": "2026-12-02"
