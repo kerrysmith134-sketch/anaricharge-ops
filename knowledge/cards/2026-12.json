@@ -641,11 +641,11 @@
    "falsifier": "若页面是沉浸式长文，过度简化会让内容显得碎片化",
    "source": {
     "tier": "B",
-    "publisher": "Steve Krug《Don't Make Me Think, Revisited》· Krug 第二定律（原文经 UserTesting 官方样章 PDF 检索片段确认）",
-    "url": "https://www.nngroup.com/books/dont-make-me-think-revisited/",
-    "published": "book-summary",
-    "accessed": "2026-12-01",
-    "role": "core_frame"
+    "publisher": "NN/g《Minimize Cognitive Load to Maximize Usability》",
+    "url": "https://www.nngroup.com/articles/minimize-cognitive-load/",
+    "published": "2022",
+    "accessed": "2026-12-04",
+    "role": "tactical_supplement"
    },
    "action": "询盘表单做一次认知负荷审查：每个字段问”客户需要停下来想吗“，能删就删、能默认就默认",
    "metric": "form_start → submit_attempt 转化",
@@ -664,9 +664,9 @@
      "note": "机制自测：验证反馈通道能标记复核（随后关闭）"
     }
    ],
-   "reviewed_at": "2026-12-02",
-   "review_note": "2026-12-02 换源：原 ixdF 链接 200 但文章已换 → 改挂 NN/g 书目页。原文『three mindless, unambiguous clicks equal one click that requires thought』（Krug 第二定律）经 UserTesting 官方样章 PDF 的检索片段确认；但该 PDF 端点直接抓取返回 HTML 包装，**未取得 PDF 文本本身** → 标 partial，不冒充已逐句核对。",
-   "source_quality": "partial:book-quote"
+   "reviewed_at": "2026-12-04",
+   "review_note": "2026-12-02 换源：原 ixdF 链接 200 但文章已换 → 改挂 NN/g 书目页。原文『three mindless, unambiguous clicks equal one click that requires thought』（Krug 第二定律）经 UserTesting 官方样章 PDF 的检索片段确认；但该 PDF 端点直接抓取返回 HTML 包装，**未取得 PDF 文本本身** → 标 partial，不冒充已逐句核对。 | 2026-12-04 换源：原 krug 书页（https://www.nngroup.com/books/dont-make-me-think-revisited/）已 404（NN/g 不再分发该书）→ 换成 NN/g 同名主张文章（实测 200·7,039 字·含 cognitive load/working memory/mental）。",
+   "source_quality": "ok"
   },
   {
    "id": "rankings_are_vanity",
