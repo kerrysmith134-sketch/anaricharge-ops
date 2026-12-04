@@ -124,6 +124,32 @@ def main():
         s = summarize(grp, cur)
         print(f"   {t}: 页 {s['pages']} · 展示 {s['impressions']} · 点击 {s['clicks']} · CTR {s['ctr']*100:.2f}%")
 
+    # 2026-12-04（第 262 轮）：先查窗口内污染。预注册写明「窗口内被第三方改过 title/meta
+    # 的页 → 从主判剔除」，但脚本原来完全不知道有没有污染。
+    try:
+        import subprocess as _sp2
+        _wst = (c.get("window") or {}).get("starts_at")
+        _wen = (c.get("window") or {}).get("window_end")
+        if _wst and _wen:
+            _cc = _sp2.run(["python3", "scripts/knowledge/cohort_contamination_check.py",
+                            "--since", _wst, "--until", _wen],
+                           cwd=WS, capture_output=True, text=True, timeout=180).stdout
+            _dirty = _cc.count("改了 title/meta")
+            print("\n  == 窗口内变更登记 ==")
+            if _dirty:
+                print(f"   ⛔ 有 {_dirty} 个提交改过队列页的 title/meta —— 按预注册需**先剔除该页再判定**")
+                for _l in _cc.splitlines():
+                    if "改了 title/meta" in _l:
+                        print("     " + _l.strip()[:110])
+                if not getattr(a, "acknowledge_contamination", False):
+                    print("     手工剔除后重跑；若确认可忽略（例如改动在窗口开始前），加 --acknowledge-contamination")
+                    return 0
+                print("     （已 --acknowledge-contamination：继续判定，但报告必须写明污染页）")
+            else:
+                print("   ✅ 窗口内无 title/meta 改动（其它改动不算强污染）")
+    except Exception as _e2:
+        print(f"  ⚠️ 污染检查失败（{str(_e2)[:40]}）——继续，但结论需注明未核")
+
     # 2026-12-04（第 261 轮）：先验执行证据。预注册写明「没执行就不能判失败」，
     # 但脚本原来直接出 PASS/FAIL —— 规则只在文档里。
     try:
