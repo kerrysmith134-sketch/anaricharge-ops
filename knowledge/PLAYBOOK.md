@@ -38,6 +38,13 @@ bash scripts/knowledge/weekly_checks.sh            # 22 项一次跑完（--quic
 | 21 | 文档链接存在性 | PLAYBOOK/INDEX 里写的脚本或链接失效 |
 | 22 | 来源链接（--all 时）| 死链 |
 
+## 想知道「三条目标到哪了」
+```bash
+python3 scripts/knowledge/objective_status.py
+```
+一段输出给出：① 卡片/领域覆盖 · ② 闭环次数与提案 · ③ 队列/阈值/判定日/询盘/SAQO/GSC 最新窗口。
+**不要凭记忆叙述进度**——这个脚本就是答案。
+
 ## 每月（30 分钟）
 1. **来源校准**（人工）：把 `sources.json` 里 1–3 个首页 URL 换成具体文章
 2. `python3 scripts/knowledge/distill_queue.py` → 确认「可蒸馏待办 ≥1」
