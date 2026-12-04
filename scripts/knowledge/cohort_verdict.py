@@ -48,6 +48,8 @@ def main():
     ap.add_argument("--dry", action="store_true")
     ap.add_argument("--directional", action="store_true", help="未到判定日时只看方向（不带 PASS/FAIL）")
     ap.add_argument("--force", action="store_true", help="未到判定日强行出结论（会在输出标注预览）")
+    ap.add_argument("--ignore-contamination", action="store_true",
+                    help="测试用：跳过窗口污染与主判页数检查")
     ap.add_argument("--ignore-execution", action="store_true",
                     help="测试用：跳过执行证据检查（仅合成数据演练）")
     a = ap.parse_args()
@@ -117,6 +119,14 @@ def main():
         grp = [p for p in primary if lo <= (p.get("position") or 99) <= hi]
         s = summarize(grp, cur)
         print(f"   {label}: 页 {s['pages']} · 展示 {s['impressions']} · 点击 {s['clicks']} · CTR {s['ctr']*100:.2f}%")
+
+    # 2026-12-04（第 263 轮）：预注册五之三写明「剔除后主判 <5 页 → 只能写数据不足」。
+    # 规则进代码：主判页不足 5 时不出 PASS/FAIL。
+    if len(primary) < 5:
+        print(f"\n  ⛔ 主判只剩 {len(primary)} 页（<5）→ 按预注册**只能写「数据不足」**，不出 PASS/FAIL。")
+        print("     先看 cohort JSON 的 excluded_pages 与窗口内变更登记，确认剔除是否合理。")
+        if not getattr(a, "ignore_contamination", False):
+            return 0
 
     print("\n  == 分组诊断（已知问题 vs 仅展示证据）==")
     for t in ("known", "impressions_only"):
