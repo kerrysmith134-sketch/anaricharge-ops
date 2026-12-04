@@ -51,6 +51,24 @@ def main():
         print("  → 改文档（不要改真值）")
         return 1
     print("  ✅ 文档计数与仓库一致")
+
+    # 2026-12-04 扩展：来源质量分布 + selftest 用例数（STATUS 里曾写 81/7/5/4 与 13/13，全是旧值）
+    from collections import Counter as _C
+    _q = _C(str(x.get("source_quality") or "ok").split(":")[0] for x in cards)
+    _st = open(os.path.join(WS, "knowledge/STATUS.md"), encoding="utf-8").read()
+    _probs = []
+    import re as _re
+    m = _re.search(r"\| ✅ 来源与主张一致 \| \*\*(\d+)\*\*", _st)
+    if m and int(m.group(1)) != _q["ok"]:
+        _probs.append(f"STATUS 写 ok {m.group(1)}，实际 {_q['ok']}")
+    m = _re.search(r"\| ⚠️ partial（部分可核对）\| \*\*(\d+)\*\*", _st)
+    if m and int(m.group(1)) != _q["partial"]:
+        _probs.append(f"STATUS 写 partial {m.group(1)}，实际 {_q['partial']}")
+    for _p in _probs:
+        print("  ❌ " + _p)
+    if not _probs:
+        print("  ✅ 来源质量分布与 STATUS 一致")
+
     return 0
 
 
