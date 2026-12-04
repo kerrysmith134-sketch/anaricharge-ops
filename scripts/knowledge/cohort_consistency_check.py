@@ -17,8 +17,20 @@
 import json, os, re, sys
 
 WS = "/Users/kerrychu/anari-charge-website"
-DOCS = ["knowledge/preregistration-2026-12-15.md", "knowledge/reports/2026-12-execution-runbook.md",
-        "knowledge/STATUS.md", "knowledge/PLAYBOOK.md", "knowledge/HANDOVER-2026-12-02.md"]
+# 2026-12-04：从 5 个固定文档扩到 knowledge 全目录（*.md），
+# 因为页数/阈值漂移散落在执行清单、行动队列、各类报告里。
+# 2026-12-04：只查「会被照着执行」的 operative 文档。
+# reports/ 下的历史报告**豁免**——它们记录的是当时的状态，改写等于篡改历史；
+# 需要更正时在报告里加「注记」，而不是改数字（例：cohort-question-alignment）。
+DOCS = [os.path.join(WS, p) for p in (
+    "knowledge/preregistration-2026-12-15.md",
+    "knowledge/reports/2026-12-execution-runbook.md",
+    "knowledge/reports/2026-12-13-execution-checklist.md",
+    "knowledge/STATUS.md",
+    "knowledge/PLAYBOOK.md",
+    "knowledge/HANDOVER-2026-12-02.md",
+    "knowledge/post-freeze-action-queue.md",
+)]
 ALLOW = ("排除", "原", "已改", "旧", "→", "从 1", "14 →", "14→", "降到", "当时", "现在")
 
 
