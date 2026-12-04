@@ -69,3 +69,13 @@ bash 06-site/anari-new-site/scripts/tools/deploy-sync-check.sh  # 0
 python3 scripts/knowledge/cohort_query_mix.py --start 2026-12-13 --end 2026-12-26
 ```
 按查询类型分层后再定性（见 runbook O 节）；避免把 AI 概览吸走点击误判成「标题无效」。
+
+## 12-28 判定前：窗口内变更登记（必做）
+```bash
+python3 scripts/knowledge/cohort_contamination_check.py --since 2026-12-13 --until 2026-12-26
+```
+- 改了 title/meta 的页 → **从主判剔除**
+- 只加内链 → 记「弱污染」，保留但注明
+- 剔除后主判 <5 页 → 只能写「数据不足」
+
+详见 `knowledge/reports/2026-12-04-window-change-audit.md`。
