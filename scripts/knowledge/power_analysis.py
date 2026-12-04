@@ -48,7 +48,9 @@ def main():
     if imp is None or thr is None:
         try:
             c = json.load(open(os.path.join(WS, a.cohort), encoding="utf-8"))
-            base_imp = sum(p.get("impressions_28d", 0) for p in c["pages"])
+            # 2026-12-04：只算未排除页（排除 3 页后主判 8→7）
+            base_imp = sum(p.get("impressions_28d", 0) for p in c["pages"]
+                           if not p.get("excluded"))
             days = c.get("window", {}).get("observe_days", 14)
             imp = imp or base_imp / 28 * days
             thr = thr if thr is not None else c.get("success_criteria", {}).get("cohort_clicks_min", 2)
