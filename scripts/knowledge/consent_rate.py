@@ -41,6 +41,18 @@ def main():
     else:
         rate = sum(1 for r in post if r.get("consent") == 1) / len(post) * 100
         print(f"   改版后同意率 {rate:.0f}%（n={len(post)}，样本小，只作方向）")
+        # 2026-12-04：落实卡片 nurture_blocked_by_consent_gap 的反例条件——
+        # 「若新询盘 consent 连续 5 条为 0 → 重做同意设计」。规则进代码，不靠人记。
+        streak = 0
+        for r in sorted(post, key=when, reverse=True):
+            if r.get("consent") == 1:
+                break
+            streak += 1
+        print(f"   最近连续 consent=0：**{streak}** 条")
+        if streak >= 5:
+            print("  🚨 连续 5 条 consent=0 → 按卡片反例条件，**重做同意设计**"
+                  "（不是继续写培育邮件）")
+            print("     先查：勾选框位置/文案/是否被隐私横幅遮挡/移动端是否显示")
     return 0
 
 
