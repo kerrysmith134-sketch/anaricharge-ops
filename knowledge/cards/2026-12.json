@@ -2865,6 +2865,33 @@
    "review_due": "2028-12-03",
    "needs_review": false,
    "added_at": "2026-12-03"
+  },
+  {
+   "id": "high_position_zero_clicks_serp",
+   "domain": "seo_geo",
+   "claim": "高排名零点击≠标题差：位次 1.5–1.8 的查询出现 0 点击，最可能是 AI 概览/富结果直接给答案，或品牌导航查询。判断「要不要改 title」前必须先看**查询类型**，否则会去优化一个被 SERP 特性吸走点击的页。",
+   "conditions": "某页/某查询位次 ≤5 但点击为 0，或评估 CTR 优化机会时",
+   "falsifier": "若某查询位次 ≤3、展示 ≥50、连续两个 28 天窗口均 0 点击，且同期同类站同查询有正常 CTR，则可能是标题/结果质量问题而非 SERP 特性",
+   "source": {
+    "tier": "B",
+    "publisher": "ANARI 自有 GSC 数据（28 天，2026-11-05~12-02）",
+    "url": "https://www.anaricharge.com/",
+    "published": "2026-12-04",
+    "role": "own_data",
+    "accessed": "2026-12-04",
+    "note": "依据：knowledge/reports/2026-12-04-zero-click-serp-features.md（自有 GSC 28 天数据）"
+   },
+   "action": "CTR 优化前先分层：①AI 概览型（问句/信息型）→ 走 GEO（确保被正确引用）；②品牌导航型 → 不做；③长尾意图型位次 9–15 → 才改 title。12-28 判定前若某页 FAIL，先查它的查询类型",
+   "metric": "按查询类型分层的计数（而非总点击）",
+   "skill_target": [
+    "geo-ai-visibility",
+    "marketing-measurement"
+   ],
+   "risk": "medium",
+   "durability": "time_sensitive",
+   "review_due": "2027-06-04",
+   "needs_review": false,
+   "added_at": "2026-12-04"
   }
  ],
  "updated_at": "2026-12-02"
