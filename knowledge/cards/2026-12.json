@@ -2943,6 +2943,59 @@
    "review_due": "2027-12-04",
    "needs_review": false,
    "added_at": "2026-12-04"
+  },
+  {
+   "id": "ab_window_needs_change_freeze",
+   "domain": "online_marketing",
+   "claim": "做页面级 A/B（或前后对比）时，观察窗内的**第三方改动是最常见的污染源**：2026-12-04 实测，14 页队列里有 3 页在设计期就被并行团队改了 title（其中 1 页是主判页），只能移出队列——主判从 8 页降到 7 页，统计力从 90% 掉到 55%。",
+   "conditions": "任何以页面为单位的标题/文案实验；尤其当有另一个团队/定时任务也在改同一批页面时",
+   "falsifier": "若实验期内队列页零改动、且结果仍与预期差异巨大，则说明瓶颈不在污染而在其他因素",
+   "source": {
+    "tier": "B",
+    "publisher": "ANARI 自有实验数据（cohorts/2026-12.json + 提交记录）",
+    "url": "https://www.anaricharge.com/",
+    "published": "2026-12-04",
+    "role": "own_data",
+    "accessed": "2026-12-04",
+    "note": "依据 knowledge/reports/2026-12-04-pod-a-window-collision.md 与 window-change-audit.md"
+   },
+   "action": "开窗前后各做一次：①`apply_cohort.py` dry-run 确认旧值仍匹配；②`cohort_contamination_check.py` 扫窗口内提交；③把队列页写进并行团队的交接单禁改清单；④在产生改动的工具里加窗口保护（如 opportunity_rank 排除队列页）。",
+   "metric": "窗口内触达队列页的提交数（目标 0）",
+   "skill_target": [
+    "experimentation",
+    "marketing-measurement"
+   ],
+   "risk": "medium",
+   "durability": "time_sensitive",
+   "review_due": "2027-06-04",
+   "needs_review": false,
+   "added_at": "2026-12-04"
+  },
+  {
+   "id": "title_change_needs_date_bump",
+   "domain": "site_building",
+   "claim": "改 title 后若不 bump 页面自述 `dateModified`，站点会**自相矛盾**：页面内容变了，但 sitemap 的 lastmod 与 IndexNow 的对比都认为「没变」。2026-12-04 演练实测：11 页改标题而只 bump 1 页 → IndexNow 只会重提 1 个 URL。",
+   "conditions": "任何修改页面可见内容（title/meta/正文）并依赖 sitemap lastmod 或 IndexNow 通知搜索引擎的流程",
+   "falsifier": "若站点 sitemap 的 lastmod 不是取自页面自述 dateModified（例如取 git 提交日期），此条不适用",
+   "source": {
+    "tier": "B",
+    "publisher": "ANARI 构建链实测（npm run build + add-date-modified.js）",
+    "url": "https://www.anaricharge.com/",
+    "published": "2026-12-04",
+    "role": "own_data",
+    "accessed": "2026-12-04"
+   },
+   "action": "改标题后、构建前必须跑 `node scripts/add-date-modified.js --bump-changed --write`，并核对 bump 页数 == 改动页数；否则 sitemap/IndexNow 不会反映变更。",
+   "metric": "bump 页数 / 改动页数（应 = 1:1）",
+   "skill_target": [
+    "technical-seo-audit",
+    "site-page-factory"
+   ],
+   "risk": "low",
+   "durability": "foundational",
+   "review_due": "2027-12-04",
+   "needs_review": false,
+   "added_at": "2026-12-04"
   }
  ],
  "updated_at": "2026-12-02"

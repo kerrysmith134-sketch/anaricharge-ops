@@ -42,6 +42,7 @@
   "permission_three_tests"
  ],
  "team/experimentation": [
+  "ab_window_needs_change_freeze",
   "caples_three_headline_classes",
   "measure_every_ad"
  ],
@@ -100,6 +101,7 @@
   "nurture_blocked_by_consent_gap"
  ],
  "team/marketing-measurement": [
+  "ab_window_needs_change_freeze",
   "ai_mode_reduces_clicks_18pp",
   "ai_overview_pos1_ctr_gap",
   "ai_referral_already_material",
@@ -177,6 +179,7 @@
   "cta_param_must_match_form_options",
   "doorway_abuse",
   "scaled_content_abuse",
+  "title_change_needs_date_bump",
   "visual_hierarchy_three_levers"
  ],
  "team/social-distribution": [
@@ -201,7 +204,8 @@
   "programmatic_index_bloat",
   "seo_four_jobs_order",
   "tech_priority_by_impact",
-  "tech_priority_formula"
+  "tech_priority_formula",
+  "title_change_needs_date_bump"
  ],
  "team/web-perf": [
   "cwr_field_data_75",
