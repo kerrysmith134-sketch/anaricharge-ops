@@ -77,25 +77,25 @@ step "4/7 四道门禁"
   && python3 scripts/tools/ci-static-checks.py --site site ) || fail "门禁未通过，**不要发布**"
 
 step "5/7 发布（publish.sh：分支检查 + 门禁 + 提交 + 推送 + 线上 200）"
-MSG="fix(seo): 零点击队列 14 页——标题/描述改为回答真问题（meta/og/twitter 同步）
+MSG="fix(seo): 零点击队列 11 页——标题/描述改为回答真问题（meta/og/twitter 同步）
 
-按 knowledge/cohorts/2026-12.json 的预校验补丁执行：
-- 12 页位次 4–15 且 CTR <1%（另含 transformer-upgrade 与 carbon-credits）
+按 knowledge/cohorts/2026-12.json 的预校验补丁执行（原 14 页；2026-12-04 因并行改动排除 3 页 = 11 页）：
+- 位次 4–15 且 CTR <1% 的零点击页
 - 每页同步 title / og:title / twitter:title / meta / og:description / twitter:description
 - 由 apply_cohort.py 生成，改前校验旧值、改后自验，备份在 /tmp/cohort-backup-*
 
-预期（28 天）：+20–25 点击；判定见 12-15 队列验证（14 天 ≥6 点击）"
+判定：窗口 2026-12-13~12-26，主判 7 页 ≥6 点击 = PASS；5 = 数据不足（统计力 55%）；判定日 2026-12-28"
 SCOPE="site/" bash "$SITE/scripts/tools/publish.sh" "$MSG" site/ || fail "发布失败"
 
 step "6/7 部署一致性复核"
 bash "$SITE/scripts/tools/deploy-sync-check.sh" || fail "线上与本地不一致（部署未完成）"
 
 step "6.5/7 IndexNow 重提（title 改了要让搜索引擎知道；失败不阻塞执行）"
-# 2026-12-02 加：14 页都是改 title，发布后要重提 URL，否则新标题靠自然重抓。
+# 2026-12-02 加：队列页都是改 title，发布后要重提 URL，否则新标题靠自然重抓。
 # build-indexnow.js 默认 dry-run，--submit 才真提交；且设计为永不阻塞（网络错只告警）。
 ( cd "$SITE" && node scripts/build-indexnow.js --submit )
 
-step "6.6/7 线上标题核对（14 页必须已是新标题；防止「以为改了、其实没上线」）"
+step "6.6/7 线上标题核对（11 页必须已是新标题；防止「以为改了、其实没上线」）"
 python3 scripts/knowledge/cohort_live_check.py --expect new || fail "线上标题与补丁不一致——先查部署/缓存，不要进入观察期" || echo "  ⚠️ IndexNow 提交未完成（不阻塞，可稍后手动 npm run indexnow:submit）"
 
 step "7/7 执行证据"
