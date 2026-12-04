@@ -124,6 +124,31 @@ bash scripts/knowledge/execute_cohort.sh --apply
 预先记录排除理由与提交证据，才能证明「不是因为结果不好才删页」。
 若 12-28 才写，任何人（包括我）都能被合理怀疑为事后挑选。
 
+## 五之四、第二批队列的产生规则（2026-12-04 细化，**执行前**）
+
+原规则：位次 4–15 · 28 天展示 ≥50 · 非品牌 · 不在第一批。按此规则今天筛出 **12 个**候选。
+用真实 GSC `page+query` 数据看它们的 top 查询类型后，**追加两条排除**：
+
+### 追加排除 ①：top 查询是「问句型」的页不纳入
+问句型（`how/what/why/when/who/is/are/does/can` 开头或含 cost/price/vs/review/best）
+→ 点击常被 AI 概览/富结果吸走（见卡 `high_position_zero_clicks_serp`），改 title 测不出来。
+12-04 实测：候选里 `/blog/50kw-dc-charger-installation-cost` 的 top3 查询全是 intent 型 → 排除。
+
+### 追加排除 ②：top 查询是「他方品牌/机构名」的页不纳入
+例：`/markets/indonesia` 的 top 查询是 `spklu dayagreen`（当地运营商品牌），
+`/regulations/saudi-arabia` 是 `sera saudi`（监管机构名）→ 用户找的是那个机构，不是我们，改 title 无用。
+
+### 保留的候选（12-04 实测 top 查询为长尾意图词）
+| 页 | 展示/28d | 位次 | top 查询 |
+|---|---|---|---|
+| /blog/ev-charger-maintenance-contracts | 357 | 13.5 | ev charger maintenance contract |
+| /blog/nevi-grants-ev-charging-station | 306 | 11.2 | nevi funding |
+| /blog/how-to-start-a-mobile-ev-charging-business | 284 | 11.3 | ev mobile charging business |
+| /blog/afir-ad-hoc-payment-requirements | 283 | 9.1 | afir ad hoc payment |
+| /blog/dc-fast-charger-maintenance-cost | 73 | 12.4 | dc fast charger maintenance |
+
+**第二批最终名单在 12-27 重跑筛选器决定**（届时数据会变），本节只固定**规则**。
+
 ## 六、失败时的止损
 - 一次 FAIL 不推翻整套知识：**同一公式在第二批再验一次**（两批都 FAIL 才停用）
 - 回滚走 `verify.py --rollback` + 121 条回滚清单，LEDGER 记 `failed`

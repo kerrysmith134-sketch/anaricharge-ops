@@ -17,7 +17,8 @@
 import datetime as dt, glob, json, os, re, sys
 
 WS = "/Users/kerrychu/anari-charge-website"
-STALE = ("2026-12-15", "2026-12-27", "12-15", "12-27")
+# 2026-12-04：12-27 已改为合法里程碑（第二批筛选），从过期清单移除；保留 12-15（旧判定日）
+STALE = ("2026-12-15", "12-15")
 # 2026-12-02 扩展：凡是含这些词的句子里出现**任何** 2026-12-xx 日期，
 # 只要不是真源判定日，就视为可疑（防止又冒出一个 12-16 / 12-20 之类）。
 KEYWORDS = ("判定", "验证到期", "观察窗口", "到期日", "judge", "verdict")
@@ -44,6 +45,9 @@ def main():
     # 变更记录里的「2026-12-02 修」这类注释日期会随日历过期——允许最近 14 天
     for i in range(0, 14):
         allowed_dates.add((dt.date.today() - dt.timedelta(days=i)).isoformat())
+    # 计划里程碑（不是判定日，但会出现在判定语境里）：
+    #   2026-12-27 第二批队列筛选；2027-01-04 可能的 21 天窗口判定
+    allowed_dates.update({"2026-12-27", "2027-01-04"})
     files = glob.glob(os.path.join(WS, "scripts/knowledge/*.py"))
     files += [os.path.join(WS, p) for p in (
         "knowledge/STATUS.md", "knowledge/HANDOVER-2026-12-02.md",
