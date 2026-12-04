@@ -1,0 +1,508 @@
+{
+ "generated_at": "2026-11-24T08:38:35+03:00",
+ "purpose": "GSC『请求编入索引』队列：每天 6 条，按商业价值而非发现顺序投喂",
+ "source_audit": "2026-11-20T17:23:13.219300+03:00",
+ "source_audit_note": "基于 2026-11-20 全量 URL Inspection；提交前务必 --skip-indexed 复核（页面可能已收录）",
+ "quota_finding": "单账号每日约 8-12 条即触发 quota；2026-11-23 提了 11 条后开始 quota，2026-11-24 05:47/08:33 的 6 次尝试全部 quota → 看起来是**滚动 24h 窗口**，11:00 后再试才有效",
+ "how_to_run": "python3 scripts/tools/gsc_request_indexing.py --skip-indexed $(python3 -c \"import json;d=json.load(open('ops/index-queue.json'));print(' '.join(e['url'] for e in d['entries'] if e['batch']==1))\")",
+ "batches": {
+  "1": [
+   "https://www.anaricharge.com/cost/30-kw-dc-fast-charging-station",
+   "https://www.anaricharge.com/blog/120kw-vs-180kw-vs-240kw-dc-fast-charger",
+   "https://www.anaricharge.com/blog/dc-fast-charger-derating-hot-climate",
+   "https://www.anaricharge.com/blog/ev-charging-240kw-vs-480kw",
+   "https://www.anaricharge.com/blog/gbt-vs-ccs2-dual-gun-ev-charger-guide",
+   "https://www.anaricharge.com/cost/20-kw-dc-fast-charging-station"
+  ],
+  "2": [
+   "https://www.anaricharge.com/blog/dc-fast-charger-specifications-20kw-to-960kw",
+   "https://www.anaricharge.com/blog/how-to-start-an-ev-charging-station-business-2026",
+   "https://www.anaricharge.com/blog/split-vs-all-in-one-dc-fast-charger",
+   "https://www.anaricharge.com/regulations/ethiopia",
+   "https://www.anaricharge.com/regulations/finland",
+   "https://www.anaricharge.com/regulations/lebanon"
+  ],
+  "3": [
+   "https://www.anaricharge.com/regulations/oman",
+   "https://www.anaricharge.com/markets/malaysia",
+   "https://www.anaricharge.com/markets/philippines",
+   "https://www.anaricharge.com/markets/south-africa",
+   "https://www.anaricharge.com/markets/turkey",
+   "https://www.anaricharge.com/markets/uae"
+  ],
+  "4": [
+   "https://www.anaricharge.com/markets/vietnam",
+   "https://www.anaricharge.com/regulations/bulgaria",
+   "https://www.anaricharge.com/regulations/ghana",
+   "https://www.anaricharge.com/depot/",
+   "https://www.anaricharge.com/markets/india",
+   "https://www.anaricharge.com/markets/iraq"
+  ],
+  "5": [
+   "https://www.anaricharge.com/markets/morocco",
+   "https://www.anaricharge.com/markets/nigeria",
+   "https://www.anaricharge.com/data/",
+   "https://www.anaricharge.com/data/hot-climate-charging",
+   "https://www.anaricharge.com/markets/armenia",
+   "https://www.anaricharge.com/markets/finland"
+  ],
+  "6": [
+   "https://www.anaricharge.com/markets/jordan",
+   "https://www.anaricharge.com/markets/romania",
+   "https://www.anaricharge.com/markets/uzbekistan",
+   "https://www.anaricharge.com/markets/azerbaijan",
+   "https://www.anaricharge.com/markets/bangladesh",
+   "https://www.anaricharge.com/markets/bulgaria"
+  ],
+  "7": [
+   "https://www.anaricharge.com/markets/kyrgyzstan",
+   "https://www.anaricharge.com/markets/tajikistan",
+   "https://www.anaricharge.com/es/blog/bess-carga-rapida-red-debil-latam",
+   "https://www.anaricharge.com/es/markets/brazil",
+   "https://www.anaricharge.com/ru/blog/bess-dlya-ezs-pri-slaboj-seti",
+   "https://www.anaricharge.com/ru/blog/stoimost-stancii-bystroj-zaryadki-ezs-2026"
+  ],
+  "8": [
+   "https://www.anaricharge.com/ru/markets/armenia",
+   "https://www.anaricharge.com/ru/tools/",
+   "https://www.anaricharge.com/pt/markets/brazil",
+   "https://www.anaricharge.com/es/blog/como-iniciar-negocio-carga-ev-2026",
+   "https://www.anaricharge.com/es/blog/costo-estacion-carga-rapida-ev-2026",
+   "https://www.anaricharge.com/ru/blog/"
+  ]
+ },
+ "entries": [
+  {
+   "url": "https://www.anaricharge.com/cost/30-kw-dc-fast-charging-station",
+   "cluster": "cost",
+   "coverage_state": "URL is unknown to Google",
+   "priority": 110,
+   "reason": "商业意图明确",
+   "source_audit": "2026-11-20T17:23:13.219300+03:00",
+   "batch": 1
+  },
+  {
+   "url": "https://www.anaricharge.com/blog/120kw-vs-180kw-vs-240kw-dc-fast-charger",
+   "cluster": "blog",
+   "coverage_state": "URL is unknown to Google",
+   "priority": 100,
+   "reason": "商业意图明确",
+   "source_audit": "2026-11-20T17:23:13.219300+03:00",
+   "batch": 1
+  },
+  {
+   "url": "https://www.anaricharge.com/blog/dc-fast-charger-derating-hot-climate",
+   "cluster": "blog",
+   "coverage_state": "URL is unknown to Google",
+   "priority": 100,
+   "reason": "商业意图明确",
+   "source_audit": "2026-11-20T17:23:13.219300+03:00",
+   "batch": 1
+  },
+  {
+   "url": "https://www.anaricharge.com/blog/ev-charging-240kw-vs-480kw",
+   "cluster": "blog",
+   "coverage_state": "URL is unknown to Google",
+   "priority": 100,
+   "reason": "商业意图明确",
+   "source_audit": "2026-11-20T17:23:13.219300+03:00",
+   "batch": 1
+  },
+  {
+   "url": "https://www.anaricharge.com/blog/gbt-vs-ccs2-dual-gun-ev-charger-guide",
+   "cluster": "blog",
+   "coverage_state": "URL is unknown to Google",
+   "priority": 100,
+   "reason": "商业意图明确",
+   "source_audit": "2026-11-20T17:23:13.219300+03:00",
+   "batch": 1
+  },
+  {
+   "url": "https://www.anaricharge.com/cost/20-kw-dc-fast-charging-station",
+   "cluster": "cost",
+   "coverage_state": "Discovered - currently not indexed",
+   "priority": 100,
+   "reason": "商业意图明确",
+   "source_audit": "2026-11-20T17:23:13.219300+03:00",
+   "batch": 1
+  },
+  {
+   "url": "https://www.anaricharge.com/blog/dc-fast-charger-specifications-20kw-to-960kw",
+   "cluster": "blog",
+   "coverage_state": "Discovered - currently not indexed",
+   "priority": 90,
+   "reason": "商业意图明确",
+   "source_audit": "2026-11-20T17:23:13.219300+03:00",
+   "batch": 2
+  },
+  {
+   "url": "https://www.anaricharge.com/blog/how-to-start-an-ev-charging-station-business-2026",
+   "cluster": "blog",
+   "coverage_state": "Discovered - currently not indexed",
+   "priority": 90,
+   "reason": "商业意图明确",
+   "source_audit": "2026-11-20T17:23:13.219300+03:00",
+   "batch": 2
+  },
+  {
+   "url": "https://www.anaricharge.com/blog/split-vs-all-in-one-dc-fast-charger",
+   "cluster": "blog",
+   "coverage_state": "Discovered - currently not indexed",
+   "priority": 90,
+   "reason": "商业意图明确",
+   "source_audit": "2026-11-20T17:23:13.219300+03:00",
+   "batch": 2
+  },
+  {
+   "url": "https://www.anaricharge.com/regulations/ethiopia",
+   "cluster": "regulations",
+   "coverage_state": "URL is unknown to Google",
+   "priority": 80,
+   "reason": "商业意图明确",
+   "source_audit": "2026-11-20T17:23:13.219300+03:00",
+   "batch": 2
+  },
+  {
+   "url": "https://www.anaricharge.com/regulations/finland",
+   "cluster": "regulations",
+   "coverage_state": "URL is unknown to Google",
+   "priority": 80,
+   "reason": "商业意图明确",
+   "source_audit": "2026-11-20T17:23:13.219300+03:00",
+   "batch": 2
+  },
+  {
+   "url": "https://www.anaricharge.com/regulations/lebanon",
+   "cluster": "regulations",
+   "coverage_state": "URL is unknown to Google",
+   "priority": 80,
+   "reason": "商业意图明确",
+   "source_audit": "2026-11-20T17:23:13.219300+03:00",
+   "batch": 2
+  },
+  {
+   "url": "https://www.anaricharge.com/regulations/oman",
+   "cluster": "regulations",
+   "coverage_state": "URL is unknown to Google",
+   "priority": 80,
+   "reason": "商业意图明确",
+   "source_audit": "2026-11-20T17:23:13.219300+03:00",
+   "batch": 3
+  },
+  {
+   "url": "https://www.anaricharge.com/markets/malaysia",
+   "cluster": "markets",
+   "coverage_state": "URL is unknown to Google",
+   "priority": 75,
+   "reason": "大市场国别页",
+   "source_audit": "2026-11-20T17:23:13.219300+03:00",
+   "batch": 3
+  },
+  {
+   "url": "https://www.anaricharge.com/markets/philippines",
+   "cluster": "markets",
+   "coverage_state": "URL is unknown to Google",
+   "priority": 75,
+   "reason": "大市场国别页",
+   "source_audit": "2026-11-20T17:23:13.219300+03:00",
+   "batch": 3
+  },
+  {
+   "url": "https://www.anaricharge.com/markets/south-africa",
+   "cluster": "markets",
+   "coverage_state": "URL is unknown to Google",
+   "priority": 75,
+   "reason": "大市场国别页",
+   "source_audit": "2026-11-20T17:23:13.219300+03:00",
+   "batch": 3
+  },
+  {
+   "url": "https://www.anaricharge.com/markets/turkey",
+   "cluster": "markets",
+   "coverage_state": "URL is unknown to Google",
+   "priority": 75,
+   "reason": "大市场国别页",
+   "source_audit": "2026-11-20T17:23:13.219300+03:00",
+   "batch": 3
+  },
+  {
+   "url": "https://www.anaricharge.com/markets/uae",
+   "cluster": "markets",
+   "coverage_state": "URL is unknown to Google",
+   "priority": 75,
+   "reason": "大市场国别页",
+   "source_audit": "2026-11-20T17:23:13.219300+03:00",
+   "batch": 3
+  },
+  {
+   "url": "https://www.anaricharge.com/markets/vietnam",
+   "cluster": "markets",
+   "coverage_state": "URL is unknown to Google",
+   "priority": 75,
+   "reason": "大市场国别页",
+   "source_audit": "2026-11-20T17:23:13.219300+03:00",
+   "batch": 4
+  },
+  {
+   "url": "https://www.anaricharge.com/regulations/bulgaria",
+   "cluster": "regulations",
+   "coverage_state": "Discovered - currently not indexed",
+   "priority": 70,
+   "reason": "商业意图明确",
+   "source_audit": "2026-11-20T17:23:13.219300+03:00",
+   "batch": 4
+  },
+  {
+   "url": "https://www.anaricharge.com/regulations/ghana",
+   "cluster": "regulations",
+   "coverage_state": "Discovered - currently not indexed",
+   "priority": 70,
+   "reason": "商业意图明确",
+   "source_audit": "2026-11-20T17:23:13.219300+03:00",
+   "batch": 4
+  },
+  {
+   "url": "https://www.anaricharge.com/depot/",
+   "cluster": "depot",
+   "coverage_state": "URL is unknown to Google",
+   "priority": 65,
+   "reason": "商业意图明确",
+   "source_audit": "2026-11-20T17:23:13.219300+03:00",
+   "batch": 4
+  },
+  {
+   "url": "https://www.anaricharge.com/markets/india",
+   "cluster": "markets",
+   "coverage_state": "Crawled - currently not indexed",
+   "priority": 65,
+   "reason": "大市场国别页",
+   "source_audit": "2026-11-20T17:23:13.219300+03:00",
+   "batch": 4
+  },
+  {
+   "url": "https://www.anaricharge.com/markets/iraq",
+   "cluster": "markets",
+   "coverage_state": "Discovered - currently not indexed",
+   "priority": 65,
+   "reason": "大市场国别页",
+   "source_audit": "2026-11-20T17:23:13.219300+03:00",
+   "batch": 4
+  },
+  {
+   "url": "https://www.anaricharge.com/markets/morocco",
+   "cluster": "markets",
+   "coverage_state": "Discovered - currently not indexed",
+   "priority": 65,
+   "reason": "大市场国别页",
+   "source_audit": "2026-11-20T17:23:13.219300+03:00",
+   "batch": 5
+  },
+  {
+   "url": "https://www.anaricharge.com/markets/nigeria",
+   "cluster": "markets",
+   "coverage_state": "Discovered - currently not indexed",
+   "priority": 65,
+   "reason": "大市场国别页",
+   "source_audit": "2026-11-20T17:23:13.219300+03:00",
+   "batch": 5
+  },
+  {
+   "url": "https://www.anaricharge.com/data/",
+   "cluster": "data",
+   "coverage_state": "Discovered - currently not indexed",
+   "priority": 60,
+   "reason": "商业意图明确",
+   "source_audit": "2026-11-20T17:23:13.219300+03:00",
+   "batch": 5
+  },
+  {
+   "url": "https://www.anaricharge.com/data/hot-climate-charging",
+   "cluster": "data",
+   "coverage_state": "Discovered - currently not indexed",
+   "priority": 60,
+   "reason": "商业意图明确",
+   "source_audit": "2026-11-20T17:23:13.219300+03:00",
+   "batch": 5
+  },
+  {
+   "url": "https://www.anaricharge.com/markets/armenia",
+   "cluster": "markets",
+   "coverage_state": "URL is unknown to Google",
+   "priority": 60,
+   "reason": "国别/语种页（发现优先级低）",
+   "source_audit": "2026-11-20T17:23:13.219300+03:00",
+   "batch": 5
+  },
+  {
+   "url": "https://www.anaricharge.com/markets/finland",
+   "cluster": "markets",
+   "coverage_state": "URL is unknown to Google",
+   "priority": 60,
+   "reason": "国别/语种页（发现优先级低）",
+   "source_audit": "2026-11-20T17:23:13.219300+03:00",
+   "batch": 5
+  },
+  {
+   "url": "https://www.anaricharge.com/markets/jordan",
+   "cluster": "markets",
+   "coverage_state": "URL is unknown to Google",
+   "priority": 60,
+   "reason": "国别/语种页（发现优先级低）",
+   "source_audit": "2026-11-20T17:23:13.219300+03:00",
+   "batch": 6
+  },
+  {
+   "url": "https://www.anaricharge.com/markets/romania",
+   "cluster": "markets",
+   "coverage_state": "URL is unknown to Google",
+   "priority": 60,
+   "reason": "国别/语种页（发现优先级低）",
+   "source_audit": "2026-11-20T17:23:13.219300+03:00",
+   "batch": 6
+  },
+  {
+   "url": "https://www.anaricharge.com/markets/uzbekistan",
+   "cluster": "markets",
+   "coverage_state": "URL is unknown to Google",
+   "priority": 60,
+   "reason": "国别/语种页（发现优先级低）",
+   "source_audit": "2026-11-20T17:23:13.219300+03:00",
+   "batch": 6
+  },
+  {
+   "url": "https://www.anaricharge.com/markets/azerbaijan",
+   "cluster": "markets",
+   "coverage_state": "Discovered - currently not indexed",
+   "priority": 50,
+   "reason": "国别/语种页（发现优先级低）",
+   "source_audit": "2026-11-20T17:23:13.219300+03:00",
+   "batch": 6
+  },
+  {
+   "url": "https://www.anaricharge.com/markets/bangladesh",
+   "cluster": "markets",
+   "coverage_state": "Discovered - currently not indexed",
+   "priority": 50,
+   "reason": "国别/语种页（发现优先级低）",
+   "source_audit": "2026-11-20T17:23:13.219300+03:00",
+   "batch": 6
+  },
+  {
+   "url": "https://www.anaricharge.com/markets/bulgaria",
+   "cluster": "markets",
+   "coverage_state": "Discovered - currently not indexed",
+   "priority": 50,
+   "reason": "国别/语种页（发现优先级低）",
+   "source_audit": "2026-11-20T17:23:13.219300+03:00",
+   "batch": 6
+  },
+  {
+   "url": "https://www.anaricharge.com/markets/kyrgyzstan",
+   "cluster": "markets",
+   "coverage_state": "Discovered - currently not indexed",
+   "priority": 50,
+   "reason": "国别/语种页（发现优先级低）",
+   "source_audit": "2026-11-20T17:23:13.219300+03:00",
+   "batch": 7
+  },
+  {
+   "url": "https://www.anaricharge.com/markets/tajikistan",
+   "cluster": "markets",
+   "coverage_state": "Discovered - currently not indexed",
+   "priority": 50,
+   "reason": "国别/语种页（发现优先级低）",
+   "source_audit": "2026-11-20T17:23:13.219300+03:00",
+   "batch": 7
+  },
+  {
+   "url": "https://www.anaricharge.com/es/blog/bess-carga-rapida-red-debil-latam",
+   "cluster": "es",
+   "coverage_state": "URL is unknown to Google",
+   "priority": 40,
+   "reason": "国别/语种页（发现优先级低）",
+   "source_audit": "2026-11-20T17:23:13.219300+03:00",
+   "batch": 7
+  },
+  {
+   "url": "https://www.anaricharge.com/es/markets/brazil",
+   "cluster": "es",
+   "coverage_state": "URL is unknown to Google",
+   "priority": 40,
+   "reason": "国别/语种页（发现优先级低）",
+   "source_audit": "2026-11-20T17:23:13.219300+03:00",
+   "batch": 7
+  },
+  {
+   "url": "https://www.anaricharge.com/ru/blog/bess-dlya-ezs-pri-slaboj-seti",
+   "cluster": "ru",
+   "coverage_state": "URL is unknown to Google",
+   "priority": 40,
+   "reason": "国别/语种页（发现优先级低）",
+   "source_audit": "2026-11-20T17:23:13.219300+03:00",
+   "batch": 7
+  },
+  {
+   "url": "https://www.anaricharge.com/ru/blog/stoimost-stancii-bystroj-zaryadki-ezs-2026",
+   "cluster": "ru",
+   "coverage_state": "URL is unknown to Google",
+   "priority": 40,
+   "reason": "国别/语种页（发现优先级低）",
+   "source_audit": "2026-11-20T17:23:13.219300+03:00",
+   "batch": 7
+  },
+  {
+   "url": "https://www.anaricharge.com/ru/markets/armenia",
+   "cluster": "ru",
+   "coverage_state": "URL is unknown to Google",
+   "priority": 40,
+   "reason": "国别/语种页（发现优先级低）",
+   "source_audit": "2026-11-20T17:23:13.219300+03:00",
+   "batch": 8
+  },
+  {
+   "url": "https://www.anaricharge.com/ru/tools/",
+   "cluster": "ru",
+   "coverage_state": "URL is unknown to Google",
+   "priority": 40,
+   "reason": "国别/语种页（发现优先级低）",
+   "source_audit": "2026-11-20T17:23:13.219300+03:00",
+   "batch": 8
+  },
+  {
+   "url": "https://www.anaricharge.com/pt/markets/brazil",
+   "cluster": "pt",
+   "coverage_state": "URL is unknown to Google",
+   "priority": 35,
+   "reason": "国别/语种页（发现优先级低）",
+   "source_audit": "2026-11-20T17:23:13.219300+03:00",
+   "batch": 8
+  },
+  {
+   "url": "https://www.anaricharge.com/es/blog/como-iniciar-negocio-carga-ev-2026",
+   "cluster": "es",
+   "coverage_state": "Discovered - currently not indexed",
+   "priority": 30,
+   "reason": "国别/语种页（发现优先级低）",
+   "source_audit": "2026-11-20T17:23:13.219300+03:00",
+   "batch": 8
+  },
+  {
+   "url": "https://www.anaricharge.com/es/blog/costo-estacion-carga-rapida-ev-2026",
+   "cluster": "es",
+   "coverage_state": "Discovered - currently not indexed",
+   "priority": 30,
+   "reason": "国别/语种页（发现优先级低）",
+   "source_audit": "2026-11-20T17:23:13.219300+03:00",
+   "batch": 8
+  },
+  {
+   "url": "https://www.anaricharge.com/ru/blog/",
+   "cluster": "ru",
+   "coverage_state": "Discovered - currently not indexed",
+   "priority": 30,
+   "reason": "国别/语种页（发现优先级低）",
+   "source_audit": "2026-11-20T17:23:13.219300+03:00",
+   "batch": 8
+  }
+ ]
+}

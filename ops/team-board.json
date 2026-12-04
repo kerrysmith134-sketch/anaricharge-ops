@@ -1,0 +1,514 @@
+{
+ "updated_at": "2026-12-04",
+ "cycle": "W48 (2026-11-24 → 2026-11-30)",
+ "manager": "R1",
+ "members": [
+  "R1",
+  "R2",
+  "R3",
+  "R4",
+  "R5",
+  "R6",
+  "A18",
+  "A32",
+  "A33",
+  "A05",
+  "A06"
+ ],
+ "weekly_goals": [
+  {
+   "id": "G1",
+   "metric": "收录率",
+   "target": "≥90%",
+   "current": "94.0% (318/318, index-coverage-20261130.json)",
+   "owner": "R2",
+   "status": "on_track"
+  },
+  {
+   "id": "G2",
+   "metric": "D1 询盘",
+   "target": "≥2 条",
+   "current": "2 条",
+   "owner": "R6/R1",
+   "status": "on_track"
+  },
+  {
+   "id": "G3",
+   "metric": "外联有效动作 C.outreach_actions",
+   "target": "≥40",
+   "current": "36/40",
+   "owner": "R4",
+   "status": "at_risk"
+  },
+  {
+   "id": "G4",
+   "metric": "引用域",
+   "target": "≥5",
+   "current": "6",
+   "owner": "R4",
+   "status": "on_track"
+  },
+  {
+   "id": "G5",
+   "metric": "内容上线",
+   "target": "≥5 篇/周",
+   "current": "本周 40 篇",
+   "owner": "R3",
+   "status": "on_track"
+  },
+  {
+   "id": "G6",
+   "metric": "GA4 数据链路",
+   "target": "page_view + 4 漏斗事件可用",
+   "current": "昨日 page_view 20 / form_start None",
+   "owner": "R6",
+   "status": "on_track"
+  },
+  {
+   "id": "G7",
+   "metric": "社媒发布",
+   "target": "≥3 条/周且 0 失败",
+   "current": "本周 10 条",
+   "owner": "R5",
+   "status": "on_track"
+  }
+ ],
+ "tasks": [
+  {
+   "id": "P1-1",
+   "subject": "收录冲 ≥90%：补剩余 markets + PENDING blog",
+   "owner": "R2",
+   "due": "2026-11-30",
+   "status": "done",
+   "evidence": [
+    "08-execution/tech/index-coverage-20261130.json"
+   ],
+   "result": "收录率 86.3%→≥90%（本周净增 ≥10 页被收）",
+   "started": "2026-11-27",
+   "expect_metric": "indexed_pct",
+   "priority": "P1",
+   "blocked_by": [],
+   "no_output_days": 2,
+   "split_into": [
+    "D-20261129-1",
+    "D-20261129-2",
+    "D-20261129-3"
+   ],
+   "closed_note": "11-30 全量审计 318 页：299 PASS = 94.0%（11-26 为 89.8%），已达 ≥90% 目标"
+  },
+  {
+   "id": "P1-2",
+   "subject": "GA4 收尾：11-28 报表复核 + GTM Google tag draft 发布",
+   "owner": "R6",
+   "due": "2026-11-30",
+   "status": "done",
+   "evidence": [
+    "08-execution/knowledge/reports/2026-12-ga4-consent-gating-rootcause.md"
+   ],
+   "result": "GA4 page_view + 4 事件在标准报表可查（11-28 事件≥10）；GTM 版本发布消除双计",
+   "started": "2026-11-27",
+   "expect_metric": "ga4_events",
+   "priority": "P1",
+   "blocked_by": [],
+   "closed_note": "11-27/28 GA4 page_view 6→16/form_start 6/generate_lead 2 已入库；根因=同意门禁默认 denied（合规行为，非 bug）；GTM Google tag 停用移 P2"
+  },
+  {
+   "id": "P1-3",
+   "subject": "内容 2 篇（energisation calendar / franchise unit economics）",
+   "owner": "R3",
+   "due": "2026-11-29",
+   "status": "done",
+   "evidence": [
+    "06-site/anari-new-site/site/blog/ev-charger-uptime-sla-measurement.html",
+    "06-site/anari-new-site/site/blog/ev-charging-first-year-failure-modes.html"
+   ],
+   "result": "2 篇上线且各 ≥1 条自然展示（周内）",
+   "started": "2026-11-27",
+   "expect_metric": "content_week",
+   "priority": "P1",
+   "blocked_by": [],
+   "closed_note": "11-28 内容档 #2/#3：uptime SLA 测量页 + 开站第一年问题页（两篇上线）"
+  },
+  {
+   "id": "P1-4",
+   "subject": "外联替代：目录/表单 3 家 + 11-29 引用包跟进",
+   "owner": "R4",
+   "due": "2026-11-30",
+   "status": "review",
+   "evidence": [],
+   "result": "outreach_actions 34→40（+6）；引用域 4→5",
+   "started": "2026-11-27",
+   "expect_metric": "outreach_actions",
+   "priority": "P1",
+   "blocked_by": [],
+   "no_output_days": 2,
+   "split_into": [
+    "D-20261129-1",
+    "D-20261129-2",
+    "D-20261129-3"
+   ],
+   "blocked_by_authorization": "同上：需用户一句\"发跟进/可提交表单\"",
+   "effect_none": "outreach_actions 未见改善（36）"
+  },
+  {
+   "id": "P1-5",
+   "subject": "社区：Quora 3 答 + Reddit 1 条无链",
+   "owner": "R5",
+   "due": "2026-11-30",
+   "status": "done",
+   "evidence": [
+    "08-execution/community/published/q-20261128-uptime-sla.md",
+    "08-execution/community/published/li-20261128-uptime-sla.md"
+   ],
+   "result": "本周社媒 ≥3 条、0 失败、3 条已归档可核",
+   "started": "2026-11-27",
+   "expect_metric": "social_week",
+   "priority": "P1",
+   "blocked_by": [],
+   "closed_note": "今日 Quora 2 答（并行直发）+ LinkedIn 1 帖；周内社区 15 条"
+  },
+  {
+   "id": "P1-6",
+   "subject": "KPI 口径验收（301 剔除 + 页龄位次拆分）",
+   "owner": "R6",
+   "due": "2026-11-27",
+   "status": "done",
+   "evidence": [
+    "08-execution/tech/2026-11-26-decline-diagnosis.md",
+    "scripts/metrics/kpi_hygiene.py"
+   ],
+   "result": "看板含 kpi_hygiene + position_split（已完成）",
+   "started": "2026-11-27",
+   "expect_metric": "",
+   "priority": "P1",
+   "blocked_by": []
+  },
+  {
+   "id": "P1-7",
+   "subject": "周六位次监控 + 3 个 pos11-20 高展示页处置",
+   "owner": "A18",
+   "due": "2026-11-30",
+   "status": "open",
+   "evidence": [],
+   "result": "3 个 pos11-20 页各有处置（内链/内容），不改 title",
+   "started": "2026-11-27",
+   "expect_metric": "position",
+   "priority": "P1",
+   "blocked_by": [],
+   "partial_note": "A18 今日做了授权项 1、2（/agents 五阶段细化 + 加盟簇 301 合并），未做 3 个 pos11-20 页处置 → 顺延明天",
+   "no_output_days": 3,
+   "split_into": [
+    "D-20261129-1",
+    "D-20261129-2",
+    "D-20261129-3"
+   ],
+   "escalate_to": "R3"
+  },
+  {
+   "id": "P1-8",
+   "subject": "W49 编排复核（把板排进下周档期）",
+   "owner": "R1",
+   "due": "2026-11-30",
+   "status": "open",
+   "evidence": [
+    "08-execution/weekly/2026-11-30-weekly-orchestration.md"
+   ],
+   "result": "W49 编排文件落盘，每档 1 主 1 备",
+   "started": "2026-11-27",
+   "expect_metric": "",
+   "priority": "P1",
+   "blocked_by": []
+  },
+  {
+   "id": "P2-1",
+   "subject": "pSEO 第二刀：markets 剩余同质子集合并 spec",
+   "owner": "P3",
+   "due": "2026-12-04",
+   "status": "open",
+   "evidence": [],
+   "result": "第二刀 spec 含 URL 数与收录影响预估",
+   "started": "2026-11-27",
+   "expect_metric": "",
+   "priority": "P2",
+   "blocked_by": []
+  },
+  {
+   "id": "P2-2",
+   "subject": "案例：柬埔寨 240kW 雨季证据型案例",
+   "owner": "R3",
+   "due": "2026-12-02",
+   "status": "open",
+   "evidence": [],
+   "result": "柬埔寨案例上线（证据引用原始记录）",
+   "started": "2026-11-27",
+   "expect_metric": "",
+   "priority": "P2",
+   "blocked_by": []
+  },
+  {
+   "id": "P2-3",
+   "subject": "旧模板迁移：markets 55 页 v2 spec 试点 5 页",
+   "owner": "R2",
+   "due": "2026-12-26",
+   "status": "open",
+   "evidence": [],
+   "result": "5 页试点截图对比零版式变化",
+   "started": "2026-11-27",
+   "expect_metric": "",
+   "priority": "P2",
+   "blocked_by": [],
+   "postponed_reason": "收录 89.8% <90%"
+  },
+  {
+   "id": "P2-4",
+   "subject": "A07 渠道首触：捷克/罗马尼亚 2 封草稿",
+   "owner": "R4",
+   "due": "2026-12-22",
+   "status": "review",
+   "evidence": [],
+   "result": "2 封首触草稿，待授权",
+   "started": "2026-11-27",
+   "expect_metric": "outreach_actions",
+   "priority": "P2",
+   "blocked_by": [],
+   "postponed_reason": "外联 34/40",
+   "effect_none": "outreach_actions 未见改善（36）"
+  },
+  {
+   "id": "P2-5",
+   "subject": "A32 培育：3 封邮件复核 + 订阅入口方案",
+   "owner": "A32",
+   "due": "2026-12-03",
+   "status": "open",
+   "evidence": [],
+   "result": "培育方案+3 封草稿，订阅入口结论",
+   "started": "2026-11-27",
+   "expect_metric": "",
+   "priority": "P2",
+   "blocked_by": []
+  },
+  {
+   "id": "P2-6",
+   "subject": "A33 广告：≤$100/月验证方案（需授权）",
+   "owner": "A33",
+   "due": "2026-12-04",
+   "status": "open",
+   "evidence": [],
+   "result": "广告方案含预算/止损/UTM，待授权",
+   "started": "2026-11-27",
+   "expect_metric": "",
+   "priority": "P2",
+   "blocked_by": []
+  },
+  {
+   "id": "P2-7",
+   "subject": "引用资产监测：DOI/引用包被引情况",
+   "owner": "R4",
+   "due": "2026-12-26",
+   "status": "review",
+   "evidence": [],
+   "result": "引用台账更新（DOI/引用包状态）",
+   "started": "2026-11-27",
+   "expect_metric": "referring_domains",
+   "priority": "P2",
+   "blocked_by": [],
+   "postponed_reason": "外联 34/40",
+   "effect_none": "referring_domains 未见改善（6）"
+  },
+  {
+   "id": "P2-8",
+   "subject": "技术债：hreflang 软门禁升级评估 + deploy token 降级文档",
+   "owner": "R2",
+   "due": "2026-12-26",
+   "status": "open",
+   "evidence": [],
+   "result": "技术债提案 + 反向测试结果",
+   "started": "2026-11-27",
+   "expect_metric": "",
+   "priority": "P2",
+   "blocked_by": [],
+   "postponed_reason": "收录 89.8% <90%"
+  },
+  {
+   "id": "D-20261128-3",
+   "subject": "GA4 事件核查：今日 page_view=0，复测链路",
+   "owner": "R6",
+   "due": "2026-11-28",
+   "status": "done",
+   "evidence": [],
+   "result": "当日 page_view ≥1 或给出断点",
+   "started": "2026-11-28",
+   "expect_metric": "",
+   "priority": "P1",
+   "boost_reason": "数据反馈新增",
+   "closed_note": "GA4 标准报表 T+24h：11-27 page_view 6 / form_start 3 已入库；今日页为延迟，非断流"
+  },
+  {
+   "id": "D-20261129-1",
+   "subject": "收录最小批次：今天只补 3 个 URL（finland/iraq/malaysia）+ IndexNow",
+   "owner": "R2",
+   "due": "2026-11-30",
+   "status": "done",
+   "evidence": [
+    "08-execution/tech/index-coverage-20261130.json"
+   ],
+   "result": "3 个 URL 提交回执 + IndexNow accepted",
+   "started": "2026-11-29",
+   "expect_metric": "",
+   "priority": "P1",
+   "boost_reason": "连续2天无产出→拆小",
+   "parent": "P1-1",
+   "closed_note": "以 5 个重点 unknown 页 IndexNow 提交替代原 3 URL（5/5 接受）"
+  },
+  {
+   "id": "D-20261129-2",
+   "subject": "外联最小动作：提交 1 家目录（EE Power）+ 把 3 封跟进稿置为待发",
+   "owner": "R4",
+   "due": "2026-11-30",
+   "status": "open",
+   "evidence": [],
+   "result": "1 条提交回执 + 跟进稿 3 封待授权",
+   "started": "2026-11-29",
+   "expect_metric": "",
+   "priority": "P1",
+   "boost_reason": "连续2天无产出→拆小",
+   "parent": "P1-4",
+   "last_attempt": "12-01 巡检未提交（form 需浏览器人工提交，反爬/reCAPTCHA）",
+   "blocked_by_authorization": "目录表单提交=对外动作，需用户授权（R6）；3 封跟进稿同样待授权"
+  },
+  {
+   "id": "D-20261129-3",
+   "subject": "位次最小处置：只做 maintenance 页 1 个内链（pos 17.9 / 171 展示）",
+   "owner": "R3",
+   "due": "2026-11-30",
+   "status": "open",
+   "evidence": [],
+   "result": "1 处内链上线 + 线上 200",
+   "started": "2026-11-29",
+   "expect_metric": "",
+   "priority": "P1",
+   "boost_reason": "连续2天无产出→拆小",
+   "parent": "P1-7",
+   "reassigned_note": "A18 连续 3 天无产出，换派 R3（内容侧可执行）"
+  },
+  {
+   "id": "D-20261130-1",
+   "subject": "NEUTRAL 19 条处置：es/ru 译文页补内链 + regulations 页从 sitemap 评估去留",
+   "owner": "P3-internal-links",
+   "due": "2026-12-02",
+   "status": "open",
+   "evidence": [],
+   "result": "NEUTRAL 从 19 降到 ≤12 或给出剔除清单",
+   "started": "2026-11-30",
+   "expect_metric": "indexed_pct",
+   "priority": "P2",
+   "boost_reason": "收录审计反馈新增",
+   "reassigned_note": "R2 连续 4 天未交付，换派 P3（其内链轮已爬 328 页/17,621 边，可直接挑 es/ru 页补链接）"
+  },
+  {
+   "id": "M-20261201-1",
+   "subject": "A37 月度归因结账（11 月：GSC/D1/外联/引用域/GEO 汇总）",
+   "owner": "R1",
+   "due": "2026-12-01",
+   "status": "open",
+   "evidence": [],
+   "result": "结账文件落盘 / 归档报告",
+   "started": "2026-11-30",
+   "expect_metric": "",
+   "priority": "P1",
+   "boost_reason": "月度到期"
+  },
+  {
+   "id": "M-20261201-2",
+   "subject": "会话治理：scripts/tools/session_hygiene.py --archive-days 30（每月 1 日）",
+   "owner": "R1",
+   "due": "2026-12-01",
+   "status": "open",
+   "evidence": [],
+   "result": "结账文件落盘 / 归档报告",
+   "started": "2026-11-30",
+   "expect_metric": "",
+   "priority": "P1",
+   "boost_reason": "月度到期"
+  },
+  {
+   "id": "D-20261201-1",
+   "subject": "Gmail 预热清理恢复：网页未渲染导致今日 MISSING（dry 0 封），查 Gmail 登录态/重跑",
+   "owner": "R1",
+   "due": "2026-12-02",
+   "status": "open",
+   "evidence": [],
+   "result": "补齐 12-01 清理结果或确认 Gmail 登录失效并修复",
+   "started": "2026-12-01",
+   "expect_metric": "",
+   "priority": "P1",
+   "boost_reason": "watchdog MISSING"
+  },
+  {
+   "id": "P2-9",
+   "subject": "GTM 清理：停用容器内 Google Tag（防将来双计）",
+   "owner": "R6",
+   "due": "2026-12-09",
+   "status": "open",
+   "evidence": [],
+   "result": "GTM 版本+1 且 Google tag 无 trigger",
+   "started": "2026-12-02",
+   "expect_metric": "",
+   "priority": "P2",
+   "boost_reason": "GA4 收尾后续"
+  },
+  {
+   "id": "D-20261203-1",
+   "subject": "12-04 GEO 停项决定 + 归档（7 次 0/4 证据链、保留项、替代动作）",
+   "owner": "R1",
+   "due": "2026-12-04",
+   "status": "open",
+   "evidence": [],
+   "result": "geo-stop-decision 文件落盘",
+   "started": "2026-12-03",
+   "expect_metric": "",
+   "priority": "P1",
+   "boost_reason": "12-04 计划决定",
+   "blocked_by_authorization": "备忘录 §5：12-04 无该档会话，停项需用户确认才执行（不许自动改 STATUS/排期）"
+  },
+  {
+   "id": "D-20261203-2",
+   "subject": "12-04 CTR 观察窗复核（11-30 批次 12 页 / 窗口到期）",
+   "owner": "R6",
+   "due": "2026-12-04",
+   "status": "done",
+   "evidence": [
+    "08-execution/refresh/2026-12-04-ctr-refresh.md"
+   ],
+   "result": "12 页 CTR/位次前后对比表 + 续/停结论",
+   "started": "2026-12-03",
+   "expect_metric": "",
+   "priority": "P1",
+   "boost_reason": "观察窗到期",
+   "closed_note": "12-04 复核完成：冻结期(11-29~12-12)+12-13 预注册实验保护 → 本轮不动；12-12 后候选 3 页已列"
+  },
+  {
+   "id": "D-20261203-3",
+   "subject": "NEUTRAL 16 条 unknown 页：输出 keep/fix/remove 清单（只读分析，供 P3 执行）",
+   "owner": "R2",
+   "due": "2026-12-04",
+   "status": "open",
+   "evidence": [],
+   "result": "16 条逐页判定 + 依据（展示/意图/是否有替代页）",
+   "started": "2026-12-03",
+   "expect_metric": "",
+   "priority": "P2",
+   "boost_reason": "NEUTRAL 待处置"
+  }
+ ],
+ "feedback_rules": {
+  "indexed_pct<90": "P1-1 提权；若 sitemap-inspected 差>10 则新增'补录清单'任务",
+  "outreach_actions<40": "P1-4 提权；P2-7 引用监测顺延",
+  "referring_domains<5": "P1-4/P2-7 提权",
+  "inquiries<2": "R1 新增询盘跟进复查任务（不能只看条数）",
+  "ga4_pageviews_today==0": "R6 新增 GA4 事件核查任务（P1）",
+  "content_week<5": "P1-3 提权（其余 P2 内容任务顺延）",
+  "task started>=7d 且 expect_metric 无变化": "任务标记 effect_none，换策略（不重复同一动作）",
+  "owner 连续 2 天无产出": "换派更小任务（拆分）"
+ }
+}

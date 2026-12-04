@@ -1,0 +1,65 @@
+{
+ "problems": [
+  {
+   "id": "p1",
+   "name": "提交失败率高于成功率",
+   "keywords": [
+    "form abandonment",
+    "checkout",
+    "conversion rate",
+    "submit failure",
+    "friction",
+    "form field"
+   ],
+   "target_skill": "cro-inquiry"
+  },
+  {
+   "id": "p2",
+   "name": "AI 引用只有 1 次",
+   "keywords": [
+    "AI Overview",
+    "GEO",
+    "generative engine",
+    "citation",
+    "LLM",
+    "AI search"
+   ],
+   "target_skill": "geo-ai-visibility"
+  },
+  {
+   "id": "p3",
+   "name": "位次从 17 恶化到 23",
+   "keywords": [
+    "ranking",
+    "core update",
+    "algorithm",
+    "E-E-A-T",
+    "quality",
+    "decay"
+   ],
+   "target_skill": "seo-geo"
+  },
+  {
+   "id": "p4",
+   "name": "引用域只有 4 个",
+   "keywords": [
+    "link building",
+    "backlink",
+    "digital PR",
+    "authority"
+   ],
+   "target_skill": "internal-linking"
+  },
+  {
+   "id": "p5",
+   "name": "渠道铺太散",
+   "keywords": [
+    "channel",
+    "distribution",
+    "focus",
+    "strategy"
+   ],
+   "target_skill": "marketing-measurement"
+  }
+ ]
+}

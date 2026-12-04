@@ -1,0 +1,110 @@
+{
+ "at": "2026-12-04T04:19:11+02:00",
+ "total_emails": 56,
+ "duplicates": [
+  {
+   "email": "info@evreporter.com",
+   "sources": [
+    "prospect-pool",
+    "reply-triage"
+   ]
+  },
+  {
+   "email": "contribute@renwaves.com",
+   "sources": [
+    "prospect-pool",
+    "reply-triage"
+   ]
+  },
+  {
+   "email": "salman@ecomena.org",
+   "sources": [
+    "leads-ready",
+    "reply-triage"
+   ]
+  }
+ ],
+ "suppressed_but_active": [],
+ "invalid": [],
+ "stale": [
+  {
+   "email": "georg@gameinfluencer.com",
+   "source": "reply-triage",
+   "age_days": 184
+  },
+  {
+   "email": "feuertag@europadesign.hu",
+   "source": "reply-triage",
+   "age_days": 189
+  },
+  {
+   "email": "shantanu@massivemobility.in",
+   "source": "reply-triage",
+   "age_days": 191
+  },
+  {
+   "email": "alberto@divainteam.com",
+   "source": "reply-triage",
+   "age_days": 193
+  },
+  {
+   "email": "merryn.keogh@eonnext.com",
+   "source": "reply-triage",
+   "age_days": 196
+  },
+  {
+   "email": "sanjeev@gaadin.com",
+   "source": "reply-triage",
+   "age_days": 197
+  },
+  {
+   "email": "tom.greaves@bureautechnicalservices.co.uk",
+   "source": "reply-triage",
+   "age_days": 200
+  },
+  {
+   "email": "vincent.holmen@chargeit.se",
+   "source": "reply-triage",
+   "age_days": 200
+  },
+  {
+   "email": "ani@lemacollective.com",
+   "source": "reply-triage",
+   "age_days": 204
+  },
+  {
+   "email": "jmedlock@propensifymail.com",
+   "source": "reply-triage",
+   "age_days": 205
+  },
+  {
+   "email": "israely@powerfill.co",
+   "source": "reply-triage",
+   "age_days": 205
+  },
+  {
+   "email": "karthika.gopi@carbelim.com",
+   "source": "reply-triage",
+   "age_days": 207
+  },
+  {
+   "email": "jan@godenergi.nu",
+   "source": "reply-triage",
+   "age_days": 207
+  },
+  {
+   "email": "david@theopportunityhub.uk",
+   "source": "reply-triage",
+   "age_days": 207
+  },
+  {
+   "email": "kerrysmith134@gmail.com",
+   "source": "reply-triage",
+   "age_days": 210
+  }
+ ],
+ "thresholds": {
+  "stale_days": 180
+ },
+ "note": "suppressed_but_active 是最严重的一项：发送前必须剔除。invalid 多为抓取错误；stale 只是提醒重新验证，不等于删除。"
+}

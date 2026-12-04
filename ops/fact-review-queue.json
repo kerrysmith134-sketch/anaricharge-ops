@@ -1,30 +1,14 @@
 {
  "generated_at": "2026-11-10",
  "why": "2026-11-10 审计 P1：法规/市场页 Last verified 陈旧于 2026-09-19，需回一手源核对后再改日期（不伪造）",
- "count": 6,
+ "count": 2,
  "items": [
-  {
-   "page": "/markets/nepal",
-   "last_verified": "2026-09-19"
-  },
   {
    "page": "/markets/kazakhstan",
    "last_verified": "2026-09-19"
   },
   {
-   "page": "/markets/kenya",
-   "last_verified": "2026-09-19"
-  },
-  {
    "page": "/markets/georgia",
-   "last_verified": "2026-09-19"
-  },
-  {
-   "page": "/regulations/index",
-   "last_verified": "2026-09-19"
-  },
-  {
-   "page": "/regulations/us-nevi",
    "last_verified": "2026-09-19"
   }
  ],
@@ -74,6 +58,45 @@
    "page": "/markets/georgia",
    "result": "⛔ 无法核验",
    "note": "同上"
+  },
+  {
+   "at": "2026-12-03",
+   "page": "/markets/nepal",
+   "result": "✅ 已核验并更新",
+   "method": "National Transport Policy 2083（经 NepalAuto 2026-08 报道）核对 63,280 辆注册 EV（FY2082/83 末）与新车 EV 占比 70%+",
+   "note": "Update: Last verified → 2026-12-03；页内加 Verification 说明；充电站数与 129:1 未复核，标注保留 2026-09 口径"
+  },
+  {
+   "at": "2026-12-03",
+   "page": "/markets/kenya",
+   "result": "✅ 部分核验并更新",
+   "method": "BII 2026-07 更新：BasiGo 在肯尼亚上路 101 辆",
+   "note": "e-bus 车队数已核（原写 100）；其余数字未复核，标注保留 2026-09；Last verified → 2026-12-03"
+  },
+  {
+   "at": "2026-12-03",
+   "page": "/markets/georgia",
+   "result": "⏸ 未核验",
+   "note": "未能取得 GNERC/能源部一手源覆盖页面核心数字（4 个审批机构、20% 分成）；保持 2026-09-19，待市场重审"
+  },
+  {
+   "at": "2026-12-03",
+   "page": "/markets/kazakhstan",
+   "result": "⏸ 未核验",
+   "note": "未能取得哈萨克斯坦官方一手源覆盖 50% e-bus/1.5 万美元补贴/PPP 30%；保持 2026-09-19，待市场重审"
+  },
+  {
+   "at": "2026-12-03",
+   "page": "/regulations/us-nevi",
+   "result": "✅ 已核验并更新（本文件曾再次收录旧日期，已移除）",
+   "note": "页面已于 63bf5fa 更新为 2026-12-03；队列里的 2026-09-19 为陈旧副本"
+  },
+  {
+   "at": "2026-12-04",
+   "page": "/regulations/index",
+   "result": "✅ 已核验并更新",
+   "method": "索引自身的两张 tracker 卡日期与子页对齐（AFIR 2026-11-10、NEVI 2026-12-03），复核卡片关键数字与子页一致",
+   "note": "Last verified → 2026-12-04；未改正文"
   }
  ]
 }
