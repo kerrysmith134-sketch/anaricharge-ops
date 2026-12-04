@@ -1225,7 +1225,7 @@
    "added_at": "2026-12-01",
    "durability": "time_sensitive",
    "review_due": "2026-12-15",
-   "needs_review": true,
+   "needs_review": false,
    "reviewed_at": "2026-12-02",
    "review_note": "2026-12-02 原文核对（arXiv 2311.09735 GEO）：GEO-bench 覆盖多领域查询、方法可提升生成引擎可见度最高 40% — 卡片「GEO 方法必须按品类自测」与论文的 domain/benchmark 设定一致"
   },
@@ -1252,7 +1252,7 @@
    "added_at": "2026-12-01",
    "durability": "time_sensitive",
    "review_due": "2026-12-15",
-   "needs_review": true,
+   "needs_review": false,
    "reviewed_at": "2026-12-02",
    "review_note": "2026-12-02 原文核对（Baymard 2024-06-26）：平均 11.3 个表单字段、17% 因复杂放弃，且『步骤数影响小于字段总数』— 与卡片一致"
   },
@@ -1279,7 +1279,7 @@
    "added_at": "2026-12-01",
    "durability": "time_sensitive",
    "review_due": "2026-12-15",
-   "needs_review": true,
+   "needs_review": false,
    "review_note": " | 2026-12-02 复核：该卡来源为本站自有数据（D1/GSC），无可外部核对对象；主张已在 round 41/73 用实测修正。 | 2026-12-02 标注：own_data（我们自己的测量/观测），无外部原文可核对；数值已在本会话实测得到。",
    "reviewed_at": "2026-12-02"
   },
@@ -1306,7 +1306,7 @@
    "added_at": "2026-12-01",
    "durability": "time_sensitive",
    "review_due": "2027-06-02",
-   "needs_review": true,
+   "needs_review": false,
    "reviewed_at": "2026-12-02",
    "review_note": "复核：6 次周拉取实测曝光覆盖 35.9–44.1%、点击不可见 86.4–100%（28d 聚合 95.2%）；原卡写「97%」偏单窗口，已改为区间"
   },
@@ -1318,11 +1318,12 @@
    "falsifier": "站点少于 50 页或存在人工处置时，先修处置项与明显阻断项",
    "source": {
     "tier": "B",
-    "publisher": "HTTP Archive Web Almanac 2024 SEO + Google Search Central",
-    "url": "https://almanac.httparchive.org/en/2024/seo",
-    "published": "2024-2025",
-    "accessed": "2026-12-01",
-    "role": "own_data"
+    "publisher": "ANARI 自建（团队实践构造，非文献主张）",
+    "url": "https://www.anaricharge.com/",
+    "published": "2026-11",
+    "role": "own_data",
+    "accessed": "2026-12-04",
+    "note": "原挂 HTTP Archive 2024 SEO 章作来源，2026-12-02 核对发现该章没有此公式 → 改标为自有构造。公式本身是启发式，不宣称外部依据。"
    },
    "action": "把审计项按公式重排，12 月只做前 3 项；其余不并行",
    "metric": "加权位次",
@@ -1334,10 +1335,10 @@
    "added_at": "2026-12-01",
    "durability": "time_sensitive",
    "review_due": "2026-12-15",
-   "needs_review": true,
-   "source_quality": "ok",
-   "review_note": "2026-12-02 内容核对（HTTP Archive 2024 SEO 章）：该章是数据章节，**没有「影响页数×曝光×确定性」这个优先级公式，也没有 backlog 说法** → 公式是我们自己的构造，不该挂此 URL 作来源 | 2026-12-02：公式为自造 → role=own_data；HTTP Archive 仅提供数据",
-   "reviewed_at": "2026-12-02"
+   "needs_review": false,
+   "source_quality": "ok:own-construct",
+   "review_note": "2026-12-02 内容核对（HTTP Archive 2024 SEO 章）：该章是数据章节，**没有「影响页数×曝光×确定性」这个优先级公式，也没有 backlog 说法** → 公式是我们自己的构造，不该挂此 URL 作来源 | 2026-12-02：公式为自造 → role=own_data；HTTP Archive 仅提供数据 | 2026-12-04 已改源为 own_data（un-claim 外部依据），标记清除：公式仍可用，但不再声称来自 Almanac。",
+   "reviewed_at": "2026-12-04"
   },
   {
    "id": "headline_five_times",
