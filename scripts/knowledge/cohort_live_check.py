@@ -36,7 +36,8 @@ def main():
     ap.add_argument("--expect", choices=["old", "new"], default="new")
     a = ap.parse_args()
     c = json.load(open(COHORT, encoding="utf-8"))
-    pages = [p for p in c["pages"] if p.get("patch")]
+    # 2026-12-04：排除页不计入线上标题核对（它们已被第三方改过）
+    pages = [p for p in c["pages"] if p.get("patch") and not p.get("excluded")]
     ok, bad, missing = 0, [], []
     for p in pages:
         html = live_html(p["url"])
