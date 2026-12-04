@@ -52,6 +52,19 @@ def main():
         print("     确实要改生产（publish 流程会做），加 --i-know-this-is-prod")
         return 2
 
+    # 2026-12-04（事故后加）：冻结期纵深防御。
+    # 执行器已有冻结闸，但直接调用本脚本可绕过；只要目标是生产就再查一次。
+    if a.apply and "/tmp/" not in a.site_dir:
+        try:
+            _fz = json.load(open(os.path.join(WS, "ops/FREEZE.json"), encoding="utf-8"))
+            _end = dt.date.fromisoformat(_fz["end"])
+            if _fz.get("active") and dt.date.today() <= _end:
+                print(f"  ⛔ 冻结期内禁止写生产（{_fz['start']} ~ {_fz['end']}）。"
+                      f"今天 {dt.date.today()}。沙箱演练请用 --site-dir /tmp/...")
+                return 2
+        except Exception:
+            pass
+
     c = json.load(open(COHORT, encoding="utf-8"))
     # 2026-12-04：排除页（executed: excluded=true）不再纳入执行/校验
     pages = [p for p in c["pages"] if p.get("patch") and not p.get("excluded")]
