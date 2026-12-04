@@ -96,3 +96,12 @@ GEO 判定用二值（≥2 次被引），**禁说"GEO 无效"**。
 ## 关键文档
 `knowledge/geo-8week-protocol.md`（GEO 协议）· `knowledge/reports/2026-12-*`
 `knowledge/reports/2026-12-execution-runbook.md`（12-13 执行）· `knowledge/invalidated.json`（6 条被推翻信念）
+
+## 2026-12-04 最终完整性扫描（全绿，可交接）
+```
+audit 六项通过 · cohort 一致性 · tier 登记完整（无 target.kind=new）
+docs_links 全存在 · date_consistency 52 文件 0 漂移 · 周检 23 项全过
+生产仓库 dirty=0 / ahead=0 · ops 仓库 ahead=0
+```
+交接三件套：`PLAYBOOK.md`（怎么跑）· `HANDOFF-DATES.md`（四个日期怎么做）·
+`reports/2026-12-round250-milestone.md`（到哪了 + 事故复盘）。
