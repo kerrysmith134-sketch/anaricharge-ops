@@ -88,10 +88,12 @@ def main():
     except Exception:
         rows = {}
 
-    base_imp = sum(p.get("impressions_28d", 0) for p in c["pages"])
+    # 2026-12-04：排除页不计入聚合（原 14 页 → 现 11 页）
+    pages = [p for p in c["pages"] if not p.get("excluded")]
+    base_imp = sum(p.get("impressions_28d", 0) for p in pages)
     cur_imp = cur_clk = 0
     detail = []
-    for p in c["pages"]:
+    for p in pages:
         u = p["url"]
         r = rows.get(u) or rows.get(u.rstrip("/")) or {}
         i = r.get("impressions", 0); k = r.get("clicks", 0); pos = r.get("position")

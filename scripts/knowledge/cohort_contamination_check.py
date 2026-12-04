@@ -30,7 +30,9 @@ def main():
     ap.add_argument("--until", default="2026-12-26")
     a = ap.parse_args()
     c = json.load(open(COHORT, encoding="utf-8"))
-    files = ["site/" + p["patch"]["file"] for p in c["pages"] if p.get("patch")]
+    # 2026-12-04：排除页不纳入污染检查（它们在执行前就已被第三方改过）
+    files = ["site/" + p["patch"]["file"] for p in c["pages"]
+             if p.get("patch") and not p.get("excluded")]
     print(f"  检查窗口 {a.since} ~ {a.until} · 队列 {len(files)} 页")
     r = subprocess.run(["git", "-C", SITE, "log", "--since", a.since, "--until", a.until + " 23:59:59",
                         "--format=%h|%ad|%s", "--date=format:%m-%d %H:%M", "--"] + files,
