@@ -55,6 +55,11 @@ bash scripts/knowledge/weekly_checks.sh            # 21 项一次跑完（--quic
 | 12-20 | 7 天方向（不判定）| `cohort_verdict.py --directional` |
 | **12-28** | 14 天机械判定 | `cohort_verdict.py --gsc <file>` |
 
+## 需要用户拍板的事
+一页清单在 [`decisions/DECISION-SHEET.md`](decisions/DECISION-SHEET.md)：
+12 项决策、每项写明「建议 / 不定的默认后果 / 最晚时间」。
+**只有 3 项真会卡**（知识循环提示词 · 判读窗口 · Novekta SAQO），其余都有安全默认。
+
 ## 出问题时先查哪里
 | 现象 | 先看 |
 |---|---|
