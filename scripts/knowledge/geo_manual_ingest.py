@@ -37,10 +37,17 @@ def parse(path):
             continue
         if cited == "" and mentioned == "":      # 没跑
             continue
+        # 2026-12-04：区分「看了没有」与「没看到来源」：? → None（未知），不是 0。
+        # 把 ? 当 0 会系统性低估被引率。
+        def _tri(v):
+            if v in ("?", "？", "unknown", "未知"):
+                return None
+            return 1 if v in ("1", "y", "Y", "是", "✅") else 0
+        if doms.strip().lower() == "no_ai_answer":
+            continue          # 该查询本就没有 AI 回答，不算样本
         rows.append({
             "id": cid, "cluster": cluster, "q": q,
-            "cited": 1 if cited in ("1", "y", "Y", "是", "✅") else 0,
-            "mentioned": 1 if mentioned in ("1", "y", "Y", "是", "✅") else 0,
+            "cited": _tri(cited), "mentioned": _tri(mentioned),
             "top_domains": [d.strip() for d in doms.split(",") if d.strip()][:3],
         })
     return rows
@@ -64,8 +71,11 @@ def main():
         "checked_at": dt.datetime.now().isoformat(timespec="seconds"),
         "engine": "perplexity",
         "mode": "manual",
-        "cited": sum(r["cited"] for r in rows),
-        "mentioned": sum(r["mentioned"] for r in rows),
+        # None = 未知（没看到来源），不计入分子，但单独计未知数
+        "cited": sum(r["cited"] or 0 for r in rows),
+        "mentioned": sum(r["mentioned"] or 0 for r in rows),
+        "unknown_cited": sum(1 for r in rows if r["cited"] is None),
+        "known_cited": sum(1 for r in rows if r["cited"] is not None),
         "checked": len(rows),
         "per_query": rows,
         "partial": len(rows) < 5,

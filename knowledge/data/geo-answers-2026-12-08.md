@@ -5,11 +5,28 @@
 
 ## 怎么记（每条一行）
 
-跑完后在文末表格里填：
+### 先确认工具
+- **主工具**：Perplexity（`perplexity.ai`，登录态）。脚本已无法自动发起查询（2026-12-03 实测），
+  所以由**人在自己的 Chrome 里跑**。
+- **备选**：Google 搜索（会出 AI Overview 时也算 AI 回答），或 ChatGPT 带搜索。
+- **12-04 实测结论**：浏览器自动化抓取 AI 回答文本**不可靠**（wb 快照失败、Perplexity 只渲染侧栏），
+  不要再尝试脚本化 —— 人读人填是本轮唯一路径。
 
-- `cited_our`：Perplexity 的来源列表里有没有 anaricharge.com / anariev.com（有=1）
-- `mentioned_our`：回答正文里有没有提到 ANARI/Anari/安纳瑞（有=1）
-- `top_domains`：来源里出现的前 3 个域名（逗号分隔）
+### 三个字段怎么判（判据写死，避免自我安慰）
+- `cited_our`：**来源/引用列表**里出现 `anaricharge.com` 或 `anariev.com` → 1；否则 0
+- `mentioned_our`：**回答正文**出现 `ANARI` / `Anari` / `安纳瑞` → 1；否则 0
+  （**只看正文，不看来源**；两者独立，这正是 ghost citation 拆分的意义）
+- `top_domains`：来源列表前 3 个域名，逗号分隔（例：`pv-magazine.com, evreporter.com, iea.org`）
+
+### 三种特殊情况（都要如实写，不许编）
+| 情况 | 怎么填 |
+|---|---|
+| 该查询**没有 AI 回答**（只有普通结果）| `cited_our=` `mentioned_our=` 留空，`top_domains` 写 `no_ai_answer` |
+| AI 回答**存在但看不到来源列表** | `cited_our` 写 **`?`**（未知，不是 0），`mentioned_our` 照常判 |
+| 页面打不开/被限流 | 整行留空并在备注列写 `unavailable` |
+
+**为什么区分 `?` 和 `0`**：`0` 是"看了来源，没有我们"；`?` 是"没看到来源"。
+把 `?` 当 `0` 会系统性低估我们的被引率。
 
 ## 查询清单（20 条 · 每簇 5 条；**至少跑 9 条**，每个 cluster 至少 2 条）
 
