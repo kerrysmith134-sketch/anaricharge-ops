@@ -1,0 +1,98 @@
+[
+ {
+  "domain": "seo_geo",
+  "tier": "A",
+  "name": "Google Search Quality Rater Guidelines (PDF)",
+  "url": "https://guidelines.raterhub.com/searchqualityevaluatorguidelines.pdf",
+  "http": 599,
+  "chars": 0,
+  "content_hash": "e3b0c44298fc1c14",
+  "fetched_at": "2026-12-04T17:59:37+00:00",
+  "status": "failed",
+  "dup": false
+ },
+ {
+  "domain": "seo_geo",
+  "tier": "A",
+  "name": "Google Search Central: Helpful Content",
+  "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+  "http": 200,
+  "chars": 23328,
+  "content_hash": "a6e38eb417b2d20e",
+  "fetched_at": "2026-12-04T17:59:40+00:00",
+  "status": "ok",
+  "dup": true
+ },
+ {
+  "domain": "seo_geo",
+  "tier": "A",
+  "name": "Google AI Features & Search",
+  "url": "https://developers.google.com/search/blog",
+  "http": 200,
+  "chars": 84958,
+  "content_hash": "f0fc37ae3c5777ba",
+  "fetched_at": "2026-12-04T17:59:48+00:00",
+  "status": "ok",
+  "dup": true
+ },
+ {
+  "domain": "seo_geo",
+  "tier": "B",
+  "name": "Ahrefs《Long-tail Keywords》(专文)",
+  "url": "https://ahrefs.com/blog/long-tail-keywords/",
+  "http": 200,
+  "chars": 23641,
+  "content_hash": "5373a2c81583bcb7",
+  "fetched_at": "2026-12-04T18:00:02+00:00",
+  "status": "ok",
+  "dup": true
+ },
+ {
+  "domain": "seo_geo",
+  "tier": "B",
+  "name": "Moz Blog",
+  "url": "https://moz.com/blog",
+  "http": 403,
+  "chars": 129,
+  "content_hash": "0ea144a4ff575d8b",
+  "fetched_at": "2026-12-04T18:00:02+00:00",
+  "status": "failed",
+  "dup": false
+ },
+ {
+  "domain": "seo_geo",
+  "tier": "B",
+  "name": "Search Engine Land",
+  "url": "https://searchengineland.com/",
+  "http": 403,
+  "chars": 778,
+  "content_hash": "9cfcf0953019d9ad",
+  "fetched_at": "2026-12-04T18:00:04+00:00",
+  "status": "failed",
+  "dup": false
+ },
+ {
+  "domain": "seo_geo",
+  "tier": "B",
+  "name": "SparkToro《Best Practices…Audience Research》",
+  "url": "https://sparktoro.com/blog/best-practices-are-meaningless-without-audience-research/",
+  "http": 200,
+  "chars": 9812,
+  "content_hash": "169d85d621c66424",
+  "fetched_at": "2026-12-04T18:00:05+00:00",
+  "status": "ok",
+  "dup": true
+ },
+ {
+  "domain": "seo_geo",
+  "tier": "B",
+  "name": "Growth Memo《AI Search Meta Analysis Q4 2026》",
+  "url": "https://www.growth-memo.com/p/ai-search-meta-analysis-q4-2026",
+  "http": 200,
+  "chars": 20646,
+  "content_hash": "9d13057e20a1a35c",
+  "fetched_at": "2026-12-04T18:00:12+00:00",
+  "status": "ok",
+  "dup": true
+ }
+]

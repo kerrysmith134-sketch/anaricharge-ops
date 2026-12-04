@@ -47,6 +47,7 @@ python3 scripts/knowledge/objective_status.py
 **不要凭记忆叙述进度**——这个脚本就是答案。
 
 ## 每月（30 分钟）
+0. `python3 scripts/knowledge/next_domain.py` → 看这个月该做透哪个领域（读台账，不靠记）
 1. **来源校准**（人工）：把 `sources.json` 里 1–3 个首页 URL 换成具体文章
 2. `python3 scripts/knowledge/distill_queue.py` → 确认「可蒸馏待办 ≥1」
    - **cycle.py 自带守卫**：若本轮「可蒸馏待办 = 0」，会在 ingest 步打印

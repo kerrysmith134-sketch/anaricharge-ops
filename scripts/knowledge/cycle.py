@@ -70,6 +70,9 @@ def main():
         total_ok += len(ok)
         print(f"  ingest[{d}] 入库 {len(ok)} 篇（exit {code}）")
     rec["steps"]["ingest_pages"] = total_ok
+    # 2026-12-04：把本轮摄取域写进台账。原台账没有 domains 字段，
+    # 而月度轮换规则要求「用 LEDGER 里上次的 domains 判断下月做哪个」——字段不存在则该规则无法执行。
+    rec["domains"] = domains
     # 2026-12-03：摄取质量守卫——抓回来的多是索引页时，蒸馏一无所获，
     # 旧流程会为凑卡硬造卡（本周清掉的 24 张来源错标卡即此来源）。
     try:
