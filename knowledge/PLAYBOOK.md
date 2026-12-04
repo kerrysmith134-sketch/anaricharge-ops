@@ -11,7 +11,7 @@ python3 scripts/knowledge/date_consistency.py       # 判定日期有没有漂
 
 ## 每周（10 分钟）
 ```bash
-bash scripts/knowledge/weekly_checks.sh            # 21 项一次跑完（--quick 跳过网络）
+bash scripts/knowledge/weekly_checks.sh            # 22 项一次跑完（--quick 跳过网络）
 ```
 | # | 检查 | 失败含义 |
 |---|---|---|
@@ -35,7 +35,8 @@ bash scripts/knowledge/weekly_checks.sh            # 21 项一次跑完（--quic
 | 18 | skill_binding_check | 绑定的卡没写进技能文件 |
 | 19 | 队列数字一致性 | 文档里的页数/阈值与 cohort JSON 不符 |
 | 20 | 队列补丁可应用性 | 队列页被第三方改过（旧标题不再匹配）|
-| 21 | 来源链接（--all 时）| 死链 |
+| 21 | 文档链接存在性 | PLAYBOOK/INDEX 里写的脚本或链接失效 |
+| 22 | 来源链接（--all 时）| 死链 |
 
 ## 每月（30 分钟）
 1. **来源校准**（人工）：把 `sources.json` 里 1–3 个首页 URL 换成具体文章
