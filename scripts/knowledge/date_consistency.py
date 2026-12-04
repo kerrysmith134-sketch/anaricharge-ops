@@ -60,12 +60,19 @@ def main():
                 continue
             hit = None
             for s in STALE:
-                if s in line and s != short:
+                i = line.find(s)
+                if i >= 0 and s != short:
+                    # 文件名里的日期（preregistration-2026-12-15.md）不算漂移
+                    if line[i + len(s):i + len(s) + 1] in (".", "-", "/"):
+                        continue
                     hit = s
                     break
             if hit is None and any(k in line for k in KEYWORDS):
                 for m in re.finditer(r"2026-(\d{2})-(\d{2})", line):
                     cand = m.group(0)
+                    # 文件名里的日期（如 preregistration-2026-12-15.md）不算日期漂移
+                    if line[m.end():m.end()+1] in (".", "-", "/"):
+                        continue
                     if cand not in allowed_dates:
                         hit = cand
                         break
