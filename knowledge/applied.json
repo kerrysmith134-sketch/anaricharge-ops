@@ -33,7 +33,8 @@
   "visual_hierarchy_three_levers"
  ],
  "team/customer-segments": [
-  "jtbd_over_persona"
+  "jtbd_over_persona",
+  "jtbd_segment_by_circumstance"
  ],
  "team/email-enrichment": [
   "bounce_rate_redline_3pct",

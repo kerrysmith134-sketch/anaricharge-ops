@@ -1,7 +1,7 @@
 {
  "version": 2,
  "updated_at": "2026-12-03",
- "count": 126,
+ "count": 127,
  "sources": [
   {
    "id": "s001",
@@ -1259,6 +1259,13 @@
    "tier": "B",
    "domain": "link_building",
    "_note": "2026-12-04 加：替换 links_from_assets 卡的原无效来源（播客搜索页）"
+  },
+  {
+   "name": "Christensen Institute《Jobs to Be Done Theory》",
+   "url": "https://www.christenseninstitute.org/theory/jobs-to-be-done/",
+   "tier": "B",
+   "domain": "online_marketing",
+   "_note": "2026-12-04 加：customer-segments 补卡来源（实测 200/14,277 字）"
   }
  ],
  "_note": "【来源登记册】记录我们认可的全部来源与其 url_status。**ingest.py 不读这个文件**。真正被摄取的是 knowledge/sources.json（精选子集）。改 URL 前先确认改的是哪个。"

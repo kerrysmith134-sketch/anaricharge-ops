@@ -2918,6 +2918,31 @@
    "review_due": "2027-03-04",
    "needs_review": false,
    "added_at": "2026-12-04"
+  },
+  {
+   "id": "jtbd_segment_by_circumstance",
+   "domain": "online_marketing",
+   "claim": "客户分段应按「**处境/任务**」而非人口或公司属性：Christensen Institute 的 JTBD 定义是「帮助创新者理解人们为何这样决策的透镜」，它按功能/社交/情感三个维度揭示选择原因，而不是按行业标签或规模分类。",
+   "conditions": "做 ICP/分段、决定给谁写什么内容、或解释「为什么同规模客户反应不同」时",
+   "falsifier": "若按处境分段后，同段客户的行为差异仍与按规模分段相当，则处境分段的解释力不优于传统分段",
+   "source": {
+    "tier": "B",
+    "publisher": "Christensen Institute《Jobs to Be Done Theory》",
+    "url": "https://www.christenseninstitute.org/theory/jobs-to-be-done/",
+    "published": "2024",
+    "role": "tactical_supplement",
+    "accessed": "2026-12-04"
+   },
+   "action": "写 ICP/页面 brief 时先写一句「客户雇我们完成什么任务」（例：把没电的场地变成能收电费的车位），再写公司属性；两者冲突时以任务为准",
+   "metric": "按任务分组的转化差异（而非按国别/规模）",
+   "skill_target": [
+    "customer-segments"
+   ],
+   "risk": "low",
+   "durability": "foundational",
+   "review_due": "2027-12-04",
+   "needs_review": false,
+   "added_at": "2026-12-04"
   }
  ],
  "updated_at": "2026-12-02"
