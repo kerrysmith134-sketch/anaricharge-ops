@@ -110,7 +110,7 @@ def verdict_probe(clicks_each, expect):
         json.dump({"pages": pages}, f)
         path = f.name
     try:
-        r = subprocess.run(["python3", "scripts/knowledge/cohort_verdict.py", "--gsc", path, "--force"],
+        r = subprocess.run(["python3", "scripts/knowledge/cohort_verdict.py", "--gsc", path, "--force", "--ignore-execution"],
                            cwd=WS, capture_output=True, text=True, timeout=120)
         return f"判定：**{expect}**" in r.stdout
     finally:
@@ -146,8 +146,7 @@ def verdict_directional_partial_window():
             json.dump({"window": {"start": "2026-12-13", "end": end}, "pages": rows}, f)
             path = f.name
         try:
-            return subprocess.run(["python3", "scripts/knowledge/cohort_verdict.py",
-                                   "--gsc", path, "--directional"],
+            return subprocess.run(["python3", "scripts/knowledge/cohort_verdict.py", "--gsc", path, "--directional", "--ignore-execution"],
                                   cwd=WS, capture_output=True, text=True, timeout=120).stdout
         finally:
             os.unlink(path)
@@ -172,7 +171,7 @@ def verdict_insufficient_band():
         json.dump({"window": {"start": "2026-12-13", "end": "2026-12-26"}, "pages": rows}, f)
         path = f.name
     try:
-        r = subprocess.run(["python3", "scripts/knowledge/cohort_verdict.py", "--gsc", path, "--force"],
+        r = subprocess.run(["python3", "scripts/knowledge/cohort_verdict.py", "--gsc", path, "--force", "--ignore-execution"],
                            cwd=WS, capture_output=True, text=True, timeout=120)
         return "INSUFFICIENT" in r.stdout and "FAIL" not in r.stdout.split("INSUFFICIENT")[-1][:20]
     finally:
@@ -189,7 +188,7 @@ def verdict_coverage_guard():
         json.dump({"window": {"start": "2026-12-13", "end": "2026-12-17"}, "pages": pages}, f)
         path = f.name
     try:
-        r = subprocess.run(["python3", "scripts/knowledge/cohort_verdict.py", "--gsc", path, "--force"],
+        r = subprocess.run(["python3", "scripts/knowledge/cohort_verdict.py", "--gsc", path, "--force", "--ignore-execution"],
                            cwd=WS, capture_output=True, text=True, timeout=120)
         return "window_coverage" in r.stdout and "判定：**PASS**" not in r.stdout
     finally:

@@ -56,6 +56,9 @@ python3 scripts/knowledge/cohort_verdict.py --gsc 08-execution/daily/gsc-cohort-
 # 4) 若 FAIL/INSUFFICIENT → 按查询类型分层再定性（runbook O 节）
 python3 scripts/knowledge/cohort_query_mix.py --start 2026-12-13 --end 2026-12-26
 ```
+**注意**：脚本会先查执行证据（`execution_audit` 必须 11/11）。若 12-13 未执行成功，
+判定会**拒绝出 PASS/FAIL**（不是出 FAIL）。合成数据演练才加 `--ignore-execution`。
+
 **判读规则（写死）**：
 - ≥6 点击 → PASS（假阳 2%）
 - 5 点击 → **数据不足**，不写 PASS/FAIL

@@ -48,6 +48,8 @@ def main():
     ap.add_argument("--dry", action="store_true")
     ap.add_argument("--directional", action="store_true", help="未到判定日时只看方向（不带 PASS/FAIL）")
     ap.add_argument("--force", action="store_true", help="未到判定日强行出结论（会在输出标注预览）")
+    ap.add_argument("--ignore-execution", action="store_true",
+                    help="测试用：跳过执行证据检查（仅合成数据演练）")
     a = ap.parse_args()
 
     c = json.load(open(COHORT, encoding="utf-8"))
@@ -121,6 +123,28 @@ def main():
         grp = [p for p in primary if p["question_evidence"]["type"] == t]
         s = summarize(grp, cur)
         print(f"   {t}: 页 {s['pages']} · 展示 {s['impressions']} · 点击 {s['clicks']} · CTR {s['ctr']*100:.2f}%")
+
+    # 2026-12-04（第 261 轮）：先验执行证据。预注册写明「没执行就不能判失败」，
+    # 但脚本原来直接出 PASS/FAIL —— 规则只在文档里。
+    try:
+        import subprocess as _sp
+        _ea = _sp.run(["python3", "scripts/knowledge/execution_audit.py"], cwd=WS,
+                      capture_output=True, text=True, timeout=180).stdout
+        import re as _re
+        _m = _re.search(r"队列补丁已落地：(\d+)/(\d+) 页", _ea)
+        _executed, _expected = (int(_m.group(1)), int(_m.group(2))) if _m else (0, 0)
+        print(f"\n  == 执行证据 ==")
+        print(f"   队列补丁落地 {_executed}/{_expected} 页")
+        if _expected and _executed < _expected:
+            if getattr(a, "ignore_execution", False):
+                print(f"  （测试模式：忽略执行证据 {_executed}/{_expected}，仅演练判定逻辑）")
+            else:
+                print(f"  ⛔ 执行证据不足（{_executed}/{_expected}）：**本次不出 PASS/FAIL**。")
+                print("     预注册：没执行就不能判失败。先确认 12-13 是否真的执行过；"
+                      "合成数据演练请加 --ignore-execution。")
+                return 0
+    except Exception as _e:
+        print(f"  ⚠️ 执行证据检查失败（{str(_e)[:40]}）——继续判定，但结论需注明")
 
     # 2026-12-04：若判定落在「阈值下一档」且统计力不足（7 页/396 曝光，假阴 45%），
     # 按预注册五之三判「数据不足」，不判 PASS。
