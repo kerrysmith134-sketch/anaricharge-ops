@@ -555,14 +555,14 @@
    "/markets/israel",
    "/blog/ev-charging-carbon-credits-lcfs"
   ],
-  "count": 8,
-  "impressions_28d": 857,
-  "clicks_28d": 3,
+  "count": 7,
+  "impressions_28d": 576,
+  "clicks_28d": 1,
   "criteria": {
-   "clicks_min_14d": 4,
-   "fp": "17%",
-   "fn": "12%",
-   "note": "8 页/428 曝光；≥4 是假阳与假阴最平衡的一档（≥3 假阳 36%、≥5 假阴 23%）"
+   "clicks_min_14d": 6,
+   "fp": "2%",
+   "fn": "45%",
+   "note": "2026-12-04 排除 3 页后重算：7 页 / 观察期曝光 396；≥6 点击 → 假阳 2% / 假阴 45%。原 criteria 写 ≥4 与 success_criteria 的 ≥6 冲突，现统一以 success_criteria 为唯一真源。"
   }
  },
  "brand_query_group": {
@@ -573,7 +573,7 @@
    "/tools/charger-selector",
    "/blog/ev-charging-station-franchise"
   ],
-  "count": 6,
+  "count": 4,
   "impressions_28d": 384,
   "clicks_28d": 0,
   "why": "这些页的零点击很可能源于「搜的是 anariev.com，落到我们站」→ 改标题救不了品牌错配"
@@ -627,5 +627,6 @@
    "recorded_at": "2026-12-04"
   }
  ],
- "execution_ready_note": "2026-12-04 排除 3 页（1 主判 + 2 品牌）后：可执行 11 页，主判 7 / 品牌 4"
+ "execution_ready_note": "2026-12-04 排除 3 页（1 主判 + 2 品牌）后：可执行 11 页，主判 7 / 品牌 4",
+ "threshold_source": "success_criteria.cohort_clicks_min（2026-12-04 起单一真源；primary_group.criteria 同步）"
 }

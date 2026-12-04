@@ -45,6 +45,9 @@ def cohort_evidence():
         except Exception:
             continue
         for page in c.get("pages", []):
+            # 2026-12-04：排除页不计入「应执行」，否则分母永远是 14
+            if page.get("excluded"):
+                continue
             patch = page.get("patch") or {}
             if not patch:
                 continue

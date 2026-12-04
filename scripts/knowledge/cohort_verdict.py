@@ -63,7 +63,8 @@ def main():
             print("     只看方向请用 --directional；确需预览请加 --force（不会改口径但会标注）。")
             return 0
     pg = c["primary_group"]
-    thr = pg["criteria"]["clicks_min_14d"]
+    # 2026-12-04：阈值单一真源 = success_criteria.cohort_clicks_min（primary_group.criteria 同步写）
+    thr = c.get("success_criteria", {}).get("cohort_clicks_min") or pg["criteria"]["clicks_min_14d"]
     if a.dry or not a.gsc:
         print("  规则（读自 cohort JSON）：")
         print(f"   primary: {pg['count']} 页 · 阈值 ≥{thr} 点击（14 天）")
