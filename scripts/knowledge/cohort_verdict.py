@@ -83,9 +83,18 @@ def main():
         s = w.get("start") or ""
         e = w.get("end") or ""
         if s and e and not (s <= _wst and e >= _wen):
-            print(f"  ⛔ window_coverage 不足：需要覆盖 {_wst}~{_wen}，该文件是 {s}~{e}")
-            print("     用 gsc_pull.py 拉完整窗口后再判定；--force 只能跳过日期守卫，不能跳过数据缺口")
-            return 0
+            # 2026-12-04：--directional 是 12-20 的「7 天方向读数」，本就拿不到完整 14 天窗口。
+            # 只要求：起点不晚于窗口开始，且至少覆盖 5 天；否则仍拒绝（防拿 2 天数据看方向）。
+            try:
+                _d = (dt.date.fromisoformat(e) - dt.date.fromisoformat(max(s, _wst))).days + 1
+            except Exception:
+                _d = 0
+            if getattr(a, "directional", False) and s <= _wst and _d >= 5:
+                print(f"  📐 方向读数：仅覆盖 {s}~{e}（{_d} 天，未到 {_wen}）——**不是判定**，只作趋势参考")
+            else:
+                print(f"  ⛔ window_coverage 不足：需要覆盖 {_wst}~{_wen}，该文件是 {s}~{e}")
+                print("     用 gsc_pull.py 拉完整窗口后再判定；--force 只能跳过日期守卫，不能跳过数据缺口")
+                return 0
     cur = {r["page"].replace("https://www.anaricharge.com", ""): r
            for r in d.get("pages", []) if r.get("page")}
     # 兼容带 / 前缀的键

@@ -134,6 +134,29 @@ def verdict_window_guard():
         os.unlink(path)
 
 
+def verdict_directional_partial_window():
+    """--directional 在 7 天窗口应给方向读数（不判 PASS/FAIL）；3 天仍拒绝。"""
+    import tempfile
+    c = json.load(open(os.path.join(KB, "cohorts/2026-12.json"), encoding="utf-8"))
+    rows = [{"page": "https://www.anaricharge.com" + p["url"], "impressions": 40,
+             "clicks": 1, "position": 6} for p in c["pages"] if not p.get("excluded")]
+
+    def run(end):
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as f:
+            json.dump({"window": {"start": "2026-12-13", "end": end}, "pages": rows}, f)
+            path = f.name
+        try:
+            return subprocess.run(["python3", "scripts/knowledge/cohort_verdict.py",
+                                   "--gsc", path, "--directional"],
+                                  cwd=WS, capture_output=True, text=True, timeout=120).stdout
+        finally:
+            os.unlink(path)
+
+    ok7 = "方向读数" in run("2026-12-19") and "判定：**" not in run("2026-12-19")
+    bad3 = "window_coverage 不足" in run("2026-12-15")
+    return ok7 and bad3
+
+
 def verdict_insufficient_band():
     """点击 = 阈值-1 时应判 INSUFFICIENT，不判 FAIL（7 页统计力不足）。"""
     import tempfile
@@ -215,6 +238,7 @@ def main():
     # 11) 判定窗口守卫：未到判定日必须拒绝出 PASS/FAIL
     cases.append(("cohort_verdict 未到期拒绝判定", verdict_window_guard()))
     cases.append(("cohort_verdict 阈值下一档判 INSUFFICIENT", verdict_insufficient_band()))
+    cases.append(("cohort_verdict 方向读数允许 7 天窗口", verdict_directional_partial_window()))
 
     # 12) 数据窗口不足时必须拒绝判定（--force 也不能绕过）
     cases.append(("cohort_verdict 拒收不完整窗口", verdict_coverage_guard()))
