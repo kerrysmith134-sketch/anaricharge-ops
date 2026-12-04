@@ -62,3 +62,10 @@ bash 06-site/anari-new-site/scripts/tools/deploy-sync-check.sh  # 0
 | **12-28** | 判定：`cohort_verdict.py --gsc 08-execution/daily/gsc-cohort-2026-12-26.json` |
 
 **判定前不要看主判页的点击差异**（预注册要求：不提前偷看）。
+
+## 12-28 判定后（新增）
+先在会话里跑：
+```bash
+python3 scripts/knowledge/cohort_query_mix.py --start 2026-12-13 --end 2026-12-26
+```
+按查询类型分层后再定性（见 runbook O 节）；避免把 AI 概览吸走点击误判成「标题无效」。

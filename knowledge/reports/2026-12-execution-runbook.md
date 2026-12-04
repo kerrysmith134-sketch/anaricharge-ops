@@ -255,3 +255,19 @@ python3 scripts/knowledge/distill_queue.py          # 2) 看上次剩没剩真�
 # 3) 人工：把 sources.json 里的首页 URL 换成具体文章（1-3 条），再跑 cycle
 ```
 判据：`distill_queue` 显示「可蒸馏待办 ≥1」才值得跑 cycle；否则 cycle 只会增加索引页噪音。
+
+## O. 12-28 判定后必做：查询类型分层（2026-12-04 加）
+
+**若判定 FAIL 或 INSUFFICIENT，先跑这一步再写结论**：
+```bash
+python3 scripts/knowledge/cohort_query_mix.py --start 2026-12-13 --end 2026-12-26
+```
+它按 GSC `page+query` 维度输出每个主判页的 top 查询与类型：
+| 类型 | 含义 | 结论怎么写 |
+|---|---|---|
+| `brand` | 品牌/导航查询 | 点击无意义，不算失败 |
+| `intent_or_question` + 零点击 | 问句型，AI 概览常吸走点击 | 写「点击天花板受外部限制」，不写「标题无效」 |
+| `other` + 位次 9–15 | 长尾意图词 | 这里才是「标题没接住意图」 |
+
+依据卡片：`high_position_zero_clicks_serp`（own_data）。
+**顺序不能反**：先分层，再定性；否则会把 SERP 特性误判成补丁失败。
