@@ -72,6 +72,29 @@ def ask(wb, query_text, wait=45):
     """在 Perplexity 里跑一条查询，返回 (answer_text, links[])。"""
     url = "https://www.perplexity.ai/search?q=" + urllib.parse.quote(query_text)
     wb.nav(url, new_tab=False)
+    # 2026-12-05：抓错标签页防线。实测 60/90 kW 两条连续拿到 1,181 字，内容竟是 DSH 自己的界面
+    # （「创建新队友 / 项目 / 会话」）→ 抓到应用页，不是 Perplexity。这类是**无效抓取**，不是「未被引」。
+    # 注意：wb.eval 返回的是 JS 结果字符串，读 title 要 JSON.stringify 再解析；解析不到就**不阻断**
+    # （宁可按原有逻辑继续，也不要因读不到 title 而误杀有效样本）。真正兜底的是正文界面标记检测。
+    time.sleep(3)
+    try:
+        _meta = json.loads(wb.eval("JSON.stringify({t:document.title,u:location.href})") or "{}")
+    except Exception:  # noqa: BLE001
+        _meta = {}
+    _t = str(_meta.get("t") or "")
+    _u = str(_meta.get("u") or "")
+    if _t and "perplexity" not in _t.lower() and "perplexity" not in _u.lower():
+        wb.nav(url, new_tab=False)
+        time.sleep(8)
+        try:
+            _meta = json.loads(wb.eval("JSON.stringify({t:document.title,u:location.href})") or "{}")
+        except Exception:  # noqa: BLE001
+            _meta = {}
+        _t = str(_meta.get("t") or "")
+        _u = str(_meta.get("u") or "")
+        if _t and "perplexity" not in _t.lower() and "perplexity" not in _u.lower():
+            print(f"  ⚠️ 抓取目标不是 Perplexity（title={_t[:40]!r}）→ 本条记为无效")
+            return "", []
     t0 = time.time()
     # 等回答出现（有 <a href="http 且正文变长）
     while time.time() - t0 < wait:
@@ -85,10 +108,18 @@ def ask(wb, query_text, wait=45):
             time.sleep(3)                      # 等 sources 渲染完
             st2 = json.loads(wb.eval(READ_JS))
             merged = list(dict.fromkeys((st.get("links") or []) + (st2.get("links") or [])))
-            return st2.get("txt") or st.get("txt", ""), merged
+            _txt = st2.get("txt") or st.get("txt", "")
+            if any(m in _txt for m in ("创建新队友", "没有可显示的队友", "为您工作的持久型智能体")):
+                print("  ⚠️ 抓到的正文是应用界面（非 Perplexity 回答）→ 本条记为无效")
+                return "", []
+            return _txt, merged
     try:
         st = json.loads(wb.eval(READ_JS))
-        return st.get("txt", ""), st.get("links", [])
+        _txt = st.get("txt", "")
+        if any(m in _txt for m in ("创建新队友", "没有可显示的队友", "为您工作的持久型智能体")):
+            print("  ⚠️ 抓到的正文是应用界面（非 Perplexity 回答）→ 本条记为无效")
+            return "", []
+        return _txt, st.get("links", [])
     except Exception:  # noqa: BLE001
         return "", []
 
