@@ -3051,6 +3051,32 @@
    "needs_review": false,
    "added_at": "2026-12-05",
    "review_note": " | 2026-12-05 追加第 3 批检索（50kW 专属查询）：该页已答案型却仍未被检索，故把本卡定位从「按形态改就能被检索」下调为「形态是必要条件之一，不是充分条件」。"
+  },
+  {
+   "id": "identity_queries_get_cited",
+   "domain": "seo_geo",
+   "claim": "AI 引用我们时，命中的是**身份型查询**与**产品规格页**：2026-12-05 探针 5 条中唯一被引的是 `OCPP 1.6J DC fast charger manufacturer`（被引来源 = anariev.com 产品目录页）；成本比较型查询（Q01/Q03/Q13/Q16）全部被比价站/聚合站占位，我们不在来源里。",
+   "conditions": "规划 GEO 内容、或判断「该不该继续写成本长文抢 AI 引用」时",
+   "falsifier": "若后续 10 条成本型查询中出现 ≥2 次我们被列入来源，则「成本型查询抢不到」的判断需修正",
+   "source": {
+    "tier": "B",
+    "publisher": "ANARI 自有 GEO 探针（geo_ai_layer.py，Perplexity 层）",
+    "url": "https://www.anaricharge.com/",
+    "published": "2026-12-05",
+    "role": "own_data",
+    "accessed": "2026-12-05",
+    "note": "依据 knowledge/data/geo-retrieval-2026-12-05.md 末尾「首次捕获到被引用」"
+   },
+   "action": "① GEO 内容优先做**参数型/型号对照型**页面（对齐 manufacturer/model 查询），而非再写成本叙事长文；② 成本型查询的预期是「被比价站占位」，不按失败计；③ 若需成本页被引，先找可被引用的数据结构（表格/数据集），不是改标题",
+   "metric": "被列入来源的次数（按查询类型分组）",
+   "skill_target": [
+    "geo-ai-visibility"
+   ],
+   "risk": "medium",
+   "durability": "time_sensitive",
+   "review_due": "2027-06-05",
+   "needs_review": false,
+   "added_at": "2026-12-05"
   }
  ],
  "updated_at": "2026-12-02"

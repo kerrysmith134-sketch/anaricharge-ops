@@ -97,3 +97,27 @@
 - 任何基于检索存在性的判据，都**只能在单引擎上**成立
 - 报告里必须写「单引擎、单批次」，**不得写成"AI 不引用我们"**
 - 若要提升可信度，需要：付费搜索 API（Serper/SerpAPI）或多引擎账号，**这需要预算/账号决策**
+
+## 首次捕获到「我们被引用」（2026-12-05，能力探针）
+用 `geo_ai_layer.py` 探了 product 簇两条：
+
+| 查询 | 回答 | 来源数 | 被列入来源 | 被提及 |
+|---|---|---|---|---|
+| Q16 `modular DC charger upgrade 120 kW to 480 kW` | 3,512 字 | 4 | ❌（autelenergy / evb / beny / power-sonic）| ❌ |
+| **Q19 `OCPP 1.6J DC fast charger manufacturer`** | 3,113 字 | 8 | **✅** | **✅** |
+
+**Q19 被引用的来源是：`https://www.anariev.com/category/products/dc-ev-charging-stations/`**
+（我们的产品规格站，由另一个团队维护；不是 anaricharge.com）
+
+## 三个推断（写清证据强度）
+1. **身份型查询会被引用**（`manufacturer` 直指厂商）；成本比较型被聚合/比价站占位（pilotenergystorage / chargerigs / alibaba）
+   → 证据：Q19 ✅ vs Q01/Q03/Q13/Q16 ❌，n=5 探针
+2. **被引的是 anariev.com 的产品目录页，不是营销站**
+   → 证据：`our_sources` 只有那一条 anariev URL
+3. **营销站与规格站分工不同**：规格站承载"参数/型号"类可引用事实，营销站承载"成本/并网"叙事
+   → 与 GSC 数据一致：anaricharge 位次 19–28 而 AI 引用来自另一域名
+
+## 对策略的含义
+- 短期：**别再指望把 anaricharge 的成本页塞进 AI 引用**——那类查询被比价站占据
+- 可做：在 anaricharge 建**参数型/型号对照型**页面（不是叙事长文），对齐 Q19 这类身份查询
+- 边界：anariev.com 归另一团队，**我们不直接改**；可参考其结构
