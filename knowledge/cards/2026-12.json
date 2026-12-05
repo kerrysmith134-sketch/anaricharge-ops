@@ -3242,7 +3242,7 @@
   {
    "id": "gsc_generative_ai_report_measures_geo",
    "domain": "seo_geo",
-   "claim": "**GEO 现在可以在 GSC 里直接量**：Google 官方博客（2026-12）说明 Search Console 的生成式 AI 性能报告已加入 **点击与平均 CTR**（此前只有展示），可看到哪些页面从 AI 概览/AI Mode 的对话里带来访问。同一篇还给出：**AI Mode 的平均查询长度是传统查询的 3 倍**，且生成式 AI 建立在核心排名/质量系统上 → 既有 SEO 指引仍然有效。",
+   "claim": "**GEO 现在可以在 GSC 里直接量**：Google 官方博客（2026-12）说明 Search Console 的生成式 AI 性能报告已加入 **点击与平均 CTR**（此前只有展示），可看到哪些页面从 AI 概览/AI Mode 的对话里带来访问。同一篇还给出：**AI Mode 的平均查询长度是传统查询的 3 倍**，且生成式 AI 建立在核心排名/质量系统上 → 既有 SEO 指引仍然有效。 **但只到聚合层**：Google 同月说明 AI 查询更长更口语、每人不同，因隐私**不暴露单条查询**（改为查询组 + 曝光份额）→ 逐条证据仍需自建采样。",
    "conditions": "评估 GEO 效果、或决定「是否继续人工跑 Perplexity 采样」时",
    "falsifier": "若 GSC 该报告在 3 个月内仍不提供可导出/可 API 取用的点击数据，则 GEO 仍只能靠采样观测",
    "source": {
@@ -3253,7 +3253,7 @@
     "role": "core_frame",
     "accessed": "2026-12-05"
    },
-   "action": "① 每月在 GSC UI 的「生成式 AI 性能报告」记一次展示/点击/CTR（按页面），作为 GEO 的第一方度量；② 内容面向**长句/口语化查询**（AI Mode 查询长 3 倍）写「能直接当答案」的段落；③ 不要因为 AI 搜索而弃用基础 SEO（同一套排名/质量系统）",
+   "action": "① 每月在 GSC UI 的「生成式 AI 性能报告」记一次展示/点击/CTR（按页面），作为 GEO 的第一方度量；② 内容面向**长句/口语化查询**（AI Mode 查询长 3 倍）写「能直接当答案」的段落；③ 不要因为 AI 搜索而弃用基础 SEO（同一套排名/质量系统）；④ 别用 GSC 反推「哪条查询引用了我们」",
    "metric": "GSC 生成式 AI 报告的页面级点击（每月）",
    "skill_target": [
     "geo-ai-visibility",
@@ -3290,6 +3290,32 @@
    "review_due": "2027-06-05",
    "needs_review": false,
    "added_at": "2026-12-05"
+  },
+  {
+   "id": "gsc_ai_report_no_individual_queries",
+   "domain": "seo_geo",
+   "claim": "GSC 的生成式 AI 报告给的是**聚合点击/CTR 与查询组**，**不暴露单条 AI 查询**：Google 2026-12 官方说明 AI 驱动的搜索更长、更口语、且每个人都不一样 → 出于隐私无法逐条展示，改为「查询组 + 曝光份额」；同时新增平台属性（YouTube/Instagram/TikTok/X）的 AI 报告与属性组统一视图。",
+   "conditions": "打算用 GSC 逐条看「哪个 AI 查询引用了我们」，或评估是否需要继续自建采样时",
+   "falsifier": "若 GSC 开始逐条给出 AI 查询词，则该限制消失",
+   "source": {
+    "tier": "A",
+    "publisher": "Google Search Central Blog",
+    "url": "https://developers.google.com/search/blog/2026/12/search-generative-ai-insights",
+    "published": "2026-12",
+    "role": "core_frame",
+    "accessed": "2026-12-06"
+   },
+   "action": "① 每月在 GSC 记 AI 报告的**聚合点击/CTR**与查询组（页面级）；② **不要指望 GSC 给出单条 AI 查询**——逐条查询的证据仍只能来自自建采样（Perplexity 时注意限流，见 geo-baseline 记录）；③ 语义上区分：GSC=第一方聚合，采样=第三方逐条，两者不可互相替代",
+   "metric": "GSC AI 报告的月度点击/CTR（聚合）",
+   "skill_target": [
+    "geo-ai-visibility",
+    "marketing-measurement"
+   ],
+   "risk": "low",
+   "durability": "time_sensitive",
+   "review_due": "2027-06-05",
+   "needs_review": false,
+   "added_at": "2026-12-06"
   }
  ],
  "updated_at": "2026-12-02"
