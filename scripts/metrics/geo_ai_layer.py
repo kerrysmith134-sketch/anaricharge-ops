@@ -98,6 +98,8 @@ def main():
     ap.add_argument("--per-cluster", type=int, default=0)
     ap.add_argument("--ids", default="")
     ap.add_argument("--engine", default="perplexity")
+    ap.add_argument("--force", action="store_true",
+                    help="跳过采样节奏守卫（会破坏 8 周节奏，仅调试用）")
     ap.add_argument("--dry", action="store_true",
                     help="只测不写（容量演练用；不污染 geo-citations-ai.json 与 runs.jsonl）")
     ap.add_argument("--save-answers", action="store_true",
@@ -106,6 +108,22 @@ def main():
 
     queries = pick(a, load_queries())
     print(f"将测 {len(queries)} 条查询（引擎 {a.engine}）")
+
+    # 2026-12-05：采样节奏守卫。8 周协议要求每次间隔 ≥6.5 天；
+    # 提前采样会让「每 7 天 1 次」变成空话，且中位数没有统计意义。
+    if not getattr(a, "force", False):
+        try:
+            import subprocess as _sp
+            _cad = _sp.run(["python3", "scripts/knowledge/geo_cadence.py"],
+                           cwd=WS, capture_output=True, text=True, timeout=60).stdout
+            if "还不该采" in _cad:
+                print("  ⛔ 采样节奏未到（距上次 <6.5 天）——本次不采样。")
+                for _l in _cad.strip().splitlines()[-3:]:
+                    print("     " + _l.strip())
+                print("     到点后再跑；确需提前采请加 --force（会破坏 8 周节奏，不推荐）")
+                return 0
+        except Exception:
+            pass
     # 2026-12-05：脚本化路径已知不可靠（Perplexity 只渲染侧栏；Google 被扩展面板遮挡）。
     # 打印人工兜底清单，确保排期档在脚本失败时也能给出**可执行**的下一步。
     print("\n  ⚠️ 若本脚本失败（历史上 3 次：侧栏/扩展遮挡/快照报错），请走人工：")
