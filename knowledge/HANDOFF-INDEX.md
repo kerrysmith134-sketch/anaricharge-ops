@@ -27,6 +27,7 @@ python3 scripts/knowledge/guards_selftest.py         # 冻结/演练开关/索�
 ```bash
 python3 scripts/knowledge/targets_check.py           # 本月目标校准是否存在（周检已含）
 python3 scripts/knowledge/rule_verification.py list  # 哪些规则被验证过（confirmed/refuted/tested）
+python3 scripts/knowledge/inquiry_banner_selftest.py # 线上询盘成功页两态（脚本级双分支）
 python3 scripts/knowledge/experiments.py compare     # 内链实验复测（同一份数据不出结论）
 python3 scripts/knowledge/verdict_report.py --gsc <文件> --out knowledge/reports/2026-12-28-verdict.md
 ```
