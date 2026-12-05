@@ -71,7 +71,7 @@ python3 scripts/knowledge/cohort_verdict.py --gsc 08-execution/daily/gsc-cohort-
 → 覆盖不足时脚本会拒绝，**不要加 `--force` 硬读**。
 
 **读数时同步记三件事**（写进 `reports/2026-12-20-directional.md`）：
-① 主判 7 页点击/展示与基线差；② `cohort_live_check.py --expect new` 确认线上已是新标题；
+① 主判 7 页（可判 6 页）点击/展示与基线差；② `cohort_live_check.py --expect new` 确认线上已是新标题；
 ③ `cohort_contamination_check.py` 看窗口内有无他人改动。
 
 ## 四、12-28 · 14 天机械判定
