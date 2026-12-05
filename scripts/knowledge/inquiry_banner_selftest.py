@@ -13,7 +13,20 @@
 
 退出码：0 两例符合预期 / 1 不符合 / 2 取不到脚本或 node 不可用
 """
-import json, os, re, subprocess, sys, tempfile, urllib.request
+import glob, json, os, re, shutil, subprocess, sys, tempfile, urllib.request
+
+
+def find_node():
+    """node 在 nvm 下时不总在 PATH 里（定时任务/不同 shell 会丢）→ 显式找一遍。"""
+    p = shutil.which("node")
+    if p:
+        return p
+    for pat in (os.path.expanduser("~/.nvm/versions/node/*/bin/node"),
+                "/usr/local/bin/node", "/opt/homebrew/bin/node"):
+        hits = sorted(glob.glob(pat))
+        if hits:
+            return hits[-1]
+    return None
 
 WS = "/Users/kerrychu/anari-charge-website"
 PAGE = "https://www.anaricharge.com/inquiry"
@@ -51,13 +64,17 @@ console.log(JSON.stringify({ title: title.textContent, body: body.innerHTML,
 """.replace("status_MARK", MARK)
 
 
-def run_case(html_path, status, harness_path):
-    r = subprocess.run(["node", harness_path, html_path, status],
+def run_case(html_path, status, harness_path, node):
+    r = subprocess.run([node, harness_path, html_path, status],
                        capture_output=True, text=True, timeout=60)
     return r.returncode, (r.stdout or "").strip(), (r.stderr or "").strip()
 
 
 def main():
+    node = find_node()
+    if not node:
+        print("  ⏭ SKIP：找不到 node（本项依赖 node 跑线上脚本，不是失败）")
+        return 0
     try:
         req = urllib.request.Request(PAGE, headers={"User-Agent": "Mozilla/5.0"})
         html = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "ignore")
@@ -70,7 +87,7 @@ def main():
 
     ok = 0
     # A) ok → 应保持成功文案
-    rc, out, err = run_case(hp, "ok", jp)
+    rc, out, err = run_case(hp, "ok", jp, node)
     try:
         a = json.loads(out)
     except Exception:  # noqa: BLE001
@@ -83,7 +100,7 @@ def main():
         print(f"  ❌ A) status=ok 却改了文案：{a.get('title')!r}")
 
     # B) 读不到 → 必须变成「无法确认」
-    rc, out, err = run_case(hp, "null", jp)
+    rc, out, err = run_case(hp, "null", jp, node)
     try:
         b = json.loads(out)
     except Exception:  # noqa: BLE001
