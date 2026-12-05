@@ -128,3 +128,20 @@
 python3 scripts/knowledge/geo_baseline_probe.py     # 批量探 → knowledge/experiments/geo-baseline.json
 ```
 每条最多 3 次尝试；未知记 `unknown`（不当 0）。
+
+## 基线探测现状（2026-12-06 00:0x）：**被限流卡住**
+| 查询 | 最新结果 |
+|---|---|
+| 30 kW | unknown（3 次尝试均 chars=0）|
+| 40 kW | unknown |
+| 60 kW | unknown（71 字）|
+| 200 kW | ask 超时 |
+| **90 kW** | **cited**（早先单条跑，2,230 字/5 来源）|
+
+**判断**：本会话对 Perplexity 已连续查询 10+ 次，**大概率被限流**（单条早先能成功，批量后连续 0 字）。
+**处理**：停止探测；`geo_baseline_probe.py` 已加 `--delay`（默认 30s）与「每条新会话」。
+下次在**间隔 ≥几小时**后（或换网络）重跑：
+```bash
+python3 scripts/knowledge/geo_baseline_probe.py --delay 45
+```
+**在拿到 30/40/200 kW 的有效基线前，不执行加内链**（否则前后对比无意义）。

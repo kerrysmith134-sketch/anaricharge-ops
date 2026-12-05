@@ -1,0 +1,108 @@
+{
+ "experiment": "internal-links-2026-12",
+ "intervention_page": "/cost/30-kw-dc-fast-charging-station",
+ "target_inbound_before": 5,
+ "target_inbound_after": 25,
+ "edits": [
+  {
+   "page": "/blog/60kw-vs-120kw-dc-fast-charger-comparison-2026",
+   "anchor": "30 kW vs 60 kW cost",
+   "href": "/cost/30-kw-dc-fast-charging-station"
+  },
+  {
+   "page": "/blog/dc-fast-charger-specifications-20kw-to-960kw",
+   "anchor": "30 kW DC fast charger cost",
+   "href": "/cost/30-kw-dc-fast-charging-station"
+  },
+  {
+   "page": "/cost/120-kw-dc-fast-charging-station",
+   "anchor": "30 kW station cost",
+   "href": "/cost/30-kw-dc-fast-charging-station"
+  },
+  {
+   "page": "/cost/20-kw-dc-fast-charging-station",
+   "anchor": "30 kW DC fast charger cost",
+   "href": "/cost/30-kw-dc-fast-charging-station"
+  },
+  {
+   "page": "/cost/40-kw-dc-fast-charging-station",
+   "anchor": "30 kW charging station cost",
+   "href": "/cost/30-kw-dc-fast-charging-station"
+  },
+  {
+   "page": "/cost/90-kw-dc-fast-charging-station",
+   "anchor": "30 kW DC fast charger cost",
+   "href": "/cost/30-kw-dc-fast-charging-station"
+  },
+  {
+   "page": "/markets/bangladesh",
+   "anchor": "30 kW DC fast charger cost",
+   "href": "/cost/30-kw-dc-fast-charging-station"
+  },
+  {
+   "page": "/markets/india",
+   "anchor": "30 kW DC fast charger cost",
+   "href": "/cost/30-kw-dc-fast-charging-station"
+  },
+  {
+   "page": "/markets/indonesia",
+   "anchor": "30 kW DC fast charger cost",
+   "href": "/cost/30-kw-dc-fast-charging-station"
+  },
+  {
+   "page": "/markets/iraq",
+   "anchor": "30 kW DC fast charger cost",
+   "href": "/cost/30-kw-dc-fast-charging-station"
+  },
+  {
+   "page": "/products/aquila",
+   "anchor": "30 kW charging station cost",
+   "href": "/cost/30-kw-dc-fast-charging-station"
+  },
+  {
+   "page": "/products/pales",
+   "anchor": "30 kW DC fast charger cost",
+   "href": "/cost/30-kw-dc-fast-charging-station"
+  },
+  {
+   "page": "/blog/50kw-dc-charger-installation-cost",
+   "anchor": "30 kW DC fast charger cost",
+   "href": "/cost/30-kw-dc-fast-charging-station"
+  },
+  {
+   "page": "/blog/120kw-vs-180kw-vs-240kw-dc-fast-charger",
+   "anchor": "30 kW DC fast charger cost",
+   "href": "/cost/30-kw-dc-fast-charging-station"
+  },
+  {
+   "page": "/blog/800v-ultra-fast-ev-charging-architecture-guide",
+   "anchor": "30 kW DC fast charger cost",
+   "href": "/cost/30-kw-dc-fast-charging-station"
+  },
+  {
+   "page": "/blog/apartment-condo-ev-charging-roi",
+   "anchor": "30 kW DC fast charger cost",
+   "href": "/cost/30-kw-dc-fast-charging-station"
+  },
+  {
+   "page": "/blog/bess-peak-valley-arbitrage",
+   "anchor": "30 kW DC fast charger cost",
+   "href": "/cost/30-kw-dc-fast-charging-station"
+  },
+  {
+   "page": "/blog/bess-grid-connection-acceptance",
+   "anchor": "30 kW DC fast charger cost",
+   "href": "/cost/30-kw-dc-fast-charging-station"
+  },
+  {
+   "page": "/blog/bess-fire-safety-permitting",
+   "anchor": "30 kW DC fast charger cost",
+   "href": "/cost/30-kw-dc-fast-charging-station"
+  },
+  {
+   "page": "/blog/bess-operations-maintenance",
+   "anchor": "30 kW DC fast charger cost",
+   "href": "/cost/30-kw-dc-fast-charging-station"
+  }
+ ]
+}
