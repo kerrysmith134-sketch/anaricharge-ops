@@ -105,3 +105,18 @@ docs_links 全存在 · date_consistency 52 文件 0 漂移 · 周检 23 项全�
 ```
 交接三件套：`PLAYBOOK.md`（怎么跑）· `HANDOFF-DATES.md`（四个日期怎么做）·
 `reports/2026-12-round250-milestone.md`（到哪了 + 事故复盘）。
+
+## 2026-12-05 三条新结论（都有数据）
+1. **标题优化见底**：全站零点击 70 页中「长尾意图+位次9-15」仅 12 个可解；第二批筛选只得 5 个（<10）→ 按预注册作废。
+   可解页上界≈20，第一批已用 11。**产能应转向内链/参数页。**
+   → `reports/2026-12-05-title-path-exhausted.md`
+2. **GEO 引用是引擎依赖的**：同一条身份型查询 Perplexity 层被引（anariev 产品页），内置 web_search 层 0/4。
+   **不得写「AI 引用/不引用我们」**，只能写「哪个引擎、哪条查询」。
+   → `data/geo-retrieval-2026-12-05.md`
+3. **内链实验已预注册**：38 页卡在位次 11–30；Egypt/Morocco 入链为 0；干预 10 页 vs 对照 28 页，
+   主指标位次中位数，执行不早于 12-27。→ `preregistration-2026-12-internal-links.md`
+
+## 当前唯一红项（已知，非我方）
+周检「站点仓库干净」报红 = **并行团队正在写** `deploy-site.sh` / `workers/*` / newsletter 迁移。
+已核对：迁移已应用、不动询盘链路、部署脚本改动向后兼容（`reports/2026-12-05-parallel-newsletter-risk-check.md`）。
+**不要替他们 commit**；等其提交后周检自然转绿。
