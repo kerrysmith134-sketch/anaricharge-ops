@@ -140,3 +140,23 @@
 
 ## 对卡片 identity_queries_get_cited 的修正（写在卡片里）
 从「身份型查询会被引用」下调为「**引擎依赖**：Perplexity 层出现一次，web_search 层 0/4」。
+
+## 同一条查询、两个检索层：Perplexity 引我们，web_search 连来源都不含我们（2026-12-05）
+8 周协议第 8 次采样里，Perplexity 对这条查询把我们的 `/cost/120-kw-dc-fast-charging-station` 列入来源：
+
+```
+how much does a 120 kW DC fast charging station cost   →  Perplexity 来源含 anaricharge.com ✅
+```
+
+同一句查询用内置 `web_search` 跑，返回来源为：
+`aswanenergy` · `patsnap` · `thenbs` · `pilotenergystorage` · `elintacharge` · `autelenergy` · `alibaba` · `cn-newcom`
+→ **完全没有 anaricharge.com**（连"未被引用"都谈不上，是没进来源池）。
+
+### 这说明什么
+1. **"引擎依赖"从推断升级为实测**：同一查询、同一天，两个检索层结论相反
+2. **web_search 不能当作 Perplexity 的代理指标**——之前"检索存在性 0/2 批"只对 web_search 成立
+3. 对 12-28 之外的工作：**不能用 web_search 判定 GEO 成败**，也不能用它做竞品可见度的替代测量
+
+### 同类查询的另外两条（同样 Perplexity 引、web_search 不含）
+`EV charging installation cost transformer upgrade` · `modular DC charger upgrade 120 kW to 480 kW`
+→ 本次 web_search 返回的来源里同样没有我们。

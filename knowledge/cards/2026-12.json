@@ -3056,7 +3056,7 @@
   {
    "id": "identity_queries_get_cited",
    "domain": "seo_geo",
-   "claim": "**引擎依赖**：2026-12-05 在 Perplexity 层，`OCPP 1.6J DC fast charger manufacturer` 引用了 anariev.com 产品目录页（列入来源 + 提及）；但同类身份型查询在内置 web_search 层 **0/4 出现我们**。成本比较型查询在两个引擎上都未见我们（被比价/聚合站占位）。→ 不能得出「身份型查询我们会赢」，只能说「某引擎某条查询引用了产品页」。",
+   "claim": "**引擎依赖**：2026-12-05 在 Perplexity 层，`OCPP 1.6J DC fast charger manufacturer` 引用了 anariev.com 产品目录页（列入来源 + 提及）；但同类身份型查询在内置 web_search 层 **0/4 出现我们**。成本比较型查询在两个引擎上都未见我们（被比价/聚合站占位）。→ 不能得出「身份型查询我们会赢」，只能说「某引擎某条查询引用了产品页」。 **2026-12-05 追加实测（同一查询跨层对比）**：Perplexity 对「how much does a 120 kW … cost」把我们的 /cost/120-kw 页列入来源；同一句查询用内置 web_search 跑，返回来源里完全没有 anaricharge.com → 「引擎依赖」从推断变为实测，web_search 不能当 Perplexity 的代理指标。",
    "conditions": "规划 GEO 内容、或判断「该不该继续写成本长文抢 AI 引用」时",
    "falsifier": "若在 ≥2 个引擎、≥3 条身份型查询上都能被列入来源，才能升级为「身份型查询优势」；若 Perplexity 后续 3 次复测都不再出现，则本次属偶发",
    "source": {
@@ -3078,7 +3078,7 @@
    "review_due": "2027-06-05",
    "needs_review": false,
    "added_at": "2026-12-05",
-   "review_note": " | 2026-12-05 反证：web_search 身份型 4 条 0/4 出现 → 结论下调为「引擎依赖」。"
+   "review_note": " | 2026-12-05 反证：web_search 身份型 4 条 0/4 出现 → 结论下调为「引擎依赖」。 | 12-05 同查询跨层对比：Perplexity 引、web_search 不含。"
   },
   {
    "id": "publish_scope_needs_clean_tree",
