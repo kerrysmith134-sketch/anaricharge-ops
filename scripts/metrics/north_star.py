@@ -433,6 +433,12 @@ def main():
          "note": "含冷邮件 %s / 媒体首触 %s / 客稿投递 %s；冷邮件已暂停" % (
              actions_by.get("cold_email"), actions_by.get("media_pitch"), actions_by.get("guest_post_submission"))},
         {"kpi": "C.referring_domains", "value": rd_sec.get("domains"), "target": val("C.referring_domains")},
+        # 2026-12-05：北极星本体（SAQO + pipeline）此前只在 JSON 里、不进目标对照表。
+        # 现在列为 D 行：默认目标「12 月 ≥1 个 SAQO / ≥$80k pipeline」，可用 flywheel state 覆盖。
+        {"kpi": "D.saqo", "value": (ns["sections"].get("lead_lifecycle") or {}).get("saqo"),
+         "target": val("D.saqo") or 1, "note": "北极星：销售接受的合格项目机会（六条件）"},
+        {"kpi": "D.pipeline_usd", "value": (ns["sections"].get("lead_lifecycle") or {}).get("pipeline_usd"),
+         "target": val("D.pipeline_usd") or 80000, "note": "只算 SAQO 及以上"},
     ]
     def status(v, tg):
         if v is None or tg is None:
