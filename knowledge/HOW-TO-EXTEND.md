@@ -1,0 +1,56 @@
+# 怎么扩展这套机制（给下一个会话/人）
+
+> 本文件是**操作手册**，不是状态。状态看 [`STATUS.md`](STATUS.md)；时间看 [`TIMELINE.md`](TIMELINE.md)。
+> 里面每一条都是 2026-12 这一个月踩坑后写下的。
+
+## 一、加一张知识卡
+1. 从**原文**取证（`knowledge/raw/` 或定向抓的具体文章页，不是索引页）
+2. 写入 `knowledge/cards/<YYYY-MM>.json`，字段齐全：
+   `id / domain / claim / conditions / falsifier / source(tier,publisher,url,published,role,accessed) / action / metric / skill_target / risk / durability / review_due`
+3. **falsifier 写不出 → 这张卡作废**（不许"正确但不可证伪"）
+4. 跑三道：
+   ```bash
+   python3 scripts/knowledge/cards.py validate knowledge/cards/<月>.json --layers
+   python3 scripts/knowledge/rebuild_sections.py     # 渲染进 21 个技能
+   python3 scripts/knowledge/audit.py
+   ```
+5. 同步计数：`doc_counts_check.py` 会告你哪份文档数字过期
+
+## 二、加一条规则（文档规则 → 代码）
+1. `knowledge/rules.json` 加条目：`id / rule / doc / impl_file / impl_marker / status`
+2. **`impl_marker` 必须在代码里真实存在**（`rules_coverage_check.py --strict` 会核对）
+3. 实现后：`python3 scripts/knowledge/rules_coverage_check.py --strict`
+
+## 三、加一道守卫（只在异常时触发的检查）
+**这类代码最容易被写坏而无人发现**（2026-12 连续出现三道"假闸"）。
+1. 写实现
+2. **同时写反例测试**：放进 `cohort_gate_selftest.py` 或 `guards_selftest.py`，
+   断言"异常输入下它会拒绝"
+3. 进周检（`weekly_checks.sh` 的 `run "..."`）
+
+## 四、开一个实验
+1. **预注册**：`knowledge/preregistration-*.md`，必须含
+   假设 / 干预 / 对照 / 主指标 / 判据（PASS/部分/FAIL）/ 边界 / 前置条件 / 止损
+2. 若指标依赖外部引擎（Perplexity 等）：**先拿基线**，并记录无效/限流样本的识别方式
+3. 判读前**先排除混淆**（如"内链 vs 档位常见度"），把混淆写进预注册
+4. 结论写回 `rule_verification.py`（confirmed / refuted / inconclusive / tested）
+
+## 五、改文档时的硬规矩
+1. **用 `scripts/knowledge/safe_edit.py`**（替换后回读校验）——裸 `str.replace` 会静默不生效
+2. 改了数字 → 跑 `doc_counts_check.py`
+3. 改了日期/排期 → 跑 `stale_dates_check.py --strict`（防"已过期仍写成待办"）
+4. 文档里同时写"已完成"和"待办"是本项目最危险的状态
+
+## 六、每次收尾
+```bash
+bash scripts/knowledge/weekly_checks.sh --quick     # 33 项
+python3 scripts/knowledge/monthly_due.py            # 月度易忘事项
+git add -A knowledge scripts/knowledge && git commit && git push
+```
+**允许「未测」，不允许「没记」**：没数据写 `unavailable`，不要留空或填 0。
+
+## 七、不要做的事
+- 不替并行团队改他们的文件（R12/R14）；不 `git revert` 一个已成功推送的提交
+- 不在冻结期/队列观察窗内改页面
+- 不用 `web_search` 代替 Perplexity 判定 GEO（同日实测：同一查询两层结论相反）
+- 不把"渲染失败"记成"未被引"（低置信 → 排除分母 → 人工补测）
