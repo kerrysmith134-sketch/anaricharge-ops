@@ -8,6 +8,7 @@
 |---|---|
 | [`STATUS.md`](STATUS.md) | 当前状态 + 12-05 三结论 + 判定链加固 |
 | [`HANDOFF-DATES.md`](HANDOFF-DATES.md) | 四个日期各做什么（12-08 / 12-13 / 12-20 / 12-28）|
+| [`TIMELINE.md`](TIMELINE.md) | **一页时间线**：12 月/1 月各事件 + 已知阻塞 |
 | [`METHOD-MEASUREMENT.md`](METHOD-MEASUREMENT.md) | **下结论前必读**：10 条实测测量陷阱 |
 
 ## 一之二、最近一次收尾状态
