@@ -54,3 +54,14 @@ git add -A knowledge scripts/knowledge && git commit && git push
 - 不在冻结期/队列观察窗内改页面
 - 不用 `web_search` 代替 Perplexity 判定 GEO（同日实测：同一查询两层结论相反）
 - 不把"渲染失败"记成"未被引"（低置信 → 排除分母 → 人工补测）
+
+## 八、环境坑（2026-12 实测，5 次误判来源）
+| 坑 | 表现 | 处理 |
+|---|---|---|
+| **node 不在 PATH**（nvm 安装）| validate/check-facts/入链/插件冒烟/两态自测全报红，但直接跑是好的 | 脚本里显式找 `~/.nvm/versions/node/*/bin`；`selftest.sh` 已补兜底 |
+| **WebBridge 守护进程启动要写 `~/.kimi-webbridge/logs`** | `start` 报 operation not permitted | 需 full-access 重启；`wb.py health` 会显示 running=false |
+| **Perplexity 限流** | main 只 ~70 字、卡「进行中 55 秒」| 记 `rate_limited`，冷却 30–60 分钟后一次只探一条 |
+| **并行团队占用 site/** | 周检「站点仓库干净」红；12-13 0.5 步会拦 | 等其提交，不替他们 commit |
+| **浏览器桥把活动标签解析成 DSH 页面** | 抓到「新建会话/队友」文本 | READ_JS 收紧到 `<main>` + 界面标记检测 |
+
+**通用原则：报红先分辨「真失败 / 环境缺失 / 依赖被限流」，再动手。**
