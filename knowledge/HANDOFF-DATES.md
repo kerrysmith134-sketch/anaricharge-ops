@@ -17,6 +17,8 @@
 python3 scripts/knowledge/geo_cadence.py                       # 确认已过门槛
 python3 scripts/metrics/geo_ai_layer.py --ids Q01,Q03,Q05,Q06,Q10,Q11,Q13,Q16,Q19
 ```
+**自动跑也会写采样台账**（`geo-citations-ai-history.jsonl`，`mode=auto`，含 per_query）——
+原来只有人工 ingest 会写，`geo_cadence` 因此永远显示 7/8。
 判定成功：每条 `answer_chars > 0` 且 `sources` 非空。
 **脚本现在会标 `⚠️低置信`（来源空或回答<1500字 = 疑似页面没渲染完），并从被引率分母里排除**——
 这些条要**人工补测**，不能当「未被引」。（12-05 实测：同一条 Q19 两次 3598字/8来源，

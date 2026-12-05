@@ -214,6 +214,28 @@ def main():
         if low:
             print(f"   ⚠️ 低置信查询（不算 0，需人工补测）：{[r['id'] for r in low]}")
         print(f"  写入 {OUT} 与 {RUNS}")
+        # 2026-12-05：同步写一份「采样台账」行（与 geo_manual_ingest 同结构），
+        # 否则 geo_cadence/geo_ledger_check 读的是 history.jsonl，自动跑完仍显示 7/8。
+        HIST = (os.environ.get("GEO_HIST") or
+                os.path.join(WS, "08-execution/geo/geo-citations-ai-history.jsonl"))
+        rec = {"checked_at": dt.datetime.now().isoformat(timespec="seconds"),
+               "engine": a.engine, "mode": "auto",
+               "checked": len(rows),
+               "cited": sum(1 for r in rows if r.get("cited_in_sources")),
+               "mentioned": sum(1 for r in rows if r.get("mentioned")),
+               "low_confidence": len([r for r in rows if r.get("low_confidence")]),
+               "per_query": [{"q": r["q"], "cluster": r.get("cluster"),
+                              "cited": bool(r.get("cited_in_sources")),
+                              "mentioned": bool(r.get("mentioned")),
+                              "low_confidence": bool(r.get("low_confidence")),
+                              "sources": (r.get("sources") or [])[:3]} for r in rows]}
+        if getattr(a, "dry", False):
+            print("  [dry] 不写采样台账 history.jsonl")
+        else:
+            with open(HIST, "a", encoding="utf-8") as f:
+                f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+            print(f"  已追加采样台账：history.jsonl（第 {len(rows)} 条查询，per_query 含 {len(rows)} 项）")
+
     finally:
         try:
             cleanup_all(verbose=False)
