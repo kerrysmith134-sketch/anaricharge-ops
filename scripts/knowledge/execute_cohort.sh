@@ -51,6 +51,18 @@ if d.get("active") and today <= end:
 print("  ✅ 已过冻结期")
 PY
 
+step "0.5/7 站点工作区必须干净（防把别人的未提交改动一起发布）"
+if [ "$APPLY" -eq 1 ]; then
+  DIRTY=$(git -C "$SITE" status --porcelain -- site/ | wc -l | tr -d " ")
+  if [ "$DIRTY" != "0" ]; then
+    git -C "$SITE" status --porcelain -- site/ | head -5 | sed "s/^/     /"
+    fail "站点 site/ 有 $DIRTY 个未提交改动——可能是并行团队在写。等其提交或人工确认后再执行"
+  fi
+  echo "  ✅ site/ 干净"
+else
+  echo "  （dry-run：跳过）"
+fi
+
 step "1/7 补丁 dry-run（校验旧值可精确匹配）"
 python3 scripts/knowledge/apply_cohort.py || fail "dry-run 未通过（某些页旧值已变，需人工核对）"
 
