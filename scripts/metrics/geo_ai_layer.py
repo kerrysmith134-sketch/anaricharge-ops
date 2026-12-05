@@ -71,28 +71,27 @@ def pick(args, queries):
 def ask(wb, query_text, wait=45):
     """在 Perplexity 里跑一条查询，返回 (answer_text, links[])。"""
     url = "https://www.perplexity.ai/search?q=" + urllib.parse.quote(query_text)
-    wb.nav(url, new_tab=False)
-    # 2026-12-05：抓错标签页防线。实测 60/90 kW 两条连续拿到 1,181 字，内容竟是 DSH 自己的界面
-    # （「创建新队友 / 项目 / 会话」）→ 抓到应用页，不是 Perplexity。这类是**无效抓取**，不是「未被引」。
-    # 注意：wb.eval 返回的是 JS 结果字符串，读 title 要 JSON.stringify 再解析；解析不到就**不阻断**
-    # （宁可按原有逻辑继续，也不要因读不到 title 而误杀有效样本）。真正兜底的是正文界面标记检测。
+    wb.nav(url, new_tab=True)   # 2026-12-05：新标签页，避免读到用户当前页（DSH）
+    # 2026-12-05：抓错标签页防线（第二版）。实测 60/90 kW 两条连续拿到 1,181 字，
+    # 正文竟是 DSH 自己的界面（创建新队友/项目/会话）→ 抓到应用页而非 Perplexity。
+    # 修法：① 用新标签页打开（不碰用户的 DSH 标签）；② 用 wb.js 读 title/url 校验；
+    # ③ 正文含应用界面标记 → 判无效（无效抓取 ≠ 低置信）。
     time.sleep(3)
     try:
-        _meta = json.loads(wb.eval("JSON.stringify({t:document.title,u:location.href})") or "{}")
+        _meta = wb.js("({t:document.title,u:location.href})") or {}
     except Exception:  # noqa: BLE001
         _meta = {}
-    _t = str(_meta.get("t") or "")
-    _u = str(_meta.get("u") or "")
+    _t = str(_meta.get("t") or "") if isinstance(_meta, dict) else ""
+    _u = str(_meta.get("u") or "") if isinstance(_meta, dict) else ""
     if _t and "perplexity" not in _t.lower() and "perplexity" not in _u.lower():
-        wb.nav(url, new_tab=False)
+        wb.nav(url, new_tab=True)
         time.sleep(8)
         try:
-            _meta = json.loads(wb.eval("JSON.stringify({t:document.title,u:location.href})") or "{}")
+            _meta = wb.js("({t:document.title,u:location.href})") or {}
         except Exception:  # noqa: BLE001
             _meta = {}
-        _t = str(_meta.get("t") or "")
-        _u = str(_meta.get("u") or "")
-        if _t and "perplexity" not in _t.lower() and "perplexity" not in _u.lower():
+        _t = str(_meta.get("t") or "") if isinstance(_meta, dict) else ""
+        if _t and "perplexity" not in _t.lower():
             print(f"  ⚠️ 抓取目标不是 Perplexity（title={_t[:40]!r}）→ 本条记为无效")
             return "", []
     t0 = time.time()
