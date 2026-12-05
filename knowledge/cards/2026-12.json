@@ -2915,9 +2915,10 @@
    ],
    "risk": "low",
    "durability": "time_sensitive",
-   "review_due": "2027-03-04",
+   "review_due": "2027-01-05",
    "needs_review": false,
-   "added_at": "2026-12-04"
+   "added_at": "2026-12-04",
+   "review_note": " | 2026-12-05 复核：并行团队已实现 `POST /newsletter`（Brevo DOI）+ 迁移已应用生产 D1，但**页脚表单尚未上线**（首页 newsletter 出现 0 次；端点仅返回 403 白名单）。→ 结论不变（仍 0 订阅者），但**一条显式同意通道已在路上**；上线后需重算。"
   },
   {
    "id": "jtbd_segment_by_circumstance",
