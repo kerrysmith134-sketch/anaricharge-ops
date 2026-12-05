@@ -98,12 +98,20 @@ def main():
     ap.add_argument("--per-cluster", type=int, default=0)
     ap.add_argument("--ids", default="")
     ap.add_argument("--engine", default="perplexity")
+    ap.add_argument("--dry", action="store_true",
+                    help="只测不写（容量演练用；不污染 geo-citations-ai.json 与 runs.jsonl）")
     ap.add_argument("--save-answers", action="store_true",
                     help="把回答正文存进 row.answer（吸收分析需要；默认关）")
     a = ap.parse_args()
 
     queries = pick(a, load_queries())
     print(f"将测 {len(queries)} 条查询（引擎 {a.engine}）")
+    # 2026-12-05：脚本化路径已知不可靠（Perplexity 只渲染侧栏；Google 被扩展面板遮挡）。
+    # 打印人工兜底清单，确保排期档在脚本失败时也能给出**可执行**的下一步。
+    print("\n  ⚠️ 若本脚本失败（历史上 3 次：侧栏/扩展遮挡/快照报错），请走人工：")
+    print("     1) knowledge/data/geo-answers-2026-12-08.md 顶部「最小可完成版」9 条（约 15 分钟）")
+    print("     2) python3 scripts/knowledge/geo_manual_ingest.py --dry  → 再跑不带 --dry")
+    print("     3) python3 scripts/knowledge/geo_ledger_check.py")
     wb = WB(session="geo")
     try:
         rows = []
@@ -136,13 +144,16 @@ def main():
                      "answer": ((txt or "")[:6000] if getattr(a, "save_answers", False) else ""),
                    "sources": rival[:12],
                    "checked_at": dt.datetime.now().isoformat(timespec="seconds")}
+            # 2026-12-05：低置信度标记（来源空 或 回答<1500 字 → 疑似未完整渲染，不算「真的没引」）
+            row["low_confidence"] = bool(not row["sources"] or row["answer_chars"] < 1500)
             rows.append(row)
             print(f"  {'✅' if cited_in_sources else '❌'} {row['id']} [{row['cluster']}] {q['q'][:52]} "
                   f"| 回答 {row['answer_chars']} 字 | 来源 {len(rival)} 个"
                   f" | 列入来源 {'✅' if cited_in_sources else '❌'} · 提及 {'✅' if mentioned else '❌'}"
                   f" · DOI {'✅' if doi_cited else '❌'}"
                   + (f" | 我们: {', '.join(our_sources[:2])}" if our_sources else "")
-                  + (f" | 前3: {', '.join(rival[:3])}" if rival else ""))
+                  + (f" | 前3: {', '.join(rival[:3])}" if rival else "")
+                  + (" | ⚠️低置信（疑似未完整渲染）" if row.get("low_confidence") else ""))
 
         old = []
         if os.path.exists(OUT):
@@ -155,7 +166,10 @@ def main():
         payload = {"layer": "ai_engine", "engine": a.engine,
                    "checked_at": dt.datetime.now().isoformat(timespec="seconds"),
                    "rows": merged}
-        json.dump(payload, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        if getattr(a, "dry", False):
+            print("\n  [dry] 不写 geo-citations-ai.json / runs.jsonl（容量演练）")
+        else:
+            json.dump(payload, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         # 每轮一行的追加台账：旧文件只保留"每个查询最后一次"，会抹掉趋势。
         snap = {"checked_at": payload["checked_at"], "engine": a.engine,
                 "panel": [r["id"] for r in rows],
@@ -163,8 +177,9 @@ def main():
                 "cited_in_sources": sum(1 for r in rows if r["cited_in_sources"]),
                 "mentioned": sum(1 for r in rows if r["mentioned"]),
                 "doi_cited": sum(1 for r in rows if r["doi_cited"])}
-        with open(RUNS, "a", encoding="utf-8") as f:
-            f.write(json.dumps(snap, ensure_ascii=False) + "\n")
+        if not getattr(a, "dry", False):
+            with open(RUNS, "a", encoding="utf-8") as f:
+                f.write(json.dumps(snap, ensure_ascii=False) + "\n")
         n = len(rows)
         c = sum(1 for r in rows if r["cited_in_sources"])
         m = sum(1 for r in rows if r["mentioned"])

@@ -260,14 +260,18 @@ def main():
         latest = max(cand, key=os.path.getmtime)
         d = local_json(latest, {}) or {}
         inspected = int(d.get("inspected") or 0)
-        passed = int((d.get("verdict_dist") or {}).get("PASS") or 0)
+        # 2026-12-04：新审计脚本把统计放在 summary.by_verdict / summary.by_coverage
+        # （旧版是 verdict_dist）。两套都读，否则新版文件会被算成 0% —— 今天正是这样错的。
+        _sum = d.get("summary") or {}
+        passed = int((d.get("verdict_dist") or {}).get("PASS")
+                     or (_sum.get("by_verdict") or {}).get("PASS") or 0)
         ns["sections"]["indexing"] = {
             "file": os.path.basename(latest),
             "inspected": inspected,
             "indexed": passed,
             "indexed_pct": round(passed / inspected * 100, 1) if inspected else None,
             "sitemap_urls": d.get("sitemap_urls"),
-            "not_indexed": d.get("coverage_dist"),
+            "not_indexed": d.get("coverage_dist") or (_sum.get("by_coverage") or None),
         }
     else:
         ns["sections"]["indexing"] = {"note": "尚无 index-coverage*.json（跑 scripts/index_coverage.py）"}

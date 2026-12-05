@@ -347,7 +347,8 @@ def cohort_block(gsc_pages, day, days, want_cache=False):
             latest = max(cands, key=os.path.getmtime)
             cov = json.load(open(latest, encoding="utf-8"))
             idx = {}
-            for r in cov.get("rows") or []:
+            # 2026-12-05：新审计输出把逐页数组放在 results（旧版是 rows），两种都认
+            for r in (cov.get("rows") or cov.get("results") or []):
                 u = (r.get("url") or "").replace("http://", "https://")
                 key = u.replace("https://www.anaricharge.com", "").rstrip("/") or "/"
                 idx[key] = (r.get("verdict") == "PASS")
@@ -788,6 +789,20 @@ def build(day, days, raw_path, lag_days=2, end_override=None):
                 "Brevo 与 D1 分列，不合并。",
     }
 
+    # --- AI 可见度（2026-12-05 新增）：GA4 AI 引荐 + GEO 抽样；GSC 生成式 AI 报告 API 未开放 ---
+    try:
+        import ai_visibility as aiv
+        av = aiv.collect(start, end)
+        out["ai_visibility"] = av
+        try:
+            os.makedirs(DAILY, exist_ok=True)
+            json.dump(av, open(os.path.join(DAILY, "ai-visibility-%s.json" % day.strftime("%Y%m%d")),
+                               "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        except Exception:  # noqa: BLE001
+            pass
+    except Exception as e:  # noqa: BLE001
+        out.setdefault("errors", []).append("AI 可见度统计失败: %s" % str(e)[:160])
+
     out["notes"] = [
         "本文件由 scripts/metrics/daily_dashboard.py 生成，可重复执行（幂等）。",
         "KPI 口径：GSC 页面维度 / 无维度总量；查询词维度仅作选题参考（AGENTS.md §3）。",
@@ -843,8 +858,8 @@ def main():
         bi = co.get("by_index_status") or {}
         if bi:
             print("cohort(按收录): 已收录 %s 页 / 页均 %s | 未收录 %s 页 / 页均 %s"
-                  % (bi["indexed"]["pages"], bi["indexed"]["impr_per_page_month"],
-                     bi["not_indexed"]["pages"], bi["not_indexed"]["impr_per_page_month"]))
+                  % (bi["indexed"]["pages"], bi["indexed"].get("impr_per_page_month"),
+                     bi["not_indexed"]["pages"], bi["not_indexed"].get("impr_per_page_month")))
     wow = d["week_over_week"]
     print("WoW(as requested):", json.dumps(wow["as_requested"]["change_pct"], ensure_ascii=False))
     if wow.get("comparable_finalized"):
@@ -863,6 +878,14 @@ def main():
     print("weekly_series:", "%d weeks（%s..%s）" % (
         len(ws), ws[0]["week_start"] if ws else "-", ws[-1]["week_end"] if ws else "-"))
     print("inquiries_d1:", json.dumps(dash.get("inquiries_d1"), ensure_ascii=False))
+    av = dash.get("ai_visibility") or {}
+    if av:
+        h = av.get("headline") or {}
+        print("AI 可见度: GA4 AI 引荐 %s sessions | GEO 引用率 %s%% | GSC 生成式 AI %s"
+              % (h.get("ai_referral_sessions"), h.get("geo_citation_rate_pct"),
+                 "unavailable(API 无该类型)" if h.get("gsc_generative_ai") == "unavailable"
+                 else h.get("gsc_generative_ai")))
+
     print("inquiries:", json.dumps(dash.get("inquiries"), ensure_ascii=False))
     return 0
 

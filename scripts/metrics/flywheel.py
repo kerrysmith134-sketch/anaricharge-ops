@@ -1253,6 +1253,43 @@ ROUTE_DEFAULT = ("schedule-64b5e246-e09c-401f-8219-e5e20906f41a", "数据飞轮�
 JUDGMENT_TYPES = ("method", "build", "strengthen", "capability", "stop", "retire", "expand", "redefine")
 ASSIGNEE_RULE_SINCE = "2026-11-21"
 
+# 2026-12-04：判定的「可证伪」与「信用分配」
+# 为什么：133 条判定里 0 条写下过可验证的预测，于是每轮只能靠印象判断"上次那条到底有没有用"。
+# 规则：会产生结果的判定（换方法/新建/加强/停/退役）必须带 predict，否则 evolve 拒写。
+# 不要求 predict 的类型：measurement/correction/fix（记录事实）与 capability（能力建设，
+# 往往无法直接映射到一个 KPI —— 硬塞一个数字只会制造假信号）。
+PREDICT_REQUIRED_TYPES = ("method", "build", "strengthen", "stop", "retire", "expand", "redefine")
+SEED = os.path.join(FW, "calibration-seed.json")
+CALIB = os.path.join(FW, "calibration.jsonl")
+
+
+def parse_predict(spec):
+    """解析 --predict。支持两种写法：
+      "KPI:higher:90:14"                      （kpi:方向:阈值:观察窗天数）
+      '{"kpi":..,"direction":"higher","threshold":90,"window_days":14}'
+    返回 dict；非法输入抛 ValueError。
+    """
+    if not spec:
+        raise ValueError("空 predict")
+    spec = spec.strip()
+    if spec.startswith("{"):
+        d = json.loads(spec)
+    else:
+        parts = spec.split(":")
+        if len(parts) != 4:
+            raise ValueError("格式应为 KPI:higher|lower:阈值:观察窗天数")
+        d = {"kpi": parts[0], "direction": parts[1],
+             "threshold": float(parts[2]), "window_days": int(parts[3])}
+    d["kpi"] = str(d["kpi"]).strip()
+    d["direction"] = str(d["direction"]).strip().lower()
+    if d["direction"] not in ("higher", "lower"):
+        raise ValueError("direction 只能是 higher / lower")
+    d["threshold"] = float(d["threshold"])
+    d["window_days"] = int(d["window_days"])
+    if not 1 <= d["window_days"] <= 90:
+        raise ValueError("window_days 应在 1..90")
+    return d
+
 
 def propose(kpis, gap_rows, snap, only=None):
     """按依赖链找根因，每个 Pod 只给 1–2 条可执行动作。
@@ -1364,7 +1401,7 @@ def lint_assignments():
 
 
 def cmd_evolve(a):
-    """写一条带指派的进化判定 —— 没有 assignee 直接拒绝（铁律 1）。"""
+    """写一条带指派（且须可证伪）的进化判定。"""
     if not (a.assignee or "").strip():
         print("❌ 拒绝写入：每条进化判定必须指派到具体档位（--assignee）。"
               "没有指派的判定 = 无效判定。")
@@ -1372,20 +1409,191 @@ def cmd_evolve(a):
     rec = {"date": today(), "type": a.type, "change": a.change,
            "because": a.because, "evidence": a.evidence,
            "assignee": a.assignee, "generated_by": "flywheel.py evolve"}
+    # 2026-12-04：会改结果的判定必须写下可验证的预测（否则事后无法评分）；
+    # capability/measurement/correction/fix 可选——但**只要给了就必须解析并保存**
+    # （曾漏掉这步：capability 传了 --predict 被静默丢弃，评分时查不到）
+    if a.type in PREDICT_REQUIRED_TYPES and not (a.predict or "").strip():
+        print("❌ 拒绝写入：type=%s 属于会改变结果的判定，必须给 --predict "
+              "（例：A.index_coverage_pct:higher:90:14）。没有预测就没有信用分配。" % a.type)
+        return 2
+    if (a.predict or "").strip():
+        try:
+            pr = parse_predict(a.predict)
+        except Exception as e:  # noqa: BLE001
+            print("❌ --predict 解析失败：%s" % e)
+            return 2
+        st = load(STATE, {}) or {}
+        latest = st.get("kpis_latest") or {}
+        pr["baseline"] = (latest.get("values") or {}).get(pr["kpi"])
+        pr["baseline_date"] = latest.get("date")
+        rec["predict"] = pr
     try:
         with open(EVO, "a", encoding="utf-8") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
     except Exception as e:  # noqa: BLE001
         print("❌ 写入失败：%s" % e)
         return 1
-    print("✅ 已记录判定 type=%s assignee=%s" % (a.type, a.assignee))
+    print("✅ 已记录判定 type=%s assignee=%s%s" % (
+        a.type, a.assignee,
+        ("，预测 %s %s %s（%s 天）" % (rec["predict"]["kpi"], rec["predict"]["direction"],
+                                    rec["predict"]["threshold"], rec["predict"]["window_days"]))
+        if rec.get("predict") else ""))
     return 0
+
+
+def _load_jsonl(path):
+    rows = []
+    if not os.path.exists(path):
+        return rows
+    for line in open(path, encoding="utf-8"):
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            rows.append(json.loads(line))
+        except Exception:  # noqa: BLE001
+            pass
+    return rows
+
+
+def _kpi_at(date_str, state, kpi):
+    """取 >= date_str 的最早一条快照值；没有则退回最后一条，并标记 late。"""
+    rows = state.get("history") or []
+    after = [r for r in rows if str(r.get("date") or "") >= date_str]
+    if after:
+        r = after[0]
+        return (r.get("kpis") or {}).get(kpi), r.get("date"), False
+    if rows:
+        r = rows[-1]
+        return (r.get("kpis") or {}).get(kpi), r.get("date"), True
+    return None, None, True
+
+
+def score(print_it=True, write=True):
+    """判定信用分配：把每条带 predict 的判定与到期后的真实 KPI 对齐，算命中率。
+
+    只读。产出 calibration-<date>.json + 追加一行汇总到 calibration.jsonl。
+    预测来源两类：
+      ① evolutions.jsonl 里带 predict 的判定（2026-12-04 起强制）
+      ② calibration-seed.json 里**在看到结果之前就写在别处**的预测（带 stated_in 证据路径）
+    """
+    state = load(STATE, {}) or {}
+    items = []
+    for rec in _load_jsonl(EVO):
+        pr = rec.get("predict")
+        if pr:
+            items.append({"date": rec.get("date"), "type": rec.get("type"),
+                          "assignee": rec.get("assignee"), "change": rec.get("change"),
+                          "predict": pr, "source": "evolutions.jsonl"})
+    for rec in _load_jsonl(SEED):
+        items.append({"date": rec.get("date"), "type": rec.get("type"),
+                      "assignee": rec.get("assignee"), "change": rec.get("change"),
+                      "predict": rec.get("predict"), "source": rec.get("stated_in") or "seed"})
+    t = dt.date.today()
+    decided, hits, pending, undecidable, trivial_rows = [], [], [], [], []
+    for it in items:
+        pr = it.get("predict") or {}
+        if not pr.get("kpi") or pr.get("threshold") is None:
+            undecidable.append({**it, "why": "predict 不完整"})
+            continue
+        try:
+            due = dt.date.fromisoformat(str(it["date"])) + dt.timedelta(days=int(pr["window_days"]))
+        except Exception:  # noqa: BLE001
+            undecidable.append({**it, "why": "日期非法"})
+            continue
+        row = {"date": it["date"], "type": it["type"], "assignee": it["assignee"],
+               "kpi": pr["kpi"], "direction": pr["direction"], "threshold": pr["threshold"],
+               "due": due.isoformat(), "baseline": pr.get("baseline"),
+               "source": it["source"], "change": (it.get("change") or "")[:80]}
+        base = pr.get("baseline")
+        trivial = False
+        if base is not None:
+            try:
+                trivial = (float(base) >= float(pr["threshold"]) if pr["direction"] == "higher"
+                           else float(base) <= float(pr["threshold"]))
+            except Exception:  # noqa: BLE001
+                trivial = False
+        if trivial:
+            row["status"] = "trivial"
+            row["why"] = "基线 %s 已满足阈值（预测不可能失败，无信息量）" % base
+            trivial_rows.append(row)
+            continue
+        if t < due:
+            row["status"] = "pending"
+            pending.append(row)
+            continue
+        val, sample_date, late = _kpi_at(due.isoformat(), state, pr["kpi"])
+        row["sample"] = val
+        row["sample_date"] = sample_date
+        row["late_sample"] = late
+        if val is None:
+            row["status"] = "undecidable"
+            undecidable.append(row)
+            continue
+        hit = (val >= pr["threshold"]) if pr["direction"] == "higher" else (val <= pr["threshold"])
+        row["status"] = "hit" if hit else "miss"
+        decided.append(row)
+        if hit:
+            hits.append(row)
+
+    def rate(rows):
+        h = sum(1 for r in rows if r.get("status") == "hit")
+        return h, len(rows), (round(h / len(rows) * 100, 1) if rows else None)
+
+    by_type = {}
+    for r in decided:
+        by_type.setdefault(r["type"] or "?", []).append(r)
+    by_assignee = {}
+    for r in decided:
+        by_assignee.setdefault((r["assignee"] or "?").split("（")[0], []).append(r)
+
+    out = {"generated_at": dt.datetime.now().isoformat(timespec="seconds"),
+           "total_items": len(items),
+           "decided": len(decided), "hits": len(hits),
+           "hit_rate": round(len(hits) / len(decided) * 100, 1) if decided else None,
+           "pending": len(pending), "undecidable": len(undecidable),
+           "trivial": len(trivial_rows),
+           "decided_rows": decided,
+           "by_type": {k: {"hit": rate(v)[0], "n": rate(v)[1], "rate": rate(v)[2]}
+                       for k, v in sorted(by_type.items())},
+           "by_assignee": {k: {"hit": rate(v)[0], "n": rate(v)[1], "rate": rate(v)[2]}
+                           for k, v in sorted(by_assignee.items())},
+           "pending_rows": pending, "trivial_rows": trivial_rows}
+    if write:
+        save(os.path.join(FW, "calibration-%s.json" % t.isoformat()), out)
+        try:
+            with open(CALIB, "a", encoding="utf-8") as f:
+                f.write(json.dumps({"date": t.isoformat(), "decided": len(decided),
+                                    "hits": len(hits), "hit_rate": out["hit_rate"],
+                                    "pending": len(pending)}, ensure_ascii=False) + "\n")
+        except Exception:  # noqa: BLE001
+            pass
+
+    if print_it:
+        print("=== 判定命中率（校准）%s ===" % t.isoformat())
+        if not decided:
+            print("已裁决 0 条：还没有到期的预测（pending %d）" % len(pending))
+        else:
+            print("已裁决 %d 条 · 命中 %d（%.1f%%）· 待观察 %d · 无信息量 %d · 不可判 %d" % (
+                len(decided), len(hits), out["hit_rate"], len(pending),
+                len(trivial_rows), len(undecidable)))
+            print("按类型：" + " · ".join("%s %d/%d" % (k, v["hit"], v["n"]) for k, v in out["by_type"].items()))
+            print("按档位：" + " · ".join("%s %d/%d" % (k, v["hit"], v["n"]) for k, v in out["by_assignee"].items()))
+        mark = {"hit": "✅", "miss": "❌", "pending": "⏳", "undecidable": "❔", "trivial": "⚪️"}
+        for r in decided + pending + trivial_rows + undecidable:
+            print("  %s %s %-10s %s %s %s → %s（样本 %s%s）" % (
+                mark.get(r.get("status"), "?"), r.get("date"), r.get("type"),
+                r.get("kpi"), r.get("direction"), r.get("threshold"),
+                r.get("sample", r.get("why", "-")), r.get("sample_date") or "-",
+                "，迟到样本" if r.get("late_sample") else ""))
+        print("→ 08-execution/flywheel/calibration-%s.json" % t.isoformat())
+    return out
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["snapshot", "evaluate", "gaps", "propose", "status",
-                                    "lint", "evolve"],
+                                    "lint", "evolve", "score"],
                     help="lint=指派合规检查（非零=本轮动作不合规）；evolve=写一条带指派的判定")
     ap.add_argument("--only", default="", help="propose 用：只生成这些 KPI 的动作（逗号分隔，按给定顺序）")
     ap.add_argument("--write", action="store_true",
@@ -1397,6 +1605,8 @@ def main():
     ap.add_argument("--because", default="", help="evolve 用：为什么（根因）")
     ap.add_argument("--evidence", default="", help="evolve 用：证据路径/读数")
     ap.add_argument("--assignee", default="", help="evolve 用：指派到的档位或 schedule id（必填）")
+    ap.add_argument("--predict", default="",
+                    help="evolve 用（method/build/strengthen/stop/retire 必填）：KPI:higher|lower:阈值:观察窗天数")
     a = ap.parse_args()
     state = load(STATE, None)
     if not state:
@@ -1404,6 +1614,9 @@ def main():
 
     if a.cmd == "evolve":
         return cmd_evolve(a)
+    if a.cmd == "score":
+        score()
+        return 0
     if a.cmd == "lint":
         broken, hist = lint_assignments()
         for b in broken:
@@ -1463,6 +1676,15 @@ def main():
             print("⚠️ 指派合规：%d 条 next-actions 不合规（跑 flywheel.py lint 看明细）" % len(_broken))
         if _hist:
             print("⚠️ 历史无指派判定：%d 条（规则生效后累计）" % len(_hist))
+        # 信用分配：判定命中率（只读，不写文件，避免门禁每跑一次就落一份报告）
+        try:
+            _cal = score(print_it=False, write=False)
+            if _cal.get("decided"):
+                print("校准：已裁决 %s 条 · 命中 %s（%s%%）· 待观察 %s · 无信息量 %s" % (
+                    _cal["decided"], _cal["hits"], _cal["hit_rate"],
+                    _cal["pending"], _cal.get("trivial", 0)))
+        except Exception as e:  # noqa: BLE001
+            print("⚠️ 校准失败：%s" % str(e)[:80])
         return 0
 
     snap = snapshot()
