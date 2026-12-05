@@ -30,6 +30,7 @@ python3 scripts/knowledge/guards_selftest.py         # 冻结/演练开关/索�
 闭环相关（2026-12-05 新增）：
 ```bash
 python3 scripts/knowledge/targets_check.py           # 本月目标校准是否存在（周检已含）
+python3 scripts/knowledge/monthly_due.py              # 月度易忘事项（校准/循环/GSC AI/复测/第二批）
 python3 scripts/knowledge/rule_verification.py list  # 哪些规则被验证过（confirmed/refuted/tested）
 python3 scripts/knowledge/inquiry_banner_selftest.py # 线上询盘成功页两态（脚本级双分支）
 python3 scripts/knowledge/experiments.py compare     # 内链实验复测（同一份数据不出结论）
