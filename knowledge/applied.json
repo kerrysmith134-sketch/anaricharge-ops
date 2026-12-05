@@ -132,7 +132,8 @@
   "rankings_are_vanity",
   "reply_count_needs_triage",
   "trend_not_single_week",
-  "wikipedia_did_5_45"
+  "wikipedia_did_5_45",
+  "zero_click_triage_before_refresh"
  ],
  "team/paid-ads-ops": [
   "ad_rank_components",
@@ -205,7 +206,8 @@
   "seo_four_jobs_order",
   "tech_priority_by_impact",
   "tech_priority_formula",
-  "title_change_needs_date_bump"
+  "title_change_needs_date_bump",
+  "zero_click_triage_before_refresh"
  ],
  "team/web-perf": [
   "cwr_field_data_75",

@@ -100,6 +100,24 @@
    "impl_marker": "12-27",
    "status": "manual",
    "since": "2026-12-27"
+  },
+  {
+   "id": "weak_contamination_tolerated",
+   "rule": "窗口内只加内链 → 记弱污染，主判保留",
+   "doc": "预注册五之三/报告",
+   "impl_file": "scripts/knowledge/cohort_verdict.py",
+   "impl_marker": "其它改动不算强污染",
+   "status": "implemented",
+   "since": "2026-12-04"
+  },
+  {
+   "id": "zero_click_triage",
+   "rule": "报零点击优化空间前先按查询类型分层",
+   "doc": "卡片 zero_click_triage_before_refresh",
+   "impl_file": "scripts/knowledge/cohort_query_mix.py",
+   "impl_marker": "--zero-click",
+   "status": "implemented",
+   "since": "2026-12-05"
   }
  ]
 }

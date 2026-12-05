@@ -2996,6 +2996,33 @@
    "review_due": "2027-12-04",
    "needs_review": false,
    "added_at": "2026-12-04"
+  },
+  {
+   "id": "zero_click_triage_before_refresh",
+   "domain": "seo_geo",
+   "claim": "「零点击页很多」不等于「有很多可改的标题」：2026-12-05 实测全站 70 个展示≥20 且零点击的页，按主导查询类型分：长尾意图 42 · 品牌导航 13 · 问句型 7 · 无查询数据 8；再叠「位次 9–15」这一条，真正标题可解的只有 **12 个**（扣掉锚点重复实际更少）。",
+   "conditions": "准备批量改 title/meta、或汇报「零点击优化空间」时",
+   "falsifier": "若某一批零点击页里有 >50% 属于「长尾意图 + 位次 9–15」，说明该批以标题问题为主，批量改 title 是合理的",
+   "source": {
+    "tier": "B",
+    "publisher": "ANARI 自有 GSC 数据（28 天，2026-11-05~12-02）",
+    "url": "https://www.anaricharge.com/",
+    "published": "2026-12-05",
+    "role": "own_data",
+    "accessed": "2026-12-05",
+    "note": "依据 08-execution/tech/position-watch/2026-12-05-position.md 附件"
+   },
+   "action": "报「零点击优化空间」前先跑 `cohort_query_mix.py --zero-click` 分层；只对「长尾意图 + 位次 9–15」的页改 title，其余分别走 GEO（问句型）/不动（品牌）/补内链（位次>15）",
+   "metric": "可改 title 的页数（而非零点击页数）",
+   "skill_target": [
+    "technical-seo-audit",
+    "marketing-measurement"
+   ],
+   "risk": "low",
+   "durability": "time_sensitive",
+   "review_due": "2027-06-05",
+   "needs_review": false,
+   "added_at": "2026-12-05"
   }
  ],
  "updated_at": "2026-12-02"
