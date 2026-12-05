@@ -3211,6 +3211,33 @@
    "review_due": "2027-06-05",
    "needs_review": false,
    "added_at": "2026-12-05"
+  },
+  {
+   "id": "no_false_success_on_form_pages",
+   "domain": "site_building",
+   "claim": "表单成功页必须反映**真实落库状态**，否则会静默毁掉整条漏斗：2026-11-10 审计发现 D1 落库失败时成功页仍说「已收到」；2026-12-05 并行团队 QA 又发现 Turnstile 失败（Worker 记 `turnstile_failed`）时成功页仍显示 Thank you → 用户不补发、D1 里也没有记录。",
+   "conditions": "任何带第三方校验（Turnstile/hCaptcha）或多段落库（D1 + 备份表单）的询盘/注册表单",
+   "falsifier": "若在强制失败（关闭 D1/伪造 token）后成功页仍显示成功，则该页仍在骗用户",
+   "source": {
+    "tier": "B",
+    "publisher": "ANARI 审计与 QA 实测（2026-11-10 / 2026-12-05）",
+    "url": "https://www.anaricharge.com/inquiry",
+    "published": "2026-12-05",
+    "role": "own_data",
+    "accessed": "2026-12-05",
+    "note": "依据 reports/2026-12-05-parallel-cro-fix-verified.md 与 11-10 审计记录"
+   },
+   "action": "成功页读落库状态（本项目用 `localStorage.anari_d1_status`）；非 ok 时显示警示 + 邮件/WhatsApp 兜底，**绝不显示「已收到」**。验收方式：强制失败一次，看页面文案是否变化",
+   "metric": "强制失败场景下成功页文案是否正确（人工/自动化各 1 次）",
+   "skill_target": [
+    "cro-inquiry",
+    "site-page-factory"
+   ],
+   "risk": "high",
+   "durability": "foundational",
+   "review_due": "2027-12-05",
+   "needs_review": false,
+   "added_at": "2026-12-05"
   }
  ],
  "updated_at": "2026-12-02"
