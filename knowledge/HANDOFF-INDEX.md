@@ -26,7 +26,7 @@ python3 scripts/knowledge/guards_selftest.py         # 冻结/演练开关/索�
 ## 三、三个实验（预注册 + 工具都就绪）
 | 实验 | 状态 | 何时 |
 |---|---|---|
-| 12-13 标题队列（11 页，主判 7）| 11/11 可改 · 线上 11/11 旧标题 | **12-13 10:00 已排期** |
+| 12-13 标题队列（11 页，主判 7）| 11/11 可改 · 线上 11/11 旧标题 | **12-13 10:00 北京**（`schedule-e25cf318`）· 12-28 判定（`schedule-9125b72a`）|
 | 内链加权（10 干预 vs 28 对照）| 基线已存 `experiments/internal-links-2026-12-baseline.json` | 12-27 后执行 |
 | GEO 答案化（`/cost/` 改答案型）| 预注册 v2（已降级为「必要非充分」检验）| 12-27 后 |
 
@@ -35,6 +35,9 @@ python3 scripts/knowledge/guards_selftest.py         # 冻结/演练开关/索�
 python3 scripts/knowledge/verdict_report.py --gsc <窗口文件> --out knowledge/reports/2026-12-28-verdict.md
 python3 scripts/knowledge/experiments.py compare          # 内链实验（同一份数据不出结论）
 ```
+
+**GEO 第 8 次采样会落在 12-10（周四档）**：周二档 12-08 14:00 北京距上次仅 6.16 天 <6.5，
+会被节奏守卫拒绝（见 HANDOFF-DATES 第一节的节奏预判）。
 
 ## 四、这一轮建立的"不变量"（改代码前先看）
 1. 阈值单一真源 = `cohorts/2026-12.json` 的 `success_criteria`
