@@ -85,11 +85,11 @@
   },
   {
    "id": "geo_manual_sampling",
-   "rule": "12-08 GEO 采样由人工在 Chrome 跑 20 条",
+   "rule": "GEO 采样按节奏（≥6.5 天/次）：优先自动 9 条；低置信（来源空/回答<1500字）从分母排除并人工补测；提前采样被守卫拒绝",
    "doc": "HANDOFF-DATES 第一节",
-   "impl_file": "knowledge/data/geo-answers-2026-12-08.md",
-   "impl_marker": "cited_our",
-   "status": "manual",
+   "impl_file": "scripts/metrics/geo_ai_layer.py",
+   "impl_marker": "采样节奏守卫",
+   "status": "implemented",
    "since": "2026-12-08"
   },
   {
