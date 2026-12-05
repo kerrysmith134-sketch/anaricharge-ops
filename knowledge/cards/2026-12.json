@@ -3184,6 +3184,33 @@
    "review_due": "2027-06-05",
    "needs_review": false,
    "added_at": "2026-12-05"
+  },
+  {
+   "id": "ai_overviews_cap_clicks_on_commercial_queries",
+   "domain": "seo_geo",
+   "claim": "商业意图查询的外部点击被 AI 概览结构性压掉：桌面商业词 AI Overview 覆盖率 45.75%（2025-09）→ **88%（2026-08）**；有概览时传统结果点击率 8% vs 无概览 15%（约 −50%），概览内链接点击仅 1%；2026 年田野实验测得出现概览时外链点击 **−39.8%**。",
+   "conditions": "为商业词（cost/price/best/vs）定 CTR 目标、或判断「零点击页是不是标题问题」时",
+   "falsifier": "若同一批商业词在无概览的 SERP 上点击率未显著高于有概览组，则该约束不成立",
+   "source": {
+    "tier": "B",
+    "publisher": "Growth Memo (Kevin Indig) · AI Search Meta Analysis Q4 2026",
+    "url": "https://www.growth-memo.com/p/ai-search-meta-analysis-q4-2026",
+    "published": "2026-11-16",
+    "role": "tactical_supplement",
+    "accessed": "2026-12-05",
+    "note": "汇总多项研究（含 Agarwal & Sen 2026 田野实验、Bain 2025 调查）"
+   },
+   "action": "① 商业词不要按「正常 CTR」定目标——先看该 SERP 有没有概览；② 有概览的商业词，优化目标改为「被概览引用」或换词，而不是改 title 提 CTR；③ 零点击诊断里，先分层「有概览/无概览」再归因",
+   "metric": "商业词 CTR 基线按概览有无分组",
+   "skill_target": [
+    "geo-ai-visibility",
+    "marketing-measurement"
+   ],
+   "risk": "medium",
+   "durability": "time_sensitive",
+   "review_due": "2027-06-05",
+   "needs_review": false,
+   "added_at": "2026-12-05"
   }
  ],
  "updated_at": "2026-12-02"
