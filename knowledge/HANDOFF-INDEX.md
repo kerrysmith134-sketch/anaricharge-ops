@@ -23,6 +23,14 @@ python3 scripts/knowledge/cohort_gate_selftest.py    # 判定链 6 道闸
 python3 scripts/knowledge/guards_selftest.py         # 冻结/演练开关/索引口径/GEO 节奏 4 道
 ```
 
+闭环相关（2026-12-05 新增）：
+```bash
+python3 scripts/knowledge/targets_check.py           # 本月目标校准是否存在（周检已含）
+python3 scripts/knowledge/rule_verification.py list  # 哪些规则被验证过（confirmed/refuted/tested）
+python3 scripts/knowledge/experiments.py compare     # 内链实验复测（同一份数据不出结论）
+python3 scripts/knowledge/verdict_report.py --gsc <文件> --out knowledge/reports/2026-12-28-verdict.md
+```
+
 ## 三、三个实验（预注册 + 工具都就绪）
 | 实验 | 状态 | 何时 |
 |---|---|---|
