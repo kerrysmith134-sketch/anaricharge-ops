@@ -271,3 +271,38 @@ python3 scripts/knowledge/cohort_query_mix.py --start 2026-12-13 --end 2026-12-2
 
 依据卡片：`high_position_zero_clicks_serp`（own_data）。
 **顺序不能反**：先分层，再定性；否则会把 SERP 特性误判成补丁失败。
+
+## P. 判定后的动作树（2026-12-05 加）
+
+> 判定只有三档，但**每档之后做什么**必须有预先约定的动作，否则容易「临场找个理由继续」或「一怒回滚」。
+
+### P1. PASS（主判 ≥6 点击）
+1. **不回滚**：11 页标题保留
+2. 写 `reports/2026-12-28-verdict.md`，并更新 `STATUS.md` ③ 为「已通过（≥6/14 天）」
+3. **第二批**：`cohort_batch2_candidates.py`（候选 <10 → 按预注册作废，转内链/参数页实验）
+4. 若「问句型页」也涨了 → 在 verdict 里单列，作为**反例**（原本预期这类涨不动）
+5. 把验证结果写进 `knowledge/rules.json` 对应规则的 `verification` 字段
+
+### P2. INSUFFICIENT（正好 5 点击）
+1. **不写 PASS、不写 FAIL**
+2. 延长观察：`gsc_pull.py --start 2026-12-13 --end 2026-12-31`，用 **21 天窗口**重跑
+   `cohort_verdict.py --gsc <21d 文件>`（脚本会按覆盖检查；21 天口径在预注册里已允许）
+3. 若 21 天仍 5 → 写「数据不足（统计力 55%）」，**不判无效**；下一批改用更高曝光的页
+
+### P3. FAIL（≤4 点击）
+**先做三件事，再决定是否回滚**（顺序不能反）：
+1. **分层**（第 O 节）：主判页 top 查询类型 → 决定是「外部限制」还是「补丁无效」
+2. **位次**：`cohort_verdict` 的「位次恶化检查」是否超 3 位 → 超阈不判 PASS 已实现；
+   若位次也恶化 → **回滚**（runbook J）
+3. **AI 概览**（报告骨架 5b 节）：若 6 页里 ≥3 页 top 查询为商业意图 → 写「未测出（含 AI 概览压制）」
+**回滚判据（写死）**：仅当「位次恶化 >3 位」**或**「分层显示 3+ 页属 other + 位次 9–15 且零点击」才回滚；
+否则保留标题（保留比回滚便宜，且改动本身无副作用）。
+
+### P4. 任何结论之后（三件收尾）
+```bash
+python3 scripts/knowledge/execution_audit.py        # 证据链
+python3 scripts/knowledge/objective_status.py       # 三部分现状
+python3 scripts/metrics/run_log.py append --agent R1-lead --task "12-28 判定：<结论>" --output <报告> --qa pass
+```
+并把「这次验证推翻了/确认了哪张卡」写进 `knowledge/rules.json` 的 `verification` 字段——
+**没有这一步，③ 就只是"跑过一次"，不会改变下一次的行为。**
