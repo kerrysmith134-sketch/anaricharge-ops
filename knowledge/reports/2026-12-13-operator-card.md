@@ -1,0 +1,44 @@
+# 12-13 操作卡（一页版 · 2026-12-05）
+
+> 打印/贴屏用。细节见 `HANDOFF-DATES.md` 第二节。
+> **用户已在 2026-12-03 授权「冻结结束后直接执行并发布」，无需再次确认。**
+
+## 一条命令
+```bash
+cd /Users/kerrychu/anari-charge-website
+bash scripts/knowledge/execute_cohort.sh --apply --yes
+```
+
+## 期望输出（按顺序，缺一条就停）
+| 步 | 必须看到 |
+|---|---|
+| 0 | `✅ 已过冻结期` |
+| **0.5** | `✅ site/ 干净` ← **若报「有 N 个未提交改动」＝并行团队在写，等其提交，别硬跑** |
+| 1 | `计划 11 页 · 可改 11 · 后验通过 11` |
+| 2 | 应用成功 + `备份：/tmp/cohort-backup-*` |
+| 2.5 | `✅ bump 11/11 页` |
+| 3-4 | build 通过 + 五道门禁全绿 |
+| 5 | `✅ 发布完成：<sha>` |
+| 6 | `线上已同步` |
+| 6.6 | `符合 11` |
+| 7 | 执行证据 |
+
+## 失败怎么办（别临场发挥）
+| 卡在 | 处理 |
+|---|---|
+| **0.5** | 等并行团队提交 `site/` 后重跑；**不要跳步** |
+| **1** | 页面已被别人改过 → 停下来问用户，**不要改补丁** |
+| **5 push 失败**（无新提交）| 修分支/门禁后重跑整条 |
+| **5 push 成功但部署失败**（有新提交）| **不要 revert**：`deploy-site.sh` → `deploy-sync-check.sh` → `cohort_live_check --expect new` → `execution_audit` |
+
+## 跑完三件
+```bash
+python3 scripts/knowledge/execution_audit.py     # 必须 11/11（说「队列已执行」）
+python3 scripts/knowledge/objective_status.py    # 贴读数
+# 写 knowledge/reports/2026-12-13-execution-result.md（sha/各步/异常）+ run log
+```
+
+## 绝对不要
+- 不要为了让某步通过而改脚本、改补丁、改阈值
+- 不要 `git revert` 一个**已经推送成功**的提交（那是部署问题，不是代码问题）
+- 不要碰其他 11 页以外的页面；不要顺手改 titles
