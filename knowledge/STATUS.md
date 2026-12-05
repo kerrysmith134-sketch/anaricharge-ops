@@ -147,3 +147,12 @@ docs_links 全存在 · date_consistency 52 文件 0 漂移 · 周检 23 项全�
 | 询盘两态验证 | 卡 `no_false_success_on_form_pages` + `inquiry_banner_selftest.py`（脚本级 2/2，进周检）|
 | 同查询跨引擎实测 | Perplexity 引我们 / web_search 不含我们 → 不得用 web_search 代理 GEO |
 | 周检 | **30 项** |
+
+## 2026-12-06 新增（GEO 度量与限流）
+| 项 | 落地 |
+|---|---|
+| **GSC 生成式 AI 报告可量 GEO** | 官方确认 AI 点击/CTR 已在报告里；**API 取不到** → 人工月记流程（模板 + `gsc_ai_report_ingest.py`，按月幂等、缺数拒绝、unavailable≠0）|
+| **GSC 不暴露单条 AI 查询** | AI 查询更长更口语、每人不同 → 只给「查询组 + 曝光份额」；逐条证据仍需自建采样 |
+| **GEO 抓取修复** | `READ_JS` 收紧到 `<main>` + `generating` 标志 + 等待 180s；单条实测 2,230 字/5 来源 |
+| **限流可识别** | 生成卡在「进行中 55秒」且 main 仅 69 字 → probe 记 `rate_limited`（不记 unknown/not_cited）|
+| **v4 干预页改为 /cost/30-kw** | 90 kW 基线已被引；30 kW 未引且入链仅 5；20 条内链来源已列 |
