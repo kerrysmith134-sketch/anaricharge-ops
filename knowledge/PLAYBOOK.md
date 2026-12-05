@@ -95,6 +95,10 @@ python3 scripts/knowledge/cohort_batch2_candidates.py --top 12
 12 项决策、每项写明「建议 / 不定的默认后果 / 最晚时间」。
 **只有 3 项真会卡**（知识循环提示词 · 判读窗口 · Novekta SAQO），其余都有安全默认。
 
+## 下结论前（必读）
+[`METHOD-MEASUREMENT.md`](METHOD-MEASUREMENT.md)：**10 条实测测量陷阱**（空样本/渲染失败/累计值/mtime 选错/读写不同文件/阈值两处/静态 HTML/非随机对照/同数据比/查询匿名化）。
+每条都给了本月真实误判与对应护栏。
+
 ## 出问题时先查哪里
 | 现象 | 先看 |
 |---|---|
