@@ -35,7 +35,7 @@ python3 scripts/knowledge/verdict_report.py --gsc <文件> --out knowledge/repor
 ## 三、三个实验（预注册 + 工具都就绪）
 | 实验 | 状态 | 何时 |
 |---|---|---|
-| 12-13 标题队列（11 页，主判 7）| 11/11 可改 · 线上 11/11 旧标题 | **12-13 10:00 北京**（`schedule-e25cf318`）· 12-28 判定（`schedule-9125b72a`）|
+| 12-13 标题队列（11 页，主判 7）【执行时看[一页操作卡](reports/2026-12-13-operator-card.md)】| 11/11 可改 · 线上 11/11 旧标题 | **12-13 10:00 北京**（`schedule-e25cf318`）· 12-28 判定（`schedule-9125b72a`）|
 | 内链加权（10 干预 vs 28 对照）| 基线已存 `experiments/internal-links-2026-12-baseline.json` | 12-27 后执行 |
 | GEO 答案化（`/cost/` 改答案型）| 预注册 v2（已降级为「必要非充分」检验）| 12-27 后 |
 
