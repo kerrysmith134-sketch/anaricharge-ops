@@ -120,3 +120,14 @@ docs_links 全存在 · date_consistency 52 文件 0 漂移 · 周检 23 项全�
 周检「站点仓库干净」报红 = **并行团队正在写** `deploy-site.sh` / `workers/*` / newsletter 迁移。
 已核对：迁移已应用、不动询盘链路、部署脚本改动向后兼容（`reports/2026-12-05-parallel-newsletter-risk-check.md`）。
 **不要替他们 commit**；等其提交后周检自然转绿。
+
+## 2026-12-05 判定链加固（306–310 轮）
+| 项 | 之前 | 现在 |
+|---|---|---|
+| 执行证据闸 | 0/11 也报「有执行证据」（把卡片引用算进证据）| 按队列三态：已执行 / 部分(x/11) / **未执行→拒绝出 PASS/FAIL** |
+| 主判 <5 页闸 | 数「队列定义」7 页，数据缺页时不变 → 2/7 仍判 FAIL | 数「数据文件里覆盖到的主判页」，<5 拒绝 |
+| 位次恶化闸 | **只在注释里，从未实现** → 位次 +20 仍判 PASS | 超 3 位即不判 PASS（读 cohort 的 position_degrade_max）|
+| 反向自测 | 无 | **`cohort_gate_selftest.py` 6 条反例断言，6/6 通过**，已接周检 |
+| 12-28 报告 | 手工拼 | `verdict_report.py` 一条命令出骨架（结论仍人写）|
+
+规则登记 **15 条（implemented 14 · manual 1 · missing 0）**；周检 **26 项**。
