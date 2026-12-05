@@ -3079,6 +3079,32 @@
    "needs_review": false,
    "added_at": "2026-12-05",
    "review_note": " | 2026-12-05 反证：web_search 身份型 4 条 0/4 出现 → 结论下调为「引擎依赖」。"
+  },
+  {
+   "id": "publish_scope_needs_clean_tree",
+   "domain": "site_building",
+   "claim": "按目录发布（`publish.sh <path>`）会把该目录下**所有未提交改动**一起提交，包括别人正在写的半成品。2026-12 发生过一次 `git add -A` 把他人未完成页面推上 main 的事故；12-05 核对发现并行团队正在改 `site/`（newsletter 页脚），执行前必须先确认该目录干净。",
+   "conditions": "任何自动化批量发布、或多方同时改同一仓库时",
+   "falsifier": "若发布后 diff 里只出现自己声明的文件（可用 `git show --stat` 核对），则本次无 swept 改动",
+   "source": {
+    "tier": "B",
+    "publisher": "ANARI 事故记录 + 12-05 核对",
+    "url": "https://www.anaricharge.com/",
+    "published": "2026-12-05",
+    "role": "own_data",
+    "accessed": "2026-12-05"
+   },
+   "action": "发布前跑 `git status --porcelain -- <scope>`；非空即**停止**，等对方提交或缩小 scope。在自动化脚本里写成 fail-fast（如 execute_cohort 的 0.5 步）",
+   "metric": "发布 diff 中非声明文件数（应为 0）",
+   "skill_target": [
+    "site-page-factory",
+    "technical-seo-audit"
+   ],
+   "risk": "high",
+   "durability": "foundational",
+   "review_due": "2027-12-05",
+   "needs_review": false,
+   "added_at": "2026-12-05"
   }
  ],
  "updated_at": "2026-12-02"

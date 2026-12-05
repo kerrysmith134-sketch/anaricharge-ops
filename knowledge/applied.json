@@ -181,6 +181,7 @@
  "team/site-page-factory": [
   "cta_param_must_match_form_options",
   "doorway_abuse",
+  "publish_scope_needs_clean_tree",
   "scaled_content_abuse",
   "title_change_needs_date_bump",
   "visual_hierarchy_three_levers"
@@ -205,6 +206,7 @@
   "inp_replaced_fid",
   "page_experience_not_gate",
   "programmatic_index_bloat",
+  "publish_scope_needs_clean_tree",
   "retrieval_favors_answer_shaped_pages",
   "seo_four_jobs_order",
   "tech_priority_by_impact",

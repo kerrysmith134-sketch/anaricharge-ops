@@ -118,6 +118,15 @@
    "impl_marker": "--zero-click",
    "status": "implemented",
    "since": "2026-12-05"
+  },
+  {
+   "id": "publish_scope_clean",
+   "rule": "发布前 site/ 必须干净（防 sweep 他人改动）",
+   "doc": "卡片 publish_scope_needs_clean_tree",
+   "impl_file": "scripts/knowledge/execute_cohort.sh",
+   "impl_marker": "站点工作区必须干净",
+   "status": "implemented",
+   "since": "2026-12-05"
   }
  ]
 }
