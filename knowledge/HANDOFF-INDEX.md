@@ -1,0 +1,59 @@
+# 交接索引（2026-12-05 更新）— 下一会话从这页开始
+
+> 目标 `goal-84bc59b7`：①知识沉淀 ②闭环 ③用真实数据验证。
+> 现状：**①完成 · ②完成 · ③等 12-28 判定**。
+
+## 一、先读三份（按顺序，10 分钟）
+| 文件 | 作用 |
+|---|---|
+| [`STATUS.md`](STATUS.md) | 当前状态 + 12-05 三结论 + 判定链加固 |
+| [`HANDOFF-DATES.md`](HANDOFF-DATES.md) | 四个日期各做什么（12-08 / 12-13 / 12-20 / 12-28）|
+| [`METHOD-MEASUREMENT.md`](METHOD-MEASUREMENT.md) | **下结论前必读**：10 条实测测量陷阱 |
+
+## 二、随时可跑的命令
+```bash
+python3 scripts/knowledge/objective_status.py        # 三部分现状（卡/闭环/KPI）
+bash scripts/knowledge/weekly_checks.sh --quick      # 27 项周检（唯一红项：站点仓库被并行团队占用）
+python3 scripts/knowledge/audit.py                   # 六项一致性
+python3 scripts/knowledge/selftest.py                # 19 例故障注入
+```
+守卫反向自测（异常才生效的闸）：
+```bash
+python3 scripts/knowledge/cohort_gate_selftest.py    # 判定链 6 道闸
+python3 scripts/knowledge/guards_selftest.py         # 冻结/演练开关/索引口径/GEO 节奏 4 道
+```
+
+## 三、三个实验（预注册 + 工具都就绪）
+| 实验 | 状态 | 何时 |
+|---|---|---|
+| 12-13 标题队列（11 页，主判 7）| 11/11 可改 · 线上 11/11 旧标题 | **12-13 10:00 已排期** |
+| 内链加权（10 干预 vs 28 对照）| 基线已存 `experiments/internal-links-2026-12-baseline.json` | 12-27 后执行 |
+| GEO 答案化（`/cost/` 改答案型）| 预注册 v2（已降级为「必要非充分」检验）| 12-27 后 |
+
+判定/复测命令：
+```bash
+python3 scripts/knowledge/verdict_report.py --gsc <窗口文件> --out knowledge/reports/2026-12-28-verdict.md
+python3 scripts/knowledge/experiments.py compare          # 内链实验（同一份数据不出结论）
+```
+
+## 四、这一轮建立的"不变量"（改代码前先看）
+1. 阈值单一真源 = `cohorts/2026-12.json` 的 `success_criteria`
+2. 冻结期 2026-11-29~12-12；`FREEZE_TODAY + --apply` 必须被拒
+3. 发布前 `site/` 必须干净（防 sweep 他人改动）
+4. 自动 GEO 采样写 `history.jsonl`（否则 cadence 不计数）；低置信排除分母
+5. 任何"只在异常时生效"的闸，**必须同时写反例测试**
+
+## 五、诚实边界（别当已完成）
+- **③ 至今无任何 KPI 后果数据**：询盘 2 / SAQO 0 / Pipeline $0
+- GSC 28 天：70 点击 / 10,547 展示 / CTR 0.66%
+- GEO 引用**引擎依赖**：Perplexity 1 条被引 vs web_search 0/4
+- 统计力 55%：FAIL 只能写"未测出"
+- 11 张卡（weak/partial）无法核对原文
+
+## 六、待用户决定（`decisions/DECISION-SHEET.md`）
+1. 知识循环是否继续（#1）
+2. 窗口 A/B/C（#2）
+3. Novekta SAQO 是否确认（#3，唯一能立刻改变北极星的一步）
+4. title→内链产能转向（#14）
+5. 参数型页面立项（#15）
+6. 内链加权实验执行（#16）
