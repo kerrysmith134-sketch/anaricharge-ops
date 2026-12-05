@@ -10,7 +10,9 @@
 set -uo pipefail
 cd /Users/kerrychu/anari-charge-website || exit 2
 FAIL=0
+COUNT=0
 run() {
+  COUNT=$((COUNT+1))
   local name="$1"; shift
   if timeout 600 "$@" >/tmp/wk.log 2>&1; then
     printf "  ✅ %s\n" "$name"
@@ -69,6 +71,9 @@ else
 fi
 
 echo
+echo "$COUNT" > 08-execution/tech/weekly-count.txt 2>/dev/null || true
+echo "  （本次共 $COUNT 项）"
+
 if [ "$FAIL" -eq 0 ]; then
   echo "  ✅ 周检全部通过"
 else

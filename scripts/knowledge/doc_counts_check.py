@@ -69,6 +69,26 @@ def main():
     if not _probs:
         print("  ✅ 来源质量分布与 STATUS 一致")
 
+
+    # 2026-12-06：核对文档里的「周检 N 项」与实际项数（此前 STATUS 长期写 23/30/31，实际 32）
+    wc = os.path.join(WS, "08-execution/tech/weekly-count.txt")
+    if os.path.exists(wc):
+        actual = open(wc).read().strip()
+        bad_w = []
+        for rel in ("knowledge/STATUS.md", "knowledge/MECHANISM-LIMITS.md", "knowledge/PLAYBOOK.md"):
+            p = os.path.join(WS, rel)
+            if not os.path.exists(p):
+                continue
+            for n, line in enumerate(open(p, encoding="utf-8"), 1):
+                m = re.search(r"周检\s*\*{0,2}(\d+)\s*项", line)
+                if m and m.group(1) != actual:
+                    bad_w.append(f"{rel}:{n} 写 {m.group(1)} 项（实际 {actual}）")
+        if bad_w:
+            print("  ❌ 周检项数与实际不一致：")
+            for b in bad_w:
+                print(f"     {b}")
+            return 1
+        print(f"  ✅ 周检项数与实际一致（{actual}）")
     return 0
 
 
