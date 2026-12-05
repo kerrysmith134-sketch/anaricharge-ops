@@ -34,8 +34,8 @@
    - Is 50 kW enough for a highway site?
    - What drives the price above $120k?
    - How long does a 50 kW site take to energise?
-5. 内链 3–5 条：`/cost/`、`/blog/50kw-dc-charger-installation-cost`（锚文本用「安装成本指南」避免蚕食）、
-   `/blog/transformer-upgrade-ev-charging`、`/blog/ev-charging-grid-connection-cost`、`/products/pales`
+5. **内链 ≥10 条**（控制内链混淆，见归因报告「追加证据」）：`/cost/`、`/blog/50kw-dc-charger-installation-cost`（锚文本用「安装成本指南」避免蚕食）、
+   `/blog/transformer-upgrade-ev-charging`、`/blog/ev-charging-grid-connection-cost`、`/products/pales`、`/depot/` hub、`/markets/` 相关国别页（任选凑满 10 条）
 
 ## 4. 与 `/blog/50kw-...` 的防蚕食
 | 页 | 定位 | 锚文本 |

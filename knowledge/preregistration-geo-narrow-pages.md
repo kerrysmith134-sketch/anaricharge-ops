@@ -23,7 +23,8 @@
 1. **H1 = 查询原句**：`What does a 50 kW DC fast charging station cost?`（对齐被引 120kW 页的 H1 形态）
 2. 结构复制 `/cost/120-kw-dc-fast-charging-station`：分项成本表（设备/土建/并网/调试）+ 功率段对照 + FAQ schema
 3. 数字**全部取自 `ops/fact-library.json` 或站内已核页面**，不新增未核数字
-4. 内链：从 `/cost/` hub、`/blog/50kw-...`、`/blog/dc-fast-charger-maintenance-cost` 各加 1 条
+4. **内链 ≥10 条**（控制混淆）：从 `/cost/` hub、`/blog/50kw-...`、`/blog/dc-fast-charger-maintenance-cost`、`/blog/transformer-upgrade-ev-charging`、`/blog/ev-charging-grid-connection-cost`、`/products/pales`、`/depot/` hub、`/markets/` 相关国别页等各加 1 条。
+   **为什么 ≥10**：被引的 120kW 页入链 23，而其它窄页只有 5–13——入链是「窄匹配」之外的强混淆项。只有把入链拉到中上水平，才能检验窄匹配本身。
 5. **不动** `/blog/50kw-...`（保留长文，避免自我蚕食；锚文本区分“成本表” vs “安装成本指南”）
 
 ## 测量（主 + 副）
