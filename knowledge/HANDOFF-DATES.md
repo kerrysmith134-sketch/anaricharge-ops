@@ -57,6 +57,17 @@ bash scripts/knowledge/execute_cohort.sh --apply --yes
 | 6.6 | 线上 11 页标题核对 `符合 11` |
 | 7 | 执行证据（`0/11` → `11/11`）|
 
+### 若第 5 步失败（分两种情况，别混）
+1. **push 失败**（`git log` 里没有新提交）→ 修好分支/门禁后重跑整条命令
+2. **push 成功但部署失败**（`git log` 已有新提交、`deploy-site.sh` 报错）→ **不要 revert**，
+   按顺序手工补齐：
+   ```bash
+   cd 06-site/anari-new-site && bash scripts/tools/deploy-site.sh
+   bash scripts/tools/deploy-sync-check.sh          # 期望：已同步
+   cd ../.. && python3 scripts/knowledge/cohort_live_check.py --expect new   # 期望：符合 11
+   python3 scripts/knowledge/execution_audit.py     # 期望：11/11
+   ```
+
 **之后**：`python3 scripts/knowledge/execution_audit.py` 应显示 `11/11`。
 **若失败**：不要手工修；回滚见 runbook J 节（`git revert <sha>` + 门禁复跑）。
 
