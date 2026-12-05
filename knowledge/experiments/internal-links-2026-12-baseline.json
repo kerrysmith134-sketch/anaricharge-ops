@@ -1,0 +1,209 @@
+{
+ "id": "internal-links-2026-12",
+ "baseline_from": "gsc-20261205.json",
+ "captured_at": "2026-12-05T17:08:15",
+ "treatment": {
+  "/markets/egypt-ev-charging": {
+   "impressions": 40,
+   "clicks": 1,
+   "position": 18.6
+  },
+  "/markets/morocco-ev-charging": {
+   "impressions": 26,
+   "clicks": 0,
+   "position": 12.8
+  },
+  "/markets/turkey": {
+   "impressions": 45,
+   "clicks": 0,
+   "position": 13.7
+  },
+  "/markets/azerbaijan": {
+   "impressions": 37,
+   "clicks": 0,
+   "position": 10.2
+  },
+  "/markets/sri-lanka": {
+   "impressions": 30,
+   "clicks": 2,
+   "position": 11.1
+  },
+  "/markets/vietnam": {
+   "impressions": 29,
+   "clicks": 1,
+   "position": 11.1
+  },
+  "/regulations/uae": {
+   "impressions": 25,
+   "clicks": 0,
+   "position": 13.6
+  },
+  "/blog/how-to-start-a-mobile-ev-charging-business": {
+   "impressions": 313,
+   "clicks": 5,
+   "position": 11.5
+  },
+  "/markets/pakistan": {
+   "impressions": 42,
+   "clicks": 0,
+   "position": 11.7
+  },
+  "/blog/ev-charging-revenue-models": {
+   "impressions": 39,
+   "clicks": 0,
+   "position": 13.0
+  }
+ },
+ "control": {
+  "/blog/dc-fast-charger-maintenance-cost": {
+   "impressions": 78,
+   "clicks": 4,
+   "position": 13.2
+  },
+  "/blog/ev-charging-station-maintenance": {
+   "impressions": 739,
+   "clicks": 4,
+   "position": 17.6
+  },
+  "/blog/ev-charging-station-franchise-profit": {
+   "impressions": 361,
+   "clicks": 3,
+   "position": 25.3
+  },
+  "/blog/ev-charging-station-insurance": {
+   "impressions": 48,
+   "clicks": 3,
+   "position": 23.1
+  },
+  "/blog/50kw-dc-charger-installation-cost": {
+   "impressions": 87,
+   "clicks": 2,
+   "position": 11.9
+  },
+  "/blog/ev-charging-business-plan": {
+   "impressions": 345,
+   "clicks": 2,
+   "position": 19.5
+  },
+  "/blog/ev-charging-carbon-credits-lcfs": {
+   "impressions": 263,
+   "clicks": 2,
+   "position": 16.0
+  },
+  "/blog/ev-charging-station-operating-cost": {
+   "impressions": 203,
+   "clicks": 2,
+   "position": 23.0
+  },
+  "/markets/kazakhstan": {
+   "impressions": 51,
+   "clicks": 1,
+   "position": 13.5
+  },
+  "/markets/nepal": {
+   "impressions": 59,
+   "clicks": 1,
+   "position": 23.4
+  },
+  "/regulations/eu-afir": {
+   "impressions": 272,
+   "clicks": 1,
+   "position": 15.8
+  },
+  "/academy/": {
+   "impressions": 21,
+   "clicks": 0,
+   "position": 24.5
+  },
+  "/academy/ocpp-2-0-1": {
+   "impressions": 115,
+   "clicks": 0,
+   "position": 23.7
+  },
+  "/blog/800v-ultra-fast-ev-charging-architecture-guide": {
+   "impressions": 29,
+   "clicks": 0,
+   "position": 25.6
+  },
+  "/blog/ccs1-vs-ccs2-nacs-connector-guide": {
+   "impressions": 45,
+   "clicks": 0,
+   "position": 20.6
+  },
+  "/blog/charging-station-payback-period-roi-math": {
+   "impressions": 41,
+   "clicks": 0,
+   "position": 18.9
+  },
+  "/blog/ev-charger-maintenance-contracts": {
+   "impressions": 376,
+   "clicks": 0,
+   "position": 13.5
+  },
+  "/blog/ev-charging-commissioning-timeline": {
+   "impressions": 35,
+   "clicks": 0,
+   "position": 17.9
+  },
+  "/blog/ev-charging-dealership": {
+   "impressions": 20,
+   "clicks": 0,
+   "position": 19.2
+  },
+  "/blog/ev-charging-grid-connection-cost": {
+   "impressions": 23,
+   "clicks": 0,
+   "position": 12.1
+  },
+  "/blog/gas-station-ev-charging-retrofit": {
+   "impressions": 118,
+   "clicks": 0,
+   "position": 16.7
+  },
+  "/blog/how-to-start-an-ev-charging-station-business-2026": {
+   "impressions": 48,
+   "clicks": 0,
+   "position": 26.2
+  },
+  "/blog/nevi-grants-ev-charging-station": {
+   "impressions": 316,
+   "clicks": 0,
+   "position": 11.0
+  },
+  "/cost/": {
+   "impressions": 99,
+   "clicks": 0,
+   "position": 14.2
+  },
+  "/cost/240-kw-dc-fast-charging-station": {
+   "impressions": 37,
+   "clicks": 0,
+   "position": 28.5
+  },
+  "/cost/90-kw-dc-fast-charging-station": {
+   "impressions": 40,
+   "clicks": 0,
+   "position": 11.3
+  },
+  "/markets/finland": {
+   "impressions": 27,
+   "clicks": 0,
+   "position": 21.1
+  },
+  "/markets/lebanon": {
+   "impressions": 34,
+   "clicks": 0,
+   "position": 15.7
+  },
+  "/markets/oman": {
+   "impressions": 23,
+   "clicks": 0,
+   "position": 13.0
+  },
+  "/markets/saudi-arabia": {
+   "impressions": 45,
+   "clicks": 0,
+   "position": 28.7
+  }
+ }
+}

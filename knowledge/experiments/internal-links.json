@@ -1,0 +1,26 @@
+{
+ "id": "internal-links-2026-12",
+ "prereg": "knowledge/preregistration-2026-12-internal-links.md",
+ "started": "2026-12-27",
+ "metrics": "position",
+ "treatment": [
+  "/markets/egypt-ev-charging",
+  "/markets/morocco-ev-charging",
+  "/markets/turkey",
+  "/markets/azerbaijan",
+  "/markets/sri-lanka",
+  "/markets/vietnam",
+  "/regulations/uae",
+  "/blog/how-to-start-a-mobile-ev-charging-business",
+  "/markets/pakistan",
+  "/blog/ev-charging-revenue-models"
+ ],
+ "control_rule": "位次 11–30 且展示≥20，未列入 treatment",
+ "thresholds": {
+  "treat_median_gain": 1.5,
+  "vs_control_gain": 1.0,
+  "fail_below": 0.5
+ },
+ "window_days": 28,
+ "note": "修改 treatment 名单必须在执行前（baseline 之后不得改）"
+}

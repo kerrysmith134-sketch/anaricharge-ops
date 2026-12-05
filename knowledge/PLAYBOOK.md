@@ -66,6 +66,13 @@ python3 scripts/knowledge/internal_link_gaps.py --top 12
 输出「位次 11–30、入链少、展示多」的目标页 + 每个页 3 个建议来源（全站高流量、未链、同族优先）。
 12-05 实测：36 个目标页；改动属站点内容，需解冻后走 publish 流程。
 
+## 实验基线/复测（内链加权）
+```bash
+python3 scripts/knowledge/experiments.py baseline   # 执行前存基线（现在就可以存）
+python3 scripts/knowledge/experiments.py compare    # 28 天后复测出判定
+```
+同一份数据不会出结论（会提示「等 28 天后」）。
+
 ## 第二批队列（12-27 之后）
 ```bash
 python3 scripts/knowledge/cohort_batch2_candidates.py --top 12
