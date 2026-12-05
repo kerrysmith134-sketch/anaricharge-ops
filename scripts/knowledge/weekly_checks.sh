@@ -29,6 +29,7 @@ run "数据口径体检" python3 scripts/knowledge/kpi_preflight.py
 run "判定窗口守卫" python3 scripts/knowledge/cohort_verify.py
 run "判定日期一致性" python3 scripts/knowledge/date_consistency.py
 run "文档计数一致性" python3 scripts/knowledge/doc_counts_check.py
+run "索引审计口径（full）" python3 scripts/knowledge/index_scope_check.py --strict
 run "来源核对覆盖（信息）" python3 scripts/knowledge/verify_coverage.py
 run "站点仓库干净（冻结期）" python3 scripts/knowledge/site_repo_guard.py
 run "状态文件新鲜度（信息）" python3 scripts/knowledge/status_freshness.py
