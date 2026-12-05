@@ -58,6 +58,18 @@ def probe_one(page, q, max_attempts, idx):
             wb.close_session()
         except Exception:  # noqa: BLE001
             pass
+    # 2026-12-06：区分「被限流」与「抓取失败」。实测限流时 main 只有 ~69 字且卡在
+    # 「进行中 55秒」（计时不再增长），生成永远不完成 —— 这不是渲染问题，是引擎拒绝服务。
+    if verdict == "unknown" and "<200" not in detail and "chars=0" not in detail:
+        pass
+    if verdict == "unknown":
+        try:
+            _c = int(detail.split("chars=")[1].split(" ")[0])
+        except Exception:  # noqa: BLE001
+            _c = 0
+        if _c < 200:
+            verdict = "rate_limited"
+            detail = detail + " → 疑似限流（生成卡住，非抓取失败）"
     return verdict, detail
 
 

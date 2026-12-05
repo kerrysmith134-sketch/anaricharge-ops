@@ -74,7 +74,7 @@ def pick(args, queries):
     return queries
 
 
-def ask(wb, query_text, wait=90):   # 2026-12-05：Perplexity Pro 生成常 30-60s，45s 太短
+def ask(wb, query_text, wait=180):  # 2026-12-06：实测部分查询 >90s（69 字/0 来源），提到 180s
     """在 Perplexity 里跑一条查询，返回 (answer_text, links[])。"""
     url = "https://www.perplexity.ai/search?q=" + urllib.parse.quote(query_text)
     wb.nav(url, new_tab=True)   # 2026-12-05：新标签页，避免读到用户当前页（DSH）

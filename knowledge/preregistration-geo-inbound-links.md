@@ -145,3 +145,15 @@ python3 scripts/knowledge/geo_baseline_probe.py     # 批量探 → knowledge/ex
 python3 scripts/knowledge/geo_baseline_probe.py --delay 45
 ```
 **在拿到 30/40/200 kW 的有效基线前，不执行加内链**（否则前后对比无意义）。
+
+## 限流的精确签名（2026-12-06 00:1x 实测）
+Perplexity 页面 `main` 只有 **69 字**，内容为「答案 … 进行中 **55秒** 来源」，且计时**停在 55 秒不再增长**
+→ 生成永远不会完成。**这是限流/拒绝服务，不是抓取 bug。**
+（对比：正常成功时 main 有 2,000+ 字且出现来源列表。）
+
+**判定规则（已写进 probe）**：尝试后正文 <200 字 → 记 `rate_limited`，**不记 unknown、更不记 not_cited**。
+
+**恢复条件**：等待数小时，或在 Chrome 里手动确认 Perplexity 能正常出答案后再跑：
+```bash
+python3 scripts/knowledge/geo_baseline_probe.py --only 30-kw --delay 30
+```
