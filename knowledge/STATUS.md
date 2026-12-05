@@ -100,7 +100,7 @@ GEO 判定用二值（≥2 次被引），**禁说"GEO 无效"**。
 ## 2026-12-04 最终完整性扫描（全绿，可交接）
 ```
 audit 六项通过 · cohort 一致性 · tier 登记完整（无 target.kind=new）
-docs_links 全存在 · date_consistency 52 文件 0 漂移 · 周检 32 项全过
+docs_links 全存在 · date_consistency 52 文件 0 漂移 · 周检 33 项全过
 生产仓库 dirty=0 / ahead=0 · ops 仓库 ahead=0
 ```
 交接三件套：`PLAYBOOK.md`（怎么跑）· `HANDOFF-DATES.md`（四个日期怎么做）·
@@ -130,7 +130,7 @@ docs_links 全存在 · date_consistency 52 文件 0 漂移 · 周检 32 项全�
 | 反向自测 | 无 | **`cohort_gate_selftest.py` 6 条反例断言，6/6 通过**，已接周检 |
 | 12-28 报告 | 手工拼 | `verdict_report.py` 一条命令出骨架（结论仍人写）|
 
-规则登记 **15 条（implemented 14 · manual 1 · missing 0）**；周检 **32 项**。
+规则登记 **15 条（implemented 14 · manual 1 · missing 0）**；周检 **33 项**。
 
 ## 2026-12-05 北极星首次 ≥1
 **Novekta（`ad436b61`，Sénégal，公共直流快充）六条件 6/6 → SAQO，估值 $80,000。**

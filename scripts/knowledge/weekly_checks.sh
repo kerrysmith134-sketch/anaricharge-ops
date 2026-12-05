@@ -34,6 +34,7 @@ run "判定链反向自测" python3 scripts/knowledge/cohort_gate_selftest.py
 run "判定日期一致性" python3 scripts/knowledge/date_consistency.py
 run "月度事项清单（信息）" python3 scripts/knowledge/monthly_due.py
 run "本月目标校准" python3 scripts/knowledge/targets_check.py
+run "过期指令扫描" python3 scripts/knowledge/stale_dates_check.py --strict
 run "文档计数一致性" python3 scripts/knowledge/doc_counts_check.py
 run "索引审计口径（full）" python3 scripts/knowledge/index_scope_check.py --strict
 run "来源核对覆盖（信息）" python3 scripts/knowledge/verify_coverage.py
