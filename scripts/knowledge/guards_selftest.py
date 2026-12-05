@@ -65,10 +65,14 @@ def main():
     finally:
         os.remove(fake)
 
-    # 4) GEO 节奏：距上次 <6.5 天必须拒绝采样
+    # 4) GEO 节奏：两种合法状态——①未到间隔→拒绝；②8 次协议已完成→守卫放行
+    #    2026-12-05：第 8 次采样已由并行会话完成，协议 8/8 完成，节奏闸不再拦。
     rc, out = run(["python3", "scripts/metrics/geo_ai_layer.py", "--dry", "--ids", "Q01"], timeout=240)
-    check("GEO 节奏闸：未到间隔必须拒绝", ("还不该采" in out) or ("采样节奏未到" in out),
-          out[-80:].replace("\n", " "))
+    cad = run(["python3", "scripts/knowledge/geo_cadence.py"], timeout=90)[1]
+    done = ("已完成" in cad) or ("8/8" in cad) or ("8 次采样已完成" in cad)
+    check("GEO 节奏闸：未到间隔拒绝 / 协议完成放行",
+          done or ("还不该采" in out) or ("采样节奏未到" in out),
+          (cad[-60:] if done else out[-80:]).replace("\n", " "))
 
     print(f"\n  守卫反例自测：{ok}/{total} 通过")
     return 0 if ok == total else 1

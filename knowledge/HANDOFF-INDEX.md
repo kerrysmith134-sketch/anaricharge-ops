@@ -36,7 +36,7 @@ python3 scripts/knowledge/verdict_report.py --gsc <窗口文件> --out knowledge
 python3 scripts/knowledge/experiments.py compare          # 内链实验（同一份数据不出结论）
 ```
 
-**GEO 第 8 次采样会落在 12-10（周四档）**：周二档 12-08 14:00 北京距上次仅 6.16 天 <6.5，
+**GEO 8 周采样已完成（8/8，2026-12-05）**：累计被引 4 次 ≥2 → 协议判定「开始被引」，转归因。12-10 不需要再采：周二档 12-08 14:00 北京距上次仅 6.16 天 <6.5，
 会被节奏守卫拒绝（见 HANDOFF-DATES 第一节的节奏预判）。
 
 ## 四、这一轮建立的"不变量"（改代码前先看）
