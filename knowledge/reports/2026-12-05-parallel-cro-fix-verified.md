@@ -25,3 +25,22 @@
 ## 一个观察（记录，不干预）
 他们的 `workers/*` 仍有 4 个未提交改动（newsletter 迁移/worker/wrangler/deploy 脚本）。
 按 R12/R14 不替他们 commit；我方 12-13 的 0.5 步只查 `site/`，不受影响。
+
+## 代码级核对（不只是"字符串存在"）
+从线上 `/inquiry` 抓到的内联脚本逻辑（逐句）：
+
+```js
+var st = ""; try { st = localStorage.getItem("anari_d1_status") || ""; } catch (e) {}
+if (st !== "ok") {
+  t.textContent = 'We could not confirm your inquiry was recorded.';
+  bd.innerHTML  = 'Please also email kerry@anaricharge.com or message WhatsApp +86 188 6620 5186 …';
+  b.style.borderColor = "#b45309"; b.style.background = "rgba(180,83,9,0.07)";  // 琥珀警示色
+}
+```
+**关键判断**：默认 `st = ""` → 即"读不到状态"时走**警示分支**（保守默认，方向正确）。
+只有显式 `ok` 才显示原"已收到"文案。
+
+## 边界（我没做的测试）
+- **未做"强制失败"的浏览器级验证**（需伪造 localStorage 或关 D1）；按卡 `no_false_success_on_form_pages`
+  的 falsifier，这只是**未测**，不等于通过。静态逻辑已确认保守默认，浏览器级验收留给下次浏览器空闲时。
+- 该脚本只在 `?sent=1` 时运行；若表单跳转丢失该参数，警示不会出现（**已知边界**）。
