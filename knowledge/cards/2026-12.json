@@ -3264,6 +3264,32 @@
    "review_due": "2027-06-05",
    "needs_review": false,
    "added_at": "2026-12-05"
+  },
+  {
+   "id": "citation_share_goes_to_platforms",
+   "domain": "seo_geo",
+   "claim": "AI 回答的引用份额被**平台型域名**占据，不只被品牌站占据：HubSpot 的 AEO 观测显示，在「计算机软件」类目里 **Reddit + G2 两家合计的引用份额超过前 10 名里的任何软件品牌**（如 12.9%），「IT 与服务」类目里前 10 被引域名中**评测站/搜索引擎/社交平台多于真实品牌**；同时 58% 的营销者已经在专门为 answer engine 优化内容。",
+   "conditions": "规划 GEO 时判断「只做自家页面够不够」",
+   "falsifier": "若我们在 ≥3 个目标查询簇上被引、且被引来源全是品牌站（无平台域名），则该结论对我们不成立",
+   "source": {
+    "tier": "B",
+    "publisher": "HubSpot Marketing Blog（引用 State of AEO 报告与自身观测）",
+    "url": "https://blog.hubspot.com/marketing/ai-search-volatility",
+    "published": "2026-11-20",
+    "role": "tactical_supplement",
+    "accessed": "2026-12-05"
+   },
+   "action": "GEO 三线并行：①自家**窄页**（对应具体查询）；②**平台存在感**（目录/评测/行业社群中能被引用的条目，按 R2 不点名竞品、按渠道规则不刷屏）；③被引用后**监测引用份额**（自家域名 vs 平台域名）",
+   "metric": "被引来源里平台域名 vs 自家域名的比例",
+   "skill_target": [
+    "geo-ai-visibility",
+    "social-distribution"
+   ],
+   "risk": "medium",
+   "durability": "time_sensitive",
+   "review_due": "2027-06-05",
+   "needs_review": false,
+   "added_at": "2026-12-05"
   }
  ],
  "updated_at": "2026-12-02"

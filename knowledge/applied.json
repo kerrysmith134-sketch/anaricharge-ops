@@ -61,6 +61,7 @@
   "ai_summary_click_collapse",
   "answer_first_brief",
   "citation_absorption",
+  "citation_share_goes_to_platforms",
   "citation_without_brand",
   "cloaking_prohibition",
   "content_chunking_for_ai",
@@ -199,6 +200,7 @@
  ],
  "team/social-distribution": [
   "audience_first_research",
+  "citation_share_goes_to_platforms",
   "mining_audience_conversations",
   "platform_audience_scale",
   "platform_properties_in_search",
