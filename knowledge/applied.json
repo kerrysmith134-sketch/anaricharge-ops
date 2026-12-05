@@ -71,6 +71,7 @@
   "identity_queries_get_cited",
   "links_from_assets",
   "long_tail_volume_threshold",
+  "narrow_page_wins_specific_query",
   "objection_mapping_content",
   "question_title_match",
   "rankings_are_vanity",
@@ -167,6 +168,7 @@
   "doorway_abuse",
   "keyword_worksheet_mapping",
   "long_tail_precondition",
+  "narrow_page_wins_specific_query",
   "programmatic_index_bloat",
   "scaled_content_abuse"
  ],
