@@ -3342,6 +3342,33 @@
    "review_due": "2027-06-05",
    "needs_review": false,
    "added_at": "2026-12-06"
+  },
+  {
+   "id": "ai_cites_common_power_classes",
+   "domain": "seo_geo",
+   "claim": "AI 引用的功率段偏向**市场常见档**，与站内入链数无关：2026-12-06 逐页实测（Perplexity）60/90/120/240 kW 成本页**全被引**，30 kW 成本页**未被引**；而 90 kW 仅 6 条入链仍被引，30 kW 有 5 条却不被引 → 入链数解释不了差异。",
+   "conditions": "决定「先给哪些功率段做成本页/窄页」时",
+   "falsifier": "若给 30 kW 页加 20 条内链后它被引，或在 30 kW 上加厚内容后被引，则「常见档」解释需修正",
+   "source": {
+    "tier": "B",
+    "publisher": "ANARI 自有观测（Perplexity 逐页基线，2026-12-06）",
+    "url": "https://www.anaricharge.com/cost/",
+    "published": "2026-12-06",
+    "role": "own_data",
+    "accessed": "2026-12-06",
+    "note": "依据 knowledge/experiments/geo-baseline-status.md"
+   },
+   "action": "GEO 成本页优先覆盖**常见商用档**（60/90/120/150/240 kW）；小众档（20/30/40 kW）可作为产品线页面，但**不要期待被 AI 引用**；判断某档是否值得做 GEO 页：先看该档是否有主流厂商/媒体常用表述",
+   "metric": "按功率段分组的被引次数",
+   "skill_target": [
+    "geo-ai-visibility",
+    "programmatic-seo"
+   ],
+   "risk": "medium",
+   "durability": "time_sensitive",
+   "review_due": "2027-06-05",
+   "needs_review": false,
+   "added_at": "2026-12-06"
   }
  ],
  "updated_at": "2026-12-02"

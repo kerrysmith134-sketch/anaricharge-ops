@@ -49,6 +49,7 @@
  ],
  "team/geo-ai-visibility": [
   "aeo_multi_source_trust",
+  "ai_cites_common_power_classes",
   "ai_cites_extractable_values",
   "ai_known_findable_trusted",
   "ai_mode_long_queries",
@@ -174,6 +175,7 @@
   "storybrand_two_cta"
  ],
  "team/programmatic-seo": [
+  "ai_cites_common_power_classes",
   "doorway_abuse",
   "genai_features_use_query_fanout",
   "keyword_worksheet_mapping",
