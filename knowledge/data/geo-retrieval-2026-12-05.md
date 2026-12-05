@@ -49,3 +49,34 @@
 - 更强的候选解释：**域权重/外链/站点整体可信度**，或平台型域名（alibaba / made-in-china）天然占位
 
 **因此：把「改形态」当作 GEO 的主要手段，可能投入产出很低。**
+
+## 排除法：索引不是原因（2026-12-05）
+读 `08-execution/tech/index-coverage-full-20261204.json`（全量 328 URL）：
+
+| 项 | 值 |
+|---|---|
+| Submitted and indexed | **319** |
+| URL unknown to Google | **9** |
+| 目标页 `/cost/` | **已索引** |
+| 目标页 `/blog/50kw-dc-charger-installation-cost` | **已索引** |
+
+**结论：两个目标页都被 Google 收录** → 「未被 AI 检索」**不是索引问题**。
+
+## 假设空间收窄
+| 候选原因 | 状态 |
+|---|---|
+| 未被索引 | ❌ 排除（319/328 已索引，含两目标页）|
+| 内容形态不像答案 | ⚠️ 被削弱（50kw 页 50 个价格点仍未进来源）|
+| 查询意图不匹配 | ⚠️ 部分（问句/品牌类查询本就难）|
+| **域权重 / 外链** | ✅ **剩余最强候选（本轮无法直接测量）** |
+| 检索工具本身偏好平台站（alibaba/made-in-china） | ✅ 并列候选，需多引擎验证 |
+
+## 9 个未收录 URL（顺手记下，可申请重新编入索引）
+`/blog/fleet-depot-charging-power-upgrade`、`/cost/30-kw-dc-fast-charging-station`、
+`/es/cost/estacion-120-240-kw`、`/es/depot/autobuses-y-flotas`、`/es/depot/carga-autopistas-y-gasolineras`、
+`/regulations/bulgaria`、`/ru/cost/stanciya-120-240-kvt`、`/ru/depot/elektrobusy-i-avtoparki`、
+`/ru/depot/trassy-i-azs-gbt-ccs2`
+
+## 无法用当前工具测量的
+- 域权重/外链：无 Ahrefs/Semrush API，GSC 的 Links 报告不在 Search Analytics API 里
+- 因此**不能**证明「外链是原因」，只能说「其余候选被排除后它是剩下来最可能的」
