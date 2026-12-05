@@ -66,7 +66,8 @@ def main():
         t = d.get("page_totals") or {}
         print(f"   GSC 最新 28 天（{os.path.basename(gs[-1])}）：点击 {t.get('clicks')} · "
               f"展示 {t.get('impressions')} · CTR {(t.get('ctr') or 0)}% · 窗口 {d['window']['start']}~{d['window']['end']}")
-    print("\n结论：① 完成 · ② 完成（各环节已验证）· ③ 待 12-28 判定（当前无任何 KPI 后果数据）")
+    print("\n结论：① 完成 · ② 完成（各环节已验证）· ③ 待 12-28 判定")
+    print("      （队列实验尚无后果数据；北极星 SAQO=1 来自销售跟进，不是机制验证的结果）")
 
 
 if __name__ == "__main__":
