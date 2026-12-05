@@ -44,3 +44,14 @@ if (st !== "ok") {
 - **未做"强制失败"的浏览器级验证**（需伪造 localStorage 或关 D1）；按卡 `no_false_success_on_form_pages`
   的 falsifier，这只是**未测**，不等于通过。静态逻辑已确认保守默认，浏览器级验收留给下次浏览器空闲时。
 - 该脚本只在 `?sent=1` 时运行；若表单跳转丢失该参数，警示不会出现（**已知边界**）。
+
+## 第三层验证：脚本级双分支测试（2026-12-05 已做）
+`scripts/knowledge/inquiry_banner_selftest.py`：从**线上** `/inquiry` 抽出那段脚本，用 Node + 最小 DOM 桩跑两例：
+| 输入 | 期望 | 实测 |
+|---|---|---|
+| `anari_d1_status = "ok"` | 保持成功文案 | ✅ 保持 `Thank you` |
+| localStorage 无该键（默认 `""`）| 警示 + 兜底 | ✅ `could not confirm…` + `mailto:` 兜底 |
+
+**2/2 通过。** 已接进周检（第 30 项）。
+
+**边界仍是**：这是**脚本分支**验证，不是浏览器端到端（网络/跳转/`?sent=1` 参数未覆盖）。

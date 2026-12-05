@@ -42,6 +42,7 @@ run "GEO 台账完整性" python3 scripts/knowledge/geo_ledger_check.py
 run "技能数字限定词（信息）" python3 scripts/knowledge/skill_numbers_audit.py
 run "目标证据快照（信息）" python3 scripts/knowledge/objective_status.py
 run "规则→实现覆盖" python3 scripts/knowledge/rules_coverage_check.py --strict
+run "询盘成功页两态（脚本级）" python3 scripts/knowledge/inquiry_banner_selftest.py
 run "规则验证覆盖（信息）" python3 scripts/knowledge/rule_verification.py list
 run "排期 tier 台账完整性" python3 scripts/knowledge/tier_registry_check.py --strict
 run "文档链接存在性" python3 scripts/knowledge/docs_links_check.py --strict
