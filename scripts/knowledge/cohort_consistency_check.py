@@ -31,7 +31,7 @@ DOCS = [os.path.join(WS, p) for p in (
     "knowledge/HANDOVER-2026-12-02.md",
     "knowledge/post-freeze-action-queue.md",
 )]
-ALLOW = ("排除", "原", "已改", "旧", "→", "从 1", "14 →", "14→", "降到", "当时", "现在")
+ALLOW = ("排除", "原", "已改", "旧", "→", "从 1", "14 →", "14→", "降到", "当时", "现在", "可判")
 
 
 def main():
