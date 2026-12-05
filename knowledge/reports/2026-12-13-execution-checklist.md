@@ -23,6 +23,12 @@ bash scripts/knowledge/execute_cohort.sh --apply --yes   # --yes：用户已预�
 ```
 步骤：冻结闸 → 补丁 dry-run → 应用（自动备份 /tmp/cohort-backup-*）→ 构建 →
 validate/check-facts/前端测试/入链审计 → publish.sh（分支检查+门禁+提交+推送+线上 200）→
+## 12-13 当天额外核对（2026-12-05 加）
+- 并行团队在改 `deploy-site.sh` / `workers/*` → **发布步骤用同一脚本即可**（默认行为不变）；
+  若第 5 步部署失败，走 runbook 手动 `deploy-site.sh`，**不要临时改脚本**
+- newsletter 是独立端点（`POST /newsletter`），与询盘 `/nurture` 不共用逻辑
+- 他们的未提交文件**不要替他们 commit**
+
 ## 冻结闸自检（12-13 当天第一条就要看到这句）
 执行脚本第 0 步应打印：
 ```
