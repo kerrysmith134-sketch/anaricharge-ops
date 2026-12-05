@@ -96,6 +96,16 @@ python3 scripts/knowledge/cohort_verdict.py --gsc 08-execution/daily/gsc-cohort-
 ```
 **只写方向，不写 PASS/FAIL**（脚本会带 `📐 方向读数（非判定）`）。
 
+**三条硬约束（12-20 当天核对）**：
+1. `--start` 必须是 **2026-12-13**（窗口起点，不能因为 T-2 自己缩）；
+2. `END` 必须 ≥ 12-18（覆盖 ≥5 天才够方向读数；只有 4 天 → 等到 12-21 再读）；
+3. 拉数必须 `--data-state all`（默认已是 all；显式传 final 会少最近 2–3 天）。
+→ 覆盖不足时脚本会拒绝，**不要加 `--force` 硬读**。
+
+**读数时同步记三件事**（写进 `reports/2026-12-20-directional.md`）：
+① 主判 7 页点击/展示与基线差；② `cohort_live_check.py --expect new` 确认线上已是新标题；
+③ `cohort_contamination_check.py` 看窗口内有无他人改动。
+
 ## 四、12-28 · 14 天机械判定
 ```bash
 # 1) 拉完整窗口
