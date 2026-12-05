@@ -59,6 +59,8 @@ bash scripts/knowledge/execute_cohort.sh --apply --yes
 
 ### 若第 5 步失败（分两种情况，别混）
 1. **push 失败**（`git log` 里没有新提交）→ 修好分支/门禁后重跑整条命令
+   > 该路径 2026-12-05 已演练：`deploy-site.sh` 成功（1.91s，/、/inquiry、/privacy 均 200，
+   > sync 指纹一致）。所以 12-13 若需手动部署，命令本身是通的。
 2. **push 成功但部署失败**（`git log` 已有新提交、`deploy-site.sh` 报错）→ **不要 revert**，
    按顺序手工补齐：
    ```bash
