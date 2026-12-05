@@ -3023,6 +3023,33 @@
    "review_due": "2027-06-05",
    "needs_review": false,
    "added_at": "2026-12-05"
+  },
+  {
+   "id": "retrieval_favors_answer_shaped_pages",
+   "domain": "seo_geo",
+   "claim": "被 AI 检索到的页面更像「答案」而不是「文章」：2026-12-05 对比同行业的两个被检索页面，两者标题都等于用户查询原句（How Much Does a DC Fast Charger Cost…），16k 字正文里出现 **56 个价格数据点**；我们对应页标题是关键词串、10.8k 字只有 **4 个**价格点。",
+   "conditions": "为 GEO（AI 引用）优化页面，或解释「位次不差但 AI 从不引用」时",
+   "falsifier": "若按同样形态改写的页面在 8 周内仍未进入检索来源，说明瓶颈不在形态而在域权重/外链",
+   "source": {
+    "tier": "B",
+    "publisher": "ANARI 对比分析（同行业 2 个被检索页 vs 我们的对应页）",
+    "url": "https://www.anaricharge.com/cost/",
+    "published": "2026-12-05",
+    "role": "own_data",
+    "accessed": "2026-12-05",
+    "note": "依据 knowledge/reports/2026-12-05-retrieval-structure-comparison.md"
+   },
+   "action": "GEO 目标页改写三条：①title/H1 用用户原句问法；②正文补到 ≥15 个具体数字（价格区间/交期/功率段），每个数字带口径；③用表格承载对比。FAQ schema 保留。",
+   "metric": "被检索进来源列表的次数（geo-retrieval 记录）",
+   "skill_target": [
+    "geo-ai-visibility",
+    "technical-seo-audit"
+   ],
+   "risk": "medium",
+   "durability": "time_sensitive",
+   "review_due": "2027-06-05",
+   "needs_review": false,
+   "added_at": "2026-12-05"
   }
  ],
  "updated_at": "2026-12-02"
