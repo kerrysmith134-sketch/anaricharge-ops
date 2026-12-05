@@ -13,7 +13,7 @@
 | [`METHOD-MEASUREMENT.md`](METHOD-MEASUREMENT.md) | **下结论前必读**：10 条实测测量陷阱 |
 
 ## 一之二、最近一次收尾状态
-[`reports/2026-12-05-closing-state.md`](reports/2026-12-05-closing-state.md)：周检 29/30、站点同步、SAQO 1/$80k、
+[`reports/2026-12-06-final-state.md`](reports/2026-12-06-final-state.md)（最新）· [`reports/2026-12-05-closing-state.md`](reports/2026-12-05-closing-state.md)：周检 29/30、站点同步、SAQO 1/$80k、
 以及「四项只能等真实事件的事」（③ 成立否 / GSC AI 报告 / 内链实验基线 / 50kW 窄页）。
 
 ## 二、随时可跑的命令
