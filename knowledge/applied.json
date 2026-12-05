@@ -183,6 +183,7 @@
  "team/site-page-factory": [
   "cta_param_must_match_form_options",
   "doorway_abuse",
+  "js_injected_ui_needs_runtime_check",
   "publish_scope_needs_clean_tree",
   "scaled_content_abuse",
   "title_change_needs_date_bump",
@@ -206,6 +207,7 @@
   "four_jobs_of_seo",
   "gsc_totals_depend_on_dimension",
   "inp_replaced_fid",
+  "js_injected_ui_needs_runtime_check",
   "page_experience_not_gate",
   "programmatic_index_bloat",
   "publish_scope_needs_clean_tree",

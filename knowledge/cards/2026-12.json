@@ -2918,7 +2918,7 @@
    "review_due": "2027-01-05",
    "needs_review": false,
    "added_at": "2026-12-04",
-   "review_note": " | 2026-12-05 复核：并行团队已实现 `POST /newsletter`（Brevo DOI）+ 迁移已应用生产 D1，但**页脚表单尚未上线**（首页 newsletter 出现 0 次；端点仅返回 403 白名单）。→ 结论不变（仍 0 订阅者），但**一条显式同意通道已在路上**；上线后需重算。"
+   "review_note": " | 2026-12-05 复核：并行团队已实现 `POST /newsletter`（Brevo DOI）+ 迁移已应用生产 D1，但**页脚表单尚未上线**（首页 newsletter 出现 0 次；端点仅返回 403 白名单）。→ 结论不变（仍 0 订阅者），但**一条显式同意通道已在路上**；上线后需重算。 | **2026-12-05 更正**：newsletter 表单**已上线**，由 `nav.f4faca4d0a.js` 动态注入页脚（静态 HTML 里搜不到 → 我上一版误判「未上线」）。D1 `newsletter_signups` 现有 1 条 pending（疑为并行团队测试），**confirmed 仍 0** → 结论不变：0 订阅者。"
   },
   {
    "id": "jtbd_segment_by_circumstance",
@@ -3125,6 +3125,32 @@
    "skill_target": [
     "geo-ai-visibility",
     "marketing-measurement"
+   ],
+   "risk": "medium",
+   "durability": "foundational",
+   "review_due": "2027-12-05",
+   "needs_review": false,
+   "added_at": "2026-12-05"
+  },
+  {
+   "id": "js_injected_ui_needs_runtime_check",
+   "domain": "site_building",
+   "claim": "**静态 HTML grep 看不到 JS 注入的 UI**：2026-12-05 我用 `curl + grep newsletter` 判断「订阅表单未上线」，结论错误——表单由 `nav.js` 动态注入页脚，静态 HTML 里 0 次出现，而 JS 包里出现 5 次、线上生效。",
+   "conditions": "判断「某个 UI/文案/组件是否已上线」时",
+   "falsifier": "若在渲染后的 DOM（浏览器执行 JS 后）也找不到该元素，才能判定未上线",
+   "source": {
+    "tier": "B",
+    "publisher": "ANARI 实测（12-05 误判与更正）",
+    "url": "https://www.anaricharge.com/",
+    "published": "2026-12-05",
+    "role": "own_data",
+    "accessed": "2026-12-05"
+   },
+   "action": "线上功能是否生效，三选一验证：①查被引用的 JS/CSS 包内容（curl 该文件 grep）；②浏览器渲染后看 DOM；③做一次真实交互（如提交表单看 D1）。**不要只用静态 HTML grep**",
+   "metric": "误判次数（应为 0）",
+   "skill_target": [
+    "technical-seo-audit",
+    "site-page-factory"
    ],
    "risk": "medium",
    "durability": "foundational",
