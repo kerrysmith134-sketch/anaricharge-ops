@@ -32,3 +32,20 @@
 - 工具返回合并了多条查询，无法逐条归因
 - 单次检索 ≠ 多引擎共识
 - 不记入 `geo-citations-ai-history.jsonl`（那是 AI 引用台账，口径不同）
+
+## 第 3 批（50kW 专属查询，3 条）
+查询：`50kw dc charger price` / `50 kW DC fast charger installation cost` / `how much does a 50kw dc fast charger cost installed`
+
+| 项 | 结果 |
+|---|---|
+| 我们的域名出现在来源里？| **否** |
+| 来源主要域名 | accio.com · pilotenergystorage.com · alibaba.com · gohoslf.com · **made-in-china.com** · springer.com · chargerigs.com · monta.com |
+| 关键观察 | **这 3 条查询正好命中我们 `/blog/50kw-dc-charger-installation-cost`（已答案型：50 个价格点）** —— 它**依然未被检索** |
+
+## 对假设的修正（重要）
+第 3 批是**判别性证据**：
+- 该页已经具备「答案型」特征（问题相关标题、11.8k 字、50 个价格点）
+- **却仍然没有进入检索来源** → **「形态」不足以解释检索缺失**
+- 更强的候选解释：**域权重/外链/站点整体可信度**，或平台型域名（alibaba / made-in-china）天然占位
+
+**因此：把「改形态」当作 GEO 的主要手段，可能投入产出很低。**
