@@ -98,6 +98,8 @@ def main():
     ap.add_argument("--per-cluster", type=int, default=0)
     ap.add_argument("--ids", default="")
     ap.add_argument("--engine", default="perplexity")
+    ap.add_argument("--extra", action="store_true",
+                    help="8 周协议已完成后的额外复测（记为额外样本，不进 8 周口径）")
     ap.add_argument("--force", action="store_true",
                     help="跳过采样节奏守卫（会破坏 8 周节奏，仅调试用）")
     ap.add_argument("--dry", action="store_true",
@@ -116,6 +118,14 @@ def main():
             import subprocess as _sp
             _cad = _sp.run(["python3", "scripts/knowledge/geo_cadence.py"],
                            cwd=WS, capture_output=True, text=True, timeout=60).stdout
+            # 2026-12-05：8 次协议已完成后再跑会污染「8 周样本」序列（第 9 次会让
+            # "每 7 天 1 次共 8 次"的口径失效）。协议完成后默认不再采样，需显式 --extra。
+            if ("已完成" in _cad or "进入判定" in _cad) and not getattr(a, "extra", False):
+                print("  ⛔ GEO 8 周协议已完成（8/8）——本次不采样，避免把第 9 次混进协议序列。")
+                for _l in _cad.strip().splitlines()[-2:]:
+                    print("     " + _l.strip())
+                print("     若确需额外复测（如窄页实验），加 --extra（会记为额外样本，不进 8 周口径）")
+                return 0
             if "还不该采" in _cad:
                 print("  ⛔ 采样节奏未到（距上次 <6.5 天）——本次不采样。")
                 for _l in _cad.strip().splitlines()[-3:]:
