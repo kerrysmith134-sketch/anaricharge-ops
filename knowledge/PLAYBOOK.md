@@ -58,6 +58,13 @@ python3 scripts/knowledge/objective_status.py
 4. 蒸馏：从新文章提炼 1–3 张卡（**必须能逐句引用原文**）
 5. `python3 scripts/knowledge/cycle.py --month YYYY-MM --verify` 看到期
 
+## 第二批队列（12-27 之后）
+```bash
+python3 scripts/knowledge/cohort_batch2_candidates.py --top 12
+```
+规则写死在代码里（位次 4–15 · 展示 ≥50 · 非第一批 · 排除问句型 · 排除他方品牌/机构名）。
+**候选 <10 → 按预注册本批作废**，改走内链/正文，不硬凑。
+
 ## 关键日期（今年 12 月）
 
 > 四步的完整操作+验收标准在 [`HANDOFF-DATES.md`](HANDOFF-DATES.md)——**任何会话都能照做**，不依赖当前会话还在跑。
