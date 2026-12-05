@@ -305,4 +305,13 @@ python3 scripts/knowledge/objective_status.py       # 三部分现状
 python3 scripts/metrics/run_log.py append --agent R1-lead --task "12-28 判定：<结论>" --output <报告> --qa pass
 ```
 并把「这次验证推翻了/确认了哪张卡」写进 `knowledge/rules.json` 的 `verification` 字段——
-**没有这一步，③ 就只是"跑过一次"，不会改变下一次的行为。**
+**没有这一步，③ 就只是「跑过一次」，不会改变下一次的行为。**
+
+记录命令（2026-12-05 新增）：
+```bash
+python3 scripts/knowledge/rule_verification.py set no_execution_no_verdict \
+    --verdict confirmed --evidence reports/2026-12-28-verdict.md --note "<一句话>"
+python3 scripts/knowledge/rule_verification.py list     # 看哪些规则被验证/未验证
+```
+`verdict` 四档：`confirmed` / `refuted` / `inconclusive` / **`tested`（只被合成数据或自测覆盖，不等于真实数据确认）**。
+**12-28 的结论要写成 confirmed/refuted；不要用 tested 充数。**

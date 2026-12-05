@@ -36,7 +36,13 @@
    "impl_file": "scripts/knowledge/cohort_verdict.py",
    "impl_marker": "执行证据不足",
    "status": "implemented",
-   "since": "2026-12-04"
+   "since": "2026-12-04",
+   "verification": {
+    "verdict": "tested",
+    "evidence": "scripts/knowledge/cohort_gate_selftest.py",
+    "note": "反例：执行 0/11 时拒绝出 PASS/FAIL",
+    "at": "2026-12-05T21:13:49"
+   }
   },
   {
    "id": "window_contamination_gate",
@@ -45,7 +51,13 @@
    "impl_file": "scripts/knowledge/cohort_verdict.py",
    "impl_marker": "窗口内变更登记",
    "status": "implemented",
-   "since": "2026-12-04"
+   "since": "2026-12-04",
+   "verification": {
+    "verdict": "tested",
+    "evidence": "scripts/knowledge/cohort_gate_selftest.py",
+    "note": "反例：窗口不足拒绝；污染登记分支由 12-28 实测",
+    "at": "2026-12-05T21:13:49"
+   }
   },
   {
    "id": "primary_pages_min_5",
@@ -54,7 +66,13 @@
    "impl_file": "scripts/knowledge/cohort_verdict.py",
    "impl_marker": "主判只剩",
    "status": "implemented",
-   "since": "2026-12-04"
+   "since": "2026-12-04",
+   "verification": {
+    "verdict": "tested",
+    "evidence": "scripts/knowledge/cohort_gate_selftest.py",
+    "note": "反例：主判页只有 2 页有数据时拒绝判定",
+    "at": "2026-12-05T21:13:49"
+   }
   },
   {
    "id": "insufficient_band",
@@ -137,5 +155,6 @@
    "status": "implemented",
    "since": "2026-12-05"
   }
- ]
+ ],
+ "updated_at": "2026-12-05T21:13:49"
 }
