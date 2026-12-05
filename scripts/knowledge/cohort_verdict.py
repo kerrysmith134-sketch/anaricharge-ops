@@ -132,6 +132,28 @@ def main():
         print("     先核对数据文件覆盖，再重跑；--ignore-contamination 不能跳过本闸。")
         return 0
 
+    # 2026-12-05（第 308 轮）：预注册写「位次恶化 >3 位即使点击达标也要警觉 / 暂停第二批」，
+    # 但代码从未实现（只在 docstring 与 doc 里）。cohort JSON 里存着每页 baseline position。
+    _degrade_max = float(c["success_criteria"].get("position_degrade_max", 3.0))
+    _deg = []
+    for _p in primary:
+        _base = _p.get("position")
+        _now = (cur.get(_p["url"]) or {}).get("position")
+        if _base and _now:
+            _deg.append((_p["url"], round(_now - _base, 2)))
+    if _deg:
+        _worst = max(_deg, key=lambda x: x[1])
+        _bad = [x for x in _deg if x[1] > _degrade_max]
+        print(f"\n  == 位次恶化检查（阈值 {_degrade_max} 位）==")
+        print(f"   最差：{_worst[0]} {_worst[1]:+.2f} 位 · 超阈 {len(_bad)}/{len(_deg)} 页")
+        if _bad:
+            for _u, _d in _bad[:5]:
+                print(f"     · {_u} {_d:+.2f}")
+            print("   ⚠️ 有页位次恶化超阈 → 即使点击达标也不判 PASS，改判「短期波动/需延长观察」。")
+            print("   （预注册五之三 + 回滚计划：恶化 >3 位要警觉）")
+            return 0
+
+
     if len(primary) < 5:
         print(f"\n  ⛔ 主判只剩 {len(primary)} 页（<5）→ 按预注册**只能写「数据不足」**，不出 PASS/FAIL。")
         print("     先看 cohort JSON 的 excluded_pages 与窗口内变更登记，确认剔除是否合理。")

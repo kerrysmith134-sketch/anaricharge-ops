@@ -127,6 +127,15 @@
    "impl_marker": "站点工作区必须干净",
    "status": "implemented",
    "since": "2026-12-05"
+  },
+  {
+   "id": "position_degrade_gate",
+   "rule": "位次恶化 >3 位时即使点击达标也不判 PASS",
+   "doc": "preregistration-2026-12-15.md 五之三",
+   "impl_file": "scripts/knowledge/cohort_verdict.py",
+   "impl_marker": "位次恶化检查",
+   "status": "implemented",
+   "since": "2026-12-05"
   }
  ]
 }
