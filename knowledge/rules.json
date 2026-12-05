@@ -1,0 +1,105 @@
+{
+ "generated_at": "2026-12-04",
+ "why": "2026-12-04 一天内发现 6 条「预注册写了、代码没实现」的规则（方向读数窗口/轮换 domains/连续 consent/执行证据/窗口污染/主判页数<5）。本文件把「规则 → 实现位置」显式登记，未实现的必须标 manual 或 missing，不许假装已生效。",
+ "rules": [
+  {
+   "id": "directional_partial_window",
+   "rule": "--directional 允许 5-13 天部分窗口",
+   "doc": "知识循环/12-20 操作",
+   "impl_file": "scripts/knowledge/cohort_verdict.py",
+   "impl_marker": "方向读数：仅覆盖",
+   "status": "implemented",
+   "since": "2026-12-04"
+  },
+  {
+   "id": "monthly_domain_rotation",
+   "rule": "月度领域轮换读 LEDGER.domains",
+   "doc": "预注册提示词",
+   "impl_file": "scripts/knowledge/next_domain.py",
+   "impl_marker": "ORDER",
+   "status": "implemented",
+   "since": "2026-12-04"
+  },
+  {
+   "id": "consent_streak_5",
+   "rule": "连续 5 条 consent=0 → 重做同意设计",
+   "doc": "卡片 nurture_blocked_by_consent_gap",
+   "impl_file": "scripts/knowledge/consent_rate.py",
+   "impl_marker": "连续 consent=0",
+   "status": "implemented",
+   "since": "2026-12-04"
+  },
+  {
+   "id": "no_execution_no_verdict",
+   "rule": "没执行就不能判失败（执行证据不足不出结论）",
+   "doc": "预注册",
+   "impl_file": "scripts/knowledge/cohort_verdict.py",
+   "impl_marker": "执行证据不足",
+   "status": "implemented",
+   "since": "2026-12-04"
+  },
+  {
+   "id": "window_contamination_gate",
+   "rule": "窗口内改过 title/meta → 拒出结论",
+   "doc": "预注册五之三",
+   "impl_file": "scripts/knowledge/cohort_verdict.py",
+   "impl_marker": "窗口内变更登记",
+   "status": "implemented",
+   "since": "2026-12-04"
+  },
+  {
+   "id": "primary_pages_min_5",
+   "rule": "主判 <5 页 → 只能写数据不足",
+   "doc": "预注册五之三",
+   "impl_file": "scripts/knowledge/cohort_verdict.py",
+   "impl_marker": "主判只剩",
+   "status": "implemented",
+   "since": "2026-12-04"
+  },
+  {
+   "id": "insufficient_band",
+   "rule": "主判 5 点击 → INSUFFICIENT（不判 PASS/FAIL）",
+   "doc": "预注册五之三",
+   "impl_file": "scripts/knowledge/cohort_verdict.py",
+   "impl_marker": "INSUFFICIENT",
+   "status": "implemented",
+   "since": "2026-12-04"
+  },
+  {
+   "id": "date_modified_bump",
+   "rule": "改标题必须 bump dateModified 且页数相符",
+   "doc": "site/AGENTS.md + 卡片",
+   "impl_file": "scripts/knowledge/execute_cohort.sh",
+   "impl_marker": "EXPECT_BUMP",
+   "status": "implemented",
+   "since": "2026-12-04"
+  },
+  {
+   "id": "freeze_gate",
+   "rule": "冻结期内禁止写生产",
+   "doc": "ops/FREEZE.json",
+   "impl_file": "scripts/knowledge/apply_cohort.py",
+   "impl_marker": "冻结期内禁止写生产",
+   "status": "implemented",
+   "since": "2026-12-04"
+  },
+  {
+   "id": "geo_manual_sampling",
+   "rule": "12-08 GEO 采样由人工在 Chrome 跑 20 条",
+   "doc": "HANDOFF-DATES 第一节",
+   "impl_file": "knowledge/data/geo-answers-2026-12-08.md",
+   "impl_marker": "cited_our",
+   "status": "manual",
+   "since": "2026-12-08"
+  },
+  {
+   "id": "batch2_after_window",
+   "rule": "第二批最早 12-27 才能改",
+   "doc": "预注册五之四",
+   "impl_file": "knowledge/preregistration-2026-12-15.md",
+   "impl_marker": "12-27",
+   "status": "manual",
+   "since": "2026-12-27"
+  }
+ ]
+}
