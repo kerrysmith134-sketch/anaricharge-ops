@@ -122,6 +122,16 @@ def main():
 
     # 2026-12-04（第 263 轮）：预注册五之三写明「剔除后主判 <5 页 → 只能写数据不足」。
     # 规则进代码：主判页不足 5 时不出 PASS/FAIL。
+    # 2026-12-05（第 307 轮）：上面的 len(primary) 是**队列定义**的页数（7），
+    # 数据文件里缺页时它不会变，闸形同虚设（实测 2/7 有数据仍判 FAIL）。
+    # 真正的判据应是「数据文件里覆盖到的主判页数」。
+    _with_data = [p for p in primary if p["url"] in cur]
+    if len(_with_data) < 5:
+        print(f"\n  ⛔ 主判页在数据文件里只有 {len(_with_data)} 页（<5）→ 只能写「数据不足」，不出 PASS/FAIL。")
+        print("     常见原因：gsc_pull 窗口不足 / 页面被 GSC 归到其它 URL（尾斜杠、语言前缀）/ 文件残缺。")
+        print("     先核对数据文件覆盖，再重跑；--ignore-contamination 不能跳过本闸。")
+        return 0
+
     if len(primary) < 5:
         print(f"\n  ⛔ 主判只剩 {len(primary)} 页（<5）→ 按预注册**只能写「数据不足」**，不出 PASS/FAIL。")
         print("     先看 cohort JSON 的 excluded_pages 与窗口内变更登记，确认剔除是否合理。")
