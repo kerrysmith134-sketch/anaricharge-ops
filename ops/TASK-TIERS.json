@@ -223,7 +223,16 @@
    "title": "内容档 #3（每日第三篇·销售阻力驱动）",
    "tier": "L3",
    "why": "强模型写作 + 五件套门禁",
-   "registered": "2026-11-23"
+   "registered": "2026-11-23",
+   "metric_proposal": [
+    {
+     "date": "2026-12-05",
+     "status": "pending_user_decision",
+     "due": "2026-12-08 周一复盘",
+     "doc": "08-execution/weekly/2026-12-05-content-slot-metric-proposal.md",
+     "summary": "验收从「每周新增 URL 数」改为双轨：new_content_pages + refresh_pages（实质刷新：≥250 词新增/1 条可核对事实/过门禁/写清承接查询）；建议周目标 ≥1 新页 且 ≥2 刷新"
+    }
+   ]
   },
   {
    "id": "schedule-ddab4c70-052a-4e59-b652-b4dd2a4cd0d9",
@@ -250,8 +259,9 @@
    "id": "schedule-f0576653-840d-44bc-86c7-723e6a99cb4d",
    "title": "GSC 请求编入索引（每日 16:30 北京，≤5 个）",
    "tier": "L2",
-   "why": "跑 gsc_request_indexing.py + 看台账数配额，无内容判断（脚本+快模型）；16:30 是太平洋日重置后的窗口",
-   "registered": "2026-11-25"
+   "why": "跑 gsc_request_indexing.py + 周一 gsc_coverage_audit.py 全量审计；看台账数配额，无内容判断（L2）",
+   "registered": "2026-11-25",
+   "updated": "2026-12-05"
   },
   {
    "id": "schedule-5aea2952-d0bb-4875-8270-1e84714d7117",
