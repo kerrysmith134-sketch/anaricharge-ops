@@ -106,11 +106,15 @@ def main():
                 runs += 1
 
     ce = cohort_evidence()
-    rec = {"baseline_date": bdate, "cohort_executed": ce["executed_pages"], "cohort_total": ce["cohort_pages"],
+    rec = {"baseline_date": bdate,
+           "cohort_executed": len(ce["executed_pages"]), "cohort_total": ce["cohort_pages"],
            "executed_files": len(files),
            "card_id_references": len(set(card_hits)), "method_references": len(set(method_hits)),
            "run_log_since_baseline": runs,
-           "verdict_hint": ("有执行证据" if (len(set(card_hits)) + len(set(method_hits)) + len(ce["executed_pages"])) > 0 else "无执行证据")}
+           "verdict_hint": ("队列已执行" if len(ce["executed_pages"]) >= ce["cohort_pages"] > 0
+                            else "队列未执行" if not ce["executed_pages"]
+                            else f"队列部分执行({len(ce['executed_pages'])}/{ce['cohort_pages']})"),
+           "other_evidence": (len(set(card_hits)) + len(set(method_hits)) + runs) > 0}
     if "--json" in sys.argv:
         print(json.dumps(rec, ensure_ascii=False, indent=1))
         return 0
@@ -120,8 +124,8 @@ def main():
     print(f"  队列补丁已落地：{len(ce['executed_pages'])}/{ce['cohort_pages']} 页")
     print(f"  run log 新增条数：{runs}")
     print(f"  判读：{rec['verdict_hint']}")
-    if rec["verdict_hint"] == "无执行证据":
-        print("  ⚠️ 若 12-28 的 KPI 也没涨，**不能**判「技能无效」——先看是不是根本没人执行。")
+    if rec["verdict_hint"] == "队列未执行":
+        print("  ⚠️ 队列补丁 0 页落地 → **12-28 不出 PASS/FAIL**；先查 12-13 是否真跑过。")
     return 0
 
 

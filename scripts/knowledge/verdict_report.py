@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""verdict_report.py — 把判定所需的所有读数拼成一份报告骨架
+
+## 为什么
+12-28 判定时要跑 4 个脚本（执行证据 / 污染登记 / 判定 / 查询分层），
+再手写报告容易漏项或写错口径。这个脚本把**读数**自动填进模板，
+判断与措辞仍由人写（脚本不生成结论）。
+
+用法：
+  python3 scripts/knowledge/verdict_report.py --gsc <窗口数据>
+  python3 scripts/knowledge/verdict_report.py --gsc <...> --out knowledge/reports/2026-12-28-verdict.md
+退出码：0
+"""
+import argparse, datetime as dt, json, os, subprocess, sys
+
+WS = "/Users/kerrychu/anari-charge-website"
+
+
+def run(cmd, timeout=300):
+    r = subprocess.run(cmd, cwd=WS, capture_output=True, text=True, timeout=timeout)
+    return (r.stdout or "") + (r.stderr or "")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--gsc", required=True)
+    ap.add_argument("--out", default="")
+    a = ap.parse_args()
+
+    c = json.load(open(os.path.join(WS, "knowledge/cohorts/2026-12.json"), encoding="utf-8"))
+    thr = c["success_criteria"]["cohort_clicks_min"]
+    prim = c["primary_group"]["pages"]
+    pages = [p for p in c["pages"] if p.get("patch") and not p.get("excluded")]
+    win = c["window"]
+
+    verdict_out = run(["python3", "scripts/knowledge/cohort_verdict.py", "--gsc", a.gsc])
+    audit_out = run(["python3", "scripts/knowledge/execution_audit.py"])
+    contam_out = run(["python3", "scripts/knowledge/cohort_contamination_check.py",
+                      "--since", win["starts_at"], "--until", win["window_end"]])
+    qmix = ""
+    if "判定：**FAIL" in verdict_out or "INSUFFICIENT" in verdict_out:
+        qmix = run(["python3", "scripts/knowledge/cohort_query_mix.py",
+                    "--start", win["starts_at"], "--end", win["window_end"]], timeout=420)
+
+    def pick(txt, keys):
+        out = []
+        for line in txt.splitlines():
+            if any(k in line for k in keys):
+                out.append(line.rstrip())
+        return "\n".join(out) if out else "（无输出）"
+
+    body = f"""# 队列 14 天判定（{dt.date.today().isoformat()}）
+
+> 由 `verdict_report.py` 生成骨架；**结论与措辞由人写，脚本不生成结论**。
+
+## 1. 判定输入
+- 数据文件：`{a.gsc}`
+- 窗口：{win['starts_at']} ~ {win['window_end']}
+- 主判 {len(prim)} 页 · 可执行 {len(pages)} 页 · 阈值 **≥{thr} 点击**
+- 判定日：{c['verdict_schedule']['verdict_14d']}
+
+## 2. 执行证据
+```
+{pick(audit_out, ['队列补丁', '判读'])}
+```
+
+## 3. 窗口内变更登记
+```
+{pick(contam_out, ['检查窗口', '提交', '无污染', '改了 title', '其它改动'])}
+```
+
+## 4. 机械判定
+```
+{pick(verdict_out, ['== primary', '页 ', '阈值', '判定：', '⛔', '主判只剩', '执行证据', 'INSUFFICIENT', '数据不足'])}
+```
+
+## 5. 查询类型分层（FAIL/INSUFFICIENT 时）
+```
+{pick(qmix, ['类型分布', '展示 ·', '无查询数据'])}
+```
+
+## 6. 结论（**人来写**）
+- 判定：PASS / INSUFFICIENT / FAIL（与第 4 节一致）
+- 若 FAIL：写「未测出（统计力 55%）」，**不写「公式无效」**
+- 若 INSUFFICIENT：写「数据不足」，不写 PASS/FAIL
+- 若窗口内有 title/meta 改动：列明剔除的页与原因
+- 若某页零点击但 top 查询是问句型：注明「点击天花板受外部限制」
+
+## 7. 下一步（三选一）
+1. 继续/扩大（PASS）
+2. 延长到 21 天或换查询类型（INSUFFICIENT）
+3. 转内链/参数页假设（FAIL，见 `preregistration-2026-12-internal-links.md`）
+"""
+    if a.out:
+        p = os.path.join(WS, a.out)
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        open(p, "w", encoding="utf-8").write(body)
+        print(f"  已写 {a.out}")
+    else:
+        print(body)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
