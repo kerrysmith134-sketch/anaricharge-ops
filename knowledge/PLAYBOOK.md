@@ -96,7 +96,7 @@ python3 scripts/knowledge/cohort_batch2_candidates.py --top 12
 > 四步的完整操作+验收标准在 [`HANDOFF-DATES.md`](HANDOFF-DATES.md)——**任何会话都能照做**，不依赖当前会话还在跑。
 | 日期 | 动作 | 入口 |
 |---|---|---|
-| **12-08** | GEO 第 8 次采样（脚本可能失效→人工清单）| `knowledge/data/geo-answers-2026-12-08.md` |
+| ~~12-08~~ | ~~GEO 第 8 次采样~~ **已完成（12-05，8/8）** | 见 `reports/2026-12-05-geo-8th-sample.md` ｜6-12-08.md` |
 | **12-13** | 执行 11 页补丁并发布（已授权）| `bash scripts/knowledge/execute_cohort.sh --apply --yes` |
 | 12-20 | 7 天方向（不判定）| `cohort_verdict.py --directional` |
 | **12-28** | 14 天机械判定 | `cohort_verdict.py --gsc <file>` |

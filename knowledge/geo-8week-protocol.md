@@ -48,7 +48,7 @@ python3 scripts/knowledge/geo_cadence.py --json
 
 ## 采样命令
 
-**第 8 次（12-08）必须带 per_query**（2026-12-02 加的硬要求）：
+**第 8 次（已于 2026-12-05 完成，14 条、被引 3，含 per_query）**（2026-12-02 加的硬要求）：
 ```bash
 python3 scripts/metrics/geo_ai_layer.py --per-cluster 1 --save-answers
 python3 scripts/metrics/flywheel.py snapshot

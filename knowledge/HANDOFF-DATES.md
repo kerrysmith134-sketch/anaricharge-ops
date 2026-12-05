@@ -126,4 +126,4 @@ python3 scripts/knowledge/verdict_report.py --gsc 08-execution/daily/gsc-cohort-
 | **2026-12-28 10:00** | 队列 14 天判定 | `schedule-9125b72a-7d51-4a93-a9f1-f114fde4acb5` | 拉数 → 变更登记 → 三档判定 → 查询分层 |
 
 两条都是 `RRULE:FREQ=DAILY;COUNT=1`（一次性），投递到固定会话（**不是新建会话**，符合 R13）。
-**仍然需要人工的两步**：12-08 GEO 采样（要登录态浏览器）与 12-20 方向读数（只读、可选）。
+**仍然需要人工的一步**：12-20 方向读数（GEO 采样已于 12-05 完成 8/8）（只读、可选）。
