@@ -1,17 +1,17 @@
 {
- "generated_at": "2026-12-05T23:24:08",
+ "generated_at": "2026-12-05T23:41:53",
  "probed": {
   "/cost/30-kw-dc-fast-charging-station": {
    "query": "30 kW DC fast charger cost",
-   "verdict": "rate_limited",
-   "detail": "attempt=2 chars=72 sources=0（无效/生成中） → 疑似限流（生成卡住，非抓取失败）",
-   "at": "2026-12-05T23:24:08"
+   "verdict": "not_cited",
+   "detail": "attempt=1 chars=2234 sources=9 ours=0",
+   "at": "2026-12-05T23:26:53"
   },
   "/cost/40-kw-dc-fast-charging-station": {
    "query": "40 kW DC fast charger cost",
-   "verdict": "unknown",
-   "detail": "attempt=3 chars=0 sources=0（未完成/无效）",
-   "at": "2026-12-05T22:46:02"
+   "verdict": "rate_limited",
+   "detail": "attempt=2 chars=71 sources=0（无效/生成中） → 疑似限流（生成卡住，非抓取失败）",
+   "at": "2026-12-05T23:41:53"
   },
   "/cost/60-kw-dc-fast-charging-station": {
    "query": "60 kW DC fast charger cost",

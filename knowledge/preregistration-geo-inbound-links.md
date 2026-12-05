@@ -157,3 +157,20 @@ Perplexity 页面 `main` 只有 **69 字**，内容为「答案 … 进行中 **
 ```bash
 python3 scripts/knowledge/geo_baseline_probe.py --only 30-kw --delay 30
 ```
+
+## 基线结果（2026-12-06 凌晨，限流间歇跑成）
+| 页面 | 查询 | 基线 | 证据 |
+|---|---|---|---|
+| **`/cost/30-kw`（干预）** | `30 kW DC fast charger cost` | **not_cited** | 2,234 字 / 9 来源，来源中无我们 |
+| `/cost/90-kw`（阳性对照）| `90 kW DC fast charger cost` | **cited** | 2,230 字 / 5 来源，含我们 |
+| `/cost/40-kw`（对照）| `40 kW DC fast charger cost` | **rate_limited**（待补）| 生成卡 72 字 |
+| `/cost/60-kw` / `200-kw` | — | unknown（待补）| — |
+
+**结论：干预页（30 kW）基线确认为「未被引」，阳性对照（90 kW）确认「被引」→ 引擎当天可用。**
+→ **可以开始干预**（等 12-13 后站点解冻；加 20 条内链，见 `internal-links-preview.md`）。
+→ 对照 40 kW 基线仍缺，补测前其判定只能写「未测」。
+
+## 限流的实际节奏（重要经验）
+- 一次成功查询后，**紧接着的查询几乎必被限流**（生成卡在 55 秒）
+- 冷却 **≥30–60 分钟**才能再成功一次
+- 因此基线要**一次只探一条**，间隔半小时；批量跑必然全 unknown
