@@ -3,6 +3,35 @@
 > 用途：Perplexity 前端改版后脚本无法自动发起查询（见 `reports/2026-12-03-geo-sampler-readiness.md`）。
 > 你在**自己的 Chrome** 里跑下面查询，把结果贴回本文件末尾的表格，我用 `geo_manual_ingest.py` 入库。
 
+## ⚡ 最小可完成版（9 条，约 15 分钟）——**先做这个**
+
+时间紧就只跑这 9 条（4 簇各 ≥2），跑完就能入库；完整 20 条可留到下次。
+
+| # | cluster | 查询 | cited_our | mentioned_our | top_domains |
+|---|---|---|---|---|---|
+| Q01 | cost | how much does a 120 kW DC fast charging station cost | | | |
+| Q03 | cost | EV charging station cost for business site | | | |
+| Q05 | cost | EV charging installation cost transformer upgrade | | | |
+| Q06 | grid | install EV charging without grid upgrade | | | |
+| Q10 | grid | battery storage peak shaving EV charging station | | | |
+| Q11 | market | EV charging infrastructure market Jordan | | | |
+| Q13 | market | EV charging highway Romania | | | |
+| Q16 | product | modular DC charger upgrade 120 kW to 480 kW | | | |
+| Q19 | product | OCPP 1.6J DC fast charger manufacturer | | | |
+
+**记法（3 秒一条）**
+- `cited_our`：来源列表有 `anaricharge.com`/`anariev.com` → 1；没有 → 0；**看不到来源 → `?`**
+- `mentioned_our`：回答正文提到 ANARI/Anari/安纳瑞 → 1；否则 0
+- `top_domains`：前 3 个域名，逗号分隔；**没有 AI 回答 → `no_ai_answer`**
+
+跑完：
+```bash
+python3 scripts/knowledge/geo_manual_ingest.py --dry
+python3 scripts/knowledge/geo_manual_ingest.py
+```
+
+---
+
 ## 怎么记（每条一行）
 
 ### 先确认工具

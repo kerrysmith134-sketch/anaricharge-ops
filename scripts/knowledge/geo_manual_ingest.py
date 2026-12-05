@@ -50,7 +50,12 @@ def parse(path):
             "cited": _tri(cited), "mentioned": _tri(mentioned),
             "top_domains": [d.strip() for d in doms.split(",") if d.strip()][:3],
         })
-    return rows
+    # 2026-12-05：清单含「最小版(9)」与「完整版(20)」，同一 id 出现两次。
+    # 按 id 去重，保留最后一次（若两处都填，取完整版那条）。
+    _dedup = {}
+    for _r in rows:
+        _dedup[_r["id"]] = _r
+    return list(_dedup.values())
 
 
 def main():
