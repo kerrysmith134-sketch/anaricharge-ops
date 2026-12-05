@@ -35,10 +35,16 @@ DOI_RECORD = "24039549"
 # 读回答与链接。Perplexity 的 sources 比正文晚渲染：命中阈值后再等 3 秒并合并链接，
 # 否则会把"已引用但来源还没画出"记成 0（2026-11-26 Q16 首轮就差点漏掉）。
 READ_JS = """
-const t=(document.body.innerText||'');
-const links=[...document.querySelectorAll('a[href^="http"]')].map(a=>a.href)
+// 2026-12-05：范围收紧到 <main>。此前用 document.body.innerText，抓到的正文里混进了
+// 浏览器/扩展注入的界面文本（「新建会话 / 队友 / 项目」），导致 1,181 字假样本。
+// 同时给出 generating 标志：Perplexity 生成中会显示「进行中」，此时不算有效回答。
+const m=document.querySelector('main');
+const t=(m?m.innerText:'');
+const links=[...(m||document).querySelectorAll('a[href^="http"]')].map(a=>a.href)
   .filter(h=>!/perplexity\\.ai|google\\.com|apple\\.com|chrome/i.test(h));
-return JSON.stringify({len:t.length, links:[...new Set(links)].slice(0,40), txt:t.slice(0,6000)});
+return JSON.stringify({len:t.length, links:[...new Set(links)].slice(0,40),
+                       generating: /进行中|Generating|Pro Search/.test(t),
+                       txt:t.slice(0,6000)});
 """
 
 sys.path.insert(0, os.path.join(WS, "scripts", "browser"))
@@ -68,7 +74,7 @@ def pick(args, queries):
     return queries
 
 
-def ask(wb, query_text, wait=45):
+def ask(wb, query_text, wait=90):   # 2026-12-05：Perplexity Pro 生成常 30-60s，45s 太短
     """在 Perplexity 里跑一条查询，返回 (answer_text, links[])。"""
     url = "https://www.perplexity.ai/search?q=" + urllib.parse.quote(query_text)
     wb.nav(url, new_tab=True)   # 2026-12-05：新标签页，避免读到用户当前页（DSH）
@@ -103,7 +109,7 @@ def ask(wb, query_text, wait=45):
             st = json.loads(st)
         except Exception:  # noqa: BLE001
             continue
-        if st.get("len", 0) > 1200 and st.get("links"):
+        if st.get("len", 0) > 300 and st.get("links") and not st.get("generating"):
             time.sleep(3)                      # 等 sources 渲染完
             st2 = json.loads(wb.eval(READ_JS))
             merged = list(dict.fromkeys((st.get("links") or []) + (st2.get("links") or [])))
