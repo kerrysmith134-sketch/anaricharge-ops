@@ -62,13 +62,13 @@ def baseline(eid):
     return 0
 
 
-def compare(eid):
+def compare(eid, gsc_path=None):
     cfg, _ = load_cfg(eid)
     bp = os.path.join(WS, "knowledge/experiments", f"{cfg['id']}-baseline.json")
     if not os.path.exists(bp):
         print("  ❌ 没有基线，先跑 baseline"); return 1
     b = json.load(open(bp, encoding="utf-8"))
-    g = latest_gsc()
+    g = gsc_path or latest_gsc()
     m = page_metrics(g)
     def gain(rows):
         ds = []
@@ -113,8 +113,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["baseline", "compare"])
     ap.add_argument("--id", default="internal-links-2026-12")
+    ap.add_argument("--gsc", default="", help="指定复测数据文件（默认取最新）")
     a = ap.parse_args()
-    return baseline(a.id) if a.cmd == "baseline" else compare(a.id)
+    return baseline(a.id) if a.cmd == "baseline" else compare(a.id, a.gsc or None)
 
 
 if __name__ == "__main__":
