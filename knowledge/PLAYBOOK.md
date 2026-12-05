@@ -58,6 +58,13 @@ python3 scripts/knowledge/objective_status.py
 4. 蒸馏：从新文章提炼 1–3 张卡（**必须能逐句引用原文**）
 5. `python3 scripts/knowledge/cycle.py --month YYYY-MM --verify` 看到期
 
+## 内链缺口（解冻后执行）
+```bash
+python3 scripts/knowledge/internal_link_gaps.py --top 12
+```
+输出「位次 11–30、入链少、展示多」的目标页 + 每个页 3 个建议来源（全站高流量、未链、同族优先）。
+12-05 实测：36 个目标页；改动属站点内容，需解冻后走 publish 流程。
+
 ## 第二批队列（12-27 之后）
 ```bash
 python3 scripts/knowledge/cohort_batch2_candidates.py --top 12
