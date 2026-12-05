@@ -17,7 +17,11 @@
 python3 scripts/knowledge/geo_cadence.py                       # 确认已过门槛
 python3 scripts/metrics/geo_ai_layer.py --ids Q01,Q03,Q05,Q06,Q10,Q11,Q13,Q16,Q19
 ```
-判定成功：每条 `answer_chars > 0` 且 `sources` 非空。失败 ≥2 条 → 转下面人工。
+判定成功：每条 `answer_chars > 0` 且 `sources` 非空。
+**脚本现在会标 `⚠️低置信`（来源空或回答<1500字 = 疑似页面没渲染完），并从被引率分母里排除**——
+这些条要**人工补测**，不能当「未被引」。（12-05 实测：同一条 Q19 两次 3598字/8来源，
+第三次 1146字/0来源，属渲染不全。）
+低置信 ≥2 条 → 转下面人工。
 
 ### 兜底：人工（约 30 分钟）
 1. 用**自己的 Chrome** 打开 `perplexity.ai`（登录态）；备选 Google 搜索（有 AI Overview 时）

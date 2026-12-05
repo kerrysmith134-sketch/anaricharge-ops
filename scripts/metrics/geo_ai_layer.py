@@ -155,6 +155,30 @@ def main():
                   + (f" | 前3: {', '.join(rival[:3])}" if rival else "")
                   + (" | ⚠️低置信（疑似未完整渲染）" if row.get("low_confidence") else ""))
 
+        # 2026-12-05：低置信行（疑似未完整渲染）重试，最多 2 次、逐次加等。
+        # 实测同一查询可能返回 1,146 字/0 来源（页面没渲染完）——不重试就会记成「未被引」。
+        for r in [x for x in rows if x.get("low_confidence")]:
+            for _try in range(2):
+                time.sleep(6 * (_try + 1))
+                txt2, links2 = ask(wb, r["q"])
+                if not (len(txt2 or "") > r["answer_chars"] and len(links2) > 0):
+                    continue
+                low2 = (txt2 or "").lower()
+                r["mentioned"] = any(o in low2 for o in OURS)
+                r["our_sources"] = [l for l in links2 if any(
+                    o in (l or "").lower() for o in ("anaricharge", "anari energy", "anariev"))][:5]
+                r["cited_in_sources"] = bool(r["our_sources"])
+                r["cited"] = bool(r["mentioned"] or r["cited_in_sources"])
+                doms2 = [m.group(1).replace("www.", "") for m in
+                         (re.match(r"https?://([^/]+)", l) for l in links2) if m]
+                r["sources"] = [d for d in dict.fromkeys(doms2)
+                                if not any(o in d for o in ("anaricharge", "anariev"))][:12]
+                r["answer_chars"] = len(txt2 or "")
+                r["low_confidence"] = bool(not r["sources"] or r["answer_chars"] < 1500)
+                r["retried"] = _try + 1
+                print(f"  🔁 {r['id']} 第{_try+1}次重试：{r['answer_chars']} 字 / {len(r['sources'])} 来源")
+                break
+
         old = []
         if os.path.exists(OUT):
             try:
@@ -180,10 +204,16 @@ def main():
         if not getattr(a, "dry", False):
             with open(RUNS, "a", encoding="utf-8") as f:
                 f.write(json.dumps(snap, ensure_ascii=False) + "\n")
-        n = len(rows)
-        c = sum(1 for r in rows if r["cited_in_sources"])
-        m = sum(1 for r in rows if r["mentioned"])
-        print(f"\n本轮：列入来源 {c}/{n} · 提及 {m}/{n} | 写入 {OUT} 与 {RUNS}")
+        # 2026-12-05：低置信（疑似未完整渲染）不计入被引率分母——未知 ≠ 0。
+        valid = [r for r in rows if not r.get("low_confidence")]
+        low = [r for r in rows if r.get("low_confidence")]
+        n = len(valid)
+        c = sum(1 for r in valid if r["cited_in_sources"])
+        m = sum(1 for r in valid if r["mentioned"])
+        print(f"\n本轮：有效 {n} 条（低置信 {len(low)} 条已排除）→ 列入来源 {c}/{n} · 提及 {m}/{n}")
+        if low:
+            print(f"   ⚠️ 低置信查询（不算 0，需人工补测）：{[r['id'] for r in low]}")
+        print(f"  写入 {OUT} 与 {RUNS}")
     finally:
         try:
             cleanup_all(verbose=False)
