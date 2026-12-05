@@ -407,6 +407,15 @@ def main():
     #    所以 gap 改为考核可控项：可索引页数 / 外联发出 / D1 询盘。
     state = local_json(os.path.join(WS, "08-execution", "flywheel", "state.json"), {}) or {}
     kpis = state.get("kpis") or {}
+    # 2026-12-05：优先读「本月校准目标」knowledge/targets-YYYY-MM.json（见 calibration-2026-12.md），
+    # 缺失时回落到 flywheel state 的 kpis。
+    _cal = local_json(os.path.join(WS, "knowledge", "targets-%s.json" % dt.date.today().strftime("%Y-%m")), None)
+    _cal_basis = None
+    if isinstance(_cal, dict) and _cal.get("targets"):
+        kpis = {k: {"target": v} for k, v in _cal["targets"].items()}
+        state = dict(state)
+        state["stage_cycle"] = _cal.get("cycle") or state.get("stage_cycle")
+        _cal_basis = _cal.get("basis")
     def val(k):
         return (kpis.get(k) or {}).get("target")
     idx_sec = ns["sections"].get("indexing") or {}
@@ -450,7 +459,7 @@ def main():
                              if r["value"] is not None and r["target"] else None)
     ns["gap"] = {
         "cycle": state.get("stage_cycle"),
-        "basis": "M1 领先指标（CALIBRATION-20261107）",
+        "basis": _cal_basis or "M1 领先指标（CALIBRATION-20261107）",
         "rows": rows,
         "behind": [r["kpi"] for r in rows if r["status"] == "behind"],
         "note": "访问量已降为观测指标，不再作为 gap 依据（见 CALIBRATION-20261107）",

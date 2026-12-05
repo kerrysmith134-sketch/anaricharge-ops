@@ -1,0 +1,14 @@
+{
+ "cycle": "M2（2026-12）",
+ "basis": "knowledge/calibration-2026-12.md（实测单位经济反算）",
+ "targets": {
+  "A.indexable_pages": 328,
+  "A.index_coverage_pct": 95.0,
+  "B.inquiries": 3,
+  "C.outreach_actions": 40,
+  "C.referring_domains": 5,
+  "D.saqo": 1,
+  "D.pipeline_usd": 80000
+ },
+ "note": "SAQO/Pipeline 为保持型目标；12 月底按 n≤2 的转化率重算"
+}
