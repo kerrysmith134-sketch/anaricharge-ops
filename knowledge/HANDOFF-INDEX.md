@@ -83,8 +83,15 @@ python3 scripts/knowledge/experiments.py compare          # 内链实验（同�
 Google 2026-12 官方说明：**GSC 的「生成式 AI 性能报告」已含点击与平均 CTR**（此前只有展示）。
 - 这是 GEO 第一次能在 GSC 里直接量（卡 `gsc_generative_ai_report_measures_geo`）
 - **API 目前取不到**：`gsc_pull.py` 只支持默认 web searchType，没有 AI 报告端点
-- 做法：每月在 GSC 后台 → Search Console → 生成式 AI 性能报告，截图或抄下页面级展示/点击/CTR，
-  写入当月报告；若后台还没有该报告（分批推送），记「未开放」即可，**不要编数**
+**怎么记（2026-12-06 新增，已可复跑）**：
+```bash
+cp knowledge/data/gsc-ai-report-template.md knowledge/data/gsc-ai-report-2026-12.md
+# 人工从 GSC 后台抄数（没有该报告就写 availability: unavailable）
+python3 scripts/knowledge/gsc_ai_report_ingest.py --file knowledge/data/gsc-ai-report-2026-12.md --dry
+python3 scripts/knowledge/gsc_ai_report_ingest.py --file knowledge/data/gsc-ai-report-2026-12.md
+```
+台账：`08-execution/geo/gsc-ai-history.jsonl`（按月幂等，回读校验）。
+**available 但缺数字会被拒绝入库**——宁记 unavailable，不记 0。
 
 ## 九、第 360 轮后的续期（2026-12-05 22:44，用户要求继续 → 上限 400）
 回合上限已由 360 提到 **400**，会话继续；**目标仍未完成**——③ 只能在 12-28 判定，属时间约束。
