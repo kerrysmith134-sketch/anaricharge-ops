@@ -46,6 +46,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--gsc", default="")
     ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--exclude", action="append", default=[],
+                    help="判定时排除的页面（如 product-spec 不可判页）；仍会打印含它的总数")
     ap.add_argument("--directional", action="store_true", help="未到判定日时只看方向（不带 PASS/FAIL）")
     ap.add_argument("--force", action="store_true", help="未到判定日强行出结论（会在输出标注预览）")
     ap.add_argument("--ignore-contamination", action="store_true",
@@ -105,12 +107,21 @@ def main():
     cur = {k if k.startswith("/") else "/" + k: v for k, v in cur.items()}
 
     primary = [p for p in c["pages"] if p["url"] in pg["pages"]]
+    # 2026-12-05：支持排除「不可判页」（如 /products/fora 的 top 查询是我们自己功率区间串、
+    # 无购买意图）。排除后仍在下面打印「含不可判页」的总数，避免分母悄悄变化。
+    _all_primary = list(primary)
+    if getattr(a, "exclude", None):
+        primary = [p for p in primary if p["url"] not in set(a.exclude)]
     brand = [p for p in c["pages"] if p["url"] in c["brand_query_group"]["pages"]]
     s_pri, s_brd = summarize(primary, cur), summarize(brand, cur)
 
     print("  == primary（主判）==")
     print(f"   页 {s_pri['pages']} · 展示 {s_pri['impressions']} · 点击 {s_pri['clicks']} · CTR {s_pri['ctr']*100:.2f}%")
     print(f"   阈值 ≥{thr} 点击 → {'达标' if s_pri['clicks'] >= thr else '未达标'}")
+    if getattr(a, "exclude", None):
+        _all = summarize(_all_primary, cur)
+        print(f"   （含不可判页的原始口径：页 {_all['pages']} · 展示 {_all['impressions']} · 点击 {_all['clicks']}）"
+              f" → 报数写「{_all['pages']} 页队列 / {s_pri['pages']} 页可判」")
     print("\n  == brand（单独报告，不判定）==")
     print(f"   页 {s_brd['pages']} · 展示 {s_brd['impressions']} · 点击 {s_brd['clicks']} · CTR {s_brd['ctr']*100:.2f}%")
 

@@ -34,7 +34,10 @@ def main():
     pages = [p for p in c["pages"] if p.get("patch") and not p.get("excluded")]
     win = c["window"]
 
-    verdict_out = run(["python3", "scripts/knowledge/cohort_verdict.py", "--gsc", a.gsc])
+    # 默认排除不可判页（/products/fora：top 查询是我们自己的功率区间串、无购买意图），
+    # 判定脚本会同时打印「含不可判页的原始口径」，报数写「7 页队列 / 6 页可判」。
+    verdict_out = run(["python3", "scripts/knowledge/cohort_verdict.py", "--gsc", a.gsc,
+                       "--exclude", "/products/fora"])
     audit_out = run(["python3", "scripts/knowledge/execution_audit.py"])
     contam_out = run(["python3", "scripts/knowledge/cohort_contamination_check.py",
                       "--since", win["starts_at"], "--until", win["window_end"]])
@@ -57,7 +60,7 @@ def main():
 ## 1. 判定输入
 - 数据文件：`{a.gsc}`
 - 窗口：{win['starts_at']} ~ {win['window_end']}
-- 主判 {len(prim)} 页 · 可执行 {len(pages)} 页 · 阈值 **≥{thr} 点击**
+- 主判 **{len(prim)} 页队列 / {len(prim)-1} 页可判**（排除 `/products/fora`：top 查询是我们自己的功率区间串、无购买意图）· 可执行 {len(pages)} 页 · 阈值 **≥{thr} 点击**
 - 判定日：{c['verdict_schedule']['verdict_14d']}
 
 ## 2. 执行证据
