@@ -3238,6 +3238,32 @@
    "review_due": "2027-12-05",
    "needs_review": false,
    "added_at": "2026-12-05"
+  },
+  {
+   "id": "gsc_generative_ai_report_measures_geo",
+   "domain": "seo_geo",
+   "claim": "**GEO 现在可以在 GSC 里直接量**：Google 官方博客（2026-12）说明 Search Console 的生成式 AI 性能报告已加入 **点击与平均 CTR**（此前只有展示），可看到哪些页面从 AI 概览/AI Mode 的对话里带来访问。同一篇还给出：**AI Mode 的平均查询长度是传统查询的 3 倍**，且生成式 AI 建立在核心排名/质量系统上 → 既有 SEO 指引仍然有效。",
+   "conditions": "评估 GEO 效果、或决定「是否继续人工跑 Perplexity 采样」时",
+   "falsifier": "若 GSC 该报告在 3 个月内仍不提供可导出/可 API 取用的点击数据，则 GEO 仍只能靠采样观测",
+   "source": {
+    "tier": "A",
+    "publisher": "Google Search Central Blog",
+    "url": "https://developers.google.com/search/blog/2026/12/the-ai-search-conversation",
+    "published": "2026-12",
+    "role": "core_frame",
+    "accessed": "2026-12-05"
+   },
+   "action": "① 每月在 GSC UI 的「生成式 AI 性能报告」记一次展示/点击/CTR（按页面），作为 GEO 的第一方度量；② 内容面向**长句/口语化查询**（AI Mode 查询长 3 倍）写「能直接当答案」的段落；③ 不要因为 AI 搜索而弃用基础 SEO（同一套排名/质量系统）",
+   "metric": "GSC 生成式 AI 报告的页面级点击（每月）",
+   "skill_target": [
+    "geo-ai-visibility",
+    "marketing-measurement"
+   ],
+   "risk": "medium",
+   "durability": "time_sensitive",
+   "review_due": "2027-06-05",
+   "needs_review": false,
+   "added_at": "2026-12-05"
   }
  ],
  "updated_at": "2026-12-02"
