@@ -67,7 +67,7 @@ step "1/7 补丁 dry-run（校验旧值可精确匹配）"
 python3 scripts/knowledge/apply_cohort.py || fail "dry-run 未通过（某些页旧值已变，需人工核对）"
 
 if [ "$APPLY" -eq 0 ]; then
-  step "2/7 到此为止（dry-run 模式）"
+  step "dry-run 结束（未写任何文件）"
   echo "  确认无误后加 --apply 真执行。"
   exit 0
 fi
@@ -97,7 +97,7 @@ echo "  ✅ bump $BUMP_N/$EXPECT_BUMP 页"
 step "3/7 构建（会同步 .md 镜像与 sitemap）"
 ( cd "$SITE" && npm run build ) || fail "构建失败"
 
-step "4/7 四道门禁"
+step "4/7 五道门禁（test / validate / facts / 入链 / ci-static）"
 ( cd "$SITE" \
   && node --test tests/site.test.js \
   && node validate.js \
