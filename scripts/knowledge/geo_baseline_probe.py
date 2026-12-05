@@ -26,6 +26,7 @@ CASES = [
     ("/cost/30-kw-dc-fast-charging-station", "30 kW DC fast charger cost"),
     ("/cost/40-kw-dc-fast-charging-station", "40 kW DC fast charger cost"),
     ("/cost/60-kw-dc-fast-charging-station", "60 kW DC fast charger cost"),
+    ("/cost/240-kw-dc-fast-charging-station", "240 kW DC fast charger cost"),
     ("/cost/200-kw-dc-fast-charging-station", "200 kW DC fast charger cost"),
     ("/cost/360-kw-dc-fast-charging-station", "360 kW DC fast charger cost"),
     ("/cost/480-kw-dc-fast-charging-station", "480 kW DC fast charger cost"),

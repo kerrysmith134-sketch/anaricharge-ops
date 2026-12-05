@@ -218,3 +218,14 @@ bash scripts/tools/deploy-sync-check.sh
 treatment=30 kW 仍然合适（基线未被引），但**判读要小心**：
 若加 20 条内链后仍不被引 → 更可能是"30 kW 这个档位本身不被 AI 引用"，而不是"内链无效"。
 → 届时按 falsifier 的措辞写，并**再选一个主流档位**（如 240 kW，若基线未引）做第二例。
+
+## 基线状态表（自动生成，随时可刷新）
+```bash
+python3 scripts/knowledge/geo_baseline_probe.py --only 240-kw   # 单条探（注意限流，一次一条）
+# 汇总表：knowledge/experiments/geo-baseline-status.md（每次更新 JSON 后手工/脚本重生成）
+```
+当前已知：**30 kW 未被引 · 60 kW 被引 · 90 kW 被引**；40/200/240/360 仍未知（限流/超时）。
+
+**判读提醒（重要）**：若 30 kW 加 20 条内链后仍不被引，**不能直接说「内链无效」**——
+因为 60/90 kW 用更少入链就被引了，说明「功率段常见度」可能是更强变量。
+届时按预注册写：「未观测到内链效应（与档位常见度混淆）」。
