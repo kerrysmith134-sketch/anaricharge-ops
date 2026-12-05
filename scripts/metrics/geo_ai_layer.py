@@ -98,6 +98,8 @@ def main():
     ap.add_argument("--per-cluster", type=int, default=0)
     ap.add_argument("--ids", default="")
     ap.add_argument("--engine", default="perplexity")
+    ap.add_argument("--query", action="append", default=[],
+                    help="探测用：直接给查询文本（可重复），自动记为 extra 样本")
     ap.add_argument("--extra", action="store_true",
                     help="8 周协议已完成后的额外复测（记为额外样本，不进 8 周口径）")
     ap.add_argument("--force", action="store_true",
@@ -108,7 +110,12 @@ def main():
                     help="把回答正文存进 row.answer（吸收分析需要；默认关）")
     a = ap.parse_args()
 
-    queries = pick(a, load_queries())
+    if getattr(a, "query", None):
+        # 2026-12-05：支持任意探测查询（实验用；记为 extra 样本，不进 8 周协议）
+        queries = [{"id": f"probe{i+1}", "cluster": "probe", "q": q} for i, q in enumerate(a.query)]
+        a.extra = True
+    else:
+        queries = pick(a, load_queries())
     print(f"将测 {len(queries)} 条查询（引擎 {a.engine}）")
 
     # 2026-12-05：采样节奏守卫。8 周协议要求每次间隔 ≥6.5 天；
@@ -248,6 +255,7 @@ def main():
                 os.path.join(WS, "08-execution/geo/geo-citations-ai-history.jsonl"))
         rec = {"checked_at": dt.datetime.now().isoformat(timespec="seconds"),
                "engine": a.engine, "mode": "auto",
+               "extra": bool(getattr(a, "extra", False)),
                "checked": len(rows),
                "cited": sum(1 for r in rows if r.get("cited_in_sources")),
                "mentioned": sum(1 for r in rows if r.get("mentioned")),

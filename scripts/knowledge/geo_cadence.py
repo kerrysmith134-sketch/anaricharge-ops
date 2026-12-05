@@ -36,7 +36,8 @@ def load():
                     rows.append(json.loads(line))
                 except Exception:
                     pass
-    return rows
+    # 2026-12-05：--extra 的额外复测不计入 8 周协议（避免第 9 次混入口径）
+    return [r for r in rows if not r.get("extra")]
 
 
 def main():
