@@ -478,6 +478,13 @@ def main():
     d1 = ns["sections"].get("inquiries_d1") or {}
     print("D1 询盘   total %s（consent1 %s / consent0 %s）" %
           (d1.get("total"), d1.get("consent_1"), d1.get("consent_0")))
+    _lc = ns["sections"].get("lead_lifecycle") or {}
+    if _lc.get("available"):
+        print("北极星   SAQO %s | Pipeline $%s | MQL %s · SAL %s · Won %s" % (
+              _lc.get("saqo"), format(int(_lc.get("pipeline_usd") or 0), ","),
+              _lc.get("mql"), _lc.get("sal"), _lc.get("won")))
+    else:
+        print("北极星   SAQO 无数据（先跑 lead_lifecycle.py sync）")
     fp = ns["sections"].get("first_party") or {}
     if fp.get("available"):
         h = fp.get("human") or {}
