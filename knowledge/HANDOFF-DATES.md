@@ -92,13 +92,24 @@ python3 scripts/knowledge/cohort_verdict.py --gsc 08-execution/daily/gsc-cohort-
 # 4) 若 FAIL/INSUFFICIENT → 按查询类型分层再定性（runbook O 节）
 python3 scripts/knowledge/cohort_query_mix.py --start 2026-12-13 --end 2026-12-26
 ```
-**注意**：脚本会先查执行证据（`execution_audit` 必须 11/11）。若 12-13 未执行成功，
-判定会**拒绝出 PASS/FAIL**（不是出 FAIL）。合成数据演练才加 `--ignore-execution`。
+**一条命令出报告骨架（推荐）**：
+```bash
+python3 scripts/knowledge/verdict_report.py --gsc 08-execution/daily/gsc-cohort-2026-12-26.json \
+    --out knowledge/reports/2026-12-28-verdict.md
+```
+它会把「执行证据 / 窗口变更登记 / 机械判定 / 查询分层」填好，**结论与措辞仍需人写**。
 
-判定前还有第三道闸：**主判页 <5 页 → 只能写「数据不足」**（不出 PASS/FAIL）。
+**六道闸（2026-12-05 全部实测会拦；反向自测 `cohort_gate_selftest.py` 6/6）**：
+1. 判定日未到 → 拒绝（12-28 之前不判定）
+2. 窗口覆盖不足 → 拒绝（`--force` 跳不过数据缺口）
+3. 执行证据 0/11 → 拒绝出 PASS/FAIL（不是出 FAIL；演练才加 `--ignore-execution`）
+4. 数据文件里主判页 <5 → 拒绝（只能写数据不足）
+5. 位次恶化 >3 位 → 即使点击达标也不判 PASS
+6. 窗口内 title/meta 被改 → 拒绝（确认可忽略才 `--acknowledge-contamination`）
 
-判定前还有第二道闸：**窗口内污染登记**。若窗口内有提交改过队列页 title/meta，
-脚本会列出该提交并**拒绝出结论**。确认可忽略（如改动发生在窗口开始前）才加 `--acknowledge-contamination`。
+⚠️ 第 3–5 道闸是 12-05 才修好的：此前分别表现为「0/11 也报有执行证据」
+「数据缺页仍判 FAIL」「位次恶化只在注释里、从未实现」。
+**看到 PASS/FAIL 不代表闸都过了。**
 
 **判读规则（写死）**：
 - ≥6 点击 → PASS（假阳 2%）
