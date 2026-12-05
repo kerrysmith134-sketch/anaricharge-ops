@@ -3,7 +3,19 @@
 > **为什么有这个文件**：这四步不能依赖"某个会话还在跑"。
 > 若负责的会话已结束，新会话（或人）照本文件即可执行，无需读历史对话。
 
-## 一、12-08 · GEO 第 8 次采样（人工，约 30 分钟）
+## 一、12-08 · GEO 第 8 次采样（**先试自动，失败再人工**）
+
+> 2026-12-05 实测：`geo_ai_layer.py` **又能用了**（3/3 查询拿到回答+来源）。
+> 12-03 的「只能人工」结论已过期。
+
+### 首选：自动（约 5 分钟，12-08 **16:07 之后**才跑，否则 cadence 会拒绝）
+```bash
+python3 scripts/knowledge/geo_cadence.py                       # 确认已过门槛
+python3 scripts/metrics/geo_ai_layer.py --ids Q01,Q03,Q05,Q06,Q10,Q11,Q13,Q16,Q19
+```
+判定成功：每条 `answer_chars > 0` 且 `sources` 非空。失败 ≥2 条 → 转下面人工。
+
+### 兜底：人工（约 30 分钟）
 1. 用**自己的 Chrome** 打开 `perplexity.ai`（登录态）；备选 Google 搜索（有 AI Overview 时）
 2. 打开 `knowledge/data/geo-answers-2026-12-08.md`，按表跑 **≥9 条**（每簇 ≥2）
 3. 每条记三字段（判据已写死在该文件顶部）：`cited_our` / `mentioned_our` / `top_domains`
