@@ -121,3 +121,22 @@
 - 短期：**别再指望把 anaricharge 的成本页塞进 AI 引用**——那类查询被比价站占据
 - 可做：在 anaricharge 建**参数型/型号对照型**页面（不是叙事长文），对齐 Q19 这类身份查询
 - 边界：anariev.com 归另一团队，**我们不直接改**；可参考其结构
+
+## 反证：身份型查询在另一个检索工具里也没出现我们（2026-12-05）
+为了检验「身份型查询会被引用」，用**内置 web_search** 跑 4 条身份型查询：
+
+| 查询 | 我们的域名出现在来源？ |
+|---|---|
+| `OCPP 1.6J DC fast charger manufacturer` | ❌（来源：calevip / hiitio / greentech.at / charin.global / chargepoint）|
+| `DC fast charger manufacturer China OEM` | ❌ |
+| `EV charging station manufacturer 22 countries` | ❌ |
+| `commercial DC charger supplier factory` | ❌（来源：en-plustech / motorwatt / hktdc / alibaba / ev-charger-china）|
+
+## 因此对 Q19 的解读必须收窄
+- Q19 在 **Perplexity 层**被引用（来源 anariev.com 产品页）——这是**单引擎、单查询**的结果
+- 同一类查询在**另一个检索工具**里 4/4 没出现我们
+- **不能**得出「身份型查询我们会赢」的结论
+- 能说的只有：**「某一引擎上，某条身份查询引用了 anariev 的产品页」**
+
+## 对卡片 identity_queries_get_cited 的修正（写在卡片里）
+从「身份型查询会被引用」下调为「**引擎依赖**：Perplexity 层出现一次，web_search 层 0/4」。

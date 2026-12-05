@@ -3055,9 +3055,9 @@
   {
    "id": "identity_queries_get_cited",
    "domain": "seo_geo",
-   "claim": "AI 引用我们时，命中的是**身份型查询**与**产品规格页**：2026-12-05 探针 5 条中唯一被引的是 `OCPP 1.6J DC fast charger manufacturer`（被引来源 = anariev.com 产品目录页）；成本比较型查询（Q01/Q03/Q13/Q16）全部被比价站/聚合站占位，我们不在来源里。",
+   "claim": "**引擎依赖**：2026-12-05 在 Perplexity 层，`OCPP 1.6J DC fast charger manufacturer` 引用了 anariev.com 产品目录页（列入来源 + 提及）；但同类身份型查询在内置 web_search 层 **0/4 出现我们**。成本比较型查询在两个引擎上都未见我们（被比价/聚合站占位）。→ 不能得出「身份型查询我们会赢」，只能说「某引擎某条查询引用了产品页」。",
    "conditions": "规划 GEO 内容、或判断「该不该继续写成本长文抢 AI 引用」时",
-   "falsifier": "若后续 10 条成本型查询中出现 ≥2 次我们被列入来源，则「成本型查询抢不到」的判断需修正",
+   "falsifier": "若在 ≥2 个引擎、≥3 条身份型查询上都能被列入来源，才能升级为「身份型查询优势」；若 Perplexity 后续 3 次复测都不再出现，则本次属偶发",
    "source": {
     "tier": "B",
     "publisher": "ANARI 自有 GEO 探针（geo_ai_layer.py，Perplexity 层）",
@@ -3072,11 +3072,12 @@
    "skill_target": [
     "geo-ai-visibility"
    ],
-   "risk": "medium",
+   "risk": "high",
    "durability": "time_sensitive",
    "review_due": "2027-06-05",
    "needs_review": false,
-   "added_at": "2026-12-05"
+   "added_at": "2026-12-05",
+   "review_note": " | 2026-12-05 反证：web_search 身份型 4 条 0/4 出现 → 结论下调为「引擎依赖」。"
   }
  ],
  "updated_at": "2026-12-02"
