@@ -61,6 +61,10 @@ python3 scripts/knowledge/objective_status.py
 4. 蒸馏：从新文章提炼 1–3 张卡（**必须能逐句引用原文**）
 5. `python3 scripts/knowledge/cycle.py --month YYYY-MM --verify` 看到期
 
+## 月度目标校准
+每月按 `knowledge/calibration-2026-12.md` 的方法（**实测单位经济反算**）写 `knowledge/targets-YYYY-MM.json`。
+`north_star.py` 优先读它；周检「本月目标校准」会在缺失时报红（回落到旧目标 = 拿过期周期算落后项）。
+
 ## 内链缺口（解冻后执行）
 ```bash
 python3 scripts/knowledge/internal_link_gaps.py --top 12
