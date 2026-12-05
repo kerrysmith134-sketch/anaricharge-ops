@@ -66,6 +66,7 @@
   "cloaking_prohibition",
   "content_chunking_for_ai",
   "four_jobs_of_seo",
+  "genai_features_use_query_fanout",
   "geo_methods_domain_specific",
   "geo_rewrites_can_degrade",
   "geo_sources_fragmented",
@@ -174,6 +175,7 @@
  ],
  "team/programmatic-seo": [
   "doorway_abuse",
+  "genai_features_use_query_fanout",
   "keyword_worksheet_mapping",
   "long_tail_precondition",
   "narrow_page_wins_specific_query",

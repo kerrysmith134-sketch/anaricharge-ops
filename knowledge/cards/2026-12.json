@@ -3316,6 +3316,32 @@
    "review_due": "2027-06-05",
    "needs_review": false,
    "added_at": "2026-12-06"
+  },
+  {
+   "id": "genai_features_use_query_fanout",
+   "domain": "seo_geo",
+   "claim": "Google 官方说明生成式 AI 搜索（AI Overviews / AI Mode）**没有专门的优化字段**：①检索阶段做 **query fan-out**（模型并发派生一组相关查询去取更多资料）；②**不需要任何特殊 schema.org 标记**，结构化数据只对富结果有用；③最大杠杆是「**非商品化的、独特有用的内容**」；④AEO/GEO 本质仍是 SEO（建立在核心排名与质量系统上）。",
+   "conditions": "规划 GEO 内容、或评估第三方 GEO/AEO 服务时",
+   "falsifier": "若出现官方要求的新标记/新接口（如专门的结构化字段），或 fan-out 被取消，则该口径需更新",
+   "source": {
+    "tier": "A",
+    "publisher": "Google Search Central — Optimizing for generative AI features",
+    "url": "https://developers.google.com/search/docs/appearance/ai-features",
+    "published": "2026",
+    "role": "core_frame",
+    "accessed": "2026-12-06"
+   },
+   "action": "① 内容按「一个主题回答一组相关子问题」组织（对齐 fan-out），而不是堆关键词；② 不为新标记改造站点（没必要）；③ 对第三方 GEO 服务用评估 SEO 建议的同一标准审查；④ 把「独特数据/案例」放在优先级最高（我们的事实库+真实项目数据就是这类）",
+   "metric": "被引页面数 / 被引查询数（引擎分层记）",
+   "skill_target": [
+    "geo-ai-visibility",
+    "programmatic-seo"
+   ],
+   "risk": "low",
+   "durability": "foundational",
+   "review_due": "2027-06-05",
+   "needs_review": false,
+   "added_at": "2026-12-06"
   }
  ],
  "updated_at": "2026-12-02"
