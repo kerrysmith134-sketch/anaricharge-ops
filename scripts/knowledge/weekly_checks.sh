@@ -27,6 +27,7 @@ run "旧信念冲突扫描" python3 scripts/knowledge/conflict_scan.py --strict
 run "知识时效" python3 scripts/knowledge/freshness.py
 run "数据口径体检" python3 scripts/knowledge/kpi_preflight.py
 run "判定窗口守卫" python3 scripts/knowledge/cohort_verify.py
+run "守卫反例自测（4 道）" python3 scripts/knowledge/guards_selftest.py
 run "判定链反向自测" python3 scripts/knowledge/cohort_gate_selftest.py
 run "判定日期一致性" python3 scripts/knowledge/date_consistency.py
 run "文档计数一致性" python3 scripts/knowledge/doc_counts_check.py
