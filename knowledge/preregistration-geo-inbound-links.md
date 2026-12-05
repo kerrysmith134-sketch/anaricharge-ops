@@ -97,3 +97,34 @@
 2. 或等浏览器桥不再把「当前活动标签」解析为 DSH 页面时（环境问题，非脚本逻辑问题）
 
 **在此之前不得加内链**——没有有效基线的前后对比毫无意义。
+
+## 2026-12-06 修订：干预页改为 `/cost/30-kw`（90 kW 基线已被引）
+### 为什么换页
+- 抓取修复后实测：`90 kW DC fast charger cost` → **基线已被引**（2,230 字 / 5 来源）→ 无提升空间
+- `30 kW DC fast charger cost` → **基线未引**（2,081 字 / 7 来源，我们不在来源里）→ 可用
+- 30 kW 页入链仅 **5**（其它窄页 5–13）→ 加链空间最大
+
+### 干预内容（只加内链，不改页面正文）
+从下列**已链到其它 cost 页、但未链 30 kW** 的页各加 1 条（共 ≥20 条，使入链 5 → ≥25）：
+`/blog/60kw-vs-120kw-dc-fast-charger-comparison-2026`、
+`/blog/dc-fast-charger-specifications-20kw-to-960kw`、
+`/cost/120-kw-…`、`/cost/20-kw-…`、`/cost/40-kw-…`、`/cost/90-kw-…`、
+`/markets/bangladesh`、`/markets/india`、`/markets/indonesia`、`/markets/iraq`、
+`/products/aquila`、`/products/pales`、
+`/blog/50kw-dc-charger-installation-cost`、`/blog/120kw-vs-180kw-vs-240kw-dc-fast-charger`、
+`/blog/800v-ultra-fast-ev-charging-architecture-guide`、`/blog/apartment-condo-ev-charging-roi`、
+`/blog/bess-peak-valley-arbitrage`、`/blog/bess-grid-connection-acceptance`、
+`/blog/bess-fire-safety-permitting`、`/blog/bess-operations-maintenance`
+
+**锚文本**：含 "30 kW DC fast charger cost" 或 "30 kW charging station cost"，**不要统一「learn more」**。
+
+### 对照
+- 对照 A：`/cost/40-kw`（入链 7，基线**未知**→ 先探）
+- 对照 B：`/cost/200-kw`（入链 5，基线**未知**→ 先探）
+- 阳性对照：`/cost/90-kw`（基线已引，用于判断引擎当天是否可用）
+
+### 基线探测工具（2026-12-06 新增）
+```bash
+python3 scripts/knowledge/geo_baseline_probe.py     # 批量探 → knowledge/experiments/geo-baseline.json
+```
+每条最多 3 次尝试；未知记 `unknown`（不当 0）。
