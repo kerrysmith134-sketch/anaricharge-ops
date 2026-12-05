@@ -74,3 +74,10 @@ python3 scripts/knowledge/experiments.py compare          # 内链实验（同�
 本会话已达回合上限，目标**未完成**——因为 ③ 只能在 12-28 判定，属时间约束不是能力约束。
 接手者请：读本页 → 跑 `objective_status.py` → 按 HANDOFF-DATES 对应日期推进。
 **不要**把 ①② 的完成当成 ③ 有结果；当前 ③ 的读数是 0。
+
+## 八、GEO 的第一方度量（2026-12-05 新增，需人工看一眼）
+Google 2026-12 官方说明：**GSC 的「生成式 AI 性能报告」已含点击与平均 CTR**（此前只有展示）。
+- 这是 GEO 第一次能在 GSC 里直接量（卡 `gsc_generative_ai_report_measures_geo`）
+- **API 目前取不到**：`gsc_pull.py` 只支持默认 web searchType，没有 AI 报告端点
+- 做法：每月在 GSC 后台 → Search Console → 生成式 AI 性能报告，截图或抄下页面级展示/点击/CTR，
+  写入当月报告；若后台还没有该报告（分批推送），记「未开放」即可，**不要编数**
