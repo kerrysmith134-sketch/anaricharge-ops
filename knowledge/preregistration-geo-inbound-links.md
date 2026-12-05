@@ -174,3 +174,24 @@ python3 scripts/knowledge/geo_baseline_probe.py --only 30-kw --delay 30
 - 一次成功查询后，**紧接着的查询几乎必被限流**（生成卡在 55 秒）
 - 冷却 **≥30–60 分钟**才能再成功一次
 - 因此基线要**一次只探一条**，间隔半小时；批量跑必然全 unknown
+
+## 干预补丁已生成并验证（2026-12-06 凌晨，**在 worktree 里，未碰生产**）
+- 补丁：`knowledge/experiments/internal-links-30kw.patch`（294 行，20 个文件）
+- 生成方式：`git worktree add /tmp/anari-links main` → 脚本插入 → 导出 diff → 删除 worktree
+- **入链：5 → 25**（达到 ≥25 目标）
+- 插入方式：17 条进 `Related reading` 的 `<ul>`，3 条进正文段落
+- 门禁（在 worktree 里跑）：**validate.js 335 页 0 error** · **check-facts PASS（65 一致 / 2 未覆盖 / 0 不一致）**
+
+### 应用方法（12-13 队列执行完成后）
+```bash
+cd 06-site/anari-new-site && git pull --ff-only
+git apply ../../knowledge/experiments/internal-links-30kw.patch
+"$NODE" validate.js && "$NODE" scripts/check-facts.js
+SCOPE="site/" bash scripts/tools/publish.sh --msg-file /tmp/msg.txt site/
+bash scripts/tools/deploy-sync-check.sh
+```
+（`$NODE` 用 `ls ~/.nvm/versions/node/*/bin/node | tail -1`）
+
+### 注意
+- 补丁基于 `2916ad14`；若 12-13 后站点 HEAD 变了，`git apply` 可能需 `--3way`
+- **12-13 当天不要应用**（会与队列执行抢同一批文件）；按预注册要求排在队列完成之后

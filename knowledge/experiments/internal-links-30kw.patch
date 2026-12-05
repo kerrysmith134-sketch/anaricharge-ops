@@ -1,0 +1,294 @@
+diff --git a/site/blog/120kw-vs-180kw-vs-240kw-dc-fast-charger.html b/site/blog/120kw-vs-180kw-vs-240kw-dc-fast-charger.html
+index 32ef85bd..505083f7 100644
+--- a/site/blog/120kw-vs-180kw-vs-240kw-dc-fast-charger.html
++++ b/site/blog/120kw-vs-180kw-vs-240kw-dc-fast-charger.html
+@@ -353,7 +353,9 @@
+       <li><a href="/cost/120-kw-dc-fast-charging-station">120 kW Cost Guide</a> · <a href="/cost/180-kw-dc-fast-charging-station">180 kW Cost Guide</a> · <a href="/cost/240-kw-dc-fast-charging-station">240 kW Cost Guide</a></li>
+       <li><a href="/blog/60kw-vs-120kw-dc-fast-charger-comparison-2026">60 kW vs 120 kW DC Fast Charger Comparison</a> — entry commercial dwell-time &amp; split sizing</li>
+       <li><a href="/products/vulco">Vulco 60–480 kW</a> · <a href="/products/pales">Pales 60–240 kW</a></li>
+-    </ul>
++    
++            <li><a href="/cost/30-kw-dc-fast-charging-station">30 kW DC fast charger cost</a></li>
++          </ul>
+ 
+     <div class="cta cta--inquiry">
+       <div class="cta-body">
+diff --git a/site/blog/50kw-dc-charger-installation-cost.html b/site/blog/50kw-dc-charger-installation-cost.html
+index 6d9226e7..537c1bdb 100644
+--- a/site/blog/50kw-dc-charger-installation-cost.html
++++ b/site/blog/50kw-dc-charger-installation-cost.html
+@@ -359,7 +359,9 @@
+       <li><strong>Dealerships and hotels</strong> — service customers and overnight guests with predictable parking windows.</li>
+       <li><strong>Small fleet depots</strong> — vans and ride-hail vehicles cycling through 1-2 hour turnaround windows; for overnight-only fleets, compare against the AC depot math in our <a href="/blog/fleet-depot-charging-ac-vs-dc">fleet depot AC vs DC guide</a>.</li>
+       <li><strong>Grid-constrained sites</strong> — where a 150kW+ unit would force a service upgrade, 50kW often connects to existing capacity and goes live months earlier. Pairing with storage is the other way around the constraint; see <a href="/blog/bess-600kwh-for-ev-charging">BESS for EV charging</a>. If you outgrow 50 kW later, modular units like <a href="/products/pales">Pales (60–240 kW)</a> scale by swapping power modules instead of replacing the cabinet.</li>
+-    </ul>
++    
++            <li><a href="/cost/30-kw-dc-fast-charging-station">30 kW DC fast charger cost</a></li>
++          </ul>
+     <p>Where 50kW is wrong: highway corridors and turnover-critical locations, where drivers expect to leave in 15-20 minutes. There, 150kW+ is the right class and the <a href="/blog/charging-station-investment">investment ladder</a> prices it. A dual-connector 50kW unit splitting 25kW to each of two cars is a useful middle ground for moderate-traffic sites — two simultaneous sessions at half speed often beat one queue.</p>
+ 
+     <h2 id="where-does-the-installation-budget-actually-go">Where does the installation budget actually go?</h2>
+diff --git a/site/blog/60kw-vs-120kw-dc-fast-charger-comparison-2026.html b/site/blog/60kw-vs-120kw-dc-fast-charger-comparison-2026.html
+index 6a994ccb..ed0fbf53 100644
+--- a/site/blog/60kw-vs-120kw-dc-fast-charger-comparison-2026.html
++++ b/site/blog/60kw-vs-120kw-dc-fast-charger-comparison-2026.html
+@@ -328,7 +328,9 @@
+       <li><strong>At 60 kW nameplate:</strong> One EV receives 60 kW—roughly matching mid-size SUV charging speed on a 400 V pack—while two parked EVs receive 30 kW each. Drivers expecting "fast DC" notice slow progress if dwell falls short of 75 minutes, lowering repeat session rate.</li>
+       <li><strong>At 120 kW nameplate:</strong> One EV pulls up to 120 kW (already hitting the ~80–100 kW thermal plateau of most 400 V vehicles), and when a second driver plugs in next door, both vehicles still sustain <strong>60 kW each</strong>—doubling energy throughput during rush hours without adding an extra cabinet or concrete plinth.</li>
+       <li><strong>When 20–40 kW wallbox wins instead:</strong> If vehicle stay routinely exceeds 2 hours (residential apartments, hotels, overnight depots), step down to a <a href="/products/castor">Castor 20–40 kW DC wallbox</a> (200–1000 V) rather than underutilizing a 60 kW pedestal.</li>
+-    </ul>
++    
++            <li><a href="/cost/30-kw-dc-fast-charging-station">30 kW vs 60 kW cost</a></li>
++          </ul>
+     <p>Where pedestrian dwell adds value beyond kWh margin, <a href="/products/aquila">Aquila 60–240 kW</a> integrates a <strong>32-inch HD anti-glare advertising screen</strong> inside the same cabinet footprint, layering merchant promotions or out-of-home ad impressions over charging revenue—explored further in our <a href="/blog/retail-mall-qsr-ev-charging-roi-2026">retail, mall &amp; QSR charging ROI guide</a>.</p>
+ 
+     <h2 id="grid-limits-and-bess">Transformer headroom, BESS &amp; modular upgrades</h2>
+diff --git a/site/blog/800v-ultra-fast-ev-charging-architecture-guide.html b/site/blog/800v-ultra-fast-ev-charging-architecture-guide.html
+index fd6cf1d5..a61b0797 100644
+--- a/site/blog/800v-ultra-fast-ev-charging-architecture-guide.html
++++ b/site/blog/800v-ultra-fast-ev-charging-architecture-guide.html
+@@ -290,7 +290,7 @@
+ 
+     <div class="tldr">
+       <p class="tldr-label">Executive brief — Why 800V corridors shift from standalone units to split pools</p>
+-      <p>Legacy 400 V chargers throttle modern 800 V passenger vehicles and electric commercial trucks on cable current limits. A future-ready highway or fleet hub combines a <strong>200–1,000 V constant-power DC bus</strong> (<strong>≥95%</strong> peak efficiency, <strong>PF ≥0.99</strong>, <strong>THD ≤5%</strong>), dynamic matrix allocation across <strong>6 to 12 dispensers</strong> (<a href="/products/fora">Fora 480–1200 kW</a>), selective <strong>0–600 A Fora-L liquid-cooled lanes</strong>, and optional <a href="/products/bess">liquid-cooled LFP BESS</a> to buffer utility transformer peaks.</p>
++      <p>Legacy 400 V chargers throttle modern 800 V passenger vehicles and electric commercial trucks on cable current limits. A future-ready highway or fleet hub combines a <strong>200–1,000 V constant-power DC bus</strong> (<strong>≥95%</strong> peak efficiency, <strong>PF ≥0.99</strong>, <strong>THD ≤5%</strong>), dynamic matrix allocation across <strong>6 to 12 dispensers</strong> (<a href="/products/fora">Fora 480–1200 kW</a>), selective <strong>0–600 A Fora-L liquid-cooled lanes</strong>, and optional <a href="/products/bess">liquid-cooled LFP BESS</a> to buffer utility transformer peaks. Compare the 30 kW band: <a href="/cost/30-kw-dc-fast-charging-station">30 kW DC fast charger cost</a>.</p>
+     </div>
+ 
+     <nav class="article-toc" data-toc aria-label="On this page">
+diff --git a/site/blog/apartment-condo-ev-charging-roi.html b/site/blog/apartment-condo-ev-charging-roi.html
+index 2af03c3a..aaa35344 100644
+--- a/site/blog/apartment-condo-ev-charging-roi.html
++++ b/site/blog/apartment-condo-ev-charging-roi.html
+@@ -372,7 +372,9 @@
+       <li><strong>Per-kWh billing with margin.</strong> Networked chargers authenticate per resident and bill energy at a tariff above your electricity cost. This is the cleanest model and what tenants with EVs say they prefer: a dedicated, accountable place to plug in. Check your state's electricity-resale rules before setting the rate.</li>
+       <li><strong>Flat monthly EV parking fee.</strong> Simpler to administer, predictable income, roughly calibrated to the documented ~$28/month willingness to pay — and stackable with a rent premium on the unit itself.</li>
+       <li><strong>Hybrid.</strong> Monthly fee covering the fixed costs, per-kWh for the energy. More plumbing in the billing system, fairest at scale.</li>
+-    </ul>
++    
++            <li><a href="/cost/30-kw-dc-fast-charging-station">30 kW DC fast charger cost</a></li>
++          </ul>
+ 
+     <div class="table-wrap">
+       <table class="data">
+diff --git a/site/blog/bess-fire-safety-permitting.html b/site/blog/bess-fire-safety-permitting.html
+index fb219652..c7954741 100644
+--- a/site/blog/bess-fire-safety-permitting.html
++++ b/site/blog/bess-fire-safety-permitting.html
+@@ -335,7 +335,9 @@
+     <ul>
+       <li><a href="/blog/bess-operations-maintenance">BESS O&amp;M: fire systems in the preventive schedule</a></li>
+       <li><a href="/blog/bess-integrator-assessment-checklist">Assessing a BESS integrator: the evidence to demand</a></li>
+-    </ul>
++    
++            <li><a href="/cost/30-kw-dc-fast-charging-station">30 kW DC fast charger cost</a></li>
++          </ul>
+     <div class="cta cta--inquiry">
+       <div class="cta-body">
+         <h3>Planning storage at a charging site?</h3>
+diff --git a/site/blog/bess-grid-connection-acceptance.html b/site/blog/bess-grid-connection-acceptance.html
+index cbc1b5c4..5a68798c 100644
+--- a/site/blog/bess-grid-connection-acceptance.html
++++ b/site/blog/bess-grid-connection-acceptance.html
+@@ -351,7 +351,9 @@
+     <ul>
+       <li><a href="/blog/ev-charging-grid-connection-requirements">Grid connection requirements for charging sites</a></li>
+       <li><a href="/blog/bess-integrator-assessment-checklist">BESS integrator assessment: ten checks</a></li>
+-    </ul>
++    
++            <li><a href="/cost/30-kw-dc-fast-charging-station">30 kW DC fast charger cost</a></li>
++          </ul>
+     <div class="cta cta--inquiry">
+       <div class="cta-body">
+         <h3>Connecting storage at a site?</h3>
+diff --git a/site/blog/bess-operations-maintenance.html b/site/blog/bess-operations-maintenance.html
+index 71b0403e..04e0e2fb 100644
+--- a/site/blog/bess-operations-maintenance.html
++++ b/site/blog/bess-operations-maintenance.html
+@@ -355,7 +355,9 @@
+       <li><strong>Warranty administration.</strong> Registering the asset, tracking cycle counts and operating envelopes, logging events, and filing claims with the evidence the warranty requires.</li>
+       <li><strong>Augmentation planning.</strong> Monitoring the degradation trend against the guaranteed curve, and planning capacity additions before the shortfall costs revenue.</li>
+       <li><strong>Reporting.</strong> A monthly or quarterly report covering availability, capacity test results, alarm history and warranty milestones.</li>
+-    </ul>
++    
++            <li><a href="/cost/30-kw-dc-fast-charging-station">30 kW DC fast charger cost</a></li>
++          </ul>
+ 
+     <h2 id="the-five-cost-lines">The five cost lines</h2>
+     <p>BESS O&amp;M is budgeted in layers, not a single service fee:</p>
+diff --git a/site/blog/bess-peak-valley-arbitrage.html b/site/blog/bess-peak-valley-arbitrage.html
+index 9447aeac..2f398c04 100644
+--- a/site/blog/bess-peak-valley-arbitrage.html
++++ b/site/blog/bess-peak-valley-arbitrage.html
+@@ -338,7 +338,9 @@
+       <ul>
+         <li>At a <strong>$0.10/kWh</strong> spread: $0.10 × 350 × 235 kWh × 0.88 ≈ <strong>$7,238/year gross of degradation reserve</strong>; after a 5% degradation reserve, ≈ $6,900.</li>
+         <li>At a <strong>$0.25/kWh</strong> spread: $0.25 × 350 × 235 kWh × 0.88 ≈ <strong>$18,100/year</strong>; after the same reserve, ≈ $17,200.</li>
+-      </ul>
++      
++            <li><a href="/cost/30-kw-dc-fast-charging-station">30 kW DC fast charger cost</a></li>
++          </ul>
+       <p>Against an installed cost of roughly $60,000–$80,000 for a system this size (site works dependent), pure arbitrage payback lands at 4–12 years depending almost entirely on the spread. That spread sensitivity — not the equipment — is what decides the project. Tariff structures above are illustrative; plug your utility's actual schedule into the <a href="/tools/bess-tco">BESS TCO calculator</a> to get your numbers.</p>
+     </details>
+ 
+diff --git a/site/blog/dc-fast-charger-specifications-20kw-to-960kw.html b/site/blog/dc-fast-charger-specifications-20kw-to-960kw.html
+index c3241f3d..98ca223d 100644
+--- a/site/blog/dc-fast-charger-specifications-20kw-to-960kw.html
++++ b/site/blog/dc-fast-charger-specifications-20kw-to-960kw.html
+@@ -330,7 +330,9 @@
+       <li><strong>Peak conversion efficiency (≥96%):</strong> Across a 10-year commercial site life, 1–2% module efficiency variance alters opex and thermal heat rejection inside desert enclosures.</li>
+       <li><strong>Environmental sealing:</strong> Coastal corridors require salt-spray verification (Vulco passes 48-hour salt spray and semi-potted electronics), while desert corridors demand verified output past <strong>45 °C</strong> (Jordan) and cold sites down to <strong>−30 °C</strong> (Georgia / Kazakhstan).</li>
+       <li><strong>Lifetime cost vs sticker price:</strong> Always compare 5–15 year total cost of ownership using our <a href="/tools/tco-calculator">Charging Station TCO Calculator</a> and <a href="/tools/charger-selector">Charger Selector</a>.</li>
+-    </ul>
++    
++            <li><a href="/cost/30-kw-dc-fast-charging-station">30 kW DC fast charger cost</a></li>
++          </ul>
+ 
+     <h2 id="model-by-model-fit">Model-by-model application fit</h2>
+     <p>Explore per-power-band capex breakdowns across <a href="/cost/60-kw-dc-fast-charging-station">60 kW</a>, <a href="/cost/90-kw-dc-fast-charging-station">90 kW</a>, <a href="/cost/120-kw-dc-fast-charging-station">120 kW</a>, <a href="/cost/180-kw-dc-fast-charging-station">180 kW</a>, <a href="/cost/240-kw-dc-fast-charging-station">240 kW</a>, <a href="/cost/360-kw-dc-fast-charging-station">360 kW</a>, and <a href="/cost/480-kw-dc-fast-charging-station">480 kW</a> sites.</p>
+diff --git a/site/cost/120-kw-dc-fast-charging-station.html b/site/cost/120-kw-dc-fast-charging-station.html
+index 0a25afca..99b01ada 100644
+--- a/site/cost/120-kw-dc-fast-charging-station.html
++++ b/site/cost/120-kw-dc-fast-charging-station.html
+@@ -465,7 +465,9 @@
+       <li><a href="/cost/60-kw-dc-fast-charging-station">the 60 kW band</a></li>
+       <li><a href="/cost/160-kw-dc-fast-charging-station">the 160 kW band</a></li>
+       <li><a href="/products/vulco">Vulco 60–480 kW</a></li>
+-    </ul>
++    
++            <li><a href="/cost/30-kw-dc-fast-charging-station">30 kW station cost</a></li>
++          </ul>
+   </section>
+ </main>
+ 
+diff --git a/site/cost/20-kw-dc-fast-charging-station.html b/site/cost/20-kw-dc-fast-charging-station.html
+index 888e5c4f..30ceb8bb 100644
+--- a/site/cost/20-kw-dc-fast-charging-station.html
++++ b/site/cost/20-kw-dc-fast-charging-station.html
+@@ -461,7 +461,9 @@
+       <li><a href="/tools/charger-selector">EV charger selector (20 kW fit)</a></li>
+       <li><a href="/products/castor">Castor 20–40 kW</a></li>
+       <li><a href="/cost/60-kw-dc-fast-charging-station">the 60 kW band</a></li>
+-    </ul>
++    
++            <li><a href="/cost/30-kw-dc-fast-charging-station">30 kW DC fast charger cost</a></li>
++          </ul>
+   </section>
+ </main>
+ 
+diff --git a/site/cost/40-kw-dc-fast-charging-station.html b/site/cost/40-kw-dc-fast-charging-station.html
+index 9dc51ae0..7ded1518 100644
+--- a/site/cost/40-kw-dc-fast-charging-station.html
++++ b/site/cost/40-kw-dc-fast-charging-station.html
+@@ -462,7 +462,9 @@
+       <li><a href="/products/castor">Castor 20–40 kW</a></li>
+       <li><a href="/cost/60-kw-dc-fast-charging-station">the 60 kW band</a></li>
+       <li><a href="/cost/120-kw-dc-fast-charging-station">the 120 kW band</a></li>
+-    </ul>
++    
++            <li><a href="/cost/30-kw-dc-fast-charging-station">30 kW charging station cost</a></li>
++          </ul>
+   </section>
+ </main>
+ 
+diff --git a/site/cost/90-kw-dc-fast-charging-station.html b/site/cost/90-kw-dc-fast-charging-station.html
+index e3c64e14..af71df8a 100644
+--- a/site/cost/90-kw-dc-fast-charging-station.html
++++ b/site/cost/90-kw-dc-fast-charging-station.html
+@@ -459,7 +459,9 @@
+       <li><a href="/products/pales">Pales 60–240 kW</a></li>
+       <li><a href="/cost/60-kw-dc-fast-charging-station">the 60 kW band</a></li>
+       <li><a href="/cost/120-kw-dc-fast-charging-station">the 120 kW band</a></li>
+-    </ul>
++    
++            <li><a href="/cost/30-kw-dc-fast-charging-station">30 kW DC fast charger cost</a></li>
++          </ul>
+   </section>
+ </main>
+ 
+diff --git a/site/markets/bangladesh.html b/site/markets/bangladesh.html
+index 68bd4a85..8c47f00a 100644
+--- a/site/markets/bangladesh.html
++++ b/site/markets/bangladesh.html
+@@ -396,7 +396,9 @@
+       <li><a href="/products/castor">Castor 20–40 kW wall units</a></li>
+       <li><a href="/blog/transformer-upgrade-ev-charging">When the transformer is the limit</a></li>
+       <li><a href="/markets/pakistan">Pakistan: sanctioned load, load shedding and the PSQCA file</a> — the tariff class and import certificate that set the design</li>
+-    </ul>
++    
++            <li><a href="/cost/30-kw-dc-fast-charging-station">30 kW DC fast charger cost</a></li>
++          </ul>
+   </section>
+ </main>
+ 
+diff --git a/site/markets/india.html b/site/markets/india.html
+index dc62d499..cc1316cd 100644
+--- a/site/markets/india.html
++++ b/site/markets/india.html
+@@ -401,7 +401,9 @@
+       <li><a href="/data/hot-climate-charging">Hot-climate field observations</a></li>
+       <li><a href="/markets/pakistan">Pakistan: one enclosure for Jacobabad heat and Karachi humidity</a> — the same platform across two different heat profiles</li>
+       <li><a href="/markets/nepal">Nepal: an import-led EV shift and a charger gap</a> — why the market runs ahead of public infrastructure</li>
+-    </ul>
++    
++            <li><a href="/cost/30-kw-dc-fast-charging-station">30 kW DC fast charger cost</a></li>
++          </ul>
+   </section>
+ </main>
+ 
+diff --git a/site/markets/indonesia.html b/site/markets/indonesia.html
+index 0c194f68..03fb14c5 100644
+--- a/site/markets/indonesia.html
++++ b/site/markets/indonesia.html
+@@ -399,7 +399,9 @@
+       <li><a href="/cost/60-kw-dc-fast-charging-station">60 kW station cost bands</a></li>
+       <li><a href="/depot/hotel-destination-charging">Destination charging design</a></li>
+       <li><a href="/products/castor">Castor 20–40 kW</a></li>
+-    </ul>
++    
++            <li><a href="/cost/30-kw-dc-fast-charging-station">30 kW DC fast charger cost</a></li>
++          </ul>
+   </section>
+ </main>
+ 
+diff --git a/site/markets/iraq.html b/site/markets/iraq.html
+index ecfe6c94..9896a440 100644
+--- a/site/markets/iraq.html
++++ b/site/markets/iraq.html
+@@ -395,7 +395,9 @@
+       <li><a href="/depot/off-grid-charging">Off-grid site design</a></li>
+       <li><a href="/products/bess">Liquid-cooled BESS</a></li>
+       <li><a href="/cost/60-kw-dc-fast-charging-station">60 kW station cost bands</a></li>
+-    </ul>
++    
++            <li><a href="/cost/30-kw-dc-fast-charging-station">30 kW DC fast charger cost</a></li>
++          </ul>
+   </section>
+ </main>
+ 
+diff --git a/site/products/aquila.html b/site/products/aquila.html
+index 349ae5b9..18cbfb96 100644
+--- a/site/products/aquila.html
++++ b/site/products/aquila.html
+@@ -418,7 +418,7 @@
+             <div class="quick-roi-card"><span>Net cashflow (after O&amp;M)</span><strong class="num" data-qr-annual-net>$79,910/yr</strong></div>
+             <div class="quick-roi-card"><span>Indicative equipment + BOS</span><strong class="num" data-qr-capex>$226,667</strong></div>
+           </div>
+-          <p class="os-console-note" data-qr-arch-note>Grid-direct baseline benchmarked at ~$708/kW (ex. civil upgrades); toggle BESS if transformer headroom binds</p>
++          <p class="os-console-note" data-qr-arch-note>Grid-direct baseline benchmarked at ~$708/kW (ex. civil upgrades); toggle BESS if transformer headroom binds Compare the 30 kW band: <a href="/cost/30-kw-dc-fast-charging-station">30 kW charging station cost</a>.</p>
+           <div class="v2-actions">
+             <a class="v2-btn v2-btn--primary" href="/inquiry?project_type=public-dc-fast-charging&amp;target_power=2%20x%20160%20kW%20(320%20kW)&amp;tool=quick-roi&amp;note=Quick%20ROI%20%26%20sizing%20brief%20%E2%80%94%20Public%20fast%20charging%3A%202%20%C3%97%20160%20kW%20(320%20kW%20DC)%2C%2015%25%20util%2C%20%240.23%2FkWh%20-%3E%20Vulco%20%2F%20Pales%20(60%E2%80%93240%20kW)%3B%20est.%2034.0%20months" data-qr-inquiry>Send numbers to engineer →</a>
+             <a class="v2-btn v2-btn--ghost" href="/tools/charging-station-roi?count=2&amp;power=160&amp;util=15&amp;fee=0.35&amp;price=0.12&amp;capex=226667&amp;om=16800" data-qr-full-tool>Open full ROI model</a>
+diff --git a/site/products/pales.html b/site/products/pales.html
+index b671dfce..b89303b5 100644
+--- a/site/products/pales.html
++++ b/site/products/pales.html
+@@ -417,7 +417,7 @@
+             <div class="quick-roi-card"><span>Net cashflow (after O&amp;M)</span><strong class="num" data-qr-annual-net>$59,933/yr</strong></div>
+             <div class="quick-roi-card"><span>Indicative equipment + BOS</span><strong class="num" data-qr-capex>$170,000</strong></div>
+           </div>
+-          <p class="os-console-note" data-qr-arch-note>Grid-direct baseline benchmarked at ~$708/kW (ex. civil upgrades); toggle BESS if transformer headroom binds</p>
++          <p class="os-console-note" data-qr-arch-note>Grid-direct baseline benchmarked at ~$708/kW (ex. civil upgrades); toggle BESS if transformer headroom binds Compare the 30 kW band: <a href="/cost/30-kw-dc-fast-charging-station">30 kW DC fast charger cost</a>.</p>
+           <div class="v2-actions">
+             <a class="v2-btn v2-btn--primary" href="/inquiry?project_type=commercial-fleet-charging&amp;target_power=2%20x%20120%20kW%20(240%20kW)&amp;tool=quick-roi&amp;note=Quick%20ROI%20%26%20sizing%20brief%20%E2%80%94%20Fleet%20%2F%20depot%20charging%3A%202%20%C3%97%20120%20kW%20(240%20kW%20DC)%2C%2015%25%20util%2C%20%240.23%2FkWh%20-%3E%20Vulco%20%2F%20Pales%20(60%E2%80%93240%20kW)%3B%20est.%2034.0%20months" data-qr-inquiry>Send numbers to engineer →</a>
+             <a class="v2-btn v2-btn--ghost" href="/tools/charging-station-roi?count=2&amp;power=120&amp;util=15&amp;fee=0.35&amp;price=0.12&amp;capex=170000&amp;om=12600" data-qr-full-tool>Open full ROI model</a>
