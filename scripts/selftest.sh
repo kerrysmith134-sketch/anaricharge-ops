@@ -5,6 +5,13 @@
 # geo_check.py 兼容了，但 north_star.py 没兼容 → 每日看板直接崩。
 # 这类问题不该靠人记得检查。
 set -uo pipefail
+# 2026-12-06：node 常在 nvm 下、不在默认 PATH（定时任务/不同 shell）→ 显式补 PATH，
+# 否则 validate/check-facts/插件冒烟 会被误判为失败（实测 4 项假红）。
+if ! command -v node >/dev/null 2>&1; then
+  for n in "$HOME"/.nvm/versions/node/*/bin; do
+    [ -x "$n/node" ] && PATH="$n:$PATH" && break
+  done
+fi
 cd "$(dirname "$0")/.." || exit 1
 FAIL=0
 run() {
