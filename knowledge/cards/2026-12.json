@@ -3105,6 +3105,32 @@
    "review_due": "2027-12-05",
    "needs_review": false,
    "added_at": "2026-12-05"
+  },
+  {
+   "id": "ai_sampling_low_confidence_split",
+   "domain": "seo_geo",
+   "claim": "抓取型测量会把「页面没渲染完」误记成「结果为否」：2026-12-05 同一条 AI 查询三次，两次 3,598/3,113 字带 8 个来源（被引），一次 1,146 字 **0 来源**（未引）。若不区分，1/3 采样会是渲染失败，被引率被系统性低估。",
+   "conditions": "任何用浏览器/抓取方式测「是否出现某内容」的场景（AI 引用、SERP 特征、竞品曝光）",
+   "falsifier": "若对同一查询连续 3 次都是短文本且 0 来源，而人工打开页面正常 → 属页面自身问题，非渲染失败",
+   "source": {
+    "tier": "B",
+    "publisher": "ANARI 自有采样（geo_ai_layer 三次重复）",
+    "url": "https://www.anaricharge.com/",
+    "published": "2026-12-05",
+    "role": "own_data",
+    "accessed": "2026-12-05"
+   },
+   "action": "抓取结果加「低置信」判据（来源为空 或 正文字数 < 阈值）→ 重试 1 次；仍低置信则**从分母里排除**并单列「需人工补测」，不要计入 0",
+   "metric": "低置信条数 / 总条数（目标 <10%）",
+   "skill_target": [
+    "geo-ai-visibility",
+    "marketing-measurement"
+   ],
+   "risk": "medium",
+   "durability": "foundational",
+   "review_due": "2027-12-05",
+   "needs_review": false,
+   "added_at": "2026-12-05"
   }
  ],
  "updated_at": "2026-12-02"
