@@ -39,11 +39,33 @@ def main():
     ap.add_argument("--start", default="2026-12-13")
     ap.add_argument("--end", default="2026-12-26")
     ap.add_argument("--top", type=int, default=5)
+    ap.add_argument("--zero-click", action="store_true",
+                    help="零点击模式：从最新 GSC 找展示≥min-imp 且 0 点击的页")
+    ap.add_argument("--min-imp", type=int, default=20)
     ap.add_argument("--json-out", default="08-execution/daily/cohort-query-mix.json")
     a = ap.parse_args()
     c = json.load(open(os.path.join(WS, "knowledge/cohorts/2026-12.json"), encoding="utf-8"))
-    pages = [p["url"] for p in c["pages"] if p.get("patch") and not p.get("excluded")
-             and p["url"] in c["primary_group"]["pages"]]
+    if a.zero_click:
+        # 2026-12-05 新增：不限于队列页——从最新 GSC 文件里找「展示≥阈值且零点击」的页，
+        # 批量判断它们是「标题问题」还是「AI 概览型/导航型」（对应卡 high_position_zero_clicks_serp）
+        import glob as _g
+        _fs = [f for f in _g.glob(os.path.join(WS, "08-execution/daily/gsc-*.json"))
+               if os.path.basename(f).replace("gsc-", "").replace(".json", "").isdigit()]
+        _fs.sort(key=os.path.getmtime)
+        _latest = max(_fs, key=os.path.getmtime) if _fs else None
+        if not _latest:
+            print("  ❌ 找不到 GSC 文件")
+            return 1
+        d = json.load(open(_latest, encoding="utf-8"))
+        pages = [r["page"].replace("https://www.anaricharge.com", "")
+                 for r in (d.get("pages") or [])
+                 if (r.get("impressions") or 0) >= a.min_imp and (r.get("clicks") or 0) == 0]
+        a.start, a.end = (d.get("window") or {}).get("start"), (d.get("window") or {}).get("end")
+        print(f"  零点击模式：用 {os.path.basename(_latest)} 的窗口 {a.start}~{a.end}"
+              f" · 展示≥{a.min_imp} 且 0 点击的页 {len(pages)} 个")
+    else:
+        pages = [p["url"] for p in c["pages"] if p.get("patch") and not p.get("excluded")
+                 and p["url"] in c["primary_group"]["pages"]]
     rows = gp.gsc(["page", "query"], a.start, a.end, row_limit=5000)
     by = {}
     for r in rows:
