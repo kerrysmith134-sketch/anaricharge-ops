@@ -161,3 +161,19 @@ bash scripts/knowledge/execute_cohort.sh --apply
 ## 八、边界
 - 样本小（428 展示/14 天），FAIL 不等于"标题无用"，只表示"本次未能证明"
 - 未控制 AI 摘要覆盖（GSC 不提供），若同期 AI 摘要扩大，会压低 CTR，偏向 FAIL
+
+## 补充判读规则（2026-12-05，卡 `ai_overviews_cap_clicks_on_commercial_queries`）
+AI Overview 在商业词上的覆盖率已达 88%（2026-08）、有概览时点击率约腰斩、概览内外链点击仅 1%。
+→ **本队列若 FAIL，先看 query mix**：主判页 top 查询若为商业意图（cost/price/vs/best），
+FAIL 至少部分是**外部点击天花板**，措辞必须写「未测出（含 AI 概览压制）」，**不得写「公式无效」**。
+此规则只影响**措辞与归因**，**不改阈值**（≥6 / 5 / ≤4 三档照旧）。
+
+### 12-05 预演：主判 7 页的 top 查询类型（用 11-06~12-03 窗口，查询维度仅覆盖约 30% 曝光）
+| 类型 | 页数 | 页面 |
+|---|---|---|
+| **intent / brand**（AI 概览风险）| **3** | `/blog/buying-ev-chargers-from-china`、`/blog/ev-charging-carbon-credits-lcfs`、`/cost/` |
+| other | 3 | revenue-share-hotels、feasibility-checklist、markets/israel |
+| third_party | 1 | `/products/fora`（`480/1200` —— 他方型号串）|
+
+→ **12-28 若 FAIL，先按此分层**：3 页属"外部点击天花板可能"、3 页属"标题/内容可解释"、
+1 页属"非我们品牌"（不判）。**不得一刀切写"公式无效"。**
