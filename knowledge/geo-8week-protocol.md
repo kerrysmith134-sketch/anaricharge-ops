@@ -81,3 +81,12 @@ python3 scripts/knowledge/geo_manual_ingest.py         # 真写入（含 per_que
 python3 scripts/knowledge/geo_ledger_check.py          # 必须 ✅
 ```
 **规则**：空行=没跑，不入库；填了几条算几条（<5 条标 `partial`）。
+
+## 前置指标：检索存在性（2026-12-05 加）
+正式采样前先跑一次**检索存在性**：用搜索工具批量跑 10 条查询，看返回来源里有没有我们的域名。
+- **检索存在性 = 0 时，AI 引用不可能 > 0**（前置条件，不是替代指标）
+- 只记「本批有没有」，不做逐条归因
+- 记录在 `knowledge/data/geo-retrieval-<日期>.md`，**不进 AI 引用台账**（口径不同）
+
+2026-12-05 实测（cost/grid 两批 13 条）：**我们未出现在来源里**；
+同为中国出口商的 aswanenergy.com 出现 → 说明不是"外国站垄断"。
