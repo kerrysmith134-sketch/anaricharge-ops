@@ -149,6 +149,7 @@
   "paid_search_causal_lift",
   "platform_audience_scale",
   "platform_properties_in_search",
+  "quality_score_is_diagnostic_not_kpi",
   "query_dims_unusable",
   "rankings_are_vanity",
   "reply_count_needs_triage",
@@ -165,7 +166,8 @@
   "headline_five_times",
   "measure_every_ad",
   "paid_search_causal_lift",
-  "permission_three_tests"
+  "permission_three_tests",
+  "quality_score_is_diagnostic_not_kpi"
  ],
  "team/press-release": [
   "aeo_multi_source_trust",

@@ -3501,6 +3501,32 @@
    "review_due": "2027-03-05",
    "needs_review": false,
    "added_at": "2026-12-06"
+  },
+  {
+   "id": "quality_score_is_diagnostic_not_kpi",
+   "domain": "ads",
+   "claim": "Google 官方明确：**Quality Score 不是 KPI，也不参与竞价**，它是诊断工具（1–10 分、关键词级），由三项组成：预期点击率、广告相关性、落地页体验，每项对比同场竞对评为「高于/等于/低于平均」。**不应该优化或聚合 QS 本身**。",
+   "conditions": "评估 Google Ads 表现、或有人拿 QS 当成绩指标时",
+   "falsifier": "若 Google 官方改为 QS 参与竞价或成为 KPI，本卡需更新",
+   "source": {
+    "tier": "A",
+    "publisher": "Google Ads Help — About Quality Score",
+    "url": "https://support.google.com/google-ads/answer/6167118",
+    "published": "2026",
+    "role": "core_frame",
+    "accessed": "2026-12-06"
+   },
+   "action": "① 看 QS 只用它的三个子项做诊断：预期 CTR 低→改创意；相关性低→收窄关键词；落地页低→改对应落地页；② **不把 QS 写进周报 KPI**，也不跨账户平均；③ 小额验证期（≤$100/月）优先看 CPL 与有效询盘，不看 QS",
+   "metric": "CPL / 有效询盘（不是 QS）",
+   "skill_target": [
+    "paid-ads-ops",
+    "marketing-measurement"
+   ],
+   "risk": "low",
+   "durability": "foundational",
+   "review_due": "2027-06-05",
+   "needs_review": false,
+   "added_at": "2026-12-06"
   }
  ],
  "updated_at": "2026-12-02"
