@@ -109,6 +109,7 @@
   "link_spam_definition",
   "links_must_be_a_href",
   "nofollow_usage",
+  "rel_values_sponsored_ugc_nofollow",
   "site_reputation_abuse",
   "wiki_link_editorial_rules"
  ],
@@ -177,6 +178,7 @@
   "link_relevance_over_volume",
   "link_spam_boundaries",
   "links_from_assets",
+  "rel_values_sponsored_ugc_nofollow",
   "reply_count_needs_triage"
  ],
  "team/product-messaging": [

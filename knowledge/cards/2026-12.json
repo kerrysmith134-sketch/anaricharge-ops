@@ -3527,6 +3527,32 @@
    "review_due": "2027-06-05",
    "needs_review": false,
    "added_at": "2026-12-06"
+  },
+  {
+   "id": "rel_values_sponsored_ugc_nofollow",
+   "domain": "link_building",
+   "claim": "Google 认可三种 rel 值：`sponsored`（付费/赞助）、`ugc`（用户生成内容，如评论/论坛帖）、`nofollow`（不背书，旧推荐仍兼容）；**普通可信链接不需要加 rel**。给外链乱加 nofollow 是过度使用——只有不信任/付费/用户生成时才需要标注。",
+   "conditions": "做站内/站外链接标注、处理合作投稿/UGC 评论、或审计全站 nofollow 滥用时",
+   "falsifier": "若 Google 调整 rel 语义或取消支持，本卡需更新",
+   "source": {
+    "tier": "A",
+    "publisher": "Google Search Central — Qualify your outbound links",
+    "url": "https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links",
+    "published": "2026",
+    "role": "core_frame",
+    "accessed": "2026-12-06"
+   },
+   "action": "① 付费/赞助 → `rel=sponsored`；② 评论/论坛/UGC → `rel=ugc`；③ 不信任来源 → `nofollow`；④ **普通可信外链不加 rel**（不要一刀切 nofollow）；⑤ 我们自己发的投稿/客座文，若对方要求带链，按①标注",
+   "metric": "外链 rel 标注合规率（抽查）",
+   "skill_target": [
+    "internal-linking",
+    "press-release"
+   ],
+   "risk": "low",
+   "durability": "foundational",
+   "review_due": "2027-06-05",
+   "needs_review": false,
+   "added_at": "2026-12-06"
   }
  ],
  "updated_at": "2026-12-02"
