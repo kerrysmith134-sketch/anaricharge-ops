@@ -325,3 +325,5 @@ python3 scripts/knowledge/geo_baseline_probe.py --only 240-kw   # 单条探（�
 → **exit 0，无冲突**，补丁仍可直接应用（不需要 `--3way`）。
 
 **但应用前仍要重新跑门禁**（validate / check-facts / 入链审计），因为期间站点有别的改动。
+
+**需求 × 引用对照表**：`knowledge/experiments/geo-demand-vs-citation.md`（12 个功率段的需求与 k/n 并排，逐步补全）。
