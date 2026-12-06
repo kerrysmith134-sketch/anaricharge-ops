@@ -59,6 +59,14 @@
 3. 改了日期/排期 → 跑 `stale_dates_check.py --strict`（防"已过期仍写成待办"）
 4. 文档里同时写"已完成"和"待办"是本项目最危险的状态
 
+## 五之二、技能文本没有 git 历史 → 用快照
+`.agents/` 被 `.gitignore` 排除，21+ 个 `SKILL.md` 只在磁盘上。改坏了无法回滚，也看不到"上个月长什么样"。
+```bash
+python3 scripts/knowledge/snapshot_skills.py          # 快照进 knowledge/snapshots/skills/<日期>/
+python3 scripts/knowledge/snapshot_skills.py --check  # 与最近快照比对（哪些技能变了）
+```
+月度循环自动提醒（`monthly_due.py`）。**改了技能文本后当天跑一次快照。**
+
 ## 六、每次收尾
 ```bash
 bash scripts/knowledge/weekly_checks.sh --quick     # 33 项

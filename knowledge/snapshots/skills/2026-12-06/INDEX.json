@@ -1,0 +1,138 @@
+{
+ "snapshot_at": "2026-12-06T14:02:50",
+ "count": 33,
+ "skills": {
+  "ai-humanizer": {
+   "sha": "7e1a2327a047b49481b54d35eea7bc94f53b19f6cad44280ef8d0d4f9dcefe11",
+   "bytes": 36967
+  },
+  "case-study-builder": {
+   "sha": "34c721ebb53b55c583d95d5c064f70cbc71bcc57f500f5a0862b717e4994d957",
+   "bytes": 4937
+  },
+  "cf-cli": {
+   "sha": "62e8fadf6847377c08651d97e09f154c1e52d839aee1462183f2eb4c6e21509d",
+   "bytes": 7675
+  },
+  "cloudflare": {
+   "sha": "2f8bc0e54383b3a0348fc2ab3a26be25604432bde2a68af80c2234330b89b369",
+   "bytes": 32616
+  },
+  "content-brief": {
+   "sha": "046ba46a9f942c22525a16ba3aa79c03271ef891628cd14bca75cc942d058d29",
+   "bytes": 2320
+  },
+  "copy-anatomy": {
+   "sha": "ee1b834df603da0378f603c925b0fe2679ede502da7fc507cf61b786c29c27a2",
+   "bytes": 6002
+  },
+  "cro-inquiry": {
+   "sha": "7c3126ac3f575bf8ad06c6a80e496ecb54be3ca6592c261f81c601346455d8e2",
+   "bytes": 20354
+  },
+  "customer-segments": {
+   "sha": "489280f57b14a8a9ed4a78b712374405c7c590c70dd1ecea0545f72147fe0487",
+   "bytes": 5827
+  },
+  "domain-health": {
+   "sha": "4e3246e3e075c55423e5040f6f238910227beecdb6b486ef63a5e9003fed0a8d",
+   "bytes": 6841
+  },
+  "email-enrichment": {
+   "sha": "9e6c048160127d1bd0f8cbb890096d10d6bf47ce4b03d01f38ce12aea09fe5bb",
+   "bytes": 6061
+  },
+  "experimentation": {
+   "sha": "bc8e0c270012c412d84d0a9b08fc54493c73dea191077db72d6e1af662d1dcab",
+   "bytes": 7790
+  },
+  "geo-ai-visibility": {
+   "sha": "86c37098764fc50bfe9dee45b94e1a06d77ecc7a1ca808da732d73fb96f73814",
+   "bytes": 19323
+  },
+  "icp-persona": {
+   "sha": "881bcc7a181f2c91eb244c97a2a32341d22803c9069ebdee079df0b949292077",
+   "bytes": 8006
+  },
+  "internal-linking": {
+   "sha": "802f0d246f4a47def4cf1374d84a9cb426e05e8d5f55cce17ba09cfc6267f0ba",
+   "bytes": 5853
+  },
+  "lifecycle-marketing-campaigns": {
+   "sha": "5d83793ec1fae421cec8239e94fef2755919490fc26f478abedef5cb8156ed80",
+   "bytes": 5307
+  },
+  "marketing-measurement": {
+   "sha": "4eadd29f93ab54d58d17514d4787a5912bbcb46de5ebf5b3f96211266ec9fc52",
+   "bytes": 6882
+  },
+  "paid-ads-ops": {
+   "sha": "d855089eb4f4f88bfd9b45f1168adce1064cf53a83fc85c5acd73884fc6f9667",
+   "bytes": 16472
+  },
+  "portfolio-positioning": {
+   "sha": "d4b9b0d24384d7b31ec3a8eab294940beaeedf296f49cfd8cddf11823ab7bc98",
+   "bytes": 19459
+  },
+  "press-release": {
+   "sha": "6e229a7ce11e4930e059c3d3e28df3e326d10ae3b732e56d4e0ff327ac157aa0",
+   "bytes": 5241
+  },
+  "product-marketing-metrics": {
+   "sha": "55f1aca4287e750e952f5555289c713938446a243f377753be0001a6c21db79c",
+   "bytes": 8335
+  },
+  "product-messaging": {
+   "sha": "a4d4bff97163e6f38d973c8317703959200fe3423c9a4aea880d8751cdbb9da1",
+   "bytes": 6719
+  },
+  "product-positioning": {
+   "sha": "3620fe0579c85a977a39fe07320ff599bd1aa7b5b0468f639649e5a51b7d013e",
+   "bytes": 6364
+  },
+  "programmatic-seo": {
+   "sha": "8328957b7ab1d85d490c1797446828a9593656cf8e6b45cef357a0e8dc2ebcf9",
+   "bytes": 17729
+  },
+  "search-keywords": {
+   "sha": "afbec733a4870eff79798b47922ba1c32aa40a6b175cd4299c9a29ed05c9c0c9",
+   "bytes": 2810
+  },
+  "site-page-factory": {
+   "sha": "928db912ee06dc92b2140af3550ec283568bce1034aa48d23d5460e330dfdba5",
+   "bytes": 20056
+  },
+  "social-distribution": {
+   "sha": "5819f700713558045e002a1e6f0fb936ed07a036cf2d189165598b77a67af05f",
+   "bytes": 17191
+  },
+  "storytelling-framework": {
+   "sha": "17e79b68cc5dc4b2f224a7fac53e5d10781b4befc4091bf085f56c97adcfcd73",
+   "bytes": 13842
+  },
+  "technical-seo-audit": {
+   "sha": "4f6e21e8492e90279b5326a9c7dadf431adea6c732d1f84e647bdec726c6bc30",
+   "bytes": 2518
+  },
+  "turnstile-spin": {
+   "sha": "ad8c315e7ba69cdaa864ae765d2f455761597036bb73ab9e13268d9893607700",
+   "bytes": 29210
+  },
+  "web-perf": {
+   "sha": "4ab128f1470a4a054a2a40783ad63f943b91f8af2193914d69614d908273c1ec",
+   "bytes": 9557
+  },
+  "workers-best-practices": {
+   "sha": "e44f9b5ecc11e9ed3b652820832eeb35f16a876f8aecc39932b5f541e3f389f3",
+   "bytes": 6571
+  },
+  "workers-development": {
+   "sha": "bc5ae03c7438230140151a25df0479b805172a1dd267e0f0863a11c0a85a5347",
+   "bytes": 3225
+  },
+  "wrangler": {
+   "sha": "f45c6a0feb209e3bf2fa1a74c867a66222dece6b475709b3260ac83015bb925f",
+   "bytes": 12147
+  }
+ }
+}

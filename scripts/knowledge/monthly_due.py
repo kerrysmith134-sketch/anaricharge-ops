@@ -70,6 +70,15 @@ def main():
     else:
         print("  ⏳ 内链实验：无基线")
 
+    # 4b) 技能快照（.agents 被 gitignore → 技能文本无版本历史，靠快照）
+    snap = exists("knowledge", "snapshots", "skills", today.strftime("%Y-%m"))
+    snaps = sorted(__import__("glob").glob(os.path.join(WS, "knowledge/snapshots/skills/*")))
+    last_snap = os.path.basename(snaps[-1]) if snaps else ""
+    if last_snap and last_snap[:7] == m:
+        print(f"  ✅ 技能快照：{last_snap} 已快照")
+    else:
+        print(f"  ⏳ 技能快照：本月未快照（上次 {last_snap or '无'}）→ python3 scripts/knowledge/snapshot_skills.py")
+
     # 5) 第二批窗口
     print(f"  {'✅' if today >= dt.date(2026, 12, 27) else '⏳'} 第二批队列窗口：2026-12-27 起"
           + ("（已到）" if today >= dt.date(2026, 12, 27) else ""))
