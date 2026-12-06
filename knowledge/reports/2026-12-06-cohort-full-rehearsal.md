@@ -37,6 +37,18 @@ cd /tmp/cohort-rehearsal && python3 ../../scripts/knowledge/apply_cohort.py --si
 ```
 （彩排完 `git worktree remove /tmp/cohort-rehearsal`）
 
+## 第二次彩排（含 `npm run build`，2026-12-06 21:0x）
+在另一个 worktree 里补跑了构建：
+| 步 | 结果 |
+|---|---|
+| `npm run build` | ✅ 成功（IndexNow 显示将提交 11 个 URL，dry-run 未发送）|
+| `node validate.js` | **420 页 · 0 error** |
+| `node --test tests/site.test.js` | **35 pass · 0 fail** |
+| 构建产物 | 更新了 11 页 HTML + 对应 `.md` 镜像 + sitemap（与 execute_cohort 第 3 步一致）|
+
+**结论：12-13 的完整链路（应用→构建→五道门禁）已在隔离环境跑通。**
+
 ## 边界
-- 彩排**没有跑** `npm run build`（worktree 无完整 npm 环境）；12-13 会跑，build 失败会自动停并回滚
+- 彩排不发布、不部署，所以未覆盖 publish/deploy 与线上标题核对（第 5–6.6 步）
+- 彩排用的 node 版本 v22.22.3（与线上构建一致）
 - 彩排没有发布，所以不涉及部署/线上核对
