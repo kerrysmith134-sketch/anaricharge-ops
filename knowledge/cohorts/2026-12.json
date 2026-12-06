@@ -231,8 +231,8 @@
    "change": "位次 7.7 但 0 点击；标题现有品牌词在前，缺可量化收益",
    "patch": {
     "file": "turnkey/anari-os.html",
-    "new_title": "ANARI OS: 90-Second Fault Triage With 18 AI Agents",
-    "new_meta": "How ANARI OS runs charger and BESS operations: 18 AI agents, 90-second fault triage, OCPP 2.0.1 telemetry and O&M workflows for multi-site fleets.",
+    "new_title": "ANARI OS: 90-Second Fault Triage for Stations",
+    "new_meta": "How ANARI OS runs charger and BESS operations: AI agents, 90-second fault triage, OCPP 2.0.1 telemetry and the reporting operators get every month.",
     "why": "位次 7.7 但 0 点击；标题现有品牌词在前，缺可量化收益",
     "validated": {
      "title_len_ok": true,
@@ -245,8 +245,9 @@
     "old_title": "ANARI OS &amp; N-Tech AI: O&amp;M Support Platform (2026)",
     "old_meta": "ANARI OS unifies CPMS, EMS and AI agents for 24/7 station control, <5s polling and $2-5k EMS savings, while N-Tech answers support in 90 seconds.",
     "old_h1": "Run your station 7×24. Fix faults in 90 seconds.",
-    "new_h1": "ANARI OS: 90-Second Fault Triage With 18 AI Agents",
-    "h1_reason": "2026-12-06：Google 可能用 h1 当展示标题（新卡 title_link_sources_and_rewrites）→ 与 new_title 对齐"
+    "new_h1": "ANARI OS: 90-Second Fault Triage for Stations",
+    "h1_reason": "2026-12-06：Google 可能用 h1 当展示标题（新卡 title_link_sources_and_rewrites）→ 与 new_title 对齐",
+    "fact_fix_note": "2026-12-06：原标题含「18 AI Agents」——该说法在 2026-11-07 事实审计中被明确判为不可用，已改为站内既有口径（90 秒定位故障），不引入新数字；meta 里的「18 AI agents」同批移除"
    },
    "question_evidence": {
     "type": "impressions_only",

@@ -22,6 +22,7 @@ WS = "/Users/kerrychu/anari-charge-website"
 SITE = os.path.join(WS, "06-site/anari-new-site/site")
 TITLE_MIN, TITLE_MAX = 30, 60
 META_MIN, META_MAX = 140, 160
+RISKY_PHRASES = ["18 ai agents", "18 ai agent", "30+ countries"]   # 已知被否决的说法（2026-11-07 事实审计）
 STOP = set("a an the for and or of to in on with your our is are be at by from how what why 2026".split())
 
 
@@ -68,6 +69,10 @@ def main():
         nt, nm = pt.get("new_title", ""), pt.get("new_meta", "")
         if not (TITLE_MIN <= len(nt) <= TITLE_MAX):
             probs.append(f"new_title {len(nt)} 字符（要求 {TITLE_MIN}–{TITLE_MAX}）")
+        low = (nt + " " + nm + " " + pt.get("new_h1", "")).lower()
+        for rp in RISKY_PHRASES:
+            if rp in low:
+                probs.append(f"含已知被否决的说法：`{rp}`")
         if nm and not (META_MIN <= len(nm) <= META_MAX):
             probs.append(f"new_meta {len(nm)} 字符（要求 {META_MIN}–{META_MAX}）")
         dup = [p for t, p in allt.items() if t == nt and not p.endswith(url.strip("/") + ".html")]

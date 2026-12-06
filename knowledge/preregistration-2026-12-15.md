@@ -239,3 +239,9 @@ title link **不一定用 `<title>`**，可能参考 h1 → **这 5 页改了 ti
 
 **但保留一条披露**：这批干预实际上是「title + meta + og + h1 对齐」的组合，
 **不是单纯的 title 改写**；结论措辞应写「标题与摘要对齐」而非「改 title」。
+
+### 事实修正（2026-12-06，第二处设计缺陷）
+`/turnkey/anari-os` 的原补丁标题是「ANARI OS: 90-Second Fault Triage **With 18 AI Agents**」。
+**「18 AI Agents」在 2026-11-07 的事实审计中已被判为不可用**（见 `08-execution/2026-11-07-round18-messaging-and-fact-guard.md`）。
+→ 已改为「ANARI OS: 90-Second Fault Triage for Stations」（站内既有口径：90 秒定位故障），h1 同步对齐。
+**教训**：队列补丁也要过事实门禁——它会在 12-13 直接发布到线上标题。
