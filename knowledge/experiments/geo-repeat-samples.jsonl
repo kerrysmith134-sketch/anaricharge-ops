@@ -4,3 +4,7 @@
 {"verdict": "cited", "chars": 2226, "sources": 6, "ours": 1, "attempt": 1, "page": "/cost/40-kw-dc-fast-charging-station", "query": "40 kW DC fast charger cost", "at": "2026-12-06T09:37:33"}
 {"verdict": "cited", "chars": 2129, "sources": 6, "ours": 1, "attempt": 1, "page": "/cost/40-kw-dc-fast-charging-station", "query": "40 kW DC fast charger cost", "at": "2026-12-06T09:44:47"}
 {"verdict": "cited", "chars": 2268, "sources": 6, "ours": 1, "attempt": 1, "page": "/cost/40-kw-dc-fast-charging-station", "query": "40 kW DC fast charger cost", "at": "2026-12-06T09:52:06"}
+{"page": "/cost/30-kw-dc-fast-charging-station", "query": "30 kW DC fast charger cost", "verdict": "cited", "chars": 2191, "sources": 4, "ours": 1, "attempt": 1, "at": "2026-12-06T09:53:29", "source": "geo_ai_layer --extra", "domains": ["tradeindia.com", "aswanenergy.com", "alibaba.com", "gresgying.global"]}
+{"verdict": "not_cited", "chars": 2214, "sources": 1, "ours": 0, "attempt": 1, "page": "/cost/30-kw-dc-fast-charging-station", "query": "30 kW DC fast charger cost", "at": "2026-12-06T09:53:51"}
+{"verdict": "not_cited", "chars": 2274, "sources": 1, "ours": 0, "attempt": 1, "page": "/cost/30-kw-dc-fast-charging-station", "query": "30 kW DC fast charger cost", "at": "2026-12-06T10:00:05"}
+{"verdict": "rate_limited", "chars": 72, "sources": 0, "ours": 0, "attempt": 3, "page": "/cost/30-kw-dc-fast-charging-station", "query": "30 kW DC fast charger cost", "at": "2026-12-06T10:16:40"}
