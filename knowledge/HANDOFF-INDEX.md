@@ -12,7 +12,7 @@
 | [`geo-attribution-decision-tree.md`](geo-attribution-decision-tree.md) | **GEO 归因决策树**：需求→位次→吸收→技术→概率 |
 | [`preregistration-batch2-2026-12.md`](preregistration-batch2-2026-12.md) | **第二批预注册**（6 页 CTR 修复，12-14 起，12-29 判）|
 | `08-execution/knowledge/2026-12-06-day-summary.md` | **12-06 日结**（数字/新工具/修掉的问题/明日第一件事）|
-| [`reports/2026-12-06-objective-evidence-map.md`](reports/2026-12-06-objective-evidence-map.md) | **目标证据地图**：逐条断言 + 可复跑验证命令 |
+| [`reports/2026-12-06-closing-statement.md`](reports/2026-12-06-closing-statement.md)（**收尾陈述**）· [`reports/2026-12-06-final-verification.md`](reports/2026-12-06-final-verification.md)（最终验证）· [`reports/2026-12-06-objective-evidence-map.md`](reports/2026-12-06-objective-evidence-map.md) | **目标证据地图**：逐条断言 + 可复跑验证命令 |
 | [`reports/2026-12-06-knowledge-inventory.md`](reports/2026-12-06-knowledge-inventory.md) | **知识库清单**（130 卡按域/tier 分布）|
 | [`TIMELINE.md`](TIMELINE.md) | **一页时间线**：12 月/1 月各事件 + 已知阻塞 |
 | [`METHOD-MEASUREMENT.md`](METHOD-MEASUREMENT.md) | **下结论前必读**：10 条实测测量陷阱 |
