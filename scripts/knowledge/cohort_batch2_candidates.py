@@ -40,6 +40,29 @@ def kind(q):
     return "other"
 
 
+def summarize_queries(rows):
+    """把 page×query 行归一化并算出「近位查询数」与「疑似零点击吸收数」。
+
+    2026-12-06：这段逻辑原来内联在 main 里，且上游存的是元组（无 position）→ 近位恒 0，
+    造成"13 个候选全无机会"的假结论。抽出来 + 单测，防止再犯。
+    """
+    norm = []
+    for z in rows or []:
+        if isinstance(z, dict):
+            norm.append({"impressions": z.get("impressions") or 0,
+                         "query": z.get("query") or "",
+                         "position": z.get("position") or 99,
+                         "clicks": z.get("clicks") or 0})
+        else:
+            # 旧格式 (impressions, query)：没有 position → 记为 99（不可用），但**不静默**
+            norm.append({"impressions": z[0] if len(z) > 0 else 0,
+                         "query": z[1] if len(z) > 1 else "",
+                         "position": 99, "clicks": 0, "legacy": True})
+    near = [z for z in norm if z["position"] <= 20 and z["impressions"] >= 3]
+    absorbed = [z for z in norm if z["position"] <= 3 and z["impressions"] >= 5 and z["clicks"] == 0]
+    return norm, near, absorbed
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--top", type=int, default=12)
@@ -83,21 +106,9 @@ def main():
     for x in base:
         allq = by.get(x["url"], [])
         # 兼容：by 里可能是 {"query","impressions","position","clicks"} 或旧格式元组
-        norm = []
-        for z in allq:
-            if isinstance(z, dict):
-                norm.append(z)
-            else:
-                norm.append({"impressions": z[0], "query": z[1], "position": 99, "clicks": 0})
         qs = sorted(norm, key=lambda z: -z["impressions"])[:3]
         if not qs:
             dropped.append((x, "无查询数据")); continue
-        # 2026-12-06 新增规则 4：页面均位会被长尾拉高 → 必须有「位次≤20 且展示≥3」的查询才算有机会
-        # ⚠️ 规则 4 只做「标注」不硬排除：2026-12-06 实测同一次拉取里 position 可能缺失，
-        # 硬排除会把 21 个候选全部误杀（0 个通过）。**宁可在输出里标风险，不要造一道假闸。**
-        near = [z for z in norm if (z["position"] or 99) <= 20 and z["impressions"] >= 3]
-        # 规则 5：位次≤3 却 0 点击 → 疑似零点击吸收（标注，不硬排除）
-        absorbed = [z for z in norm if (z["position"] or 99) <= 3 and z["impressions"] >= 5 and z["clicks"] == 0]
         k = kind(qs[0]["query"])
         if k == "brand":
             dropped.append((x, f"品牌/机构名：{qs[0]['query'][:40]}")); continue
