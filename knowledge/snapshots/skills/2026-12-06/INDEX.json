@@ -1,5 +1,5 @@
 {
- "snapshot_at": "2026-12-06T14:02:50",
+ "snapshot_at": "2026-12-06T23:00:05",
  "count": 33,
  "skills": {
   "ai-humanizer": {
@@ -27,8 +27,8 @@
    "bytes": 6002
   },
   "cro-inquiry": {
-   "sha": "7c3126ac3f575bf8ad06c6a80e496ecb54be3ca6592c261f81c601346455d8e2",
-   "bytes": 20354
+   "sha": "79592feeb33e7a4a4b8cc0c8d72ee127869d94896d075ed351d97d3ac2a67037",
+   "bytes": 20466
   },
   "customer-segments": {
    "sha": "489280f57b14a8a9ed4a78b712374405c7c590c70dd1ecea0545f72147fe0487",
@@ -47,36 +47,36 @@
    "bytes": 7790
   },
   "geo-ai-visibility": {
-   "sha": "86c37098764fc50bfe9dee45b94e1a06d77ecc7a1ca808da732d73fb96f73814",
-   "bytes": 19323
+   "sha": "87c2a491c50257bd8e2166a386fea339f19e43acb29ec109ae78062bc571f92c",
+   "bytes": 19349
   },
   "icp-persona": {
    "sha": "881bcc7a181f2c91eb244c97a2a32341d22803c9069ebdee079df0b949292077",
    "bytes": 8006
   },
   "internal-linking": {
-   "sha": "802f0d246f4a47def4cf1374d84a9cb426e05e8d5f55cce17ba09cfc6267f0ba",
-   "bytes": 5853
+   "sha": "0ecb8de361d70412cb567b6579ccd0530f9cee2e535b271261512973cc232094",
+   "bytes": 6226
   },
   "lifecycle-marketing-campaigns": {
    "sha": "5d83793ec1fae421cec8239e94fef2755919490fc26f478abedef5cb8156ed80",
    "bytes": 5307
   },
   "marketing-measurement": {
-   "sha": "4eadd29f93ab54d58d17514d4787a5912bbcb46de5ebf5b3f96211266ec9fc52",
-   "bytes": 6882
+   "sha": "1fb0a0ca4c660a5d6ce5eb3606726a8f38f9fe94fefdec45d64cf7ea70722fb6",
+   "bytes": 7042
   },
   "paid-ads-ops": {
-   "sha": "d855089eb4f4f88bfd9b45f1168adce1064cf53a83fc85c5acd73884fc6f9667",
-   "bytes": 16472
+   "sha": "0e2a920cc20f76aa65b64e3332760408083055c7ca055b0ac385034c9051d75c",
+   "bytes": 16723
   },
   "portfolio-positioning": {
    "sha": "d4b9b0d24384d7b31ec3a8eab294940beaeedf296f49cfd8cddf11823ab7bc98",
    "bytes": 19459
   },
   "press-release": {
-   "sha": "6e229a7ce11e4930e059c3d3e28df3e326d10ae3b732e56d4e0ff327ac157aa0",
-   "bytes": 5241
+   "sha": "3feca768e7ba1c1cc219ff41fda32b91e11016a0102a5449934d4c81803118b2",
+   "bytes": 5493
   },
   "product-marketing-metrics": {
    "sha": "55f1aca4287e750e952f5555289c713938446a243f377753be0001a6c21db79c",
@@ -91,12 +91,12 @@
    "bytes": 6364
   },
   "programmatic-seo": {
-   "sha": "8328957b7ab1d85d490c1797446828a9593656cf8e6b45cef357a0e8dc2ebcf9",
-   "bytes": 17729
+   "sha": "ce54369662cf92ab57426d823e6127c22a33397794cf2a8af21f0ce8d2dc390e",
+   "bytes": 17868
   },
   "search-keywords": {
-   "sha": "afbec733a4870eff79798b47922ba1c32aa40a6b175cd4299c9a29ed05c9c0c9",
-   "bytes": 2810
+   "sha": "11e9c7055121910f6c602e0ff037d20d73eb37acfac923fccf97ad3ba1da5245",
+   "bytes": 2941
   },
   "site-page-factory": {
    "sha": "928db912ee06dc92b2140af3550ec283568bce1034aa48d23d5460e330dfdba5",
@@ -111,8 +111,8 @@
    "bytes": 13842
   },
   "technical-seo-audit": {
-   "sha": "4f6e21e8492e90279b5326a9c7dadf431adea6c732d1f84e647bdec726c6bc30",
-   "bytes": 2518
+   "sha": "9ebff41448ac21380e28c36fd5b2b3fd9906e4e2643712d1cde0a0c1920f4a46",
+   "bytes": 2684
   },
   "turnstile-spin": {
    "sha": "ad8c315e7ba69cdaa864ae765d2f455761597036bb73ab9e13268d9893607700",

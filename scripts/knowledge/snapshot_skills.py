@@ -89,6 +89,11 @@ def main():
         d = os.path.join(dest, n)
         os.makedirs(d, exist_ok=True)
         shutil.copy2(p, os.path.join(d, "SKILL.md"))
+        # 2026-12-06：SKILL.md 里会引用 references/*.md；只快照 SKILL.md 会导致
+        # 「快照里的相对链接失效」（实测 12 处）。references 合计仅 ~870KB/33 技能 → 一并复制。
+        ref = os.path.join(os.path.dirname(p), "references")
+        if os.path.isdir(ref):
+            shutil.copytree(ref, os.path.join(d, "references"), dirs_exist_ok=True)
     json.dump({"snapshot_at": dt.datetime.now().isoformat(timespec="seconds"),
                "count": len(cur), "skills": cur},
               open(os.path.join(dest, "INDEX.json"), "w", encoding="utf-8"),

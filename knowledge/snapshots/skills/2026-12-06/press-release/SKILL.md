@@ -150,10 +150,10 @@ See `references/press-release-templates.md` for intake form and examples.
 
 ## 2026-12 知识更新（索引，全文见 knowledge/cards/2026-12.json）
 
+- **link_spam_boundaries**：① 外链：只做真实价值内容/资源型获取，**不买链接、不互链农场、不用自动建链服务**；② 任何付费或赞助性质的链接一律加 `rel=sponsored`；③ 投稿/合作换链要能说清「内容价值」而非「
+- **rel_values_sponsored_ugc_nofollow**：① 付费/赞助 → `rel=sponsored`；② 评论/论坛/UGC → `rel=ugc`；③ 不信任来源 → `nofollow`；④ **普通可信外链不加 rel**（不要一刀切 nofo
 - **bounce_rate_redline_3pct**：① 报退信率时注明「累计历史」；② 发新一批前先跑 bounce_sweep 看是否有status=-1 残留；③ 新名单用验证服务或 SMTP 探活，不要等退信后才知道
-- **deliverability_needs_two_signals**：外联 KPI 用「回复数 + 链接点击」而非打开率；打开率 0 不作为停发理由，退信率才是
-- **digital_pr_not_link_building**：外联 KPI 从「拿到链接数」改为「被报道数 + 报道带来的品牌搜索」；停止批量资源页/断链外联
-- 其余：**reply_count_needs_triage** / **links_from_assets** / **aeo_multi_source_trust** / **link_relevance_over_volume**
+- 其余：**deliverability_needs_two_signals** / **digital_pr_not_link_building** / **reply_count_needs_triage** / **links_from_assets** / **aeo_multi_source_trust** / **link_relevance_over_volume**
 
 ## 方法论索引（2026-12）
 - **方法论全文**：`knowledge/methods/link-building.md`

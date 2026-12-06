@@ -39,7 +39,7 @@ description: 搜索关键词研究与选题映射：搜索意图分层（商业/
 
 ## 2026-12 知识更新（索引，全文见 knowledge/cards/2026-12.json）
 
+- **keyword_match_types_nesting**：① 关键词只建一层：先用 phrase/exact 保住意图，宽泛仅在有否定词表时开；② 每周看搜索词报告，把不相关项加否定；③ 小额验证期优先 exact，避免预算被宽泛吃掉
 - **queries_matched_by_meaning**：写作按「客户完整问句」组织 H2 与答案段，不追求关键词密度；同一概念可用自然同义表述，不为凑词重复
 - **gsc_topic_coverage_gap**：选题会先看「有展示零点击」清单（当前 21 页），优先修这些页的标题与首段，而不是新增内容
-- **query_intent_commercial_split**：选题队列强制标注「商业/非商业」；商业页配报价与交期，非商业页配教育与工具，不混写
-- 其余：**keyword_worksheet_mapping** / **long_tail_precondition** / **long_tail_volume_threshold** / **mining_audience_conversations** / **search_intent_three_cs**
+- 其余：**query_intent_commercial_split** / **keyword_worksheet_mapping** / **long_tail_precondition** / **long_tail_volume_threshold** / **mining_audience_conversations** / **search_intent_three_cs**

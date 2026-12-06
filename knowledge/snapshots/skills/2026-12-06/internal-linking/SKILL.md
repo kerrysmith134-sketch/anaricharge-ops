@@ -111,10 +111,10 @@ PY
 
 ## 2026-12 知识更新（索引，全文见 knowledge/cards/2026-12.json）
 
-- **anchor_text_precision**：内链锚文本必须描述目标页主题（禁止「了解更多/点击这里」）；每页 ≥3 条入链时，锚文本各异且语义具体
-- **crawlable_anchors**：内链审计增加一条：所有内链必须是 <a href>；锚文本禁用“click here/了解更多”这类无描述文本
-- **link_spam_definition**：在本站与外联流程中禁止付费链接/PBN/代理跳转；对外链供应商要求逐条披露付费与否
-- 其余：**nofollow_usage** / **site_reputation_abuse** / **wiki_link_editorial_rules** / **brand_query_contamination** / **digital_pr_not_link_building** / **link_relevance_over_volume**
+- **anchor_text_descriptive_for_internal_links**：锚文本用「30 kW vs 60 kW cost」这类具体短语，不要用「点击这里/了解更多」；同一目标页的不同内链使用**不同但相关**的锚文本（自然分布）；不要批量给外链加 nofollow
+- **link_spam_boundaries**：① 外链：只做真实价值内容/资源型获取，**不买链接、不互链农场、不用自动建链服务**；② 任何付费或赞助性质的链接一律加 `rel=sponsored`；③ 投稿/合作换链要能说清「内容价值」而非「
+- **links_must_be_a_href**：内链必须写成 `<a href>`；不要用 div+onclick；图片链接必须带描述性 alt；无文字锚文本时补 title（仅作兜底）
+- 其余：**rel_values_sponsored_ugc_nofollow** / **anchor_text_precision** / **crawlable_anchors** / **link_spam_definition** / **nofollow_usage** / **site_reputation_abuse** / **wiki_link_editorial_rules** / **brand_query_contamination** / **digital_pr_not_link_building** / **link_relevance_over_volume**
 
 ## 方法论索引（2026-12）
 - **方法论全文**：`knowledge/methods/technical-seo-audit.md`

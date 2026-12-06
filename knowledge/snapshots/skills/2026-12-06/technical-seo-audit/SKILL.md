@@ -34,7 +34,7 @@ description: 技术 SEO 审计与修复排序：抓取/索引/canonical/结构�
 
 ## 2026-12 知识更新（索引，全文见 knowledge/cards/2026-12.json）
 
+- **links_must_be_a_href**：内链必须写成 `<a href>`；不要用 div+onclick；图片链接必须带描述性 alt；无文字锚文本时补 title（仅作兜底）
+- **title_link_sources_and_rewrites**：① 改 title 时**同时对齐 `<h1>` 与 `og:title`**，否则 Google 可能改用 h1 作为展示标题，实验等于没做；② 标题不堆词、不重复站名；③ 每次改标题实验前先记录*
 - **page_experience_not_gate**：① 相关性/内容深度优先于 CWV；② CWV 只修真问题（LCP>2.5s、INP>200ms）；③ 报「CWV 全绿」时不能说成「排名该上去了」
-- **inp_replaced_fid**：看板/门禁里凡出现 FID 一律替换为 INP；报告只用 75 分位（移动/桌面分开），不用单次 lab 值
-- **cloaking_prohibition**：上线任何 UA/IP 分流、A/B 隐藏内容前，检查两种视角的内容是否等价；FAQ 隐藏式折叠不算 cloaking
-- 其余：**crawlable_anchors** / **js_injected_ui_needs_runtime_check** / **publish_scope_needs_clean_tree** / **retrieval_favors_answer_shaped_pages** / **zero_click_triage_before_refresh** / **title_change_needs_date_bump** / **gsc_totals_depend_on_dimension** / **programmatic_index_bloat** / **tech_priority_by_impact** / **tech_priority_formula** / **four_jobs_of_seo** / **seo_four_jobs_order**
+- 其余：**inp_replaced_fid** / **cloaking_prohibition** / **crawlable_anchors** / **js_injected_ui_needs_runtime_check** / **publish_scope_needs_clean_tree** / **retrieval_favors_answer_shaped_pages** / **zero_click_triage_before_refresh** / **title_change_needs_date_bump** / **gsc_totals_depend_on_dimension** / **programmatic_index_bloat** / **tech_priority_by_impact** / **tech_priority_formula** / **four_jobs_of_seo** / **seo_four_jobs_order**

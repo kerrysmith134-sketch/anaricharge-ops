@@ -214,10 +214,10 @@ UTM 全套写进 **Final URL suffix**（不拼 tracking template）；首触 UTM
 
 ## 2026-12 知识更新（索引，全文见 knowledge/cards/2026-12.json）
 
+- **keyword_match_types_nesting**：① 关键词只建一层：先用 phrase/exact 保住意图，宽泛仅在有否定词表时开；② 每周看搜索词报告，把不相关项加否定；③ 小额验证期优先 exact，避免预算被宽泛吃掉
+- **quality_score_is_diagnostic_not_kpi**：① 看 QS 只用它的三个子项做诊断：预期 CTR 低→改创意；相关性低→收窄关键词；落地页低→改对应落地页；② **不把 QS 写进周报 KPI**，也不跨账户平均；③ 小额验证期（≤$100/月）
 - **ad_rank_six_factors**：加价前先看质量相关项（标题/落地页/资产）；把「加价」列为最后手段，先补资产与落地页一致性
-- **ad_rank_components**：广告验证期优先修“质量”（落地页相关性与预期点击率），而不是先抬价；质量差时抬价只会更贵
-- **ad_rank_quality_levers**：广告验证期先改三条：标题含主关键词（预期点击率）、广告组主题单一（相关性）、落地页首屏呼应承诺（体验）
-- 其余：**caples_three_headline_classes** / **paid_search_causal_lift** / **awareness_levels** / **measure_every_ad** / **permission_three_tests** / **headline_five_times**
+- 其余：**ad_rank_components** / **ad_rank_quality_levers** / **caples_three_headline_classes** / **paid_search_causal_lift** / **awareness_levels** / **measure_every_ad** / **permission_three_tests** / **headline_five_times**
 
 ## 方法论索引（2026-12）
 - **方法论全文**：`knowledge/methods/paid-ads-validation.md`

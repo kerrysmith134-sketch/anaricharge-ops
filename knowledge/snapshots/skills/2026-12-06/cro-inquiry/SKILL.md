@@ -176,10 +176,10 @@ description: "把 anaricharge.com 的流量变成能签单的询盘：七步诊�
 
 ## 2026-12 知识更新（索引，全文见 knowledge/cards/2026-12.json）
 
+- **consent_denied_gives_cookieless_pings_not_zero**：① 本站 consent 拒绝率高 → **GA4 不能当 KPI**（我们实测 form_submit=0），KPI 以 D1 为准；② 想恢复 GA4 可用性：先上 CMP 且保证同意率，再等建模
 - **form_fields_over_steps**：询盘表单先减字段到 4 项（邮箱/国家/需求类型/一句话需求），而不是做分步向导
 - **keyword_stuffing**：内容门禁增加”关键词密度与重复检查“：同一主词在一页出现次数超过合理问答需要即报警
-- **people_first_content**：每篇内容写作前在 brief 里写死：目标读者、读者带着什么问题来、读完能做什么；三者缺一不写
-- 其余：**query_intent_commercial_split** / **submit_failure_before_cro** / **no_false_success_on_form_pages** / **d1_pageview_includes_self** / **inquiry_consent_zero_blocks_marketing** / **cta_param_must_match_form_options** / **krug_cognitive_load** / **storybrand_two_cta** / **visual_hierarchy_three_levers** / **objection_mapping_content**
+- 其余：**people_first_content** / **query_intent_commercial_split** / **submit_failure_before_cro** / **no_false_success_on_form_pages** / **d1_pageview_includes_self** / **inquiry_consent_zero_blocks_marketing** / **cta_param_must_match_form_options** / **krug_cognitive_load** / **storybrand_two_cta** / **visual_hierarchy_three_levers** / **objection_mapping_content**
 
 ## 方法论索引（2026-12）
 - **方法论全文**：`knowledge/methods/inquiry-form-cro.md`

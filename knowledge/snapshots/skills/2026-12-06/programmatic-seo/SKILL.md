@@ -231,7 +231,7 @@ node build-sitemap.js && node scripts/build-markdown-mirrors.js && node scripts/
 
 ## 2026-12 知识更新（索引，全文见 knowledge/cards/2026-12.json）
 
+- **anchor_text_descriptive_for_internal_links**：锚文本用「30 kW vs 60 kW cost」这类具体短语，不要用「点击这里/了解更多」；同一目标页的不同内链使用**不同但相关**的锚文本（自然分布）；不要批量给外链加 nofollow
 - **genai_features_use_query_fanout**：① 内容按「一个主题回答一组相关子问题」组织（对齐 fan-out），而不是堆关键词；② 不为新标记改造站点（没必要）；③ 对第三方 GEO 服务用评估 SEO 建议的同一标准审查；④ 把「独特数据/
 - **doorway_abuse**：pSEO 规则加一条：页面必须是最终答案页，禁止”先落地再跳转“的两段式设计
-- **scaled_content_abuse**：页面工厂上线前必须逐页回答：这页给谁解决什么问题、有什么别处没有的可核对事实；答不出不发
-- 其余：**ai_cites_common_power_classes** / **narrow_page_wins_specific_query** / **keyword_worksheet_mapping** / **long_tail_precondition** / **programmatic_index_bloat**
+- 其余：**scaled_content_abuse** / **ai_cites_common_power_classes** / **narrow_page_wins_specific_query** / **keyword_worksheet_mapping** / **long_tail_precondition** / **programmatic_index_bloat**
