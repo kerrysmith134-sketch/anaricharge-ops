@@ -13,6 +13,12 @@ git log --oneline -1                            # 记下 sha
 ```
 冻结若仍 active → 停，等 12-13 之后再跑。
 
+## 0.4 执行前：草案门禁（先跑这个）
+```bash
+python3 scripts/knowledge/draft_check.py --file knowledge/experiments/2026-12-batch2-drafts.md
+```
+**必须 `问题 0 处` 才继续**：校验 title 30–60 / meta 140–160 / 与现有 title 不重复 / 不与 12-13 队列页重叠 / h1 对齐。
+
 ## 0.5 执行前：title/h1/og 一致性
 ```bash
 python3 scripts/knowledge/title_consistency_check.py --pages <六个页面>
