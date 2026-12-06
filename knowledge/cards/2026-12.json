@@ -3554,6 +3554,32 @@
    "review_due": "2027-06-05",
    "needs_review": false,
    "added_at": "2026-12-06"
+  },
+  {
+   "id": "consent_denied_gives_cookieless_pings_not_zero",
+   "domain": "online_marketing",
+   "claim": "Google 官方：用户拒绝 cookie 同意时，Consent Mode 下标签**不写 cookie，而是发无 cookie 的 ping**；GA4 用**转化建模与行为建模**填补数据缺口。Consent Mode **本身不提供横幅**，需要 CMP/自建实现配合。→ 拒绝同意 ≠ 完全没有数据，但**没有用户级数据**，且建模需要足够流量才生效。",
+   "conditions": "评估 GA4 数据可用性、或解释「为什么 GA4 事件是 0」时",
+   "falsifier": "若 Google 改变 Consent Mode 行为（如拒绝后完全不发 ping），本卡需更新",
+   "source": {
+    "tier": "A",
+    "publisher": "Google Analytics Help — Consent mode",
+    "url": "https://support.google.com/analytics/answer/9976101",
+    "published": "2026",
+    "role": "core_frame",
+    "accessed": "2026-12-06"
+   },
+   "action": "① 本站 consent 拒绝率高 → **GA4 不能当 KPI**（我们实测 form_submit=0），KPI 以 D1 为准；② 想恢复 GA4 可用性：先上 CMP 且保证同意率，再等建模（低流量站建模基本无效）；③ 不要用 GA4 事件数反推询盘数",
+   "metric": "D1 询盘数（不是 GA4 事件）",
+   "skill_target": [
+    "marketing-measurement",
+    "cro-inquiry"
+   ],
+   "risk": "low",
+   "durability": "time_sensitive",
+   "review_due": "2027-06-05",
+   "needs_review": false,
+   "added_at": "2026-12-06"
   }
  ],
  "updated_at": "2026-12-02"

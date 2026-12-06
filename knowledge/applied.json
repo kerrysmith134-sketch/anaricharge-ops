@@ -19,6 +19,7 @@
   "one_guiding_sentence"
  ],
  "team/cro-inquiry": [
+  "consent_denied_gives_cookieless_pings_not_zero",
   "cta_param_must_match_form_options",
   "d1_pageview_includes_self",
   "form_fields_over_steps",
@@ -131,6 +132,7 @@
   "citation_absorption",
   "citation_without_brand",
   "consent_denied_default",
+  "consent_denied_gives_cookieless_pings_not_zero",
   "consent_mode_wait",
   "correlated_observations_inflate_n",
   "d1_pageview_includes_self",
