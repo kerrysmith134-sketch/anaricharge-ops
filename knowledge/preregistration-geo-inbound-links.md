@@ -318,3 +318,10 @@ python3 scripts/knowledge/geo_baseline_probe.py --only 240-kw   # 单条探（�
 
 **下一步诊断**：对比两个查询**返回的来源域名**。若 30 kW 的来源池里全是平台/比价站（tradeindia/alibaba），
 而 40 kW 的来源池含更多品牌站，则说明"能不能被引"取决于**该查询的来源生态**，不是页面本身。
+
+## 补丁可用性复验（2026-12-06 14:5x）
+站点 HEAD 已从 `2916ad14` 前进到 `cec663a2`（并行团队两次提交）。
+在临时 worktree（基于当前 HEAD）里跑 `git apply --check knowledge/experiments/internal-links-30kw.patch`
+→ **exit 0，无冲突**，补丁仍可直接应用（不需要 `--3way`）。
+
+**但应用前仍要重新跑门禁**（validate / check-facts / 入链审计），因为期间站点有别的改动。
