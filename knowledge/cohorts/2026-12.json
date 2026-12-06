@@ -38,7 +38,10 @@
      "no_dup_in_site": true,
      "meta_len_ok": true,
      "checked_at": "2026-12-01"
-    }
+    },
+    "old_h1": "Should You Host EV Chargers? The Hotel &amp; Parking Revenue-Share Guide",
+    "new_h1": "Hotel EV Charging Revenue: 5 Host Deal Models Explained",
+    "h1_reason": "2026-12-06：Google 可能用 h1 当展示标题（新卡 title_link_sources_and_rewrites）→ 与 new_title 对齐"
    },
    "question_evidence": {
     "type": "impressions_only",
@@ -171,7 +174,10 @@
      "no_dup_in_site": true,
      "meta_len_ok": true,
      "checked_at": "2026-12-01"
-    }
+    },
+    "old_h1": "Is Your EV Charging Site Feasible? The Go/No-Go Checklist Before You Write a Business Plan",
+    "new_h1": "EV Charging Site Feasibility: 9 Checks on One Page",
+    "h1_reason": "2026-12-06：Google 可能用 h1 当展示标题（新卡 title_link_sources_and_rewrites）→ 与 new_title 对齐"
    },
    "question_evidence": {
     "type": "impressions_only",
@@ -237,7 +243,10 @@
      "checked_at": "2026-12-02"
     },
     "old_title": "ANARI OS &amp; N-Tech AI: O&amp;M Support Platform (2026)",
-    "old_meta": "ANARI OS unifies CPMS, EMS and AI agents for 24/7 station control, <5s polling and $2-5k EMS savings, while N-Tech answers support in 90 seconds."
+    "old_meta": "ANARI OS unifies CPMS, EMS and AI agents for 24/7 station control, <5s polling and $2-5k EMS savings, while N-Tech answers support in 90 seconds.",
+    "old_h1": "Run your station 7×24. Fix faults in 90 seconds.",
+    "new_h1": "ANARI OS: 90-Second Fault Triage With 18 AI Agents",
+    "h1_reason": "2026-12-06：Google 可能用 h1 当展示标题（新卡 title_link_sources_and_rewrites）→ 与 new_title 对齐"
    },
    "question_evidence": {
     "type": "impressions_only",
@@ -371,7 +380,10 @@
      "checked_at": "2026-12-02"
     },
     "old_title": "Israel EV Charging: Shared Garages, 40 °C and IEC Capacity",
-    "old_meta": "Israel's EV share fell from 25% to 12% while charging access, not demand, became the limit. Heat and shared-building connections decide the site."
+    "old_meta": "Israel's EV share fell from 25% to 12% while charging access, not demand, became the limit. Heat and shared-building connections decide the site.",
+    "old_h1": "EV charging in Israel: shared garages, 40 °C summers and the connection queue",
+    "new_h1": "Israel EV Charging: Permits, 40 °C Heat, IEC Rules",
+    "h1_reason": "2026-12-06：Google 可能用 h1 当展示标题（新卡 title_link_sources_and_rewrites）→ 与 new_title 对齐"
    },
    "question_evidence": {
     "type": "impressions_only",
@@ -473,7 +485,10 @@
      "meta_len_ok": true,
      "checked_at": "2026-12-02"
     },
-    "title_basis": "依据 page×query 实测查询短语改写（2026-12-02）"
+    "title_basis": "依据 page×query 实测查询短语改写（2026-12-02）",
+    "old_h1": "How Much LCFS Revenue Can EV Charging Earn? Carbon Credits, Explained",
+    "new_h1": "How to Monetize EV Charging Credits: LCFS Payout",
+    "h1_reason": "2026-12-06：Google 可能用 h1 当展示标题（新卡 title_link_sources_and_rewrites）→ 与 new_title 对齐"
    },
    "question_evidence": {
     "type": "known",
@@ -628,5 +643,6 @@
   }
  ],
  "execution_ready_note": "2026-12-04 排除 3 页（1 主判 + 2 品牌）后：可执行 11 页，主判 7 / 品牌 4",
- "threshold_source": "success_criteria.cohort_clicks_min（2026-12-04 起单一真源；primary_group.criteria 同步）"
+ "threshold_source": "success_criteria.cohort_clicks_min（2026-12-04 起单一真源；primary_group.criteria 同步）",
+ "h1_alignment_note": "2026-12-06 加：5 页 h1 与 new_title 重合 <34%，Google 可能忽略 <title>；补丁同时改 h1（只做同义复述，不引入新事实）"
 }

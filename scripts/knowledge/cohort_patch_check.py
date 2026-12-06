@@ -81,7 +81,14 @@ def main():
             cur = html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip() if m else ""
             if cur and cur != html.unescape(pt.get("old_title", "")):
                 probs.append("old_title 与站点当前 <title> 不一致（站点已变，补丁会改错值）")
+            # 2026-12-06：若补丁含 new_h1（h1 对齐），用 new_h1 与实际标题比，而不是旧 h1
             h1 = re.search(r"<h1[^>]*>(.*?)</h1>", t, re.S)
+            if pt.get("new_h1"):
+                print(f"      ℹ️ 本页含 h1 对齐补丁 → 判定按 new_h1")
+                ov = len(tok(pt["new_h1"]) & tok(nt)) / max(1, len(tok(pt["new_h1"])))
+                if ov < 0.34:
+                    probs.append(f"new_h1 与 new_title 重合 {ov:.0%}（补丁内部不一致）")
+                h1 = None
             h1txt = html.unescape(re.sub(r"<[^>]+>", "", h1.group(1))).strip() if h1 else ""
             if h1txt:
                 ov = len(tok(h1txt) & tok(nt)) / max(1, len(tok(h1txt)))

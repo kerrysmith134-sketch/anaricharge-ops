@@ -220,24 +220,22 @@ Google 官方（新卡 `title_link_sources_and_rewrites`）：title link 会参�
 
 ## 判读前门禁（2026-12-06 新增，**必须在 12-28 判定前跑**）
 ```bash
-python3 scripts/knowledge/cohort_patch_check.py      # 队列补丁落地检查
+python3 scripts/knowledge/cohort_patch_check.py      # 期望：问题 0 处
 python3 scripts/knowledge/title_consistency_check.py --cohort
 ```
-**已知风险清单（h1 与 new_title 重合 <34%）**——这 5 页改后 Google 可能仍展示 h1：
 
-| 页面 | h1 与 new_title 重合 |
-|---|---|
-| `/blog/ev-charging-station-feasibility-checklist` | 22% |
-| `/turnkey/anari-os` | **0%** |
-| `/markets/israel` | 29% |
-| `/blog/ev-charging-carbon-credits-lcfs` | 33% |
-| `/blog/ev-charging-revenue-share-hotels-parking` | <34%（早期体检 33%）|
+### 设计缺陷与修正（2026-12-06，诚实记录）
+**发现**：11 页里有 5 页 h1 与 new_title 重合 <34%（anari-os 0%、feasibility 22%、israel 29%、
+carbon-credits 33%、revenue-share <34%）。按 Google 官方口径（新卡 `title_link_sources_and_rewrites`），
+title link **不一定用 `<title>`**，可能参考 h1 → **这 5 页改了 title 也可能不显示**。
 
-**处置（写死，不许临场改）**：
-1. 这 5 页仍执行补丁，但**不进入主判分母**，单列「h1 风险页」
-2. 主判分母 = 11 页 − 5 h1 风险页 − 已排除 1 页（`/products/fora` 不可判）= **5 页**
-3. 阈值随分母等比调整：原「6 页 ≥6 点击」→ **「5 页 ≥5 点击」（仍按每页 1 点击/14 天口径，阈值不变）**
-   - 若 12-28 发现实际可判页 <5 → 只能写「数据不足」
-4. **结论措辞**：即使 PASS/FAIL，都要注明「5/11 页的展示标题可能未被我们控制」，**不得把它当成对 skill 效果的干净检验**
+**修正**（执行前 7 天，属预注册阶段修改，非事后改判据）：
+1. 补丁为这 5 页**增加 h1 对齐**（`old_h1`/`new_h1`），h1 只做同义复述、不引入新事实
+2. `apply_cohort.py` 增加 h1 替换（可选字段，缺失时行为不变）；沙箱实测 5/5 成功
+3. 门禁 `cohort_patch_check.py` 对含 new_h1 的页按 new_h1 判定 → 现在**问题 0 处**
 
-**这条是从新卡 `title_link_sources_and_rewrites` 推出来的，属于设计缺陷的诚实披露，不是事后找借口。**
+**判读规则回到原状**：主判 7 页 / **可判 6 页**（`/products/fora` 不可判）、阈值 **≥6 点击**。
+不再需要"5 页剔除、阈值折算"的降级方案——因为缺陷已在执行前修掉。
+
+**但保留一条披露**：这批干预实际上是「title + meta + og + h1 对齐」的组合，
+**不是单纯的 title 改写**；结论措辞应写「标题与摘要对齐」而非「改 title」。

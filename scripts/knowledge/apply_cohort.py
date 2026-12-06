@@ -98,6 +98,17 @@ def main():
                               f'property="og:description" content="{new_m}"')
             new = new.replace(f'name="twitter:description" content="{old_m}"',
                               f'name="twitter:description" content="{new_m}"')
+        # 2026-12-06：可选 h1 对齐（Google 可能用 h1 当展示标题，新卡 title_link_sources_and_rewrites）
+        old_h1, new_h1 = patch.get("old_h1", ""), patch.get("new_h1", "")
+        h1_note = ""
+        if old_h1 and new_h1:
+            import re as _re
+            mm = _re.search(r"<h1([^>]*)>" + _re.escape(old_h1) + r"</h1>", new)
+            if not mm:
+                h1_note = "h1 未找到（跳过）"
+            else:
+                new = new[:mm.start()] + f"<h1{mm.group(1)}>{new_h1}</h1>" + new[mm.end():]
+                h1_note = "h1 已对齐" if f">{new_h1}</h1>" in new else "h1 后验失败"
         if new == t:
             stats["failed"].append((p["url"], "无任何替换发生")); continue
         # 后验（在内存里）
