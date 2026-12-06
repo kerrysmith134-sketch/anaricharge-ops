@@ -23,6 +23,7 @@ WS = "/Users/kerrychu/anari-charge-website"
 SITE = os.path.join(WS, "06-site/anari-new-site/site")
 TITLE_MIN, TITLE_MAX = 30, 60
 META_MIN, META_MAX = 140, 160
+RISKY_PHRASES = ["18 ai agents", "18 ai agent", "30+ countries", "industry-leading", "world's largest"]
 STOP = set("a an the for and or of to in on with your our is are be at by from how what why 2026".split())
 
 
@@ -88,6 +89,10 @@ def check_file(path):
             probs.append(f"title {len(it['title'])} 字符（要求 {TITLE_MIN}–{TITLE_MAX}）")
         if it["meta"] and not (META_MIN <= len(it["meta"]) <= META_MAX):
             probs.append(f"meta {len(it['meta'])} 字符（要求 {META_MIN}–{META_MAX}）")
+        low = (it["title"] + " " + it["meta"] + " " + it["h1"] + " " + it["og"]).lower()
+        for rp in RISKY_PHRASES:
+            if rp in low:
+                probs.append(f"含禁忌/被否决说法：`{rp}`")
         if it["title"] and it["title"] in titles:
             probs.append(f"title 与现有页面重复：{titles[it['title']]}")
         if p in cohort:
