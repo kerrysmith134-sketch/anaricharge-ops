@@ -210,3 +210,10 @@ FAIL 至少部分是**外部点击天花板**，措辞必须写「未测出（�
 
 **但仍需注意**：page×query 覆盖率仅 43%，低流量页的可见样本很少（4–54 展示）；
 若 12-28 结果 FAIL，需把"AI 概览吸收"作为并列解释（脚本第 5b 节已内置该约束）。
+
+## 已知混淆（2026-12-06 补）：Google 可能不展示我们改的 `<title>`
+Google 官方（新卡 `title_link_sources_and_rewrites`）：title link 会参考首个 `<h1>`、og:title 等，**可能自行改写**。
+队列页体检（`title_consistency_check.py --cohort`）：
+- `/blog/ev-charging-revenue-share-hotels-parking`：h1 与 title 重合 **33%**
+- `/blog/ev-charging-station-feasibility-checklist`：重合 **11%**（h1 是问句）
+→ 这 2 页改 title 后，**SERP 可能继续显示 h1**。12-28 若它们零点击，**先排除该混淆再判"标题无效"**。

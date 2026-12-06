@@ -9,6 +9,15 @@ cd /Users/kerrychu/anari-charge-website
 bash scripts/knowledge/execute_cohort.sh --apply --yes
 ```
 
+## 执行前必做（2026-12-06 新卡要求）
+```bash
+python3 scripts/knowledge/title_consistency_check.py --cohort
+```
+**原因**：Google 展示的标题不一定是 `<title>`——它会参考首个 `<h1>`/og:title 并**可能改写**。
+若某页 h1 与 title 关键词重合度很低，改 title 后 SERP 可能仍显示 h1 → **实验等于没做**。
+当前体检：11 页中 **2 页重合度偏低**（revenue-share-hotels 33%、feasibility-checklist **11%**）→
+这两页若 14 天后无点击变化，**先排除"Google 展示的是 h1"**，不要直接判"标题无效"。
+
 ## 期望输出（按顺序，缺一条就停）
 | 步 | 必须看到 |
 |---|---|

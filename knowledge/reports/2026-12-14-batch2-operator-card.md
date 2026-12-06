@@ -13,6 +13,12 @@ git log --oneline -1                            # 记下 sha
 ```
 冻结若仍 active → 停，等 12-13 之后再跑。
 
+## 0.5 执行前：title/h1/og 一致性
+```bash
+python3 scripts/knowledge/title_consistency_check.py --pages <六个页面>
+```
+**h1 与 title 重合度低的页，改 title 前要同步调 h1**（否则 Google 可能仍展示 h1，实验等于没做）。
+
 ## 1. 六页清单（顺序执行，一页一改一提交）
 | # | 页面 | 改什么 |
 |---|---|---|
