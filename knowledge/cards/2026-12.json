@@ -3346,7 +3346,7 @@
   {
    "id": "ai_cites_common_power_classes",
    "domain": "seo_geo",
-   "claim": "**被引差异先看需求，不看页面。** 同一查询各采样：`30 kW DC fast charger cost` 被引 1/8；`40 kW DC fast charger cost` 被引 5/5。两页结构几乎相同（字数/h2/表/FAQ/链接/dateModified 一致，canonical 自指、index,follow、sitemap 收录、线上 200 全正常），但 GSC 展示差 0 vs 3（11 周累计）——**30 kW 页在 Google 侧从未被展示**。→ 结论：**搜索需求缺失是上位约束**，AI 检索阶段就进不了候选池。",
+   "claim": "**被引率可测，差异真实，但归因在需求不在页面。** 同查询各采样 ≥8 次：`30 kW DC fast charger cost` 被引 **1/8（12%，95% CI 2–47%）**；`40 kW DC fast charger cost` 被引 **8/8（100%，CI 68–100%）**。两页结构几乎相同（字数 5,532/5,678、7 个 h2、60 条站内链、8 行表、3 条 FAQ、同 dateModified、canonical 自指、index,follow、sitemap 收录、线上 200 全正常），唯一差别是 **GSC 11 周累计展示 0 vs 3** → **搜索需求缺失是上位约束**。",
    "conditions": "决定「先给哪些功率段做成本页/窄页」时",
    "falsifier": "若某 GSC 零展示的页在加内链/内容后被引率显著提升（≥8 次采样），则「需求优先」需修正",
    "source": {
@@ -3364,7 +3364,7 @@
     "geo-ai-visibility",
     "programmatic-seo"
    ],
-   "risk": "medium",
+   "risk": "low",
    "durability": "time_sensitive",
    "review_due": "2027-06-05",
    "needs_review": false,
