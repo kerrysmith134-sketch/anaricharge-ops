@@ -31,7 +31,20 @@ def one(query, idx):
     wb = WB(session=f"repeat{idx}")
     try:
         for attempt in range(1, 4):
-            txt, links = g.ask(wb, query)
+            try:
+                txt, links = g.ask(wb, query)
+            except Exception as e:  # noqa: BLE001
+                # 2026-12-06：navigate 超时（page load timeout）会把整批采集中断 →
+                # 当成可重试错误，退避后重开会话标签再试。
+                if attempt < 3:
+                    try:
+                        wb.nav("about:blank", new_tab=False)
+                    except Exception:  # noqa: BLE001
+                        pass
+                    time.sleep(20)
+                    continue
+                return {"verdict": "browser_error", "chars": 0, "sources": 0, "ours": 0,
+                        "attempt": attempt, "error": str(e)[:80]}
             ours = [l for l in (links or []) if any(
                 o in (l or "").lower() for o in ("anaricharge", "anariev", "anari energy"))]
             if len(txt or "") > 300 and links:

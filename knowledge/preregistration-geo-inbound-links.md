@@ -327,3 +327,10 @@ python3 scripts/knowledge/geo_baseline_probe.py --only 240-kw   # 单条探（�
 **但应用前仍要重新跑门禁**（validate / check-facts / 入链审计），因为期间站点有别的改动。
 
 **需求 × 引用对照表**：`knowledge/experiments/geo-demand-vs-citation.md`（12 个功率段的需求与 k/n 并排，逐步补全）。
+
+## 反例候选（2026-12-06 17:3x）：120 kW 有展示却首次采样未引
+- `/cost/120-kw`：GSC 15 展示（28d）/10 展示（11 周）→ 按「需求优先」应被引，但同查询 `120 kW DC fast charger cost` **第 1 次 not_cited**（2,000+ 字、有来源）。
+- **可能解释**：①查询**措辞**影响被引（早前「how much does a 120 kW charger cost」那类问句曾被引）；②概率波动（1 次不足）；③该查询来源池被平台站占据。
+- **处置**：继续采到 8 次；**同时记录"同一页面、不同措辞"的差异**（下一轮加一条措辞对照）。
+
+**方法论含义：跨页面比较必须使用同一措辞**（我们目前都是「X kW DC fast charger cost」，这点是一致的）；但**结论只对该措辞成立**。
