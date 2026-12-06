@@ -98,7 +98,21 @@ python3 scripts/knowledge/gsc_ai_report_ingest.py --file knowledge/data/gsc-ai-r
 台账：`08-execution/geo/gsc-ai-history.jsonl`（按月幂等，回读校验）。
 **available 但缺数字会被拒绝入库**——宁记 unavailable，不记 0。
 
-## 九、续期阶段结束（2026-12-06 01:20，第 400/400 轮）
+## 九之二、第二次续期结束（2026-12-06 14:xx，第 440/440 轮）
+
+**本轮（401–440）新增的能力与结论**
+| 类别 | 内容 |
+|---|---|
+| **度量顺序** | `geo-attribution-decision-tree.md`：需求 → 查询级位次 → 零点击吸收 → 技术 → 概率化被引 |
+| **新工具** | `geo_page_precheck.py`（一屏查需求/收录/技术/被引）、`gsc_page_queries.py`（page×query，覆盖 43%）、`geo_repeat_sample.py` + `geo_citation_rates.py`（k/n + Wilson CI）、`snapshot_skills.py`（技能快照）、`batch2_logic_selftest.py` |
+| **定案结论** | 30 kW 被引 **1/8（12%，CI 2–47%）** vs 40 kW **8/8（100%，CI 68–100%）**；两页结构几乎相同，唯一差别是 **GSC 11 周展示 0 vs 3** → **搜索需求缺失是上位约束** |
+| **修掉的 bug** | d1_query 的 node PATH（每档报错）、selftest 4 项假红、周检项数 33/34 抖动、第二批 position 元组丢失、`.agents` 无版本历史（→ 快照） |
+| **选题队列** | `08-execution/content/content-queue-2026-12-06.json`：10 条，**完全避开 12-13 观察窗**，全部排在 12-13 之后 |
+| **周检** | 35 项（新增第二批判定逻辑反例自测），**全绿** |
+
+**下一会话第一步**：读 `reports/2026-12-06-final-state.md` → `objective_status.py` → 按 `TIMELINE.md` 推进（12-13 看一页操作卡）。
+
+## 九、第一次续期结束（2026-12-06 01:20，第 400/400 轮）
 
 **续期阶段（361–400）新增的关键事实**：
 1. GEO 抓取修好（`<main>` + `generating` + 180s）；**会被限流**，一次只探一条
