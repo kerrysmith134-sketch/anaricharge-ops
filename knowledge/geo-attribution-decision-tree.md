@@ -12,6 +12,20 @@ python3 scripts/knowledge/geo_page_precheck.py --page /cost/30-kw-dc-fast-chargi
   - 实证：`/cost/30-kw` 11 周累计展示 **0**，Perplexity 被引 1/8；`/cost/40-kw` 展示 3，被引 5/5。
 - 展示 > 0 → 进入第 1 步。
 
+## 第 0.5 步：AI 爬虫来过吗（数据 2026-12-06 起积累）
+```bash
+python3 scripts/metrics/ai_crawler_line.py
+```
+- 回答的是"引擎有没有真的来抓过我们的页"（GPTBot / PerplexityBot / ClaudeBot 等）
+- **当前状态：分类器 2026-12-06 才上线，历史行无法回溯 → 至少 30 天后才有判读力**
+- 判读规则（积累够数据后）：
+  | 现象 | 含义 | 动作 |
+  |---|---|---|
+  | 爬虫从未来抓该页 | 检索层就没进去 | 先解决可发现性（sitemap/内链/收录），别谈内容优化 |
+  | 抓过但没被引 | 内容/来源竞争问题 | 进第 1–2 步 |
+  | 抓过且被引 | 正常 | 保持 |
+- **注意**：Perplexity 的真实来源池也可能来自搜索引擎索引而非自家爬虫，所以"没爬过"不等于"不会引"（只是必要条件之一）
+
 ## 第 1 步：看查询级位次（不要看页面均位）
 ```bash
 python3 scripts/knowledge/gsc_page_queries.py --page <页面>

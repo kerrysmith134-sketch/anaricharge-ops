@@ -75,3 +75,9 @@
 - 顺序：GSC 展示 → 查询级位次 → 零点击吸收 → 技术 → 被引概率。
 - 实证（2026-12-06）：同结构的两个 cost 页，GSC 11 周展示 0 vs 3 → 被引率 12% vs 100%。
 - 工具：`geo_page_precheck.py` / `gsc_page_queries.py` / `geo_repeat_sample.py` + `geo_citation_rates.py`。
+
+## 14. "AI 爬虫来过"是一条必要条件，不是充分条件
+- 工具：`scripts/metrics/ai_crawler_line.py`（**分类器 2026-12-06 上线，历史不可回溯，30 天后才有判读力**）
+- 若爬虫从未抓某页 → 检索层没进去，先修可发现性
+- 若抓过却没被引 → 内容/来源竞争问题，进 GEO 决策树第 1–2 步
+- **反例风险**：Perplexity 的来源可能来自搜索索引而非自家爬虫 → "没爬过"不能直接推出"不会引"
