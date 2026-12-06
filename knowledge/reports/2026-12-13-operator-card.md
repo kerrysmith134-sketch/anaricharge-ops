@@ -11,19 +11,14 @@ bash scripts/knowledge/execute_cohort.sh --apply --yes
 
 ## 执行前必做（2026-12-06 新卡要求）
 ```bash
+python3 scripts/knowledge/draft_check.py --selftest                 # 期望：坏草案被拒绝
+python3 scripts/knowledge/cohort_patch_check.py                     # 期望：问题 0 处
 python3 scripts/knowledge/title_consistency_check.py --cohort
 ```
-**原因**：Google 展示的标题不一定是 `<title>`——它会参考首个 `<h1>`/og:title 并**可能改写**。
-若某页 h1 与 title 关键词重合度很低，改 title 后 SERP 可能仍显示 h1 → **实验等于没做**。
-当前体检：11 页中 **2 页重合度偏低**（revenue-share-hotels 33%、feasibility-checklist **11%**）→
-这两页若 14 天后无点击变化，**先排除"Google 展示的是 h1"**，不要直接判"标题无效"。
-
-## 执行后必做：补丁落地检查（2026-12-06 加）
-```bash
-python3 scripts/knowledge/cohort_patch_check.py     # 期望：问题 0 处
-```
-**注意**：11 页中有 **5 页 h1 与 new_title 重合 <34%**（预告见预注册「判读前门禁」节）——
-它们仍执行补丁，但**不进主判分母**。这不是失败，是设计上已识别的风险。
+**背景**：Google 展示标题不一定用 `<title>`，会参考首个 `<h1>`。
+本批已在补丁里给 **5 页加 h1 对齐**（`old_h1`/`new_h1`），门禁问题 0 处。
+**跑完后**：若某页 14 天零点击，仍要区分「Google 展示的是 h1」与「补丁无效」——
+看该页是否在 5 个 h1 页面里、以及 SERP 实际展示标题是否变化。
 
 ## 期望输出（按顺序，缺一条就停）
 | 步 | 必须看到 |
@@ -32,6 +27,7 @@ python3 scripts/knowledge/cohort_patch_check.py     # 期望：问题 0 处
 | **0.5** | `✅ site/ 干净` ← **若报「有 N 个未提交改动」＝并行团队在写，等其提交，别硬跑** |
 | 1 | `计划 11 页 · 可改 11 · 后验通过 11` |
 | 2 | 应用成功 + `备份：/tmp/cohort-backup-*` |
+| 2 | 每页输出带 `[h1 已对齐]`（5 页有 h1 补丁）|
 | 2.5 | `✅ bump 11/11 页` |
 | 3-4 | build 通过 + 五道门禁全绿 |
 | 5 | `✅ 发布完成：<sha>` |
