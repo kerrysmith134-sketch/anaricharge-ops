@@ -61,6 +61,13 @@ python3 scripts/knowledge/objective_status.py
 4. 蒸馏：从新文章提炼 1–3 张卡（**必须能逐句引用原文**）
 5. `python3 scripts/knowledge/cycle.py --month YYYY-MM --verify` 看到期
 
+## GEO 前置检查（做任何 GEO 优化前先跑）
+```bash
+python3 scripts/knowledge/geo_page_precheck.py --page /cost/60-kw-dc-fast-charging-station
+```
+输出：GSC 28 天/周窗口展示、sitemap/线上状态、canonical/robots、字数/表/FAQ、已有被引 k/n。
+**零展示 → 先解决「有没有需求」，不要改页面或加内链。**
+
 ## GEO 逐页面测量（重复采样）
 ```bash
 python3 scripts/knowledge/geo_repeat_sample.py --page /cost/30-kw-dc-fast-charging-station \
