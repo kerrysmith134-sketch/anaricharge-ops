@@ -5,7 +5,7 @@
 | 页面 | 查询 | 被引 k/n | 被引率 | 95% CI | 限流 | 判读 |
 |---|---|---|---|---|---|---|
 | `/cost/30-kw-dc-fast-charging-station` | 30 kW DC fast charger cost | **1/8** | 12% | 2%–47% | 2 | 区间不跨 50% → 可下结论 |
-| `/cost/40-kw-dc-fast-charging-station` | 40 kW DC fast charger cost | **8/8** | 100% | 68%–100% | 5 | 区间不跨 50% → 可下结论 |
+| `/cost/40-kw-dc-fast-charging-station` | 40 kW DC fast charger cost | **8/8** | 100% | 68%–100% | 6 | 区间不跨 50% → 可下结论 |
 
 ## 结论门槛
 - **每页 ≥8 次有效采样**才可表述被引率；<8 只写「k/n（样本不足）」
