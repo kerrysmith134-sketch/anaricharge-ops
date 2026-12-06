@@ -75,7 +75,9 @@ def main():
     for r in rows:
         u = r["keys"][0].replace("https://www.anaricharge.com", "").replace("http://anaricharge.com", "")
         if u in pages:
-            by.setdefault(u, []).append((r.get("impressions") or 0, r["keys"][1]))
+    # 2026-12-06 修：这里曾存 (展示, 查询) 元组，导致 position 缺失被默认成 99 →
+    # 所有页面都被判「无近位查询」（假结论）。必须存 position。
+            by.setdefault(u, []).append({"impressions": r.get("impressions") or 0, "query": r["keys"][1], "position": r.get("position") or 99, "clicks": r.get("clicks") or 0})
 
     kept, dropped = [], []
     for x in base:
