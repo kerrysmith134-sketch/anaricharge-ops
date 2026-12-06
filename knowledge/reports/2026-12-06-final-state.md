@@ -60,3 +60,24 @@ audit 六项 ✅ · 知识自测 19/19 ✅ · 站点全链路 ✅
 ## 九、站点仓库里的 worktree（别乱删）
 `anari-new-site` 当前有 5 个 worktree：主目录 + `/private/tmp/anari-ci`（prunable）+ `.anariev-facts-wt` + `.merge-gate-wt` + `.robots-wt`。
 **分别属于并行团队/其它会话**——清理前先确认没人用，`git worktree prune` 只清已不存在的路径。
+
+## 十、12-06 深夜状态（全量复核后）
+```
+周检 40 项（含网络）✅ 全部通过
+知识自测 19/19 ✅
+站点全链路 ✅
+卡片 129 · A 级 50 · 技能 21 · 绑定 214
+实验登记表 4 个 · 归因台账 3 条（全 pending）
+```
+
+**新增的两条闭环环节**（此前缺失）：
+- `knowledge/attribution/ledger.jsonl` + `attribution_ledger.py`（技能→动作→KPI→结果；**已判定实验不得仍 pending**，周检校验）
+- 判定后**卡片回写**：`card_dependents.py` 先查依赖，再改卡与下游（runbook P4b）
+
+**实验就绪度**
+| 实验 | 状态 | 判定 |
+|---|---|---|
+| 12-13 标题+摘要（11 页，含 5 页 h1）| **ready**（彩排全绿：apply 11/11 · build ✅ · validate 420 页 0 error · tests 35/35）| 12-28 |
+| 12-14 CTR 修复（6 页）| **planned**（草案过门禁、无查重、h1/og 对齐）| 12-29 |
+| 30 kW 内链 | **blocked**（补丁 `apply --check` 通过）| 解冻后 +14 天 |
+| GEO 引用地图 | running | 30 kW 1/8 · 40 kW 8/8 · 90 kW 3/4 · 120 kW 2/4 · 240 kW 3/3 |
