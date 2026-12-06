@@ -35,7 +35,7 @@
       "execute_on": "2026-12-14",
       "judge_on": "2026-12-29",
       "status": "planned",
-      "status_note": "前置四条件：解冻 / 第一批完成 / site 干净 / 门禁绿"
+      "status_note": "前置四条件：解冻 / 第一批完成 / site 干净 / 门禁绿；一页操作卡 reports/2026-12-14-batch2-operator-card.md"
     },
     {
       "id": "geo-inbound-links-30kw",
