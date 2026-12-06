@@ -70,5 +70,6 @@ git add -A knowledge scripts/knowledge && git commit && git push
 | **Perplexity 限流** | main 只 ~70 字、卡「进行中 55 秒」| 记 `rate_limited`，冷却 30–60 分钟后一次只探一条 |
 | **并行团队占用 site/** | 周检「站点仓库干净」红；12-13 0.5 步会拦 | 等其提交，不替他们 commit |
 | **浏览器桥把活动标签解析成 DSH 页面** | 抓到「新建会话/队友」文本 | READ_JS 收紧到 `<main>` + 界面标记检测 |
+| **并发跑两个浏览器采样任务** | 后启动的报 `session "X" has no tab`（互相抢标签）| **采样必须串行**；脚本层无法互斥，靠纪律 |
 
 **通用原则：报红先分辨「真失败 / 环境缺失 / 依赖被限流」，再动手。**
