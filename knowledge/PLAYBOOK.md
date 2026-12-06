@@ -61,6 +61,9 @@ python3 scripts/knowledge/objective_status.py
 4. 蒸馏：从新文章提炼 1–3 张卡（**必须能逐句引用原文**）
 5. `python3 scripts/knowledge/cycle.py --month YYYY-MM --verify` 看到期
 
+## GEO 归因决策树（按顺序问）
+见 [`geo-attribution-decision-tree.md`](geo-attribution-decision-tree.md)：需求 → 查询级位次 → 零点击吸收 → 技术 → 概率化被引。
+
 ## GEO 前置检查（做任何 GEO 优化前先跑）
 ```bash
 python3 scripts/knowledge/geo_page_precheck.py --page /cost/60-kw-dc-fast-charging-station

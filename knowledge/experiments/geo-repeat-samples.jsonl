@@ -17,3 +17,5 @@
 {"verdict": "rate_limited", "chars": 72, "sources": 0, "ours": 0, "attempt": 3, "page": "/cost/40-kw-dc-fast-charging-station", "query": "40 kW DC fast charger cost", "at": "2026-12-06T11:49:52"}
 {"verdict": "cited", "chars": 2227, "sources": 7, "ours": 1, "attempt": 1, "page": "/cost/40-kw-dc-fast-charging-station", "query": "40 kW DC fast charger cost", "at": "2026-12-06T12:05:07"}
 {"verdict": "rate_limited", "chars": 72, "sources": 0, "ours": 0, "attempt": 3, "page": "/cost/40-kw-dc-fast-charging-station", "query": "40 kW DC fast charger cost", "at": "2026-12-06T12:22:41"}
+{"verdict": "cited", "chars": 2147, "sources": 7, "ours": 1, "attempt": 1, "page": "/cost/40-kw-dc-fast-charging-station", "query": "40 kW DC fast charger cost", "at": "2026-12-06T12:36:35"}
+{"verdict": "rate_limited", "chars": 72, "sources": 0, "ours": 0, "attempt": 3, "page": "/cost/40-kw-dc-fast-charging-station", "query": "40 kW DC fast charger cost", "at": "2026-12-06T12:54:02"}

@@ -3370,6 +3370,33 @@
    "needs_review": false,
    "added_at": "2026-12-06",
    "review_note": " | 2026-12-06 复测：40 kW 被引 → 与 30 kW 形成矛盾，且三页内容规模相同 → 降级为假设。 | 2026-12-06 复采：30 kW 0/3、40 kW 3/3 → 差异稳定；此前「单次噪声」的降级过头，已改回「稳定但未归因」。 | 2026-12-06 第 4 次采样时 30 kW 被引（1/4）→ 二元判断再次被推翻；改为概率表述并提高采样门槛到 8 次。 | 2026-12-06：GSC 显示 30 kW 页 11 周零展示 → 差异归因改为「需求缺失」，页面结构与内链均非主因。"
+  },
+  {
+   "id": "geo_attribution_order_demand_first",
+   "domain": "seo_geo",
+   "claim": "**GEO 归因有严格顺序：需求 → 查询级位次 → 零点击吸收 → 技术 → 概率化被引。** 跳过第一步会白忙：`/cost/30-kw` 在 GSC 11 周累计展示 0（Perplexity 被引 1/8），而 `/cost/40-kw` 展示 3（被引 5/5）；两页结构几乎相同 → 差异来自**有没有搜索需求**，不是内容质量或内链。另：位次 ≤3 却 0 点击 = 被 AI 概览/摘要吸收，改标题无效。",
+   "conditions": "判断某页为什么没被 AI 引用、或决定要不要对它做 GEO 优化时",
+   "falsifier": "若某页 GSC 零展示但被引率显著高于有展示的同类页（≥8 次采样），则「需求优先」被推翻；若位次 1–3 的查询在改标题后点击显著上升，则「零点击吸收」解释需修正",
+   "source": {
+    "tier": "B",
+    "publisher": "ANARI 自有观测（2026-12-06 GSC + Perplexity 复采）",
+    "url": "https://www.anaricharge.com/cost/",
+    "published": "2026-12-06",
+    "role": "own_data",
+    "accessed": "2026-12-06",
+    "note": "决策树：knowledge/geo-attribution-decision-tree.md"
+   },
+   "action": "① 任何 GEO 优化前跑 `geo_page_precheck.py`，零展示先解决需求；② 用 `gsc_page_queries.py` 看查询级位次（页面均位会骗人，且覆盖仅 43%）；③ 位次≤3 却 0 点击视为吸收，改标题无效；④ 被引判断 ≥8 次复采，报 k/n；⑤ 采样串行，限流记 rate_limited",
+   "metric": "GSC 展示 → 查询级位次 → 被引 k/n",
+   "skill_target": [
+    "geo-ai-visibility",
+    "marketing-measurement"
+   ],
+   "risk": "medium",
+   "durability": "time_sensitive",
+   "review_due": "2027-06-05",
+   "needs_review": false,
+   "added_at": "2026-12-06"
   }
  ],
  "updated_at": "2026-12-02"
