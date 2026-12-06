@@ -49,6 +49,12 @@
 - **page×query 只覆盖 43%**：低流量页不可据此否定机会
 - **被引是概率**：同查询 ≥8 次采样，报「被引 k/n」
 
+## 实验登记表（一眼看全）
+```bash
+python3 scripts/knowledge/experiments_registry.py --due   # 4 个实验的状态 + 14 天内要做什么
+```
+真源：`knowledge/experiments/registry.json`（周检会校验字段与预注册文件存在性）。
+
 ## 三个实验的当前状态（2026-12-06）
 | 实验 | 基线 | 干预 | 何时能判 |
 |---|---|---|---|

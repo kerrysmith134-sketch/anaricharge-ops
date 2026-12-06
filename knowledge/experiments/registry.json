@@ -1,0 +1,64 @@
+{
+  "updated_at": "2026-12-06",
+  "experiments": [
+    {
+      "id": "cohort-2026-12-titles",
+      "kind": "title_batch",
+      "prereg": "knowledge/preregistration-2026-12-15.md",
+      "judge_rules": "knowledge/cohorts/2026-12.json",
+      "pages_total": 11,
+      "pages_judgeable": 6,
+      "metric": "clicks_14d",
+      "baseline": {"clicks_28d": 0, "note": "11 页窗口前 28 天合计 0 点击"},
+      "threshold_pass": 6,
+      "threshold_insufficient": 5,
+      "window": {"start": "2026-12-13", "end": "2026-12-26"},
+      "execute_on": "2026-12-13",
+      "judge_on": "2026-12-28",
+      "schedule_id": "schedule-e25cf318-9330-4ce1-9714-fd6e5469bc27",
+      "judge_schedule_id": "schedule-9125b72a-7d51-4a93-a9f1-f114fde4acb5",
+      "status": "ready",
+      "status_note": "dry-run 11/11、线上 11/11 旧标题、0 污染（2026-12-06 复核）"
+    },
+    {
+      "id": "batch2-ctr-fixes",
+      "kind": "ctr_fix_batch",
+      "prereg": "knowledge/preregistration-batch2-2026-12.md",
+      "pages_total": 6,
+      "pages_judgeable": 6,
+      "metric": "clicks_14d",
+      "baseline": {"clicks_28d": 7, "note": "6 页合计点击 7（11-08~12-05）"},
+      "threshold_pass": 14,
+      "threshold_partial_min": 8,
+      "threshold_fail_max": 7,
+      "window": {"start": "2026-12-14", "end": "2026-12-27"},
+      "execute_on": "2026-12-14",
+      "judge_on": "2026-12-29",
+      "status": "planned",
+      "status_note": "前置四条件：解冻 / 第一批完成 / site 干净 / 门禁绿"
+    },
+    {
+      "id": "geo-inbound-links-30kw",
+      "kind": "geo_links",
+      "prereg": "knowledge/preregistration-geo-inbound-links.md",
+      "pages_total": 20,
+      "metric": "citation_rate",
+      "baseline": {"k": 1, "n": 8, "note": "30kW 1/8=12%（CI 2–47%）；对照组 40kW 8/8"},
+      "threshold_pass": ">=50% (>=4/8)",
+      "threshold_fail": "<=25%",
+      "window": {"start": "待定（解冻后）", "end": "应用后 14 天"},
+      "execute_on": "12-13 之后",
+      "judge_on": "应用后 +14 天",
+      "status": "blocked",
+      "status_note": "补丁已过 apply --check（对 HEAD cec663a2）；等解冻与队列执行完成"
+    },
+    {
+      "id": "geo-citation-map",
+      "kind": "observation",
+      "prereg": "knowledge/experiments/geo-demand-vs-citation.md",
+      "metric": "citation_rate_by_page",
+      "status": "running",
+      "status_note": "30kW 1/8 · 40kW 8/8 · 90kW 3/3 · 120kW 1/3（采样中）· 240kW 2/2"
+    }
+  ]
+}
