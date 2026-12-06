@@ -1,0 +1,3 @@
+{"at": "2026-12-06", "skill": "geo-ai-visibility", "card_ids": [], "action": "12-13 标题+摘要对齐（11 页，含 5 页 h1）", "expect": "clicks_14d", "baseline": "11 页 28d 合计 0 点击", "result": "pending", "evidence": "", "experiment": "cohort-2026-12-titles"}
+{"at": "2026-12-06", "skill": "geo-ai-visibility", "card_ids": [], "action": "12-14 六页 CTR 修复（title/meta/h1/og 对齐）", "expect": "clicks_14d", "baseline": "6 页 28d 合计 7 点击", "result": "pending", "evidence": "", "experiment": "batch2-ctr-fixes"}
+{"at": "2026-12-06", "skill": "internal-linking", "card_ids": [], "action": "30 kW 加 20 条内链（入链 5→25）", "expect": "citation_rate", "baseline": "被引 1/8 = 12%", "result": "pending", "evidence": "", "experiment": "geo-inbound-links-30kw"}

@@ -50,6 +50,15 @@
 2. 新增禁忌说法时，**同时加到两个检查器的黑名单**（现在共享 `RISKY_PHRASES` 语义）
 3. 数字类主张一律问一句：「这个数字站内/事实库里有出处吗？」结构性数字（12 条条款、7 个数字）可以，公司事实数字必须查库
 
+## 三之四、每次改动都要进归因台账（③ 的最后一环）
+```bash
+python3 scripts/knowledge/attribution_ledger.py add --skill <技能> --action "<做了什么>" \
+    --expect clicks_14d --baseline "<基线>" --experiment <id>
+python3 scripts/knowledge/attribution_ledger.py update --experiment <id> --result pass|fail|inconclusive --evidence "<判定依据>"
+python3 scripts/knowledge/attribution_ledger.py list
+```
+台账：`knowledge/attribution/ledger.jsonl`。**没有台账，月度复盘只能说"做了很多"，说不出"哪次真的有效"。**
+
 ## 四、开一个实验
 1. **预注册**：`knowledge/preregistration-*.md`，必须含
    假设 / 干预 / 对照 / 主指标 / 判据（PASS/部分/FAIL）/ 边界 / 前置条件 / 止损
