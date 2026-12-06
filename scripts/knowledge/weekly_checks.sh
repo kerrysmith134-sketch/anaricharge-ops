@@ -68,6 +68,8 @@ if [ "${1:-}" != "--quick" ] || [ "$DAYS_SINCE" -ge 7 ]; then
   run "来源链接（全量）" python3 scripts/knowledge/source_links_check.py --all
   date +%F > "$STATE"
 else
+  # 2026-12-06：跳过的检查也计入"项数"，否则 --quick=33 / 全量=34 来回跳，文档核对永远失败
+  COUNT=$((COUNT+1))
   echo "  ⏭  来源链接检查（${DAYS_SINCE} 天前跑过全量；--quick 跳过）"
 fi
 
