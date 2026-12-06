@@ -76,7 +76,10 @@
    "execute_on": "12-13 之后",
    "judge_on": "应用后 +14 天",
    "status": "blocked",
-   "status_note": "补丁已过 apply --check（对 HEAD cec663a2）；等解冻与队列执行完成"
+   "status_note": "补丁已过 apply --check（对 HEAD cec663a2）；等解冻与队列执行完成",
+   "judge_tool": "scripts/knowledge/experiment_stats.py (+ geo_repeat_sample.py / geo_citation_rates.py)",
+   "judge_card": "knowledge/reports/geo-inbound-links-verdict-plan.md",
+   "judge_note": "应用补丁后 +14 天，复采 ≥8 次，与基线 1/8 做两组比例检验"
   },
   {
    "id": "geo-citation-map",
