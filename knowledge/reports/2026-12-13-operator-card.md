@@ -18,6 +18,13 @@ python3 scripts/knowledge/title_consistency_check.py --cohort
 当前体检：11 页中 **2 页重合度偏低**（revenue-share-hotels 33%、feasibility-checklist **11%**）→
 这两页若 14 天后无点击变化，**先排除"Google 展示的是 h1"**，不要直接判"标题无效"。
 
+## 执行后必做：补丁落地检查（2026-12-06 加）
+```bash
+python3 scripts/knowledge/cohort_patch_check.py     # 期望：问题 0 处
+```
+**注意**：11 页中有 **5 页 h1 与 new_title 重合 <34%**（预告见预注册「判读前门禁」节）——
+它们仍执行补丁，但**不进主判分母**。这不是失败，是设计上已识别的风险。
+
 ## 期望输出（按顺序，缺一条就停）
 | 步 | 必须看到 |
 |---|---|

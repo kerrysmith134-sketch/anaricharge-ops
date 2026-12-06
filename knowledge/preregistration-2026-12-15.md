@@ -217,3 +217,27 @@ Google 官方（新卡 `title_link_sources_and_rewrites`）：title link 会参�
 - `/blog/ev-charging-revenue-share-hotels-parking`：h1 与 title 重合 **33%**
 - `/blog/ev-charging-station-feasibility-checklist`：重合 **11%**（h1 是问句）
 → 这 2 页改 title 后，**SERP 可能继续显示 h1**。12-28 若它们零点击，**先排除该混淆再判"标题无效"**。
+
+## 判读前门禁（2026-12-06 新增，**必须在 12-28 判定前跑**）
+```bash
+python3 scripts/knowledge/cohort_patch_check.py      # 队列补丁落地检查
+python3 scripts/knowledge/title_consistency_check.py --cohort
+```
+**已知风险清单（h1 与 new_title 重合 <34%）**——这 5 页改后 Google 可能仍展示 h1：
+
+| 页面 | h1 与 new_title 重合 |
+|---|---|
+| `/blog/ev-charging-station-feasibility-checklist` | 22% |
+| `/turnkey/anari-os` | **0%** |
+| `/markets/israel` | 29% |
+| `/blog/ev-charging-carbon-credits-lcfs` | 33% |
+| `/blog/ev-charging-revenue-share-hotels-parking` | <34%（早期体检 33%）|
+
+**处置（写死，不许临场改）**：
+1. 这 5 页仍执行补丁，但**不进入主判分母**，单列「h1 风险页」
+2. 主判分母 = 11 页 − 5 h1 风险页 − 已排除 1 页（`/products/fora` 不可判）= **5 页**
+3. 阈值随分母等比调整：原「6 页 ≥6 点击」→ **「5 页 ≥5 点击」（仍按每页 1 点击/14 天口径，阈值不变）**
+   - 若 12-28 发现实际可判页 <5 → 只能写「数据不足」
+4. **结论措辞**：即使 PASS/FAIL，都要注明「5/11 页的展示标题可能未被我们控制」，**不得把它当成对 skill 效果的干净检验**
+
+**这条是从新卡 `title_link_sources_and_rewrites` 推出来的，属于设计缺陷的诚实披露，不是事后找借口。**

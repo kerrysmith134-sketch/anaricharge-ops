@@ -46,6 +46,7 @@ run "GEO 台账完整性" python3 scripts/knowledge/geo_ledger_check.py
 run "技能数字限定词（信息）" python3 scripts/knowledge/skill_numbers_audit.py
 run "目标证据快照（信息）" python3 scripts/knowledge/objective_status.py
 run "规则→实现覆盖" python3 scripts/knowledge/rules_coverage_check.py --strict
+run "队列补丁门禁" python3 scripts/knowledge/cohort_patch_check.py
 run "草案门禁（自测）" python3 scripts/knowledge/draft_check.py --selftest
 run "第二批草案门禁" python3 scripts/knowledge/draft_check.py --file knowledge/experiments/2026-12-batch2-drafts.md
 run "实验登记表校验" python3 scripts/knowledge/experiments_registry.py
