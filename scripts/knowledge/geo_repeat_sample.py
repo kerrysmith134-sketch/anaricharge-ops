@@ -25,14 +25,14 @@ sys.path.insert(0, os.path.join(WS, "scripts/metrics"))
 sys.path.insert(0, os.path.join(WS, "scripts/browser"))
 
 
-def one(query, idx):
+def one(query, idx, wait=120):
     import geo_ai_layer as g
     from wb import WB
     wb = WB(session=f"repeat{idx}")
     try:
         for attempt in range(1, 4):
             try:
-                txt, links = g.ask(wb, query)
+                txt, links = g.ask(wb, query, wait=wait)
             except Exception as e:  # noqa: BLE001
                 # 2026-12-06：navigate 超时（page load timeout）会把整批采集中断 →
                 # 当成可重试错误，退避后重开会话标签再试。
@@ -67,12 +67,18 @@ def main():
     ap.add_argument("--query", required=True)
     ap.add_argument("--times", type=int, default=3)
     ap.add_argument("--cooldown", type=int, default=600)
+    ap.add_argument("--wait", type=int, default=120, help="单次生成等待上限（秒）")
+    ap.add_argument("--deadline-min", type=int, default=40, help="本次调用总时长上限（分钟）")
     a = ap.parse_args()
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    started = time.time()
     got = []
     for i in range(1, a.times + 1):
-        r = one(a.query, i)
+        if (time.time() - started) / 60 > a.deadline_min:
+            print(f"  ⏹ 已达到总时长上限 {a.deadline_min} 分钟，停止本次调用（已采 {len(got)} 次）")
+            break
+        r = one(a.query, i, wait=a.wait)
         r.update({"page": a.page, "query": a.query, "at": dt.datetime.now().isoformat(timespec="seconds")})
         with open(OUT, "a", encoding="utf-8") as f:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
