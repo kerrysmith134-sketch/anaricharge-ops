@@ -313,5 +313,17 @@ python3 scripts/knowledge/rule_verification.py set no_execution_no_verdict \
     --verdict confirmed --evidence reports/2026-12-28-verdict.md --note "<一句话>"
 python3 scripts/knowledge/rule_verification.py list     # 看哪些规则被验证/未验证
 ```
+
 `verdict` 四档：`confirmed` / `refuted` / `inconclusive` / **`tested`（只被合成数据或自测覆盖，不等于真实数据确认）**。
 **12-28 的结论要写成 confirmed/refuted；不要用 tested 充数。**
+
+### P4b. 归因台账 + 卡片回写（2026-12-06 加，**缺这步③就断链**）
+```bash
+# 1) 台账记结果（不写就永远是 pending，周检会报红）
+python3 scripts/knowledge/attribution_ledger.py update --experiment cohort-2026-12-titles \
+    --result pass|fail|inconclusive --evidence reports/2026-12-28-verdict.md
+# 2) 若这次判定改动了某张卡的 claim：先查依赖，再改卡，再改下游
+python3 scripts/knowledge/card_dependents.py --card <card_id>
+```
+**规则**：判定结果如果支持/推翻了某张卡（如「标题改写能提 CTR」），**必须回写那张卡**，
+否则技能文件会继续教下一批人做已被证伪的事。改完跑 `audit.py` 与周检。

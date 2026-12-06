@@ -32,11 +32,16 @@ python3 scripts/knowledge/batch2_report.py \
 3. **位次 ≤3 却 0 点击** → 疑被 AI 概览吸收，注明「点击天花板受外部限制」
 4. 若剔除后 <4 页 → 只能写「数据不足」
 
-## 收尾四件
+## 收尾五件
 1. 把结论写满 `knowledge/reports/2026-12-29-batch2-verdict.md` 的「结论」节
 2. 更新 `knowledge/experiments/registry.json`：`batch2-ctr-fixes.status = judged` + 一行结果
-3. 记 run log
-4. 会话回报 ≤6 行：合计点击 / 判定 / 剔除页 / 与第一批结论是否一致 / 下一步
+3. **归因台账记结果**（不写会一直是 pending，周检会报红）：
+   ```bash
+   python3 scripts/knowledge/attribution_ledger.py update --experiment batch2-ctr-fixes \
+       --result pass|fail|inconclusive --evidence reports/2026-12-29-batch2-verdict.md
+   ```
+4. **若有卡片结论被支持/推翻 → 回写卡片**（先 `card_dependents.py --card <id>` 查依赖）
+5. 记 run log + 会话回报 ≤6 行
 
 ## 措辞纪律
 - FAIL 写「未测出（统计力有限）」，**不写「标题优化无效」**
