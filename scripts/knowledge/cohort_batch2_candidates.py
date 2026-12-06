@@ -106,6 +106,7 @@ def main():
     for x in base:
         allq = by.get(x["url"], [])
         # 兼容：by 里可能是 {"query","impressions","position","clicks"} 或旧格式元组
+        norm, near, absorbed = summarize_queries(allq)
         qs = sorted(norm, key=lambda z: -z["impressions"])[:3]
         if not qs:
             dropped.append((x, "无查询数据")); continue
