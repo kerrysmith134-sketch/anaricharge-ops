@@ -157,3 +157,13 @@ docs_links 全存在 · date_consistency 52 文件 0 漂移 · 周检 **35 项**
 | **GEO 抓取修复** | `READ_JS` 收紧到 `<main>` + `generating` 标志 + 等待 180s；单条实测 2,230 字/5 来源 |
 | **限流可识别** | 生成卡在「进行中 55秒」且 main 仅 69 字 → probe 记 `rate_limited`（不记 unknown/not_cited）|
 | **v4 干预页改为 /cost/30-kw** | 90 kW 基线已被引；30 kW 未引且入链仅 5；20 条内链来源已列 |
+
+## 2026-12-06 下午新增（度量能力 + 两个自造 bug 的修复）
+| 项 | 落地 |
+|---|---|
+| **GEO 前置检查** | `geo_page_precheck.py`：GSC 需求（28 天/周窗口）、sitemap、线上、canonical/robots、被引 k/n 一屏看；**零展示先解决需求** |
+| **页面×查询维度** | `gsc_page_queries.py`：GSC `dimensions=['page','query']`；**只覆盖全站展示 43%**，低流量页会低估 |
+| **零点击吸收** | 案例：位次 1.7 / 35 展示 / 0 点击 → 判「被 AI 概览吸收」，改标题无效 |
+| **被引率工具** | `geo_repeat_sample.py`（重复采样）+ `geo_citation_rates.py`（k/n + Wilson CI，**n<8 不下结论**）|
+| **第二批规则** | 加查询级标注（近位查询数/吸收数）；**只标注不硬排除**（硬规则曾误杀 13 个候选）|
+| **周检 35 项** | 新增「第二批判定逻辑反例自测」4/4；并修好 `--quick`/全量项数抖动 |
