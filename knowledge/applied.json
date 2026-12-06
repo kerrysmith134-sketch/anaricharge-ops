@@ -98,12 +98,14 @@
   "smallest_viable_audience"
  ],
  "team/internal-linking": [
+  "anchor_text_descriptive_for_internal_links",
   "anchor_text_precision",
   "brand_query_contamination",
   "crawlable_anchors",
   "digital_pr_not_link_building",
   "link_relevance_over_volume",
   "link_spam_definition",
+  "links_must_be_a_href",
   "nofollow_usage",
   "site_reputation_abuse",
   "wiki_link_editorial_rules"
@@ -178,6 +180,7 @@
  ],
  "team/programmatic-seo": [
   "ai_cites_common_power_classes",
+  "anchor_text_descriptive_for_internal_links",
   "doorway_abuse",
   "genai_features_use_query_fanout",
   "keyword_worksheet_mapping",
@@ -226,6 +229,7 @@
   "gsc_totals_depend_on_dimension",
   "inp_replaced_fid",
   "js_injected_ui_needs_runtime_check",
+  "links_must_be_a_href",
   "page_experience_not_gate",
   "programmatic_index_bloat",
   "publish_scope_needs_clean_tree",

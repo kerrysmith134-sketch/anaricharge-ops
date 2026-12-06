@@ -3397,6 +3397,58 @@
    "review_due": "2027-06-05",
    "needs_review": false,
    "added_at": "2026-12-06"
+  },
+  {
+   "id": "links_must_be_a_href",
+   "domain": "link_building",
+   "claim": "Google 只能可靠抓取 `<a href>` 形式的链接；`<a>` 无 href、div/span 加 onclick、或其他 JS 事件伪装的链接**大多不会被解析**。图片作为链接时用 `alt` 当锚文本；无文字锚文本时退化为 `title`。",
+   "conditions": "做内链、导航改造、或排查「加了链接但没被抓」时",
+   "falsifier": "若 Google 官方改为解析 JS 事件链接，则该结论需更新",
+   "source": {
+    "tier": "A",
+    "publisher": "Google Search Central — Link best practices",
+    "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable",
+    "published": "2026",
+    "role": "core_frame",
+    "accessed": "2026-12-06"
+   },
+   "action": "内链必须写成 `<a href>`；不要用 div+onclick；图片链接必须带描述性 alt；无文字锚文本时补 title（仅作兜底）",
+   "metric": "内链被抓取的比例（GSC 链接报告 / 索引覆盖）",
+   "skill_target": [
+    "internal-linking",
+    "technical-seo-audit"
+   ],
+   "risk": "low",
+   "durability": "foundational",
+   "review_due": "2027-06-05",
+   "needs_review": false,
+   "added_at": "2026-12-06"
+  },
+  {
+   "id": "anchor_text_descriptive_for_internal_links",
+   "domain": "link_building",
+   "claim": "内链锚文本应当**描述性强、简洁、与目标页相关**，它同时帮助用户和搜索引擎理解目标页；`nofollow` 只在「不信任来源」时用，**不应给所有外链都加**。",
+   "conditions": "规划内链锚文本、或审计全站 nofollow 滥用时",
+   "falsifier": "若官方建议改为「锚文本无影响」，则需更新（当前官方明确称锚文本用于理解页面）",
+   "source": {
+    "tier": "A",
+    "publisher": "Google Search Central — Link best practices",
+    "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable",
+    "published": "2026",
+    "role": "core_frame",
+    "accessed": "2026-12-06"
+   },
+   "action": "锚文本用「30 kW vs 60 kW cost」这类具体短语，不要用「点击这里/了解更多」；同一目标页的不同内链使用**不同但相关**的锚文本（自然分布）；不要批量给外链加 nofollow",
+   "metric": "目标页来自内链的点击/展示变化",
+   "skill_target": [
+    "internal-linking",
+    "programmatic-seo"
+   ],
+   "risk": "low",
+   "durability": "foundational",
+   "review_due": "2027-06-05",
+   "needs_review": false,
+   "added_at": "2026-12-06"
   }
  ],
  "updated_at": "2026-12-02"
