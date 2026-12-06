@@ -10,6 +10,9 @@ bash scripts/knowledge/execute_cohort.sh --apply --yes
 ```
 
 ## 执行前必做（2026-12-06 新卡要求）
+**站点硬规则（2026-12-06 彩排发现）**：title 必须 **47–60 字符**；`<title>` 不得等于 `<h1>`；
+`node` 必须在 PATH（`execute_cohort.sh` 已补兜底）。
+
 ```bash
 python3 scripts/knowledge/draft_check.py --selftest                 # 期望：坏草案被拒绝
 python3 scripts/knowledge/cohort_patch_check.py                     # 期望：问题 0 处

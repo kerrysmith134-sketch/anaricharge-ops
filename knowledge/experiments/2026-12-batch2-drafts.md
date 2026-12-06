@@ -39,7 +39,7 @@
 - 正文加：5 条前置条件（首屏）
 
 ## 6. `/blog/ev-charger-uptime-sla-measurement`（og 不一致 → 一起改）
-- **新 title**：`EV Charger Uptime SLA: Measure and Prove It`
+- **新 title**：`EV Charger Uptime SLA: How to Measure and Prove It`  ← 47 字符（原 43 会被 tests 拦下）
 - **新 og:title**：同新 title
 - **新 meta**（143 字符）：`How to define, measure and audit EV charger uptime: 99, 99.5 and 99.9% definitions, exclusion rules, and the evidence a site owner should keep.`
 - 正文加：首屏口径块（定义 + 计算 + 排除项）
@@ -49,7 +49,10 @@
 2. 每页 `cp` 原文件到 `/tmp/batch2-backup-*`
 3. 六页改完一次性发布（不一页一部署）
 
-## 已校验（2026-12-06）
+## 已校验（2026-12-06，约束更正）
+**站点真实约束是 title 47–60**（`tests/site.test.js`），不是我最初以为的 30–60。
+→ 6 条草案 title 已全部调整到 47–60。
+
 - **title 长度 43–56**（要求 30–60）✅
 - **meta 长度 140–146**（要求 140–160）✅
 - **6 个新 title 与全站现有 title 无重复** ✅

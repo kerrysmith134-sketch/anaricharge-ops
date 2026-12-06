@@ -12,6 +12,13 @@
 #   bash scripts/knowledge/execute_cohort.sh --apply         # 真执行
 #   bash scripts/knowledge/execute_cohort.sh --apply --yes    # 跳过交互确认
 set -uo pipefail
+# 2026-12-06：node 常在 nvm 下、不在定时任务 PATH → 2026-12-06 彩排发现 tests/site.test.js 会因 spawn node 失败
+# 报 "null !== 0"（看起来像测试坏，实际是 PATH）。这里补兜底，避免 12-13 链在第 3-4 步假失败。
+if ! command -v node >/dev/null 2>&1; then
+  for n in "$HOME"/.nvm/versions/node/*/bin; do
+    [ -x "$n/node" ] && PATH="$n:$PATH" && break
+  done
+fi
 
 WS="/Users/kerrychu/anari-charge-website"
 cd "$WS" || exit 2

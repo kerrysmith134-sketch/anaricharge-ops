@@ -20,7 +20,7 @@ import argparse, html, json, os, re, sys
 
 WS = "/Users/kerrychu/anari-charge-website"
 SITE = os.path.join(WS, "06-site/anari-new-site/site")
-TITLE_MIN, TITLE_MAX = 30, 60
+TITLE_MIN, TITLE_MAX = 47, 60   # 站点 tests/site.test.js 实际要求 47–60（不是 30–60）
 META_MIN, META_MAX = 140, 160
 RISKY_PHRASES = ["18 ai agents", "18 ai agent", "30+ countries"]   # 已知被否决的说法（2026-11-07 事实审计）
 STOP = set("a an the for and or of to in on with your our is are be at by from how what why 2026".split())
