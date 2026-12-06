@@ -176,7 +176,7 @@
      "checked_at": "2026-12-01"
     },
     "old_h1": "Is Your EV Charging Site Feasible? The Go/No-Go Checklist Before You Write a Business Plan",
-    "new_h1": "EV Charging Site Feasibility: 9 Checks on One Page",
+    "new_h1": "EV Charging Site Feasibility: the 9 Go/No-Go Checks on One Page",
     "h1_reason": "2026-12-06：Google 可能用 h1 当展示标题（新卡 title_link_sources_and_rewrites）→ 与 new_title 对齐"
    },
    "question_evidence": {
@@ -245,7 +245,7 @@
     "old_title": "ANARI OS &amp; N-Tech AI: O&amp;M Support Platform (2026)",
     "old_meta": "ANARI OS unifies CPMS, EMS and AI agents for 24/7 station control, <5s polling and $2-5k EMS savings, while N-Tech answers support in 90 seconds.",
     "old_h1": "Run your station 7×24. Fix faults in 90 seconds.",
-    "new_h1": "ANARI OS: 90-Second Fault Triage for Stations",
+    "new_h1": "ANARI OS: 90-second fault triage for station operations",
     "h1_reason": "2026-12-06：Google 可能用 h1 当展示标题（新卡 title_link_sources_and_rewrites）→ 与 new_title 对齐",
     "fact_fix_note": "2026-12-06：原标题含「18 AI Agents」——该说法在 2026-11-07 事实审计中被明确判为不可用，已改为站内既有口径（90 秒定位故障），不引入新数字；meta 里的「18 AI agents」同批移除"
    },
@@ -383,7 +383,7 @@
     "old_title": "Israel EV Charging: Shared Garages, 40 °C and IEC Capacity",
     "old_meta": "Israel's EV share fell from 25% to 12% while charging access, not demand, became the limit. Heat and shared-building connections decide the site.",
     "old_h1": "EV charging in Israel: shared garages, 40 °C summers and the connection queue",
-    "new_h1": "Israel EV Charging: Permits, 40 °C Heat, IEC Rules",
+    "new_h1": "Israel EV Charging: permits, 40 °C summers and the IEC connection queue",
     "h1_reason": "2026-12-06：Google 可能用 h1 当展示标题（新卡 title_link_sources_and_rewrites）→ 与 new_title 对齐"
    },
    "question_evidence": {
@@ -488,7 +488,7 @@
     },
     "title_basis": "依据 page×query 实测查询短语改写（2026-12-02）",
     "old_h1": "How Much LCFS Revenue Can EV Charging Earn? Carbon Credits, Explained",
-    "new_h1": "How to Monetize EV Charging Credits: LCFS Payout",
+    "new_h1": "How to Monetize EV Charging Credits: LCFS Payouts Explained",
     "h1_reason": "2026-12-06：Google 可能用 h1 当展示标题（新卡 title_link_sources_and_rewrites）→ 与 new_title 对齐"
    },
    "question_evidence": {
