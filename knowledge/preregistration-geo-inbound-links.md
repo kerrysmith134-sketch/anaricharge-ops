@@ -333,4 +333,8 @@ python3 scripts/knowledge/geo_baseline_probe.py --only 240-kw   # 单条探（�
 - **可能解释**：①查询**措辞**影响被引（早前「how much does a 120 kW charger cost」那类问句曾被引）；②概率波动（1 次不足）；③该查询来源池被平台站占据。
 - **处置**：继续采到 8 次；**同时记录"同一页面、不同措辞"的差异**（下一轮加一条措辞对照）。
 
+**18:2x 更新**：重跑一次该查询 → **被引**（2,356 字 / 7 来源，我们被列入）→ 120 kW 实为 **1/3 = 33%**，
+不是"完全不引"。来源池：aswanenergy / grasen / pilotenergystorage / tradeindia / molzex / chargepointsa / hongjialicharge
+→ **多为厂商与平台站**，我们这个页面在其中能挤进去但比例不稳。
+
 **方法论含义：跨页面比较必须使用同一措辞**（我们目前都是「X kW DC fast charger cost」，这点是一致的）；但**结论只对该措辞成立**。
