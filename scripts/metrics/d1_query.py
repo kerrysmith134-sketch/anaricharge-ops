@@ -76,6 +76,14 @@ def query_via_wrangler(sql, db_name="anari-leads", timeout=45):
         raise SystemExit("未找到 wrangler：%s（先 npm install --prefix .tools wrangler）" % WRANGLER)
     env = dict(os.environ)
     env["HOME"] = WRANGLER_HOME
+    # 2026-12-06：wrangler 是 node 脚本，而 node 常在 nvm 下、不在默认 PATH（定时任务/不同 shell）
+    # → 报 env: node: No such file or directory，每次都要回落 API token。显式补 PATH，避免每档重复警告。
+    if not any(os.path.exists(os.path.join(d, "node")) for d in env.get("PATH", "").split(":") if d):
+        import glob as _glob
+        for _n in sorted(_glob.glob(os.path.expanduser("~/.nvm/versions/node/*/bin"))):
+            if os.path.exists(os.path.join(_n, "node")):
+                env["PATH"] = _n + ":" + env.get("PATH", "")
+                break
     env.pop("CLOUDFLARE_API_TOKEN", None)
     # 2026-11-10 修：wrangler OAuth token 每 ~4h 刷新一次，而询盘守夜正每 4h 跑
     # （09:17/13:17/17:17/21:17），于是**每个档位的第一枪都撞上 token 刷新写盘**
