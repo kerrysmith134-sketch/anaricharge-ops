@@ -59,6 +59,17 @@ python3 scripts/knowledge/attribution_ledger.py list
 ```
 台账：`knowledge/attribution/ledger.jsonl`。**没有台账，月度复盘只能说"做了很多"，说不出"哪次真的有效"。**
 
+### 三之五、改卡片 claim 前，先查依赖（2026-12-06 教训）
+我把「AI 偏常见档」撤回成「零展示更难被引」后，**决策 #17（建 150 kW 页）的依据失效**却没人提醒——
+是人工回头补的。
+
+```bash
+python3 scripts/knowledge/card_dependents.py --card <card_id>
+```
+列出引用该卡的所有文件（决策 / 预注册 / 报告 / 技能）。**逐个检查口径是否还成立，再改卡。**
+
+**顺序**：查依赖 → 改卡 → 同步改下游（决策/预注册/实验）→ 跑 audit 与周检。
+
 ## 四、开一个实验
 1. **预注册**：`knowledge/preregistration-*.md`，必须含
    假设 / 干预 / 对照 / 主指标 / 判据（PASS/部分/FAIL）/ 边界 / 前置条件 / 止损
