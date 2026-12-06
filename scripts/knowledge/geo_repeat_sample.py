@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""geo_repeat_sample.py — 同一查询重复采样，算「被引次数 / 有效采样次数」
+
+## 为什么
+2026-12-06 发现单次采样不可归因：30/40/60 kW 三页结构几乎相同，却「不被引/被引/被引」
+（40 kW 比 60 kW 更小众反而被引）→ 单次结果是噪声。
+
+规则：**任何被引归因都要重复 ≥3 次**，报「被引次数/有效次数」，不报二元被引。
+
+## 限流现实
+一次成功查询后，紧接着的查询常被限流（main ~70 字、卡「进行中 55 秒」）。
+所以本脚本：每次采样之间 `--cooldown` 秒（默认 600），被限流则再加长。
+
+用法：
+  python3 scripts/knowledge/geo_repeat_sample.py --page /cost/30-kw-dc-fast-charging-station \
+      --query "30 kW DC fast charger cost" --times 3 --cooldown 600
+退出码：0
+"""
+import argparse, datetime as dt, json, os, sys, time
+
+WS = "/Users/kerrychu/anari-charge-website"
+OUT = os.path.join(WS, "knowledge/experiments/geo-repeat-samples.jsonl")
+sys.path.insert(0, os.path.join(WS, "scripts/metrics"))
+sys.path.insert(0, os.path.join(WS, "scripts/browser"))
+
+
+def one(query, idx):
+    import geo_ai_layer as g
+    from wb import WB
+    wb = WB(session=f"repeat{idx}")
+    try:
+        for attempt in range(1, 4):
+            txt, links = g.ask(wb, query)
+            ours = [l for l in (links or []) if any(
+                o in (l or "").lower() for o in ("anaricharge", "anariev", "anari energy"))]
+            if len(txt or "") > 300 and links:
+                return {"verdict": "cited" if ours else "not_cited",
+                        "chars": len(txt), "sources": len(links), "ours": len(ours),
+                        "attempt": attempt}
+            if attempt < 3:
+                time.sleep(30)      # 被限流 → 等更久再试同一条
+        return {"verdict": "rate_limited", "chars": len(txt or ""), "sources": len(links or []), "ours": 0, "attempt": 3}
+    finally:
+        try:
+            wb.close_session()
+        except Exception:  # noqa: BLE001
+            pass
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--page", required=True)
+    ap.add_argument("--query", required=True)
+    ap.add_argument("--times", type=int, default=3)
+    ap.add_argument("--cooldown", type=int, default=600)
+    a = ap.parse_args()
+
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    got = []
+    for i in range(1, a.times + 1):
+        r = one(a.query, i)
+        r.update({"page": a.page, "query": a.query, "at": dt.datetime.now().isoformat(timespec="seconds")})
+        with open(OUT, "a", encoding="utf-8") as f:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+        print(f"  [{i}/{a.times}] {r['verdict']:<12} chars={r['chars']} sources={r['sources']} ours={r['ours']}")
+        got.append(r)
+        if i < a.times:
+            wait = a.cooldown if r["verdict"] != "rate_limited" else max(a.cooldown, 900)
+            print(f"     冷却 {wait}s …")
+            time.sleep(wait)
+
+    valid = [r for r in got if r["verdict"] in ("cited", "not_cited")]
+    cited = sum(1 for r in valid if r["verdict"] == "cited")
+    print(f"\n  {a.page} ← {a.query}")
+    print(f"  被引 {cited} / 有效采样 {len(valid)}（限流 {len(got)-len(valid)} 次）")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
