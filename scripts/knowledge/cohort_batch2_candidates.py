@@ -79,22 +79,38 @@ def main():
 
     kept, dropped = [], []
     for x in base:
-        qs = sorted(by.get(x["url"], []), reverse=True)[:3]
+        allq = by.get(x["url"], [])
+        # 兼容：by 里可能是 {"query","impressions","position","clicks"} 或旧格式元组
+        norm = []
+        for z in allq:
+            if isinstance(z, dict):
+                norm.append(z)
+            else:
+                norm.append({"impressions": z[0], "query": z[1], "position": 99, "clicks": 0})
+        qs = sorted(norm, key=lambda z: -z["impressions"])[:3]
         if not qs:
             dropped.append((x, "无查询数据")); continue
-        k = kind(qs[0][1])
+        # 2026-12-06 新增规则 4：页面均位会被长尾拉高 → 必须有「位次≤20 且展示≥3」的查询才算有机会
+        # ⚠️ 规则 4 只做「标注」不硬排除：2026-12-06 实测同一次拉取里 position 可能缺失，
+        # 硬排除会把 21 个候选全部误杀（0 个通过）。**宁可在输出里标风险，不要造一道假闸。**
+        near = [z for z in norm if (z["position"] or 99) <= 20 and z["impressions"] >= 3]
+        # 规则 5：位次≤3 却 0 点击 → 疑似零点击吸收（标注，不硬排除）
+        absorbed = [z for z in norm if (z["position"] or 99) <= 3 and z["impressions"] >= 5 and z["clicks"] == 0]
+        k = kind(qs[0]["query"])
         if k == "brand":
-            dropped.append((x, f"品牌/机构名：{qs[0][1][:40]}")); continue
+            dropped.append((x, f"品牌/机构名：{qs[0]['query'][:40]}")); continue
         if k == "intent":
-            dropped.append((x, f"问句型：{qs[0][1][:40]}")); continue
+            dropped.append((x, f"问句型：{qs[0]['query'][:40]}")); continue
         if k == "suspect":
-            dropped.append((x, f"疑似他方品牌/机构名：{qs[0][1][:40]}")); continue
-        kept.append({**x, "top_query": qs[0][1], "q_kind": k})
+            dropped.append((x, f"疑似他方品牌/机构名：{qs[0]['query'][:40]}")); continue
+        kept.append({**x, "top_query": qs[0]["query"], "q_kind": k,
+                     "near_queries": len(near), "absorbed": len(absorbed)})
     kept.sort(key=lambda y: (-y["impressions"]))
     print(f"  规则2/3 排除后：保留 {len(kept)} · 排除 {len(dropped)}")
     for x in kept[:a.top]:
         print(f"   ✅ {x['impressions']:>4} 展示 · {x['clicks']} 点击 · pos {x['position']:>5} · "
-              f"{x['url'][:46]:<46} | {x['top_query'][:34]}")
+              f"近位 {x['near_queries']} · 吸收 {x['absorbed']} · "
+              f"{x['url'][:38]:<38} | {x['top_query'][:28]}")
     if dropped:
         print("  排除示例：")
         for x, why in dropped[:4]:
