@@ -6,9 +6,9 @@
 |---|---|---|---|---|---|---|
 | `/cost/30-kw-dc-fast-charging-station` | 30 kW DC fast charger cost | **1/8** | 12% | 2%–47% | 2 | 区间不跨 50% → 可下结论 |
 | `/cost/40-kw-dc-fast-charging-station` | 40 kW DC fast charger cost | **8/8** | 100% | 68%–100% | 6 | 区间不跨 50% → 可下结论 |
-| `/cost/90-kw-dc-fast-charging-station` | 90 kW DC fast charger cost | **4/5** | 80% | 38%–96% | 6 | 样本不足（<8） |
-| `/cost/120-kw-dc-fast-charging-station` | 120 kW DC fast charger cost | **3/5** | 60% | 23%–88% | 6 | 样本不足（<8） |
-| `/cost/240-kw-dc-fast-charging-station` | 240 kW DC fast charger cost | **3/3** | 100% | 44%–100% | 4 | 样本不足（<8） |
+| `/cost/90-kw-dc-fast-charging-station` | 90 kW DC fast charger cost | **4/6** | 67% | 30%–90% | 6 | 样本不足（<8） |
+| `/cost/120-kw-dc-fast-charging-station` | 120 kW DC fast charger cost | **3/5** | 60% | 23%–88% | 7 | 样本不足（<8） |
+| `/cost/240-kw-dc-fast-charging-station` | 240 kW DC fast charger cost | **3/3** | 100% | 44%–100% | 5 | 样本不足（<8） |
 
 ## 结论门槛
 - **每页 ≥8 次有效采样**才可表述被引率；<8 只写「k/n（样本不足）」
