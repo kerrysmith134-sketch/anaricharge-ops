@@ -25,7 +25,11 @@
    "judge_schedule_id": "schedule-9125b72a-7d51-4a93-a9f1-f114fde4acb5",
    "status": "ready",
    "status_note": "dry-run 11/11；**2026-12-06 修正设计缺陷**：5 页 h1 与 new_title 重合<34% → 补丁加 h1 对齐，沙箱 5/5 成功，门禁问题 0 处；干预实为「title+meta+og+h1 对齐」组合",
-   "intervention": "title + meta + og:title + (5 页) h1 对齐"
+   "intervention": "title + meta + og:title + (5 页) h1 对齐",
+   "judge_tool": "scripts/knowledge/cohort_verdict.py",
+   "judge_report_tool": "scripts/knowledge/verdict_report.py",
+   "judge_card": "knowledge/reports/2026-12-13-operator-card.md",
+   "judge_note": "12-28 由排期档 schedule-9125b72a 执行：先 verdict_report.py 出骨架，再 cohort_verdict.py 机械判定"
   },
   {
    "id": "batch2-ctr-fixes",

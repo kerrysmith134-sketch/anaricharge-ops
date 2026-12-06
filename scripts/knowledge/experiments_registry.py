@@ -37,6 +37,17 @@ def main():
             p = e.get(k)
             if p and not os.path.exists(os.path.join(WS, p)):
                 bad.append((e.get("id", "?"), f"{k} 文件不存在：{p}"))
+    # 2026-12-06：有明确判定日的实验，必须登记判定工具与判定卡（防"判定当天临时手算"）
+    for e in exps:
+        jd = e.get("judge_on")
+        if isinstance(jd, str) and jd[:4].isdigit() and e.get("status") in ("ready", "planned", "running"):
+            for k in ("judge_tool", "judge_card"):
+                v = e.get(k)
+                if not v:
+                    bad.append((e.get("id", "?"), f"有判定日 {jd} 但缺 {k}"))
+                elif not os.path.exists(os.path.join(WS, v)):
+                    bad.append((e.get("id", "?"), f"{k} 文件不存在：{v}"))
+
     print(f"  实验 {len(exps)} 个 · 问题 {len(bad)} 处")
     for i, why in bad:
         print(f"   ✗ {i}: {why}")
