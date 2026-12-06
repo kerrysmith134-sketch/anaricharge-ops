@@ -7,7 +7,23 @@
 H2：对**已有展示、位次 4–20、且查询级位次证明有点击机会**的页面，把 title/meta 改成"带具体结果承诺"的形式，
 14 天内 CTR 从当前 0–0.6% 提升到 ≥1.5%。
 
-## 2. 干预（6 页，全部只改 title/meta/og + 首屏答案块）
+## 2. 干预（6 页；**含 h1 对齐**——2026-12-06 体检后的修正）
+**修正原因**：Google 的 title link 不一定是 `<title>`，会参考首个 `<h1>`/og:title 并可能改写（新卡 `title_link_sources_and_rewrites`）。
+执行前用 `title_consistency_check.py` 体检 6 页，**4 页存在 h1 或 og:title 不一致**：
+
+| 页面 | h1 重合 | og 不一致 | 本批必须一起改 |
+|---|---|---|---|
+| `/regulations/eu-afir` | **12%** | **是** | title + **h1** + og:title |
+| `/blog/ev-charging-business-plan` | **33%** | 否 | title + **h1** |
+| `/blog/gas-station-ev-charging-retrofit` | 50% | **是** | title + og:title |
+| `/blog/ev-charger-uptime-sla-measurement` | 67% | **是** | title + og:title |
+| `/blog/ev-charging-station-maintenance` | — | 否 | title/meta/og |
+| `/blog/ev-charger-maintenance-contracts` | 50% | 否 | title/meta/og |
+
+**干预定义因此为：title + meta + og:title（+ 上述 4 页的 h1 对齐）+ 首屏答案块**。
+h1 改写只做「与 title 同义复述」，不引入新事实、不改变意图。
+
+## 2.1 原描述（保留）
 | # | 页面 | 主词 | 当前展示/点击/位次（28d 11-08~12-05）|
 |---|---|---|---|
 | 1 | `/blog/ev-charging-station-maintenance` | ev charger maintenance cost | 739 / 4 / 17.6 |

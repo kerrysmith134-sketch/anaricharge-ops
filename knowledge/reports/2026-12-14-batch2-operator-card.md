@@ -24,10 +24,10 @@ python3 scripts/knowledge/title_consistency_check.py --pages <六个页面>
 |---|---|---|
 | 1 | `/blog/ev-charging-station-maintenance` | title/meta + 决策表首屏 |
 | 2 | `/blog/ev-charger-maintenance-contracts` | title/meta + 12 条款答案块 |
-| 3 | `/regulations/eu-afir` | title（带时间线）+ 日期表 |
-| 4 | `/blog/ev-charging-business-plan` | title（6 个数字）+ 假设表 |
-| 5 | `/blog/gas-station-ev-charging-retrofit` | title（清单）+ 5 条前置条件 |
-| 6 | `/blog/ev-charger-uptime-sla-measurement` | title（Measure & Prove）+ 首屏口径 |
+| 3 | `/regulations/eu-afir` | title（带时间线）+ **h1** + og:title + 日期表 |
+| 4 | `/blog/ev-charging-business-plan` | title（6 个数字）+ **h1** + 假设表 |
+| 5 | `/blog/gas-station-ev-charging-retrofit` | title（清单）+ **og:title** + 5 条前置条件 |
+| 6 | `/blog/ev-charger-uptime-sla-measurement` | title（Measure & Prove）+ **og:title** + 首屏口径 |
 
 **每条改前**：`cp` 原文件到 `/tmp/batch2-backup-<slug>.html`（回滚用）。
 
