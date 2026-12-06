@@ -29,7 +29,22 @@ def main():
         nxt = ORDER[(ORDER.index(last) + 1) % len(ORDER)]
         print(f"  上次做过：{last} → 下个月做：**{nxt}**")
     counted = {d: done.count(d) for d in ORDER}
-    print("  各域历史次数：" + " · ".join(f"{k} {v}" for k, v in counted.items()))
+    print("  各域历史次数（LEDGER 记录）：" + " · ".join(f"{k} {v}" for k, v in counted.items()))
+
+    # 2026-12-06：LEDGER 只记录了部分域（历史缺口），只看它会误判厚薄。
+    # 同时打印「卡片分布」，用来判断该域是否真的薄（卡片数才是实际积累）。
+    try:
+        cards = json.load(open(os.path.join(WS, "knowledge/cards/2026-12.json"), encoding="utf-8"))["cards"]
+        from collections import Counter
+        c = Counter(x.get("domain") for x in cards)
+        print("  各域卡片数（实际积累）：" + " · ".join(f"{k} {c.get(k,0)}" for k in ORDER))
+        thin = min(ORDER, key=lambda d: c.get(d, 0))
+        if c.get(nxt, 0) <= c.get(thin, 0) + 2:
+            print(f"  ⚠️ 轮换目标 `{nxt}` 也是卡片最少的域之一（{c.get(nxt,0)} 张）→ 正合适")
+        else:
+            print(f"  ℹ️ 轮换目标是 `{nxt}`（{c.get(nxt,0)} 张）；最薄的是 `{thin}`（{c.get(thin,0)} 张）")
+    except Exception as e:  # noqa: BLE001
+        print(f"  （读卡片分布失败：{str(e)[:60]}）")
     print(f"\n  建议命令：python3 scripts/knowledge/cycle.py --month <YYYY-MM> --domains {nxt}")
     return 0
 
