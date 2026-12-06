@@ -3449,6 +3449,32 @@
    "review_due": "2027-06-05",
    "needs_review": false,
    "added_at": "2026-12-06"
+  },
+  {
+   "id": "link_spam_boundaries",
+   "domain": "link_building",
+   "claim": "Google 明确把以下行为定为 link spam：**买卖链接（含以商品/服务换链接、送样品换带链评测）**、**过量链接交换**（「你链我我就链你」、专为互链的伙伴页）、**用自动化程序/服务造链接**、**以条款强制要求带链**；付费或赞助类链接并非一律违规，但**必须加 `rel=sponsored` 或 `rel=nofollow`**。",
+   "conditions": "做外链/数字公关/合作换链/媒体投稿时判断动作是否越线",
+   "falsifier": "若 Google 官方spam policies 调整该判定（如允许付费链接），需更新",
+   "source": {
+    "tier": "A",
+    "publisher": "Google Search Central — Spam policies（Link spam）",
+    "url": "https://developers.google.com/search/docs/essentials/spam-policies",
+    "published": "2026",
+    "role": "core_frame",
+    "accessed": "2026-12-06"
+   },
+   "action": "① 外链：只做真实价值内容/资源型获取，**不买链接、不互链农场、不用自动建链服务**；② 任何付费或赞助性质的链接一律加 `rel=sponsored`；③ 投稿/合作换链要能说清「内容价值」而非「换链」；④ 送样评测若要求「必须带链接」→ 视为以物换链，需披露并加 nofollow/sponsored",
+   "metric": "外链来源质量（引荐域/流量）与是否被人工处罚",
+   "skill_target": [
+    "internal-linking",
+    "press-release"
+   ],
+   "risk": "medium",
+   "durability": "foundational",
+   "review_due": "2027-06-05",
+   "needs_review": false,
+   "added_at": "2026-12-06"
   }
  ],
  "updated_at": "2026-12-02"

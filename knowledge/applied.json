@@ -104,6 +104,7 @@
   "crawlable_anchors",
   "digital_pr_not_link_building",
   "link_relevance_over_volume",
+  "link_spam_boundaries",
   "link_spam_definition",
   "links_must_be_a_href",
   "nofollow_usage",
@@ -171,6 +172,7 @@
   "deliverability_needs_two_signals",
   "digital_pr_not_link_building",
   "link_relevance_over_volume",
+  "link_spam_boundaries",
   "links_from_assets",
   "reply_count_needs_triage"
  ],
