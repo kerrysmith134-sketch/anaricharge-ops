@@ -41,8 +41,16 @@ def main():
         if not os.path.exists(LEDGER):
             print("  无 LEDGER，尚未跑过循环"); return 0
         rows = [json.loads(l) for l in open(LEDGER, encoding="utf-8") if l.strip()]
-        pend = [r for r in rows if r.get("verification") == "pending"]
-        print(f"  循环 {len(rows)} 次 · 待验证 {len(pend)} 次")
+        # 2026-12-06 修：applied_skills 实际写在 steps 里（顶层多为空 → 一直显示 0）；
+        # 且「没应用任何 skill」的循环没有可验证对象，不应计入待验证。
+        def _applied(r):
+            return r.get("applied_skills") or (r.get("steps") or {}).get("applied_skills", 0) or 0
+
+        pend_all = [r for r in rows if r.get("verification") == "pending"]
+        pend = [r for r in pend_all if _applied(r) > 0]
+        skipped = len(pend_all) - len(pend)
+        print(f"  循环 {len(rows)} 次 · 待验证 {len(pend)} 次"
+              + (f"（另有 {skipped} 次未应用 skill，无需验证）" if skipped else ""))
         for r in pend:
             # 2026-12-02 修：技能"验证"要等站点实验出结果（队列判定日），
             # 不能按"应用日+14 天"（原 12-15 就提示到期），而判定在 12-28。
@@ -54,7 +62,7 @@ def main():
                     due = _v
             except Exception:
                 pass
-            print(f"   {r['date']} · 应用 {r.get('applied_skills',0)} 个 skill · 验证到期 {due}")
+            print(f"   {r['date']} · 应用 {_applied(r)} 个 skill · 验证到期 {due}")
         return 0
 
     rec = {"date": dt.date.today().isoformat(), "month": a.month, "steps": {}}
