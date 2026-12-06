@@ -36,3 +36,19 @@ python3 scripts/knowledge/geo_repeat_sample.py --page /cost/30-kw-dc-fast-chargi
     --query "30 kW DC fast charger cost" --times 4 --cooldown 420
 python3 scripts/knowledge/geo_citation_rates.py
 ```
+
+## 统计检验（2026-12-06 18:5x 更新）
+把「30 kW（GSC 11 周展示 0）」与「其余有展示的 4 页（40/90/120/240）」合并比较：
+
+| 组 | 被引 k/n | 被引率 |
+|---|---|---|
+| `/cost/30-kw`（零展示）| **1/8** | 12.5% |
+| 其余 4 页（有展示）| **17/19** | 89.5% |
+
+- 两比例检验：**z = 3.87，双尾 p = 0.0001**
+- Fisher 精确检验：**p = 0.0003**
+
+**→ 「零展示页被引率显著低于有展示页」在当前样本下有统计支持（p<0.001）。**
+
+**但要写清边界**：①这是"需求代理 vs 被引"的相关，不是因果；②30 kW 的 12.5% 是 8 次采样估计，
+真实率可能在 2%–47%；③其余页 n 也只有 2–10。
