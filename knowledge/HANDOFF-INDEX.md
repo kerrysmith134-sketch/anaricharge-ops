@@ -70,7 +70,7 @@ python3 scripts/knowledge/experiments.py compare          # 内链实验（同�
 
 ## 五、诚实边界（别当已完成）
 - **③ 至今无任何 KPI 后果数据**：询盘 2 / SAQO 0 / Pipeline $0
-- GSC 28 天：70 点击 / 10,547 展示 / CTR 0.66%
+- GSC 28 天（11-07~12-04，最新一次拉取）：73 点击 / 11,060 展示 / CTR 0.66%
 - GEO 引用**引擎依赖**：Perplexity 1 条被引 vs web_search 0/4
 - 统计力 55%：FAIL 只能写"未测出"
 - 11 张卡（weak/partial）无法核对原文

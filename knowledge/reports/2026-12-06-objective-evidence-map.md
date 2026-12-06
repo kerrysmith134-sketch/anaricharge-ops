@@ -29,7 +29,7 @@
 | 30 kW 内链 | **blocked**（补丁 `apply --check` 通过）| `experiment_stats.py` + 复采 | 解冻后 +14 天 |
 | GEO 引用率地图 | running | `geo_citation_rates.py` | — |
 
-**KPI 真值（当前）**：询盘 2 · SAQO 1（$80,000）· GSC 28d 70 点击 / 10,547 展示 / CTR 0.66%
+**KPI 真值（当前）**：询盘 2 · SAQO 1（$80,000）· GSC 28d 73 点击 / 11,060 展示 / CTR 0.66%
 **归因台账**：3 条 pending（12-28/29 判定后更新；不更新周检会报红）
 
 ## 结论（截至今日）
