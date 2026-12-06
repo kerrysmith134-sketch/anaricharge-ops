@@ -57,6 +57,7 @@ def main():
                    choices=["pending", "pass", "fail", "inconclusive"])
     u.add_argument("--evidence", default="")
     sub.add_parser("list")
+    sub.add_parser("check")
     args = ap.parse_args()
 
     rows = read()
@@ -81,6 +82,31 @@ def main():
         print(f"  ✅ 更新 {hit} 条（{args.experiment} → {args.result}）" if hit
               else f"  ❌ 没找到 experiment={args.experiment}")
         return 0 if hit else 1
+
+    if args.cmd == "check":
+        reg_p = os.path.join(WS, "knowledge/experiments/registry.json")
+        reg = {}
+        if os.path.exists(reg_p):
+            reg = {e["id"]: e for e in (json.load(open(reg_p, encoding="utf-8")).get("experiments") or [])}
+        bad = []
+        for r in rows:
+            eid = r.get("experiment") or ""
+            if not eid:
+                bad.append((r.get("action", "?")[:40], "缺 experiment 字段"))
+                continue
+            e = reg.get(eid)
+            if not e:
+                bad.append((eid, "登记表里没有这个实验"))
+                continue
+            if e.get("status") in ("judged", "complete") and r.get("result") == "pending":
+                bad.append((eid, "实验已判定，但台账仍为 pending"))
+        if bad:
+            print("  ❌ 归因台账与实验登记表不一致：")
+            for a, why in bad:
+                print(f"     {a} · {why}")
+            return 1
+        print(f"  ✅ 归因台账一致（{len(rows)} 条，实验均在登记表内，无「已判定但仍 pending」）")
+        return 0
 
     if not rows:
         print("  （台账为空）")
