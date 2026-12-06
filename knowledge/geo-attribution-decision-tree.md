@@ -45,6 +45,15 @@ python3 scripts/knowledge/gsc_page_queries.py --page <页面>
 `canonical` 自指 · `<meta robots>` 含 index,follow · sitemap 收录 · 线上 200 · 单 h1 · FAQ schema 一致。
 任一不过先修技术，再谈内容。
 
+### 已排除：robots.txt 不挡检索型 AI 爬虫（2026-12-06 实测）
+```bash
+curl -s https://www.anaricharge.com/robots.txt | grep -A2 -i perplexitybot
+```
+线上 robots **允许** PerplexityBot / Perplexity-User / OAI-SearchBot / ChatGPT-User / ClaudeBot / Claude-SearchBot /
+Google-Extended / Applebot 等检索型爬虫（只 `Disallow: /apps/`）；**仅训练型 GPTBot / CCBot / Bytespider 被挡**。
+→ **"AI 不来抓"不是我们页面的问题**；被引差异不能归因到 robots。
+（Content-Signal: `search=yes, ai-input=yes, ai-train=no, use=reference`）
+
 ## 第 4 步：判断"被引"要用概率
 ```bash
 python3 scripts/knowledge/geo_repeat_sample.py --page <页> --query "<查询>" --times 8 --cooldown 420
