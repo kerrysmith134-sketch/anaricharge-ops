@@ -69,6 +69,12 @@ python3 scripts/knowledge/card_dependents.py --card <card_id>
 列出引用该卡的所有文件（决策 / 预注册 / 报告 / 技能）。**逐个检查口径是否还成立，再改卡。**
 
 **顺序**：查依赖 → 改卡 → 同步改下游（决策/预注册/实验）→ 跑 audit 与周检。
+**技能名以目录为准，别凭 domain 猜**（2026-12-06 两次踩坑）：
+`link_building` / `keyword-strategy` 都不是技能名，实际是 `internal-linking`、`search-keywords`。
+```bash
+ls .agents/skills            # 唯一权威清单（21 个）
+```
+`cards.py validate` 会拒绝不存在的 skill_target——**看到这条报错不要绕过，改技能名或改 domain。**
 
 ## 四、开一个实验
 1. **预注册**：`knowledge/preregistration-*.md`，必须含
