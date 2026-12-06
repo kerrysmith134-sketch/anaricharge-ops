@@ -10,6 +10,7 @@
 | [`HANDOFF-DATES.md`](HANDOFF-DATES.md) | 四个日期各做什么（12-08 / 12-13 / 12-20 / 12-28）|
 | [`HOW-TO-EXTEND.md`](HOW-TO-EXTEND.md) | **操作手册**：加卡/加规则/加守卫/开实验/改文档的硬规矩 |
 | [`geo-attribution-decision-tree.md`](geo-attribution-decision-tree.md) | **GEO 归因决策树**：需求→位次→吸收→技术→概率 |
+| [`preregistration-batch2-2026-12.md`](preregistration-batch2-2026-12.md) | **第二批预注册**（6 页 CTR 修复，12-14 起，12-29 判）|
 | [`TIMELINE.md`](TIMELINE.md) | **一页时间线**：12 月/1 月各事件 + 已知阻塞 |
 | [`METHOD-MEASUREMENT.md`](METHOD-MEASUREMENT.md) | **下结论前必读**：10 条实测测量陷阱 |
 

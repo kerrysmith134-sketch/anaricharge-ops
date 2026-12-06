@@ -9,6 +9,7 @@
 | **12-13 10:00** | **执行 11 页标题补丁** | 排期档 `schedule-e25cf318` | [一页操作卡](reports/2026-12-13-operator-card.md) |
 | 12-20 | 方向读数（**不判定**） | 手工/下一会话 | HANDOFF-DATES 第三节（start=12-13、END≥12-18、`--data-state all`）|
 | **12-28 10:00** | **14 天机械判定** | 排期档 `schedule-9125b72a` | `verdict_report.py` 一条命令出骨架 |
+| 12-14 起 | **第二批标题队列（6 页 CTR 修复）** | 手工/排期 | [`preregistration-batch2-2026-12.md`](preregistration-batch2-2026-12.md) · 12-29 判定 |
 | 12-13 后（不早于） | 内链实验：拿基线 → 加 20 条链 | 手工 | `geo_baseline_probe.py` → `internal-links-preview.md` |
 | 12-27 起 | 第二批队列窗口 | 手工 | `cohort_batch2_candidates.py`（候选<10 作废）|
 
