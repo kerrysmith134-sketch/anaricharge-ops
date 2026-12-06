@@ -3580,6 +3580,32 @@
    "review_due": "2027-06-05",
    "needs_review": false,
    "added_at": "2026-12-06"
+  },
+  {
+   "id": "keyword_match_types_nesting",
+   "domain": "keyword_strategy",
+   "claim": "Google Ads 的关键词匹配类型是**嵌套**的：broad ⊇ phrase ⊇ exact（宽泛匹配覆盖短语与精确的全部搜索，另加相关搜索）；**broad 是默认类型**。因此不需要为同一意图重复建多种匹配，但宽泛会带来更多不相关查询，必须配合否定词与搜索词报告控制。",
+   "conditions": "配置 Google Ads 关键词、评估「为什么点击多但没询盘」、或做 ≤$100/月 小额验证时",
+   "falsifier": "若 Google 修改匹配类型的包含关系或默认类型，本卡需更新",
+   "source": {
+    "tier": "A",
+    "publisher": "Google Ads Help — About keyword matching options",
+    "url": "https://support.google.com/google-ads/answer/7478529",
+    "published": "2026",
+    "role": "core_frame",
+    "accessed": "2026-12-06"
+   },
+   "action": "① 关键词只建一层：先用 phrase/exact 保住意图，宽泛仅在有否定词表时开；② 每周看搜索词报告，把不相关项加否定；③ 小额验证期优先 exact，避免预算被宽泛吃掉",
+   "metric": "搜索词相关性 / CPL（不是点击量）",
+   "skill_target": [
+    "search-keywords",
+    "paid-ads-ops"
+   ],
+   "risk": "medium",
+   "durability": "time_bounded",
+   "review_due": "2026-12-31",
+   "needs_review": true,
+   "added_at": "2026-12-06"
   }
  ],
  "updated_at": "2026-12-02"

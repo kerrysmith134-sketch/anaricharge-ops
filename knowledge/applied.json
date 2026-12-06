@@ -167,6 +167,7 @@
   "awareness_levels",
   "caples_three_headline_classes",
   "headline_five_times",
+  "keyword_match_types_nesting",
   "measure_every_ad",
   "paid_search_causal_lift",
   "permission_three_tests",
@@ -200,6 +201,7 @@
  ],
  "team/search-keywords": [
   "gsc_topic_coverage_gap",
+  "keyword_match_types_nesting",
   "keyword_worksheet_mapping",
   "long_tail_precondition",
   "long_tail_volume_threshold",
