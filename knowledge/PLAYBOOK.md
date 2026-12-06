@@ -61,6 +61,13 @@ python3 scripts/knowledge/objective_status.py
 4. 蒸馏：从新文章提炼 1–3 张卡（**必须能逐句引用原文**）
 5. `python3 scripts/knowledge/cycle.py --month YYYY-MM --verify` 看到期
 
+## GEO 逐页面测量（重复采样）
+```bash
+python3 scripts/knowledge/geo_repeat_sample.py --page /cost/30-kw-dc-fast-charging-station \
+    --query "30 kW DC fast charger cost" --times 8 --cooldown 360
+```
+**单次结果只作线索**：同一查询重复 ≥8 次，报「被引 k/n」；限流会记 rate_limited 并加长冷却。
+
 ## 月度事项（容易忘的）
 ```bash
 python3 scripts/knowledge/monthly_due.py     # 目标校准 / 知识循环 / GSC AI 报告 / 实验复测 / 第二批窗口
