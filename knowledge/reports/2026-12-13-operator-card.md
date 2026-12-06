@@ -10,6 +10,13 @@ bash scripts/knowledge/execute_cohort.sh --apply --yes
 ```
 
 ## 执行前必做（2026-12-06 新卡要求）
+**0) 污染复查**（并行团队 12-06 仍在改队列页，必须当天再看一次）：
+```bash
+python3 scripts/knowledge/cohort_contamination_check.py --since 2026-12-01 --until 2026-12-12
+```
+期望：仅「仅其它改动」，**无 title/meta 改动**。若出现 title/meta 改动 → 该页从主判剔除并记录。
+（12-06 审计：6 个提交触达队列页，均无 title/meta 改动。）
+
 **站点硬规则（2026-12-06 彩排发现）**：title 必须 **47–60 字符**；`<title>` 不得等于 `<h1>`；
 `node` 必须在 PATH（`execute_cohort.sh` 已补兜底）。
 
