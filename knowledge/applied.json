@@ -90,6 +90,7 @@
   "seo_four_jobs_order",
   "tech_priority_by_impact",
   "tech_priority_formula",
+  "title_link_sources_and_rewrites",
   "trend_not_single_week"
  ],
  "team/icp-persona": [
@@ -240,6 +241,7 @@
   "tech_priority_by_impact",
   "tech_priority_formula",
   "title_change_needs_date_bump",
+  "title_link_sources_and_rewrites",
   "zero_click_triage_before_refresh"
  ],
  "team/web-perf": [

@@ -3475,6 +3475,32 @@
    "review_due": "2027-06-05",
    "needs_review": false,
    "added_at": "2026-12-06"
+  },
+  {
+   "id": "title_link_sources_and_rewrites",
+   "domain": "seo_geo",
+   "claim": "Google 的 title link **不一定等于 `<title>`**：它按顺序参考 `<title>`、页面主视觉标题（如首个 `<h1>`）、`og:title`、其它显著文本、指向本页的锚文本、WebSite 结构化数据，**可能自行改写**；标题应**描述性强且简洁**，避免关键词堆砌与站名重复，过长会被截断。",
+   "conditions": "做标题改写实验（第一批/第二批队列）、或发现 SERP 显示的标题与代码不一致时",
+   "falsifier": "若 Google 改为完全采用 `<title>` 原文，则本卡需更新",
+   "source": {
+    "tier": "A",
+    "publisher": "Google Search Central — Influencing your title links",
+    "url": "https://developers.google.com/search/docs/appearance/title-link",
+    "published": "2026",
+    "role": "core_frame",
+    "accessed": "2026-12-06"
+   },
+   "action": "① 改 title 时**同时对齐 `<h1>` 与 `og:title`**，否则 Google 可能改用 h1 作为展示标题，实验等于没做；② 标题不堆词、不重复站名；③ 每次改标题实验前先记录**当前 SERP 实际显示的标题**（可能已被改写），否则「改前 CTR」的口径是错的",
+   "metric": "CTR（改前后同窗口对比）与 SERP 显示标题是否变化",
+   "skill_target": [
+    "geo-ai-visibility",
+    "technical-seo-audit"
+   ],
+   "risk": "medium",
+   "durability": "time_sensitive",
+   "review_due": "2027-03-05",
+   "needs_review": false,
+   "added_at": "2026-12-06"
   }
  ],
  "updated_at": "2026-12-02"
