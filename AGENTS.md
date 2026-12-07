@@ -49,7 +49,7 @@ scripts/        可复跑脚本（拉数/校验/同步）
 
 | R14 | **档位分级 + 独立验证 + 写作用域（2026-11-17 起，全员强制）**：① **档位分级**：所有排期任务必须标 tier —— `L1` 纯脚本（秒级、零判断：哨兵/清理/兜底通知/摘要/会话治理）、`L2` 快模型+脚本（看板/守夜/送达率/位次）、`L3` 强模型判断（内容/策略/飞轮/复盘）；台账在 `ops/TASK-TIERS.json`。新增档位必须登记 tier，`L1` 禁止做任何解释性写作。② **独立验证（verifier 必须独立重跑）**：任何人报告"门禁全绿"都必须在**合并后的 HEAD** 上重跑 `bash 06-site/anari-new-site/scripts/tools/verify-gates.sh`，把命令与输出原文归档到 `08-execution/tech/gate-runs/`；**不采信构建方自述的通过率**（起因：2026-11-17 并行提交自述 12/12，实测 8/12，还回退了部署脚本、恢复了 32 个已删页）。③ **写作用域 + 变基守卫**：发布前跑 `bash scripts/tools/gate-preflight.sh --scope "<前缀,...>"`（`publish.sh` 第 3.5 步已内置，`SCOPE=` 传入作用域）：分支必须 main、落后上游即拒绝、改动必须落在声明作用域内。`channel_lock.py` 只防"同时"，防不住"先后覆盖"——对外发送前还要查 `Sent` 里近 24h 是否已发过同一收件人。 | 用户要求 2026-11-17 |
 
-| R15 | **迭代即推（2026-12-07 用户要求）**：**任何更新、进化迭代完成后，当轮必须 commit + push 到 GitHub**，不允许"先攒着"。运营仓 = `kerrysmith134-sketch/anari-marketing-team`（2026-12-07 起；旧 `anaricharge-ops` 保留为 `ops-archive` 远端只读备份）。收尾前跑 `python3 scripts/tools/push_guard.py --strict`（运营仓 + 站点仓 ahead/未提交任一 >0 → exit 1）；已接进周检。**起因**：此前 `.gitignore` 4 条规则带行内注释导致失效（02-skills/03-workflows/06-site/08-execution 实际未被忽略），且多处改动长期只在本地。 | 用户要求 2026-12-07 |
+| R15 | **迭代即推（2026-12-07 用户要求）**：**任何更新、进化迭代完成后，当轮必须 commit + push 到 GitHub**，不允许"先攒着"。运营仓 = `kerrysmith134-sketch/anaricharge-ops`（2026-12-07 用户确认沿用此仓；`anari-marketing-team` 为误建、已不用）。收尾前跑 `python3 scripts/tools/push_guard.py --strict`（运营仓 + 站点仓 ahead/未提交任一 >0 → exit 1）；已接进周检。**起因**：此前 `.gitignore` 4 条规则带行内注释导致失效（02-skills/03-workflows/06-site/08-execution 实际未被忽略），且多处改动长期只在本地。 | 用户要求 2026-12-07 |
 
 ---
 
@@ -73,7 +73,7 @@ scripts/        可复跑脚本（拉数/校验/同步）
 - 线上：https://anaricharge.com（`www.` 为准，裸域 301）
 - **范围裁定（2026-11-07 用户拍板）**：本团队**只运营 anaricharge.com**；**anariev.com 由人工团队维护，本团队不再承接**（其 WordPress 源、线上 llms.txt、交付物上传、WP 侧 30-口径修复均归对方团队）。仓库内 `06-site/*/anariev/` 仅作参考；已推的 `docs/anariev-22countries-20261107` 分支留档供对方取用，本团队不跟进其 PR 与合并。
 - 站点仓库：`git@github.com:kerrysmith134-sketch/anaricharge-website.git`
-- **运营仓库（本工作区）：`kerrysmith134-sketch/anari-marketing-team`**（2026-12-07 起；旧 `anaricharge-ops` 保留为 `ops-archive` 远端只读备份）
+- **运营仓库（本工作区）：`git@github.com:kerrysmith134-sketch/anaricharge-ops.git`**（2026-12-07 用户确认沿用；误建的 `anari-marketing-team` 不再使用）
 - 主机：**Cloudflare Worker `anaricharge-website`（静态资源模式）**，由 CF Workers Builds 从 `main` 自动部署；提示词/文档里写的 Cloudflare Pages 是历史说法（2026-11-12 查证更正）。API Worker：`api.anaricharge.com`（D1 `anari-leads` + Brevo）
 - 法务实体：Shenzhen Anari Energy Co., Ltd. · 2021 成立 · 深圳总部，西安/伊斯坦布尔/迪拜办公室
 - 产品线（**2026-11-08 起只做直流 + 储能**）：Fora 360–960 kW 分体式 DC · Vulco 60–480 kW · Pales 60–240 kW · Castor 20–40 kW 壁挂 · Aquila DC+广告屏 · 液冷 BESS 120/261/418 kWh · ANARI OS。**AC（Gaia/Vesta）与便携（Sena）已下架，站上不再出现**。
