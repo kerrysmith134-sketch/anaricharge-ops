@@ -35,6 +35,7 @@ run "判定日期一致性" python3 scripts/knowledge/date_consistency.py
 run "月度事项清单（信息）" python3 scripts/knowledge/monthly_due.py
 run "本月目标校准" python3 scripts/knowledge/targets_check.py
 run "过期指令扫描" python3 scripts/knowledge/stale_dates_check.py --strict
+run "迭代即推（运营仓/站点仓）" python3 scripts/tools/push_guard.py --strict
 run "KPI 文档口径同步" python3 scripts/knowledge/kpi_doc_sync.py
 run "知识库链接（全量 md）" python3 scripts/knowledge/md_links_check.py
 run "文档计数一致性" python3 scripts/knowledge/doc_counts_check.py
