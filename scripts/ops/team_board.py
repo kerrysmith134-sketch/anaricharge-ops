@@ -105,7 +105,10 @@ def collect_metrics():
     if f:
         d = json.load(open(f, encoding="utf-8"))
         inspected = d.get("inspected") or 0
-        idx = (d.get("verdict_dist") or {}).get("PASS")
+        # 2026-12-06：兼容新审计 schema（summary.by_verdict），否则收录显示 "?"
+        _sum = d.get("summary") or {}
+        idx = ((d.get("verdict_dist") or {}).get("PASS")
+               or (_sum.get("by_verdict") or {}).get("PASS"))
         m["indexed_pct"] = d.get("indexed_pct") or (idx / inspected * 100 if inspected and idx is not None else None)
         m["inspected"] = inspected
         m["sitemap_urls"] = d.get("sitemap_urls")

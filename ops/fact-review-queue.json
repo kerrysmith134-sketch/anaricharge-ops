@@ -1,17 +1,8 @@
 {
  "generated_at": "2026-11-10",
  "why": "2026-11-10 审计 P1：法规/市场页 Last verified 陈旧于 2026-09-19，需回一手源核对后再改日期（不伪造）",
- "count": 2,
- "items": [
-  {
-   "page": "/markets/kazakhstan",
-   "last_verified": "2026-09-19"
-  },
-  {
-   "page": "/markets/georgia",
-   "last_verified": "2026-09-19"
-  }
- ],
+ "count": 0,
+ "items": [],
  "last_attempt": "2026-11-10",
  "attempt_log": [
   {
@@ -97,6 +88,26 @@
    "result": "✅ 已核验并更新",
    "method": "索引自身的两张 tracker 卡日期与子页对齐（AFIR 2026-11-10、NEVI 2026-12-03），复核卡片关键数字与子页一致",
    "note": "Last verified → 2026-12-04；未改正文"
+  },
+  {
+   "at": "2026-12-05",
+   "page": "/markets/kazakhstan",
+   "result": "⏸ 仍无一手源；发现政策漂移线索",
+   "note": "外部检索显示哈萨克斯坦 2026 年起不再延续电动车免税进口配额、个人购车按 16% VAT（多家当地媒体 2025-12/2026-01 报道，非官方原文）。页面现有 $15,000 补贴/50% e-bus/PPP 30% 为 2026-09 审计口径，**引用前需按项目所在国重新确认**；不据此改数字"
+  },
+  {
+   "at": "2026-12-06",
+   "page": "/markets/kazakhstan",
+   "result": "✅ 已加政策注记（数字未改）",
+   "method": "公开检索只能确认 2026 年进口/激励条款发生变化（当地媒体），未取得官方原文",
+   "note": "页面加 Policy note（2026-12-06），引用前须向主管部门确认；Last verified 仍 2026-09-19；**需市场重审**"
+  },
+  {
+   "at": "2026-12-06",
+   "page": "/markets/georgia",
+   "result": "✅ 口径已标来源",
+   "method": "EU4Energy/GNERC 公开源覆盖「任何主体可申请接入、独立计量、接入费 50%」；「4 authorities」为 Anari 交付记录",
+   "note": "页面加 provenance 标注；不再作为待核 stale 项"
   }
  ]
 }

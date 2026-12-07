@@ -214,6 +214,12 @@ def main():
     if not args:
         print(__doc__)
         return 2
+    # 2026-12-07：参数卫生。实测有会话把 `--urls` / `--help` 当 URL 传进来，
+    # 结果在台账里留下 no_input 垃圾行。这里直接拒绝任何以 "-" 开头的参数。
+    bad = [a for a in args if a.startswith("-")]
+    if bad:
+        print("❌ 不认识这些参数：%s\n（本脚本只接受 URL；--help 看用法）" % " ".join(bad))
+        return 2
     activate_chrome()
     os.makedirs(OUT_DIR, exist_ok=True)
     log = os.path.join(OUT_DIR, "index-requests-%s.jsonl" % TODAY)

@@ -435,6 +435,25 @@ def cmd_publish(ids, dry=False):
         if not target:
             print("没有匹配的 id。用 list 查看可用 id。")
             return 2
+    # 2026-12-05：并行档位持有 quora 频道锁时仍往下发，两路同时操作同一 Quora 会话。
+    # 锁没过就不发——这是 channel_lock 的本意（R11 防重复/防撞车）。
+    lockf = os.path.join(WS, "ops", "locks", "quora.json")
+    if os.path.exists(lockf):
+        try:
+            lock = json.load(open(lockf, encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            lock = {}
+        owner = (lock.get("owner") or "").strip()
+        exp = lock.get("expires_at") or lock.get("expires") or ""
+        if owner:
+            try:
+                alive = dt.datetime.fromisoformat(exp.replace("Z", "+00:00")) > dt.datetime.now(dt.timezone.utc)
+            except Exception:  # noqa: BLE001
+                alive = True
+            if alive:
+                print("拒绝发布：quora 频道锁被 %s 持有（purpose=%s）。先确认对方在做什么，或等锁过期。"
+                      % (owner, lock.get("purpose") or ""))
+                return 3
     n_today = today_published()
     if n_today >= DAILY_CAP:
         print("拒绝发布：今日已发 %d 条 Quora（上限 %d/天，skill 纪律）" % (n_today, DAILY_CAP))
@@ -446,7 +465,7 @@ def cmd_publish(ids, dry=False):
     try:
         pf = preflight([it for it in items() if it["id"] in {t["id"] for t in target}])
         if pf:
-            print("拒绝发布：preflight 判该问题已有答案（见上）。如需再答，先由用户确认。")
+            print("拒绝发布：preflight 未通过（原因见上，可能是已答过、或页面没有 Answer 入口）。如需强发，先由用户确认。")
             return 3
     except Exception as e:  # noqa: BLE001
         print("preflight 检查失败（不阻断，但请留意）：%s" % type(e).__name__)

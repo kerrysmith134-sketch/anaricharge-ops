@@ -29,3 +29,6 @@ ops/indexnow-state.json
 .wbhome/
 .wrangler/
 .npm/
+
+# 临时浏览器/调试目录
+.tmp-wb/

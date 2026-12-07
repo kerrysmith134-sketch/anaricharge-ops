@@ -18,6 +18,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import re
 import sys
 import time
 
@@ -62,14 +63,21 @@ def main():
                     if any(o in (l or "").lower()
                            for o in ("anaricharge", "anari energy", "anariev"))]
             rivals = []
+            rival_urls = []
             for l in links:
                 d = (l or "").split("/")[2] if "://" in (l or "") else ""
                 d = d.replace("www.", "")
                 if d and not any(o in d for o in ("anaricharge", "anariev", "perplexity")):
                     rivals.append(d)
+                    rival_urls.append(l)
+            # 它怎么描述我们（Wellows 的 Tone/Description）：抓含 Anari 的那一句
+            m = re.search(r"[^.\n]*\bAnari\b[^.\n]*", txt or "", re.I)
+            desc = (m.group(0).strip()[:220] if m else "")
             row = {"id": a.id, "run": i, "checked_at": dt.datetime.now().isoformat(timespec="seconds"),
                    "chars": len(txt or ""), "ours": ours,
-                   "mentioned": "anari" in (txt or "").lower(), "rivals": rivals[:8]}
+                   "mentioned": "anari" in (txt or "").lower(), "rivals": rivals[:8],
+                   "rival_urls": list(dict.fromkeys(rival_urls))[:8],
+                   "description": desc}
             rows.append(row)
             with open(out, "a", encoding="utf-8") as f:
                 f.write(json.dumps(row, ensure_ascii=False) + "\n")

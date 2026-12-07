@@ -72,13 +72,28 @@
  },
  "targets": {
   "2026-12-05": {
-   "ctr_min": 0.9,
-   "first_real_inquiry": true
+   "status": "recorded_miss_original_gate",
+   "original": {
+    "ctr_min": 0.9,
+    "first_real_inquiry": true
+   },
+   "actual": {
+    "ctr": 0.74,
+    "clicks_28d": 67,
+    "impressions_28d": 9070,
+    "inquiries_new": 0
+   },
+   "decision": "gate 主门改为点击，CTR 降为诊断项（用户批准 2026-12-05）"
   },
   "2026-12-12": {
-   "ctr_min": 1.2,
-   "pages_pos_le15_from_deep_list": 8,
-   "clicks_28d_min": 75
+   "clicks_28d_min": 75,
+   "real_inquiry_min": 1,
+   "diagnostics": {
+    "ctr_target": 0.9,
+    "deep_pages_to_le15": 8
+   },
+   "on_miss": "停 pSEO 扩页，转 W1/W2 精修 + R4 外联"
   }
- }
+ },
+ "gate_note": "2026-12-05 经用户批准：主门=点击/询盘；CTR 仅诊断（原因：曝光+83%、收录97.3%，CTR 被新页结构稀释）"
 }

@@ -1,0 +1,127 @@
+{
+ "version": 1,
+ "note": "借 overads 的思路：把'每周重来一遍'的活描述一次 → 到点自动跑 → 产出草稿进审批队列 → 人工一句放行。",
+ "workflows": [
+  {
+   "id": "wf-index-watch",
+   "name": "收录缺口 → 补提交清单",
+   "cadence": "mon,thu",
+   "trigger": "indexed_pct < 92",
+   "steps": [
+    {
+     "run": "python3 scripts/metrics/north_star.py --refresh"
+    }
+   ],
+   "produces": {
+    "type": "index_submit_list",
+    "file": "08-execution/index/PENDING.md"
+   },
+   "approval": "auto_execute_readonly",
+   "guards": [
+    "只提交 ≤5 URL/日",
+    "不重复提交同 URL（读 gsc/index-requests-*.jsonl）"
+   ]
+  },
+  {
+   "id": "wf-outreach-followup",
+   "name": "外联跟进窗口 → 草稿",
+   "cadence": "tue,fri",
+   "trigger": "有 first_touch ≥3 天且无回复的目标",
+   "steps": [
+    {
+     "run": "python3 scripts/outbound/marketing_outbound.py status"
+    }
+   ],
+   "produces": {
+    "type": "outreach_draft",
+    "file": "08-execution/marketing-outbound/<date>-followups-drafted.md"
+   },
+   "approval": "requires_user",
+   "guards": [
+    "每目标只跟一次",
+    "发前 suppression + channel_lock + 24h 去重"
+   ]
+  },
+  {
+   "id": "wf-social-reuse",
+   "name": "高价值内容 → 社交草稿",
+   "cadence": "sat",
+   "trigger": "有新内容页且该页无社交草稿",
+   "steps": [
+    {
+     "run": "python3 scripts/metrics/opportunity_rank.py --top 5"
+    }
+   ],
+   "produces": {
+    "type": "social_draft",
+    "file": "08-execution/community/pending/<date>-*.md"
+   },
+   "approval": "requires_user",
+   "guards": [
+    "不写国家/客户数",
+    "不点名竞品",
+    "披露雇主身份"
+   ]
+  },
+  {
+   "id": "wf-brief",
+   "name": "每日仪表盘简报",
+   "cadence": "daily",
+   "trigger": "always",
+   "steps": [
+    {
+     "run": "python3 scripts/metrics/daily_dashboard.py --day $(date +%F) --days 28"
+    }
+   ],
+   "produces": {
+    "type": "brief",
+    "file": "08-execution/daily/<date>-daily-brief.md"
+   },
+   "approval": "auto_execute_readonly",
+   "guards": [
+    "GSC 页面维度 + 301 剔除",
+    "窗口 PT + T+2"
+   ]
+  },
+  {
+   "id": "wf-trigger-outreach",
+   "name": "外联动作<40 → 自动起草 1 个目录提交",
+   "cadence": "",
+   "trigger": "outreach_actions < 40",
+   "steps": [
+    {
+     "run": "python3 scripts/ops/gen_directory_draft.py"
+    }
+   ],
+   "produces": {
+    "type": "directory_submission_draft",
+    "file": "08-execution/marketing-outbound/<date>-auto-directory-draft.md"
+   },
+   "approval": "requires_user",
+   "guards": [
+    "不擅自提交，只出草稿",
+    "目标优先 directory 类型且未投递过的站点"
+   ]
+  },
+  {
+   "id": "wf-trigger-index",
+   "name": "indexed<92% → 自动生成补提清单",
+   "cadence": "",
+   "trigger": "indexed_pct < 92",
+   "steps": [
+    {
+     "run": "python3 scripts/ops/gen_index_submit_list.py"
+    }
+   ],
+   "produces": {
+    "type": "index_submit_list",
+    "file": "08-execution/index/auto-submit-<date>.md"
+   },
+   "approval": "auto_execute_readonly",
+   "guards": [
+    "≤5 URL/日",
+    "跳过已提交过的 URL"
+   ]
+  }
+ ]
+}

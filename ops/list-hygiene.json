@@ -1,5 +1,5 @@
 {
- "at": "2026-12-04T04:19:11+02:00",
+ "at": "2026-12-07T10:46:40+02:00",
  "total_emails": 56,
  "duplicates": [
   {
@@ -28,79 +28,84 @@
  "invalid": [],
  "stale": [
   {
+   "email": "juliana@pagliaroandpartners.com",
+   "source": "reply-triage",
+   "age_days": 181
+  },
+  {
    "email": "georg@gameinfluencer.com",
    "source": "reply-triage",
-   "age_days": 184
+   "age_days": 187
   },
   {
    "email": "feuertag@europadesign.hu",
    "source": "reply-triage",
-   "age_days": 189
+   "age_days": 192
   },
   {
    "email": "shantanu@massivemobility.in",
    "source": "reply-triage",
-   "age_days": 191
+   "age_days": 194
   },
   {
    "email": "alberto@divainteam.com",
    "source": "reply-triage",
-   "age_days": 193
+   "age_days": 196
   },
   {
    "email": "merryn.keogh@eonnext.com",
    "source": "reply-triage",
-   "age_days": 196
+   "age_days": 199
   },
   {
    "email": "sanjeev@gaadin.com",
    "source": "reply-triage",
-   "age_days": 197
+   "age_days": 200
   },
   {
    "email": "tom.greaves@bureautechnicalservices.co.uk",
    "source": "reply-triage",
-   "age_days": 200
+   "age_days": 203
   },
   {
    "email": "vincent.holmen@chargeit.se",
    "source": "reply-triage",
-   "age_days": 200
+   "age_days": 203
   },
   {
    "email": "ani@lemacollective.com",
    "source": "reply-triage",
-   "age_days": 204
+   "age_days": 207
   },
   {
    "email": "jmedlock@propensifymail.com",
    "source": "reply-triage",
-   "age_days": 205
+   "age_days": 208
   },
   {
    "email": "israely@powerfill.co",
    "source": "reply-triage",
-   "age_days": 205
+   "age_days": 208
   },
   {
    "email": "karthika.gopi@carbelim.com",
    "source": "reply-triage",
-   "age_days": 207
+   "age_days": 210
   },
   {
    "email": "jan@godenergi.nu",
    "source": "reply-triage",
-   "age_days": 207
+   "age_days": 210
   },
   {
    "email": "david@theopportunityhub.uk",
    "source": "reply-triage",
-   "age_days": 207
+   "age_days": 210
   },
   {
    "email": "kerrysmith134@gmail.com",
    "source": "reply-triage",
-   "age_days": 210
+   "age_days": 213
   }
  ],
  "thresholds": {
