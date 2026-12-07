@@ -85,7 +85,13 @@ def main():
     ap.add_argument("--simulate-now", default="", help="模拟当前时间（HH:MM），用于测试 MISSING 分支")
     a = ap.parse_args()
     day = a.date or dt.date.today().isoformat()
-    now_local = dt.datetime.now()
+    # 2026-12-07 修：档位时间是北京时间，但机器时区可能是别的（本机 Africa/Lusaka UTC+2），
+    # 用 datetime.now() 会把 15:41/16:30 判成"未到点"。一律按 Asia/Shanghai 判。
+    try:
+        from zoneinfo import ZoneInfo
+        now_local = dt.datetime.now(ZoneInfo("Asia/Shanghai")).replace(tzinfo=None)
+    except Exception:
+        now_local = dt.datetime.now()
     if a.simulate_now:
         try:                       # 模拟时间要落在被检查的那一天，否则比较无意义
             now_local = dt.datetime.strptime("%s %s" % (day, a.simulate_now),
