@@ -530,14 +530,26 @@ def index_coverage():
     files = sorted(full, key=lambda f: os.path.getmtime(f))
     d = load(files[-1], None) or {}
     inspected = int(d.get("inspected") or 0)
+    # 2026-12-07 事故：审计脚本换成新 schema（summary.by_verdict / results），旧读取只认
+    # verdict_dist → PASS 数被读成 0，KPI 从 94.0 掉到 0.0，看起来像"收录崩了"。
+    # 规则：取不到 PASS 数就返回 None（→ no_data），**绝不把"读不到"写成 0**。
+    passed = None
     dist = d.get("verdict_dist") or {}
-    passed = int(dist.get("PASS") or 0)
+    if dist.get("PASS") is not None:
+        passed = int(dist.get("PASS") or 0)
+    else:
+        byv = ((d.get("summary") or {}).get("by_verdict")) or {}
+        if byv.get("PASS") is not None:
+            passed = int(byv.get("PASS") or 0)
+        elif d.get("results"):
+            passed = sum(1 for r in d["results"] if (r.get("verdict") or "") == "PASS")
     return {"available": inspected > 0,
             "file": os.path.basename(files[-1]),
             "inspected": inspected,
             "indexed": passed,
-            "indexed_pct": round(passed / inspected * 100, 1) if inspected else None,
-            "coverage_dist": d.get("coverage_dist"),
+            "indexed_pct": (round(passed / inspected * 100, 1)
+                            if (inspected and passed is not None) else None),
+            "coverage_dist": d.get("coverage_dist") or ((d.get("summary") or {}).get("by_coverage")),
             "sitemap_urls": d.get("sitemap_urls")}
 
 
@@ -1189,8 +1201,8 @@ FIX = {
                               "② 中期建议把 Worker 变主后端（现在主后端是 Web3Forms 第三方，Worker 只是 sendBeacon 副发）"),
     "C.prospect_pool_ready": ("build", "目标池 ready 未达标 → 继续每周三发现并换路径补抓（/editorial 等）；"
                                        "同时检查 ready 是否卡在『已就绪但没发首触』"),
-    "A.index_coverage_pct": ("strengthen", "收录已达标 → 转『保位』：每周一次 --scope full 全量审计（覆盖 ≥90% 自动算全量）"
-                                          "+ 每日配额点未收录页；跌破 90 才回到冲刺节奏"),
+    "A.index_coverage_pct": ("strengthen", "收录先分因：新页未收录（unknown/discovered）→ 集中点索引 + 新页内链；"
+                                          "老页掉收录 → 查 canonical/robots/状态码。每周一次 --scope full 全量审计作基线"),
     "C.referring_domains": ("method", "引用域卡死且编辑投稿被『AI 写稿』判死（4 投 0 收录、2 家明拒）→ "
                                      "改两条：人工客稿（Kerry 亲写）或数据集/目录型引用（不看编辑判断）；先拿后者"),
     "B.high_intent_conversations": ("build", "高意向对话恒 0/不可测 → 给 WhatsApp/来电一条进 CRM 的入口，"
@@ -1211,7 +1223,7 @@ FIX = {
 ROUTE = {
     "A.index_coverage_pct": (
         "schedule-74e5b711-4869-4674-83eb-ce4c2f2280e6", "技术 SEO 巡检 + 收录覆盖（R2）", 3,
-        "index-coverage-*.json indexed_pct ≥90，或 unknown to Google ≤10"),
+        "index-coverage-*.json indexed_pct ≥90 且 unknown to Google ≤20"),
     "A.impressions_per_page_month": (
         "schedule-c445c15d-3d89-45e9-9740-2ec5c3806004", "存量刷新与内链加固（Pod A）", 7,
         "下期 status 页均展示 ≥24，且『展示增长 vs 页面扩张』两个分量可查"),
