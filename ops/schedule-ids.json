@@ -1,5 +1,5 @@
 {
- "captured_at": "2026-12-04",
+ "captured_at": "2026-12-07",
  "source": "schedule_list 全量快照",
  "total": 56,
  "items": [
@@ -41,9 +41,10 @@
   {
    "id": "schedule-29a1d8db-772d-44fa-a7e0-234cd69237d4",
    "title": "每日工作总结（发到本会话）",
-   "status": "active",
+   "status": "paused",
    "rrule": "RRULE:FREQ=DAILY",
-   "target_kind": "session"
+   "target_kind": "session",
+   "paused_reason": "并入每日简报（2026-12-07）"
   },
   {
    "id": "schedule-a9005889-8606-45dc-9630-5ac62b020cfc",
@@ -396,5 +397,5 @@
    "target_kind": "session"
   }
  ],
- "note": "2026-12-04 由 schedule_list 全量抓取 + 手动补入当日新建的 2 条一次性任务"
+ "note": "schedule_list 全量快照（12-07 更新：1 个因合并暂停）"
 }

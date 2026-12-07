@@ -1,0 +1,607 @@
+{
+ "generated_at": "2026-12-07",
+ "note": "v7 档位契约；hand_edited=true 的条目人工维护",
+ "slots": [
+  {
+   "id": "schedule-d1078a0c-75e1-454f-98a0-7a2f05a9e1a2",
+   "title": "每日团队管理与派单（R1）",
+   "guild": "G-Ops",
+   "tier": "L3",
+   "cadence": "RRULE:FREQ=DAILY",
+   "upstream": [],
+   "output": "08-execution/tech/<date>-每日团队管理与派单.md",
+   "assertion": "产物存在且非空，末尾含一行结论（判定/数字/下一步）",
+   "write_scope": "08-execution/tech"
+  },
+  {
+   "id": "schedule-095a1661-bf5d-4d5b-b1e5-108c4c04f62e",
+   "title": "浏览器卫生巡检（每 4 小时）",
+   "guild": "G-Ops",
+   "tier": "L1",
+   "cadence": "RRULE:FREQ=DAILY;INTERVAL=1;BYHOUR=8,12,16,20,23;BYMINUTE=20",
+   "upstream": [
+    "无"
+   ],
+   "output": "08-execution/tech/browser-patrol.jsonl",
+   "assertion": "巡检后残留 0",
+   "write_scope": "08-execution/tech"
+  },
+  {
+   "id": "schedule-821b8593-f885-49b4-b73d-e7c980e89685",
+   "title": "部署守卫（每天 3 次：09:00 / 15:00 / 21:00）",
+   "guild": "G-TechGEO",
+   "tier": "L1",
+   "cadence": "RRULE:FREQ=DAILY;BYHOUR=9,15,21;BYMINUTE=0",
+   "upstream": [
+    "无"
+   ],
+   "output": "08-execution/tech/deploy-guard.jsonl",
+   "assertion": "线上指纹一致或已补部署",
+   "write_scope": "08-execution/tech"
+  },
+  {
+   "id": "schedule-48b5bcf4-027a-45e2-93aa-109be6be2558",
+   "title": "表单询盘守夜（R6，每日 4 次告警 + SLA）",
+   "guild": "G-Revenue",
+   "tier": "L2",
+   "cadence": "RRULE:FREQ=DAILY;BYHOUR=9,13,17,21;BYMINUTE=17",
+   "upstream": [
+    "无"
+   ],
+   "output": "08-execution/inquiry/<date>-inquiry-monitor.md",
+   "assertion": "含 tick 三项结论",
+   "write_scope": "08-execution/inquiry"
+  },
+  {
+   "id": "schedule-28613153-91be-4478-854a-1cbbea4f13be",
+   "title": "新询盘 Gmail 兜底通知（每天 4 次，与守夜对齐）",
+   "guild": "G-Revenue",
+   "tier": "L1",
+   "cadence": "RRULE:FREQ=DAILY;BYHOUR=9,13,17,21;BYMINUTE=20",
+   "upstream": [],
+   "output": "08-execution/outbound/<date>-新询盘 Gmail 兜底.md",
+   "assertion": "产物存在且非空，末尾含一行结论（判定/数字/下一步）",
+   "write_scope": "08-execution/inquiry"
+  },
+  {
+   "id": "schedule-a9005889-8606-45dc-9630-5ac62b020cfc",
+   "title": "每日简报（仪表盘格式 · 中国时间 23:30 前送达）",
+   "guild": "G-Revenue",
+   "tier": "L2",
+   "cadence": "RRULE:FREQ=DAILY",
+   "upstream": [
+    "看板刷新"
+   ],
+   "output": "08-execution/daily/<date>-daily-brief.md",
+   "assertion": "含 KPI 表 + 3 条待决",
+   "write_scope": "08-execution/outbound"
+  },
+  {
+   "id": "schedule-8b94b5e1-3491-406c-a573-6aba52e6d7b2",
+   "title": "外联发信后体检（工作日 22:05）",
+   "guild": "G-Revenue",
+   "tier": "L2",
+   "cadence": "RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;UNTIL=20261205T000000",
+   "upstream": [
+    "营销外联"
+   ],
+   "output": "08-execution/outbound/health-<date>.md",
+   "assertion": "退信率与红线距离",
+   "write_scope": "08-execution/outbound"
+  },
+  {
+   "id": "schedule-fe2b5851-8d38-405a-b12f-43652abe83f7",
+   "title": "Gmail 预热邮件清理（每天 08:40）",
+   "guild": "G-Ops",
+   "tier": "L1",
+   "cadence": "RRULE:FREQ=DAILY",
+   "upstream": [],
+   "output": "08-execution/tech/<date>-Gmail 预热邮件清理.md",
+   "assertion": "产物存在且非空，末尾含一行结论（判定/数字/下一步）",
+   "write_scope": "08-execution/tech"
+  },
+  {
+   "id": "schedule-e1378196-cf11-4713-af17-931946138c69",
+   "title": "看板刷新（R6，GSC/GA4 官方 API）",
+   "guild": "G-TechGEO",
+   "tier": "L2",
+   "cadence": "RRULE:FREQ=DAILY",
+   "upstream": [
+    "无"
+   ],
+   "output": "08-execution/daily/dashboard-<date>.json",
+   "assertion": "clicks/impressions 字段齐全",
+   "write_scope": "08-execution/tech"
+  },
+  {
+   "id": "schedule-5aea2952-d0bb-4875-8270-1e84714d7117",
+   "title": "并行团队每日交接单（09:05）",
+   "guild": "G-Ops",
+   "tier": "L1",
+   "cadence": "RRULE:FREQ=DAILY;BYHOUR=9;BYMINUTE=5",
+   "upstream": [],
+   "output": "08-execution/tech/<date>-并行团队每日交接单.md",
+   "assertion": "产物存在且非空，末尾含一行结论（判定/数字/下一步）",
+   "write_scope": "08-execution/tech"
+  },
+  {
+   "id": "schedule-8d50f79e-4bcb-4f65-8835-11dd6b41cc71",
+   "title": "每日进度播报（发到本会话）",
+   "guild": "G-Ops",
+   "tier": "L2",
+   "cadence": "RRULE:FREQ=DAILY",
+   "upstream": [
+    "每日简报"
+   ],
+   "output": "08-execution/daily/<date>-progress-brief.md",
+   "assertion": "文件存在且含「今日最该推进」一条",
+   "write_scope": "08-execution/tech"
+  },
+  {
+   "id": "schedule-837cfcec-8061-4657-9191-5cf91304f629",
+   "title": "每日询盘摘要（09:20 → kerry@anaricharge.com）",
+   "guild": "G-Revenue",
+   "tier": "L1",
+   "cadence": "RRULE:FREQ=DAILY",
+   "upstream": [
+    "询盘守夜"
+   ],
+   "output": "08-execution/inquiry/digests/<date>.md",
+   "assertion": "0 条则不发信",
+   "write_scope": "08-execution/inquiry"
+  },
+  {
+   "id": "schedule-25763395-e753-4fea-b45b-3dbb3f6c3f7c",
+   "title": "内容主编（R3，2026-11-30 起恢复生产；闸门不过不开例外）",
+   "guild": "G-Content",
+   "tier": "L3",
+   "cadence": "RRULE:FREQ=WEEKLY;BYDAY=TU,WE,TH,FR,SA",
+   "upstream": [],
+   "output": "08-execution/content/drafts/<date>-*.md",
+   "assertion": "过 draft_check",
+   "write_scope": "08-execution/content"
+  },
+  {
+   "id": "schedule-ef731484-8682-4eec-9f51-88ddf24adec7",
+   "title": "位次监控（A18，每周六）",
+   "guild": "G-TechGEO",
+   "tier": "L2",
+   "cadence": "RRULE:FREQ=WEEKLY;BYDAY=SA",
+   "upstream": [
+    "看板刷新"
+   ],
+   "output": "08-execution/seo/positions-<date>.md",
+   "assertion": "列出下滑/上升/零点击",
+   "write_scope": "08-execution/tech"
+  },
+  {
+   "id": "schedule-d2f9d3f9-e151-4d91-91bf-21ca221a501b",
+   "title": "内容档 #2（2026-11-30 起恢复：每日第二篇；之前刷新）",
+   "guild": "G-Content",
+   "tier": "L3",
+   "cadence": "RRULE:FREQ=DAILY",
+   "upstream": [],
+   "output": "08-execution/content/drafts/<date>-*.md",
+   "assertion": "过 draft_check",
+   "write_scope": "08-execution/content"
+  },
+  {
+   "id": "schedule-fd1bd4b1-082f-4130-8919-8b23239ebe95",
+   "title": "每日增长脉冲（每天一件推进北极星的事）",
+   "guild": "G-Ops",
+   "tier": "L3",
+   "cadence": "RRULE:FREQ=DAILY",
+   "upstream": [
+    "看板刷新"
+   ],
+   "output": "08-execution/growth/<date>-pulse.md",
+   "assertion": "落一个可验收动作",
+   "write_scope": "08-execution/tech"
+  },
+  {
+   "id": "schedule-52b0d084-96f0-4c40-b900-0a33d7e2d03d",
+   "title": "内容验收 + 索引提交（E1）",
+   "guild": "G-Content",
+   "tier": "L2",
+   "cadence": "RRULE:FREQ=DAILY",
+   "upstream": [
+    "内容"
+   ],
+   "output": "08-execution/index/<date>-submission.md",
+   "assertion": "validate 通过 + 提交条数",
+   "write_scope": "08-execution/content"
+  },
+  {
+   "id": "schedule-6d16da44-8380-4b41-b3d0-93289698b362",
+   "title": "内容档 #3（2026-11-30 起恢复：每日第三篇；之前实测）",
+   "guild": "G-Content",
+   "tier": "L3",
+   "cadence": "RRULE:FREQ=DAILY",
+   "upstream": [],
+   "output": "08-execution/content/drafts/<date>-*.md",
+   "assertion": "过 draft_check",
+   "write_scope": "08-execution/content"
+  },
+  {
+   "id": "schedule-502a013b-c3b4-4dae-81be-bd7476cb615f",
+   "title": "社区引流 / 社媒（R5，Quora + Reddit）",
+   "guild": "G-Content",
+   "tier": "L3",
+   "cadence": "RRULE:FREQ=DAILY",
+   "upstream": [],
+   "output": "08-execution/content/<date>-社区引流 / 社媒.md",
+   "assertion": "产物存在且非空，末尾含一行结论（判定/数字/下一步）",
+   "write_scope": "08-execution/tech"
+  },
+  {
+   "id": "schedule-f0576653-840d-44bc-86c7-723e6a99cb4d",
+   "title": "GSC 请求编入索引（每日 16:30 北京，≤5 个）",
+   "guild": "G-TechGEO",
+   "tier": "L2",
+   "cadence": "RRULE:FREQ=DAILY",
+   "upstream": [
+    "内容验收"
+   ],
+   "output": "08-execution/index/index-submission-<date>.md",
+   "assertion": "≤5 条且逐条 200",
+   "write_scope": "08-execution/tech"
+  },
+  {
+   "id": "schedule-fc8a1568-c149-4f0e-9097-ba3e5cf585d6",
+   "title": "社媒分发（P6，LinkedIn/Quora/Reddit 一稿多用）",
+   "guild": "G-Content",
+   "tier": "L3",
+   "cadence": "RRULE:FREQ=DAILY",
+   "upstream": [],
+   "output": "08-execution/content/<date>-社媒分发.md",
+   "assertion": "产物存在且非空，末尾含一行结论（判定/数字/下一步）",
+   "write_scope": "08-execution/tech"
+  },
+  {
+   "id": "schedule-5e5d6f04-4774-49a6-9cf4-06ecf1985dd8",
+   "title": "关键词策略师（E5，周日选题队列）",
+   "guild": "G-Content",
+   "tier": "L3",
+   "cadence": "RRULE:FREQ=WEEKLY;BYDAY=SU",
+   "upstream": [
+    "GEO"
+   ],
+   "output": "08-execution/content/<date>-keyword-queue.md",
+   "assertion": "≥10 词带意图标注",
+   "write_scope": "08-execution/tech"
+  },
+  {
+   "id": "schedule-c00e2ec4-0dbb-480f-bd02-292a1edb1fda",
+   "title": "周度独立门禁验证（verifier，周日 22:40）",
+   "guild": "G-Ops",
+   "tier": "L2",
+   "cadence": "RRULE:FREQ=WEEKLY;BYDAY=SU",
+   "upstream": [],
+   "output": "08-execution/tech/<date>-周度独立门禁验证.md",
+   "assertion": "产物存在且非空，末尾含一行结论（判定/数字/下一步）",
+   "write_scope": "08-execution/tech"
+  },
+  {
+   "id": "schedule-786fb043-955c-4deb-9718-667ff8712e1d",
+   "title": "周运营总编排（R1 增长操盘手）",
+   "guild": "G-Ops",
+   "tier": "L3",
+   "cadence": "RRULE:FREQ=WEEKLY;BYDAY=MO",
+   "upstream": [],
+   "output": "08-execution/tech/<date>-周运营总编排.md",
+   "assertion": "产物存在且非空，末尾含一行结论（判定/数字/下一步）",
+   "write_scope": "08-execution/tech"
+  },
+  {
+   "id": "schedule-74e5b711-4869-4674-83eb-ce4c2f2280e6",
+   "title": "技术 SEO 巡检 + 收录覆盖（R2）",
+   "guild": "G-TechGEO",
+   "tier": "L2",
+   "cadence": "RRULE:FREQ=WEEKLY;BYDAY=MO",
+   "upstream": [],
+   "output": "08-execution/geo/<date>-技术 SEO 巡检 + .md",
+   "assertion": "产物存在且非空，末尾含一行结论（判定/数字/下一步）",
+   "write_scope": "08-execution/tech"
+  },
+  {
+   "id": "schedule-129ebd8a-0d16-4f0c-8d03-8b87962b130c",
+   "title": "送达率与抑制（A13，每周一）",
+   "guild": "G-Revenue",
+   "tier": "L2",
+   "cadence": "RRULE:FREQ=WEEKLY;BYDAY=MO",
+   "upstream": [
+    "营销外联"
+   ],
+   "output": "08-execution/outbound/deliverability/<date>-deliverability.md",
+   "assertion": "SPF/DKIM/DMARC + 退信率",
+   "write_scope": "08-execution/outbound"
+  },
+  {
+   "id": "schedule-90e0cafb-81de-4cd9-9a24-3d7a69ad97ba",
+   "title": "广告小额验证（A33，≤$100/月，需授权）",
+   "guild": "G-Revenue",
+   "tier": "L3",
+   "cadence": "RRULE:FREQ=WEEKLY;BYDAY=MO",
+   "upstream": [
+    "看板刷新"
+   ],
+   "output": "08-execution/ads/<date>-ads-plan.md",
+   "assertion": "结论=投/不投 + 止损线",
+   "write_scope": "08-execution/tech"
+  },
+  {
+   "id": "schedule-64b5e246-e09c-401f-8219-e5e20906f41a",
+   "title": "数据飞轮复盘与团队自进化（每周一 20:00）",
+   "guild": "G-Revenue",
+   "tier": "L3",
+   "cadence": "RRULE:FREQ=WEEKLY;BYDAY=MO",
+   "upstream": [],
+   "output": "08-execution/outbound/<date>-数据飞轮复盘与团队自进化.md",
+   "assertion": "产物存在且非空，末尾含一行结论（判定/数字/下一步）",
+   "write_scope": "08-execution/tech"
+  },
+  {
+   "id": "schedule-5c574de9-e9c7-431d-adcb-6e4249e69350",
+   "title": "每周营销复盘与插队裁决（R1）",
+   "guild": "G-Revenue",
+   "tier": "L3",
+   "cadence": "RRULE:FREQ=WEEKLY;BYDAY=MO",
+   "upstream": [],
+   "output": "08-execution/outbound/<date>-每周营销复盘与插队裁决.md",
+   "assertion": "产物存在且非空，末尾含一行结论（判定/数字/下一步）",
+   "write_scope": "08-execution/tech"
+  },
+  {
+   "id": "schedule-86b1c05d-514d-44d1-9ef9-97bec446a673",
+   "title": "程序化 SEO（2026-11-30 起恢复批量页）",
+   "guild": "G-TechGEO",
+   "tier": "L3",
+   "cadence": "RRULE:FREQ=WEEKLY;BYDAY=TU",
+   "upstream": [],
+   "output": "08-execution/geo/<date>-程序化 SEO.md",
+   "assertion": "产物存在且非空，末尾含一行结论（判定/数字/下一步）",
+   "write_scope": "08-execution/tech"
+  },
+  {
+   "id": "schedule-0fc0c28c-1ec4-4419-90d1-a1476a55dbbb",
+   "title": "营销外联（Marketing Outbound：PR/媒体/投稿/合作）",
+   "guild": "G-Revenue",
+   "tier": "L3",
+   "cadence": "RRULE:FREQ=WEEKLY;BYDAY=TU,FR",
+   "upstream": [
+    "关键词"
+   ],
+   "output": "08-execution/outbound/<date>-outreach.md",
+   "assertion": "动作数 + 回复数",
+   "write_scope": "08-execution/outbound"
+  },
+  {
+   "id": "schedule-3c4c14ea-e317-4301-b7bc-13fb8a5ae514",
+   "title": "GEO / AI 可见度（P4，两层测量）",
+   "guild": "G-TechGEO",
+   "tier": "L3",
+   "cadence": "RRULE:FREQ=WEEKLY;BYDAY=TU,TH",
+   "upstream": [
+    "看板刷新"
+   ],
+   "output": "08-execution/geo/<date>-geo.md",
+   "assertion": "被引 k/n + CI",
+   "write_scope": "08-execution/geo"
+  },
+  {
+   "id": "schedule-ddab4c70-052a-4e59-b652-b4dd2a4cd0d9",
+   "title": "案例研究工厂（2026-11-30 起恢复：每周 1 篇）",
+   "guild": "G-Content",
+   "tier": "L3",
+   "cadence": "RRULE:FREQ=WEEKLY;BYDAY=TU",
+   "upstream": [],
+   "output": "08-execution/content/<date>-案例研究工厂.md",
+   "assertion": "产物存在且非空，末尾含一行结论（判定/数字/下一步）",
+   "write_scope": "08-execution/tech"
+  },
+  {
+   "id": "schedule-9cf9ed74-5ad4-4ab2-b80d-ab659fd574e8",
+   "title": "页面工厂（2026-11-30 起恢复生成）",
+   "guild": "G-TechGEO",
+   "tier": "L3",
+   "cadence": "RRULE:FREQ=WEEKLY;BYDAY=WE",
+   "upstream": [],
+   "output": "08-execution/geo/<date>-页面工厂.md",
+   "assertion": "产物存在且非空，末尾含一行结论（判定/数字/下一步）",
+   "write_scope": "08-execution/tech"
+  },
+  {
+   "id": "schedule-43caec01-5ddd-4c33-9612-d75ffb67e115",
+   "title": "外链资产化推进（Pod C，每周）",
+   "guild": "G-Ops",
+   "tier": "L3",
+   "cadence": "RRULE:FREQ=WEEKLY;BYDAY=WE",
+   "upstream": [],
+   "output": "08-execution/tech/<date>-外链资产化推进.md",
+   "assertion": "产物存在且非空，末尾含一行结论（判定/数字/下一步）",
+   "write_scope": "08-execution/tech"
+  },
+  {
+   "id": "schedule-47f5708b-f09d-4ed3-9742-205808f086c3",
+   "title": "内链网络与孤儿页治理（P3）",
+   "guild": "G-TechGEO",
+   "tier": "L2",
+   "cadence": "RRULE:FREQ=WEEKLY;BYDAY=WE",
+   "upstream": [
+    "GEO"
+   ],
+   "output": "08-execution/geo/<date>-cluster-links.md",
+   "assertion": "候选页 ≥10 且入链数",
+   "write_scope": "08-execution/geo"
+  },
+  {
+   "id": "schedule-04493417-ff80-4ebe-8483-588c06240510",
+   "title": "法规监测（A04，每周三）",
+   "guild": "G-Revenue",
+   "tier": "L2",
+   "cadence": "RRULE:FREQ=WEEKLY;BYDAY=WE",
+   "upstream": [],
+   "output": "08-execution/outbound/<date>-法规监测.md",
+   "assertion": "产物存在且非空，末尾含一行结论（判定/数字/下一步）",
+   "write_scope": "08-execution/tech"
+  },
+  {
+   "id": "schedule-c9c5fbd0-781d-493c-83f4-a161e63e2d95",
+   "title": "渠道开发（区域集成商/EPC 名单）",
+   "guild": "G-Revenue",
+   "tier": "L3",
+   "cadence": "RRULE:FREQ=WEEKLY;BYDAY=WE",
+   "upstream": [],
+   "output": "08-execution/outbound/<date>-渠道开发.md",
+   "assertion": "产物存在且非空，末尾含一行结论（判定/数字/下一步）",
+   "write_scope": "08-execution/tech"
+  },
+  {
+   "id": "schedule-0f15afe7-a637-4b40-b932-1e459c3e850d",
+   "title": "CRO 转化优化与询盘链路诊断（P5）",
+   "guild": "G-Revenue",
+   "tier": "L3",
+   "cadence": "RRULE:FREQ=WEEKLY;BYDAY=TH",
+   "upstream": [],
+   "output": "08-execution/outbound/<date>-CRO 转化优化与询盘链.md",
+   "assertion": "产物存在且非空，末尾含一行结论（判定/数字/下一步）",
+   "write_scope": "08-execution/inquiry"
+  },
+  {
+   "id": "schedule-d4802806-270b-459d-a52e-577801bb3a8a",
+   "title": "生命周期培育（A32，每周四）",
+   "guild": "G-Revenue",
+   "tier": "L3",
+   "cadence": "RRULE:FREQ=WEEKLY;BYDAY=TH",
+   "upstream": [],
+   "output": "08-execution/outbound/<date>-生命周期培育.md",
+   "assertion": "产物存在且非空，末尾含一行结论（判定/数字/下一步）",
+   "write_scope": "08-execution/tech"
+  },
+  {
+   "id": "schedule-7c417340-f9f4-4df6-9784-7fd0935ab71f",
+   "title": "竞品情报（A05，每周四）",
+   "guild": "G-Revenue",
+   "tier": "L3",
+   "cadence": "RRULE:FREQ=WEEKLY;BYDAY=TH",
+   "upstream": [],
+   "output": "08-execution/outbound/<date>-竞品情报.md",
+   "assertion": "产物存在且非空，末尾含一行结论（判定/数字/下一步）",
+   "write_scope": "08-execution/tech"
+  },
+  {
+   "id": "schedule-20b3230c-fdf1-499a-a7b8-46e1573f4569",
+   "title": "飞轮中间裁决（周四 20:00 · 检查上轮动作完成率）",
+   "guild": "G-Revenue",
+   "tier": "L3",
+   "cadence": "RRULE:FREQ=WEEKLY;BYDAY=TH",
+   "upstream": [],
+   "output": "08-execution/outbound/<date>-飞轮中间裁决.md",
+   "assertion": "产物存在且非空，末尾含一行结论（判定/数字/下一步）",
+   "write_scope": "08-execution/tech"
+  },
+  {
+   "id": "schedule-0739aecf-9410-4d5d-b358-c07fc1458f95",
+   "title": "项目招标信号（A06，每周五）",
+   "guild": "G-Revenue",
+   "tier": "L2",
+   "cadence": "RRULE:FREQ=WEEKLY;BYDAY=FR",
+   "upstream": [],
+   "output": "08-execution/outbound/<date>-项目招标信号.md",
+   "assertion": "产物存在且非空，末尾含一行结论（判定/数字/下一步）",
+   "write_scope": "08-execution/tech"
+  },
+  {
+   "id": "schedule-c445c15d-3d89-45e9-9740-2ec5c3806004",
+   "title": "存量刷新与内链加固（Pod A，机会排序驱动）",
+   "guild": "G-TechGEO",
+   "tier": "L3",
+   "cadence": "RRULE:FREQ=WEEKLY;BYDAY=FR",
+   "upstream": [
+    "GEO"
+   ],
+   "output": "08-execution/geo/<date>-cluster-links.md",
+   "assertion": "候选页 ≥10 且入链数",
+   "write_scope": "08-execution/geo"
+  },
+  {
+   "id": "schedule-269cec5f-4efa-4cbf-8f08-f4186d0f9bb9",
+   "title": "社媒监听（A28，每周五）",
+   "guild": "G-Content",
+   "tier": "L2",
+   "cadence": "RRULE:FREQ=WEEKLY;BYDAY=FR",
+   "upstream": [],
+   "output": "08-execution/content/<date>-社媒监听.md",
+   "assertion": "产物存在且非空，末尾含一行结论（判定/数字/下一步）",
+   "write_scope": "08-execution/tech"
+  },
+  {
+   "id": "schedule-b327fdc4-2279-4c50-9608-f7ead89c80db",
+   "title": "月度策略复盘（A01，每月 15 日）",
+   "guild": "G-Revenue",
+   "tier": "L3",
+   "cadence": "RRULE:FREQ=MONTHLY;BYMONTHDAY=15",
+   "upstream": [],
+   "output": "08-execution/outbound/<date>-月度策略复盘.md",
+   "assertion": "产物存在且非空，末尾含一行结论（判定/数字/下一步）",
+   "write_scope": "08-execution/tech"
+  },
+  {
+   "id": "schedule-72038f99-677a-4ac6-aab0-e2d9e95f341b",
+   "title": "会话治理巡检（每月 1 日）",
+   "guild": "G-Ops",
+   "tier": "L1",
+   "cadence": "RRULE:FREQ=MONTHLY;BYMONTHDAY=1",
+   "upstream": [
+    "无"
+   ],
+   "output": "08-execution/tech/session-hygiene.md",
+   "assertion": "归档条数",
+   "write_scope": "08-execution/tech"
+  },
+  {
+   "id": "schedule-bdfef363-aef0-46ad-9e5f-c90f9d521915",
+   "title": "知识循环（每月 1 日 · 一域做透 → skill 迭代）",
+   "guild": "G-Content",
+   "tier": "L3",
+   "cadence": "RRULE:FREQ=MONTHLY;BYMONTHDAY=1;BYHOUR=10;BYMINUTE=0",
+   "upstream": [],
+   "output": "08-execution/content/<date>-知识循环.md",
+   "assertion": "产物存在且非空，末尾含一行结论（判定/数字/下一步）",
+   "write_scope": "08-execution/tech"
+  },
+  {
+   "id": "schedule-e6465c9d-9f0f-4948-81ff-d9e8efc279fe",
+   "title": "月度归因结账（A37，每月 1 日）",
+   "guild": "G-Revenue",
+   "tier": "L3",
+   "cadence": "RRULE:FREQ=MONTHLY;BYMONTHDAY=1",
+   "upstream": [],
+   "output": "08-execution/outbound/<date>-月度归因结账.md",
+   "assertion": "产物存在且非空，末尾含一行结论（判定/数字/下一步）",
+   "write_scope": "08-execution/tech"
+  },
+  {
+   "id": "schedule-e25cf318-9330-4ce1-9714-fd6e5469bc27",
+   "title": "执行 11 页零点击队列补丁（12-13）",
+   "guild": "G-Ops",
+   "tier": "L2",
+   "cadence": "RRULE:FREQ=DAILY;COUNT=1",
+   "upstream": [],
+   "output": "08-execution/tech/<date>-执行 11 页零点击队列.md",
+   "assertion": "产物存在且非空，末尾含一行结论（判定/数字/下一步）",
+   "write_scope": "08-execution/tech"
+  },
+  {
+   "id": "schedule-9125b72a-7d51-4a93-a9f1-f114fde4acb5",
+   "title": "队列 14 天判定（12-28）",
+   "guild": "G-Ops",
+   "tier": "L2",
+   "cadence": "RRULE:FREQ=DAILY;COUNT=1",
+   "upstream": [],
+   "output": "08-execution/tech/<date>-队列 14 天判定.md",
+   "assertion": "产物存在且非空，末尾含一行结论（判定/数字/下一步）",
+   "write_scope": "08-execution/tech"
+  }
+ ]
+}

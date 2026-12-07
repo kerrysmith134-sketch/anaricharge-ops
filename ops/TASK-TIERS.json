@@ -20,7 +20,9 @@
   {
    "id": "schedule-8d50f79e-4bcb-4f65-8835-11dd6b41cc71",
    "title": "每日进度播报（发到本会话）",
-   "tier": "L3"
+   "tier": "L2",
+   "downgraded_at": "2026-12-07",
+   "downgrade_reason": "输出为模板+既有脚本，不需模型判断（v7 编排瘦身）"
   },
   {
    "id": "schedule-48b5bcf4-027a-45e2-93aa-109be6be2558",
@@ -60,7 +62,9 @@
   {
    "id": "schedule-52b0d084-96f0-4c40-b900-0a33d7e2d03d",
    "title": "内容验收 + 索引提交（E1）",
-   "tier": "L3"
+   "tier": "L2",
+   "downgraded_at": "2026-12-07",
+   "downgrade_reason": "输出为模板+既有脚本，不需模型判断（v7 编排瘦身）"
   },
   {
    "id": "schedule-3c4c14ea-e317-4301-b7bc-13fb8a5ae514",
@@ -80,12 +84,16 @@
   {
    "id": "schedule-a9005889-8606-45dc-9630-5ac62b020cfc",
    "title": "每日简报（仪表盘格式 · 中国时间 23:30 前送达）",
-   "tier": "L3"
+   "tier": "L2",
+   "downgraded_at": "2026-12-07",
+   "downgrade_reason": "输出为模板+既有脚本，不需模型判断（v7 编排瘦身）"
   },
   {
    "id": "schedule-8b94b5e1-3491-406c-a573-6aba52e6d7b2",
    "title": "外联发信后体检（工作日 22:05）",
-   "tier": "L3"
+   "tier": "L2",
+   "downgraded_at": "2026-12-07",
+   "downgrade_reason": "输出为模板+既有脚本，不需模型判断（v7 编排瘦身）"
   },
   {
    "id": "schedule-9cf9ed74-5ad4-4ab2-b80d-ab659fd574e8",
@@ -100,12 +108,16 @@
   {
    "id": "schedule-47f5708b-f09d-4ed3-9742-205808f086c3",
    "title": "内链网络与孤儿页治理（P3）",
-   "tier": "L3"
+   "tier": "L2",
+   "downgraded_at": "2026-12-07",
+   "downgrade_reason": "输出为模板+既有脚本，不需模型判断（v7 编排瘦身）"
   },
   {
    "id": "schedule-04493417-ff80-4ebe-8483-588c06240510",
    "title": "法规监测（A04，每周三）",
-   "tier": "L3"
+   "tier": "L2",
+   "downgraded_at": "2026-12-07",
+   "downgrade_reason": "输出为模板+既有脚本，不需模型判断（v7 编排瘦身）"
   },
   {
    "id": "schedule-0f15afe7-a637-4b40-b932-1e459c3e850d",
@@ -125,7 +137,9 @@
   {
    "id": "schedule-0739aecf-9410-4d5d-b358-c07fc1458f95",
    "title": "项目招标信号（A06，每周五）",
-   "tier": "L3"
+   "tier": "L2",
+   "downgraded_at": "2026-12-07",
+   "downgrade_reason": "输出为模板+既有脚本，不需模型判断（v7 编排瘦身）"
   },
   {
    "id": "schedule-c445c15d-3d89-45e9-9740-2ec5c3806004",
@@ -135,7 +149,9 @@
   {
    "id": "schedule-269cec5f-4efa-4cbf-8f08-f4186d0f9bb9",
    "title": "社媒监听（A28，每周五）",
-   "tier": "L3"
+   "tier": "L2",
+   "downgraded_at": "2026-12-07",
+   "downgrade_reason": "输出为模板+既有脚本，不需模型判断（v7 编排瘦身）"
   },
   {
    "id": "schedule-ef731484-8682-4eec-9f51-88ddf24adec7",
@@ -155,7 +171,9 @@
   {
    "id": "schedule-74e5b711-4869-4674-83eb-ce4c2f2280e6",
    "title": "技术 SEO 巡检 + 收录覆盖（R2）",
-   "tier": "L3"
+   "tier": "L2",
+   "downgraded_at": "2026-12-07",
+   "downgrade_reason": "输出为模板+既有脚本，不需模型判断（v7 编排瘦身）"
   },
   {
    "id": "schedule-129ebd8a-0d16-4f0c-8d03-8b87962b130c",
