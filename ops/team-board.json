@@ -1,6 +1,6 @@
 {
- "updated_at": "2026-12-04",
- "cycle": "W48 (2026-11-24 → 2026-11-30)",
+ "updated_at": "2026-12-07",
+ "cycle": "W50 (2026-12-07 → 2026-12-13)",
  "manager": "R1",
  "members": [
   "R1",
@@ -20,7 +20,7 @@
    "id": "G1",
    "metric": "收录率",
    "target": "≥90%",
-   "current": "94.0% (318/318, index-coverage-20261130.json)",
+   "current": "97.3% (328/328, index-coverage-full-20261204.json)",
    "owner": "R2",
    "status": "on_track"
   },
@@ -36,23 +36,25 @@
    "id": "G3",
    "metric": "外联有效动作 C.outreach_actions",
    "target": "≥40",
-   "current": "36/40",
+   "current": "39/40",
    "owner": "R4",
-   "status": "at_risk"
+   "status": "at_risk",
+   "action": "R4：12-09 前补 1 次有效外联动作（本周 39/40）；若仍缺，周五复盘时改口径而非改数字"
   },
   {
    "id": "G4",
    "metric": "引用域",
    "target": "≥5",
-   "current": "6",
+   "current": "4",
    "owner": "R4",
-   "status": "on_track"
+   "status": "at_risk",
+   "action": "R4/P4：12-13 前拿到 1 个新引用域（现 4/5）；优先已回复媒体的署名/链接位"
   },
   {
    "id": "G5",
    "metric": "内容上线",
    "target": "≥5 篇/周",
-   "current": "本周 40 篇",
+   "current": "本周 47 篇",
    "owner": "R3",
    "status": "on_track"
   },
@@ -60,7 +62,7 @@
    "id": "G6",
    "metric": "GA4 数据链路",
    "target": "page_view + 4 漏斗事件可用",
-   "current": "昨日 page_view 20 / form_start None",
+   "current": "昨日 page_view 9 / form_start 7",
    "owner": "R6",
    "status": "on_track"
   },
@@ -68,7 +70,7 @@
    "id": "G7",
    "metric": "社媒发布",
    "target": "≥3 条/周且 0 失败",
-   "current": "本周 10 条",
+   "current": "本周 13 条",
    "owner": "R5",
    "status": "on_track"
   }
@@ -264,15 +266,18 @@
    "subject": "A07 渠道首触：捷克/罗马尼亚 2 封草稿",
    "owner": "R4",
    "due": "2026-12-22",
-   "status": "review",
-   "evidence": [],
+   "status": "done",
+   "evidence": [
+    "08-execution/marketing-outbound/2026-12-06-integrator-firsttouch-drafts.md"
+   ],
    "result": "2 封首触草稿，待授权",
    "started": "2026-11-27",
    "expect_metric": "outreach_actions",
    "priority": "P2",
    "blocked_by": [],
    "postponed_reason": "外联 34/40",
-   "effect_none": "outreach_actions 未见改善（36）"
+   "effect_none": "outreach_actions 未见改善（36）",
+   "closed_note": "12-06 已发 3 封首触（COM Electric/ACTOM Kenya/CATEC），Brevo delivered 3/3"
   },
   {
    "id": "P2-5",
@@ -403,7 +408,8 @@
    "expect_metric": "indexed_pct",
    "priority": "P2",
    "boost_reason": "收录审计反馈新增",
-   "reassigned_note": "R2 连续 4 天未交付，换派 P3（其内链轮已爬 328 页/17,621 边，可直接挑 es/ru 页补链接）"
+   "reassigned_note": "R2 连续 4 天未交付，换派 P3（其内链轮已爬 328 页/17,621 边，可直接挑 es/ru 页补链接）",
+   "baseline": 97.2560975609756
   },
   {
    "id": "M-20261201-1",
@@ -499,6 +505,51 @@
    "expect_metric": "",
    "priority": "P2",
    "boost_reason": "NEUTRAL 待处置"
+  },
+  {
+   "id": "D-20261205-1",
+   "subject": "Quora 发布重试：酒店 host 收益分成答案（12-05 限流 Try again）",
+   "owner": "R5",
+   "due": "2026-12-06",
+   "status": "open",
+   "evidence": [],
+   "result": "答案上线并逐页实核（answer URL）",
+   "started": "2026-12-05",
+   "expect_metric": "",
+   "priority": "P1",
+   "boost_reason": "发布被限流"
+  },
+  {
+   "id": "D-20261205-2",
+   "subject": "Brevo 接通：订阅入口 + double opt-in → list 3；验证询盘 consent=1 进列表；硬退清洗",
+   "owner": "R4",
+   "due": "2026-12-08",
+   "status": "open",
+   "evidence": [],
+   "result": "一条 consent=1 的真实链路（D1→Brevo list 3）+ 订阅入口上线 + 6 封硬退来源清单",
+   "started": "2026-12-05",
+   "expect_metric": "",
+   "priority": "P1",
+   "boost_reason": "Brevo 审计：campaign/newsletter 未启动",
+   "blocked_by_authorization": "方案 A（公开订阅入口）需用户确认；首封群发需授权"
+  },
+  {
+   "id": "D-20261205-3",
+   "subject": "询盘成功页完整性：Turnstile 失败时仍显示 Thank you（D1 记 turnstile_failed）→ 成功页要区分「已记录/未确认」",
+   "owner": "R6",
+   "due": "2026-12-08",
+   "status": "done",
+   "evidence": [
+    "site/inquiry.html",
+    "site/ru/inquiry.html",
+    "site/es/inquiry.html"
+   ],
+   "result": "成功页按 D1 status 显示两态；失败态给出邮件/WhatsApp 兜底",
+   "started": "2026-12-05",
+   "expect_metric": "",
+   "priority": "P1",
+   "boost_reason": "QA 实测发现",
+   "closed_note": "2916ad14：三语成功页读 anari_d1_status；fail → \"on its way\" + 邮件/WhatsApp 兜底（实测两态）；ok → received"
   }
  ],
  "feedback_rules": {
@@ -510,5 +561,6 @@
   "content_week<5": "P1-3 提权（其余 P2 内容任务顺延）",
   "task started>=7d 且 expect_metric 无变化": "任务标记 effect_none，换策略（不重复同一动作）",
   "owner 连续 2 天无产出": "换派更小任务（拆分）"
- }
+ },
+ "refreshed_by": "board_refresh.py"
 }

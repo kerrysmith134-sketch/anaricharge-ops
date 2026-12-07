@@ -43,10 +43,26 @@ scripts/        可复跑脚本（拉数/校验/同步）
 | R9 | 发布走 PR + Gatekeeper 自动合并，分支名必须以 `seo/ content/ chore/ docs/ week` 开头才触发。 | `.github/workflows/pr-gatekeeper.yml` |
 | R10 | **浏览器卫生（全员强制，含子 agent 与定时任务会话）**：① 开跑前 `wb.py hygiene` 清残留；② 同一时刻只留 1–2 个标签，能复用就复用（`newTab:false`）；③ 结束前再跑 `hygiene` 并确认 `✅ 浏览器已清空`；④ 优先用 `ops.py`（自带 cleanup）。**2026-11-10 起改为三层机制，不再靠自觉**：(a) `wb.py` 进程退出 **atexit 自动关闭本进程碰过的会话标签**（脚本异常/提前 return 也不漏；排查时用 `WB_KEEP_TABS=1`）；(b) 关键脚本 `approval.py` / `geo_ai_layer.py` 已包 `try/finally`；(c) **哨兵档位每 4 小时跑 `scripts/browser/patrol.py --quiet`**，发现残留自动清理并写台账 `08-execution/tech/browser-patrol.jsonl`。复查发现漏点：社区发布 `approval.py`、周三 GEO `geo_ai_layer.py` 开标签后不关。 | 2026-11-07 用户要求 + 2026-11-10 用户复查 |
 | R11 | **防重复劳动（全员强制）**：任何渠道/资产工作动手前必须 `python3 scripts/metrics/prior_art.py <关键词>`，搜 `05-records/` `01-inventory/` `02-skills/` `03-workflows/`；命中先读再决定，没命中才当新领域。**起因**：2026-11-07 我把 UNGM 当新机会重新盘点（实际 10-22 已注册 Basic #1290463 / 27 机构 / 7 个 UNSPSC 码 / 32 条公告已扫，且决策 A4 已定"只作外链渠道不获客"），又把"自助目录"当新发现（实际 10-17 已做 6 家字段级实测 + 12 候选 + 4 排除）。`05-records/` 就是记忆，不查等于失忆。 | 2026-11-07 用户纠正 |
+
 | R12 | **发布前强制分支检查（全员强制）**：发布（push 到 main）只能从 **main 分支**且必须是 fast-forward。 仓库里已有两道机制，**不要绕过**：① `scripts/hooks/pre-push`（版本化、随 `install-hooks.sh` 安装） 非 main 分支直接拒绝；② 唯一发布入口 `bash scripts/tools/publish.sh "commit message"` = 分支检查 → 四道门禁（validate / check-facts / 入链审计 / ci-static-checks）→ 提交(仅指定路径) → 推送 → 线上 200 复核。 **起因**：2026-11-10/11 各发生一次「在并行会话的分支上 commit，`git add -A` 把别人未完成的页面一起推上 main」。 确需推分支做 PR 时：`ANARI_ALLOW_BRANCH_PUSH=1 git push origin <branch>`。**每次站点改动必须同一轮内完成「提交 + 部署 + 一致性核对」**（用户 2026-11-12 明确要求）：`publish.sh` 第 5 步会自动读线上 `/deploy-manifest.json` 与本地 HEAD 比对，落后就**自动调用** `scripts/tools/deploy-site.sh` 补部署并复核（`SKIP_AUTO_DEPLOY=1` 可关）；单独核对用 `bash scripts/tools/deploy-sync-check.sh`（0=同步 / 1=落后）。**部署复核**：站点 = Worker `anaricharge-website`（静态资源），push 后等 ~2 分钟验证线上；若 5–10 分钟仍没变（字节/etag 不动），说明 CF Workers Builds 没跑成功，用 `bash scripts/tools/deploy-site.sh` 手动部署并复核 200（2026-11-12 实测案例 f6e01ef）。 | 用户要求 2026-11-11 |
 | R13 | **会话治理（全员强制，2026-11-12 用户要求）**：① **排期任务禁止用 `target.kind="new"`**——每次运行新建会话会导致一年几千个会话（实测旧配置每月 +314 个）；默认投递到固定会话（`this_session` 或指定 session）；② 同一主体/团队的工作必须在**同一个会话**里延续，不按"每天一次"开新会话；③ 上下文满了靠 harness 自动压缩，**持久状态一律落文件**（`08-execution/`、`ops/`），会话只作工作台；④ 每月 1 日跑 `python3 scripts/tools/session_hygiene.py`，用 `--archive-days 30 --apply` 归档 30 天未动的旧会话（移动到 `~/.dsh/sessions-archive/`，可逆，保护当前会话与排期引用会话）。策略文档：`08-execution/tech/2026-11-12-SESSION-POLICY.md`。 | 用户要求 2026-11-12 |
 
 | R14 | **档位分级 + 独立验证 + 写作用域（2026-11-17 起，全员强制）**：① **档位分级**：所有排期任务必须标 tier —— `L1` 纯脚本（秒级、零判断：哨兵/清理/兜底通知/摘要/会话治理）、`L2` 快模型+脚本（看板/守夜/送达率/位次）、`L3` 强模型判断（内容/策略/飞轮/复盘）；台账在 `ops/TASK-TIERS.json`。新增档位必须登记 tier，`L1` 禁止做任何解释性写作。② **独立验证（verifier 必须独立重跑）**：任何人报告"门禁全绿"都必须在**合并后的 HEAD** 上重跑 `bash 06-site/anari-new-site/scripts/tools/verify-gates.sh`，把命令与输出原文归档到 `08-execution/tech/gate-runs/`；**不采信构建方自述的通过率**（起因：2026-11-17 并行提交自述 12/12，实测 8/12，还回退了部署脚本、恢复了 32 个已删页）。③ **写作用域 + 变基守卫**：发布前跑 `bash scripts/tools/gate-preflight.sh --scope "<前缀,...>"`（`publish.sh` 第 3.5 步已内置，`SCOPE=` 传入作用域）：分支必须 main、落后上游即拒绝、改动必须落在声明作用域内。`channel_lock.py` 只防"同时"，防不住"先后覆盖"——对外发送前还要查 `Sent` 里近 24h 是否已发过同一收件人。 | 用户要求 2026-11-17 |
+
+---
+
+### R10 补充：浏览器「点名制」（2026-12-07 用户指出有人跑完不关标签）
+- **真实残留记录**（`08-execution/tech/browser-patrol.jsonl`）：`brevo` 13 个（11-22/23 连 4 次，登录页）、
+  `quora` 2 个（11-10、11-27）。其余会话 0 残留。
+- **现在会点名**：`wb.py` 每次 `nav` 写 `08-execution/tech/tab-owners.jsonl`（session/url/argv），
+  `patrol.py` 把残留与打开者一起写台账；`python3 scripts/browser/leaker_board.py` 出排行。
+- **三条硬规矩**：
+  1. **Brevo / GSC / Gmail 一律走 API**（`brevo_crm.py` / `gsc_pull.py` / Gmail 脚本），
+     **不要用浏览器开 app.brevo.com**——历史上 13 个残留全来自 Brevo 登录页。
+  2. 任何浏览器任务**结束必须** `python3 scripts/browser/wb.py hygiene` 并确认输出 `✅ 浏览器已清空`；
+     没确认等于没做完。
+  3. **连续 2 次巡检残留的档位暂停**，先修脚本再加回排期（不清空就继续跑等于放任）。
+- 需要留标签排查时显式 `WB_KEEP_TABS=1`，并在报告里说明原因。
 
 ---
 

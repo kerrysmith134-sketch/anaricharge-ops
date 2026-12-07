@@ -106,6 +106,12 @@ class WB:
 
     # ---------- tools ----------
     def nav(self, url, new_tab=True, group_title=None):
+        # 2026-12-07：记录「谁开的标签」——patrol 报残留时能点名到脚本，
+        # 否则只能看到 session 名（brevo/quora），无法"传达到位"。
+        try:
+            _log_tab_owner(self.session, url)
+        except Exception:  # noqa: BLE001
+            pass
         a = {"url": url, "newTab": new_tab}
         if group_title:
             a["group_title"] = group_title
@@ -318,6 +324,20 @@ def _session_live(s):
         return "has no tab" not in str(e)
     except Exception:  # noqa: BLE001
         return True
+
+
+def _log_tab_owner(session, url):
+    """把「谁开了哪个标签」写进台账，供 patrol 点名。失败不影响主流程。"""
+    import json as _json, os as _os, time as _time
+    path = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..",
+                         "08-execution", "tech", "tab-owners.jsonl")
+    path = _os.path.normpath(path)
+    _os.makedirs(_os.path.dirname(path), exist_ok=True)
+    row = {"at": _time.strftime("%Y-%m-%dT%H:%M:%S"), "session": session,
+           "url": (url or "")[:160], "argv": _os.environ.get("ANARI_TAB_OWNER")
+           or " ".join(_os.sys.argv)[:160]}
+    with open(path, "a", encoding="utf-8") as f:
+        f.write(_json.dumps(row, ensure_ascii=False) + "\n")
 
 
 def cleanup_all(verbose=True):

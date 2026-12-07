@@ -47,9 +47,43 @@ def main():
     for f in found:
         print(f"   {f['session']:12s} {f['count']} 个  {', '.join(f['titles'][:2])}")
     closed = cleanup_all(verbose=False)
-    after = sum(x["count"] for x in tabs_all()) if callable(tabs_all) else 0
+    left = tabs_all() if callable(tabs_all) else []
+    after = sum(x["count"] for x in left)
+    # 2026-12-07：11-22/11-23 连 4 次「需要清理但 closed=0」，台账看不出原因。
+    # 关不掉就逐会话再关一次，并记录失败会话与错误（不再静默 pass）。
+    failed = []
+    if after:
+        for s in [x["session"] for x in left]:
+            try:
+                from wb import WB
+                n = (WB(session=s).close_session() or {}).get("closed", 0)
+                if n:
+                    closed += n
+            except Exception as e:  # noqa: BLE001
+                failed.append({"session": s, "error": str(e)[:80]})
+        left = tabs_all() if callable(tabs_all) else []
+        after = sum(x["count"] for x in left)
+    # 点名：读 tab-owners 台账，找各残留会话最近一次打开者
+    owners = []
+    try:
+        op = os.path.join(WS, "08-execution", "tech", "tab-owners.jsonl")
+        if os.path.exists(op):
+            import json as _j
+            rows = [_j.loads(l) for l in open(op, encoding="utf-8") if l.strip()][-500:]
+            for x in found:
+                cands = [r for r in rows if r.get("session") == x["session"]]
+                if cands:
+                    owners.append({"session": x["session"],
+                                   "last_open_by": cands[-1].get("argv", "")[:120],
+                                   "last_open_url": cands[-1].get("url", "")[:80]})
+    except Exception:  # noqa: BLE001
+        pass
     rec = {"at": dt.datetime.now().isoformat(timespec="seconds"),
            "leftover_total": total, "sessions": found, "closed": closed, "after": after}
+    if failed:
+        rec["close_failed"] = failed
+    if owners:
+        rec["owners"] = owners
     os.makedirs(os.path.dirname(LEDGER), exist_ok=True)
     with open(LEDGER, "a", encoding="utf-8") as f:
         f.write(json.dumps(rec, ensure_ascii=False) + "\n")
