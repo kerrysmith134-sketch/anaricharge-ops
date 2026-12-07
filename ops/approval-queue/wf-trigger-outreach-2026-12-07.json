@@ -1,0 +1,27 @@
+{
+ "id": "wf-trigger-outreach-2026-12-07",
+ "workflow": "wf-trigger-outreach",
+ "name": "外联动作<40 → 自动起草 1 个目录提交",
+ "created": "2026-12-07",
+ "trigger": "outreach_actions < 40",
+ "trigger_value": 39,
+ "status": "pending_approval",
+ "approval": "requires_user",
+ "steps": [
+  {
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "/Users/kerrychu/anari-charge-website/08-execution/marketing-outbound/2026-12-07-auto-directory-draft.md"
+   ]
+  }
+ ],
+ "produces": {
+  "type": "directory_submission_draft",
+  "file": "08-execution/marketing-outbound/2026-12-07-auto-directory-draft.md"
+ },
+ "guards": [
+  "不擅自提交，只出草稿",
+  "目标优先 directory 类型且未投递过的站点"
+ ]
+}

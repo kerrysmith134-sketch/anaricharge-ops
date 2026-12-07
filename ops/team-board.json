@@ -20,9 +20,9 @@
    "id": "G1",
    "metric": "收录率",
    "target": "≥90%",
-   "current": "97.3% (328/328, index-coverage-full-20261204.json)",
+   "current": "85.2% (413/413, index-coverage-full-20261207.json)",
    "owner": "R2",
-   "status": "on_track"
+   "status": "at_risk"
   },
   {
    "id": "G2",
@@ -45,9 +45,9 @@
    "id": "G4",
    "metric": "引用域",
    "target": "≥5",
-   "current": "4",
+   "current": "6",
    "owner": "R4",
-   "status": "at_risk",
+   "status": "on_track",
    "action": "R4/P4：12-13 前拿到 1 个新引用域（现 4/5）；优先已回复媒体的署名/链接位"
   },
   {
@@ -62,7 +62,7 @@
    "id": "G6",
    "metric": "GA4 数据链路",
    "target": "page_view + 4 漏斗事件可用",
-   "current": "昨日 page_view 9 / form_start 7",
+   "current": "昨日 page_view 7 / form_start 4",
    "owner": "R6",
    "status": "on_track"
   },
@@ -70,9 +70,9 @@
    "id": "G7",
    "metric": "社媒发布",
    "target": "≥3 条/周且 0 失败",
-   "current": "本周 13 条",
+   "current": "本周 1 条",
    "owner": "R5",
-   "status": "on_track"
+   "status": "at_risk"
   }
  ],
  "tasks": [
@@ -401,7 +401,7 @@
    "subject": "NEUTRAL 19 条处置：es/ru 译文页补内链 + regulations 页从 sitemap 评估去留",
    "owner": "P3-internal-links",
    "due": "2026-12-02",
-   "status": "open",
+   "status": "review",
    "evidence": [],
    "result": "NEUTRAL 从 19 降到 ≤12 或给出剔除清单",
    "started": "2026-11-30",
@@ -409,7 +409,8 @@
    "priority": "P2",
    "boost_reason": "收录审计反馈新增",
    "reassigned_note": "R2 连续 4 天未交付，换派 P3（其内链轮已爬 328 页/17,621 边，可直接挑 es/ru 页补链接）",
-   "baseline": 97.2560975609756
+   "baseline": 97.2560975609756,
+   "effect_none": "indexed_pct 未见改善（85.23002421307507）"
   },
   {
    "id": "M-20261201-1",
@@ -497,14 +498,15 @@
    "id": "D-20261203-3",
    "subject": "NEUTRAL 16 条 unknown 页：输出 keep/fix/remove 清单（只读分析，供 P3 执行）",
    "owner": "R2",
-   "due": "2026-12-04",
+   "due": "2026-12-11",
    "status": "open",
    "evidence": [],
    "result": "16 条逐页判定 + 依据（展示/意图/是否有替代页）",
    "started": "2026-12-03",
    "expect_metric": "",
    "priority": "P2",
-   "boost_reason": "NEUTRAL 待处置"
+   "boost_reason": "NEUTRAL 待处置",
+   "postponed_reason": "收录 85.2% <90%"
   },
   {
    "id": "D-20261205-1",

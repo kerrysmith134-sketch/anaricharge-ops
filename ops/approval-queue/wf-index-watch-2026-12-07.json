@@ -1,0 +1,27 @@
+{
+ "id": "wf-index-watch-2026-12-07",
+ "workflow": "wf-index-watch",
+ "name": "收录缺口 → 补提交清单",
+ "created": "2026-12-07",
+ "status": "auto_done",
+ "approval": "auto_execute_readonly",
+ "steps": [
+  {
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "          D.pipeline_usd             80000    目标 80000  进度 100.0%",
+    "          落后项: A.index_coverage_pct, B.inquiries, C.outreach_actions, C.referring_domains",
+    "→ /Users/kerrychu/anari-charge-website/08-execution/dashboard/north-star-2026-12-07.json"
+   ]
+  }
+ ],
+ "produces": {
+  "type": "index_submit_list",
+  "file": "08-execution/index/PENDING.md"
+ },
+ "guards": [
+  "只提交 ≤5 URL/日",
+  "不重复提交同 URL（读 gsc/index-requests-*.jsonl）"
+ ]
+}
