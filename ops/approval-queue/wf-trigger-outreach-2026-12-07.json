@@ -5,7 +5,7 @@
  "created": "2026-12-07",
  "trigger": "outreach_actions < 40",
  "trigger_value": 39,
- "status": "pending_approval",
+ "status": "approved",
  "approval": "requires_user",
  "steps": [
   {
@@ -23,5 +23,6 @@
  "guards": [
   "不擅自提交，只出草稿",
   "目标优先 directory 类型且未投递过的站点"
- ]
+ ],
+ "decided_at": "2026-12-07T12:41:51"
 }

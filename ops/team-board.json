@@ -190,8 +190,10 @@
    "subject": "周六位次监控 + 3 个 pos11-20 高展示页处置",
    "owner": "A18",
    "due": "2026-11-30",
-   "status": "open",
-   "evidence": [],
+   "status": "done",
+   "evidence": [
+    "08-execution/tech/2026-12-07-a18-position-disposition.md"
+   ],
    "result": "3 个 pos11-20 页各有处置（内链/内容），不改 title",
    "started": "2026-11-27",
    "expect_metric": "position",
@@ -204,7 +206,9 @@
     "D-20261129-2",
     "D-20261129-3"
    ],
-   "escalate_to": "R3"
+   "escalate_to": "R3",
+   "closed_note": "A18 位次处置闭环：2 页补内链 +1 页诊断排期，发布 490bbb07",
+   "closed_at": "2026-12-07"
   },
   {
    "id": "P1-8",
@@ -226,13 +230,17 @@
    "subject": "pSEO 第二刀：markets 剩余同质子集合并 spec",
    "owner": "P3",
    "due": "2026-12-04",
-   "status": "open",
-   "evidence": [],
+   "status": "done",
+   "evidence": [
+    "08-execution/tech/2026-12-07-pseo-second-cut-spec.md"
+   ],
    "result": "第二刀 spec 含 URL 数与收录影响预估",
    "started": "2026-11-27",
    "expect_metric": "",
    "priority": "P2",
-   "blocked_by": []
+   "blocked_by": [],
+   "closed_note": "pSEO 第二刀 spec 交付（55 markets 页 0 展示，建议合并 33 页）",
+   "closed_at": "2026-12-07"
   },
   {
    "id": "P2-2",
@@ -386,15 +394,19 @@
    "subject": "位次最小处置：只做 maintenance 页 1 个内链（pos 17.9 / 171 展示）",
    "owner": "R3",
    "due": "2026-11-30",
-   "status": "open",
-   "evidence": [],
+   "status": "done",
+   "evidence": [
+    "08-execution/tech/2026-12-07-a18-position-disposition.md"
+   ],
    "result": "1 处内链上线 + 线上 200",
    "started": "2026-11-29",
    "expect_metric": "",
    "priority": "P1",
    "boost_reason": "连续2天无产出→拆小",
    "parent": "P1-7",
-   "reassigned_note": "A18 连续 3 天无产出，换派 R3（内容侧可执行）"
+   "reassigned_note": "A18 连续 3 天无产出，换派 R3（内容侧可执行）",
+   "closed_note": "maintenance 页内链已闭环（4 条入链+2 条新入链）",
+   "closed_at": "2026-12-07"
   },
   {
    "id": "D-20261130-1",
