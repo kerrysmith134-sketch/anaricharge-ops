@@ -209,20 +209,34 @@ def activate_chrome():
 
 
 def main():
-    args = [a for a in sys.argv[1:] if a != "--skip-indexed"]
+    args = [a for a in sys.argv[1:] if a not in ("--skip-indexed", "--force")]
     skip = "--skip-indexed" in sys.argv
     if not args:
         print(__doc__)
         return 2
     # 2026-12-07：参数卫生。实测有会话把 `--urls` / `--help` 当 URL 传进来，
     # 结果在台账里留下 no_input 垃圾行。这里直接拒绝任何以 "-" 开头的参数。
-    bad = [a for a in args if a.startswith("-")]
+    bad = [a for a in args if a.startswith("-") or "," in a or not a.startswith("http")]
     if bad:
         print("❌ 不认识这些参数：%s\n（本脚本只接受 URL；--help 看用法）" % " ".join(bad))
         return 2
-    activate_chrome()
+    # 2026-12-08：跨会话配额纪律。12-07 实测两个会话各自"≤5"，合起来打了 9 条。
+    # 开跑前读当天台账，成功数已满 5 就默认不跑（--force 显式放行）。
     os.makedirs(OUT_DIR, exist_ok=True)
     log = os.path.join(OUT_DIR, "index-requests-%s.jsonl" % TODAY)
+    done = 0
+    if os.path.exists(log):
+        for _line in open(log, encoding="utf-8"):
+            try:
+                _r = json.loads(_line)
+            except Exception:  # noqa: BLE001
+                continue
+            if _r.get("result") in ("requested", "already_indexed_recrawl_requested", "already_indexed"):
+                done += 1
+    if done >= 5 and "--force" not in sys.argv:
+        print("⏭ 今天的成功提交已有 %d 条（≥5），按配额纪律跳过；确需继续加 --force" % done)
+        return 0
+    activate_chrome()
     results = {}
     for i, url in enumerate(args):
         res = "fail"
