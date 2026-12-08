@@ -44,6 +44,20 @@ def main():
     c = json.load(open(COH, encoding="utf-8"))
     prim = set(c["primary_group"]["pages"])
     src = json.load(open(latest_gsc(), encoding="utf-8"))
+    # 2026-12-08 修：位次基线会被真实数据漂移（feasibility 页当天 +3.70），
+    # 一旦触发「恶化超阈」闸，脚本会在执行证据闸之前 return，导致 case 3/6 假失败。
+    # 做法：fixture 的 position 对齐 cohort 基线，让"正常路径"真的正常；
+    # 位次恶化专门由 case 5 造（+20），不依赖真实漂移。
+    _base = {}
+    for _pg in (c.get("pages") or []):
+        _u = (_pg.get("url") or "").replace("https://www.anaricharge.com", "")
+        _p = _pg.get("position")
+        if _u and _p:
+            _base[_u] = float(_p)
+    for _r in src["pages"]:
+        _u = _r["page"].replace("https://www.anaricharge.com", "")
+        if _u in _base:
+            _r["position"] = _base[_u]
     win = {"start": c["window"]["starts_at"], "end": c["window"]["window_end"]}
     tmp = tempfile.mkdtemp(prefix="cohort-gate-")
 
