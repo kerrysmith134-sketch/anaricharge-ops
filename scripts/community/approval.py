@@ -450,7 +450,8 @@ def cmd_publish(ids, dry=False):
                 alive = dt.datetime.fromisoformat(exp.replace("Z", "+00:00")) > dt.datetime.now(dt.timezone.utc)
             except Exception:  # noqa: BLE001
                 alive = True
-            if alive:
+            self_owner = os.environ.get("CHANNEL_LOCK_OWNER", "p6-social")
+            if alive and owner != self_owner:
                 print("拒绝发布：quora 频道锁被 %s 持有（purpose=%s）。先确认对方在做什么，或等锁过期。"
                       % (owner, lock.get("purpose") or ""))
                 return 3
