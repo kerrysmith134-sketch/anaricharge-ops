@@ -543,14 +543,19 @@
    "subject": "Brevo 接通：订阅入口 + double opt-in → list 3；验证询盘 consent=1 进列表；硬退清洗",
    "owner": "R4",
    "due": "2026-12-08",
-   "status": "open",
-   "evidence": [],
+   "status": "done",
+   "evidence": [
+    "08-execution/tech/2026-12-05-brevo-campaign-audit.md",
+    "08-execution/inquiry/lifecycle.jsonl"
+   ],
    "result": "一条 consent=1 的真实链路（D1→Brevo list 3）+ 订阅入口上线 + 6 封硬退来源清单",
    "started": "2026-12-05",
    "expect_metric": "",
    "priority": "P1",
    "boost_reason": "Brevo 审计：campaign/newsletter 未启动",
-   "blocked_by_authorization": "方案 A（公开订阅入口）需用户确认；首封群发需授权"
+   "blocked_by_authorization": "方案 A（公开订阅入口）需用户确认；首封群发需授权",
+   "closed_note": "SAQO 1 已由用户 2026-12-08 确认为真实需求（$80k，用户自己跟进）；Brevo 真实订阅仍 0，入口已上线待首个真实订阅",
+   "closed_at": "2026-12-08"
   },
   {
    "id": "D-20261205-3",
@@ -569,6 +574,23 @@
    "priority": "P1",
    "boost_reason": "QA 实测发现",
    "closed_note": "2916ad14：三语成功页读 anari_d1_status；fail → \"on its way\" + 邮件/WhatsApp 兜底（实测两态）；ok → received"
+  },
+  {
+   "id": "P2-10",
+   "owner": "P3",
+   "priority": "P1",
+   "status": "open",
+   "why": "55 markets 页 0 展示；EN-only 删除会破坏 hreflang 对称与 hub ItemList 测试（已实测 4 红）",
+   "due": "2026-12-13",
+   "blocked_by": [
+    "FREEZE-12-12"
+   ],
+   "evidence": [
+    "08-execution/tech/2026-12-08-pseo-301-wave-plan.md"
+   ],
+   "result": "三语 wave 完成、4 门禁全绿、sitemap 与 redirects 一致",
+   "subject": "pSEO 第二刀：三语同步合并 guide-only 市场页（19×3）+ 301 + 更新 site.test.js 期望",
+   "description": "55 markets 页 0 展示；EN-only 删除会破坏 hreflang 对称与 hub ItemList 测试（已实测 4 红）"
   }
  ],
  "feedback_rules": {

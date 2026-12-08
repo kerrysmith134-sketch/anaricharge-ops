@@ -3,7 +3,7 @@
  "workflow": "wf-outreach-followup",
  "name": "外联跟进窗口 → 草稿",
  "created": "2026-12-08",
- "status": "pending_approval",
+ "status": "rejected",
  "approval": "requires_user",
  "steps": [
   {
@@ -23,5 +23,7 @@
  "guards": [
   "每目标只跟一次",
   "发前 suppression + channel_lock + 24h 去重"
- ]
+ ],
+ "decided_at": "2026-12-08T14:55:39",
+ "reason": "生成器未产出草稿（文件为空），无目标可发；外联跟进由 R4 手工流程接管"
 }
