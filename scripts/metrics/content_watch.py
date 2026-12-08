@@ -85,6 +85,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--gsc", default=None)
     ap.add_argument("--seed", action="store_true")
+    ap.add_argument("--seed-queries", action="store_true",
+                    help="只把当前 top50 查询写进已有基线（不重置页面基线）")
     a = ap.parse_args()
 
     gpath = a.gsc or newest_gsc()
@@ -92,6 +94,18 @@ def main():
         sys.exit("找不到 GSC 拉取文件")
     d, cur = load(gpath)
     win = d.get("window", {})
+
+    if a.seed_queries:
+        if not os.path.exists(BASE):
+            sys.exit("还没有基线：先跑 --seed")
+        base = json.load(open(BASE))
+        base["queries"] = [{"query": q["query"], "imp": q["impressions"], "pos": q.get("position")}
+                           for q in (d.get("queries") or [])[:50]]
+        base["queries_seeded"] = d.get("generated_at", "")[:10]
+        json.dump(base, open(BASE, "w"), ensure_ascii=False, indent=1)
+        open(BASE, "a").write("\n")
+        print(f"queries seeded into baseline: {len(base['queries'])} (from {os.path.basename(gpath)})")
+        return
 
     if a.seed:
         base = {
@@ -136,6 +150,26 @@ def main():
                   f"{(c['pos'] if c['pos'] is not None else '-'):>6} "
                   f"{(f'{dpos:+.1f}' if dpos is not None else '-'):>6} {c['clk']:4d}{flag}")
         print()
+
+    bq = {x["query"]: x for x in base.get("queries") or []}
+    if bq:
+        movers = []
+        for q in d.get("queries") or []:
+            if q["query"] not in bq:
+                continue
+            d_imp = q["impressions"] - bq[q["query"]]["imp"]
+            if abs(d_imp) >= 10:
+                movers.append((d_imp, q["query"], bq[q["query"]]["imp"], q["impressions"],
+                               q.get("position")))
+        movers.sort()
+        if movers:
+            print("== 查询变动（|Δ展示| ≥10，基线 top50 内）")
+            for d_imp, name, old, new, pos in movers[:8]:
+                print(f"  {d_imp:+5d}  {old:4d} → {new:4d}  pos {pos if pos is not None else '-':>5}"
+                      f"  {name[:70]}")
+            print()
+    else:
+        print("(基线无查询快照；跑一次 --seed-queries 后即可对比查询级变动)\n")
 
     print(f"回归信号：{regressions}")
     sys.exit(2 if regressions else 0)
