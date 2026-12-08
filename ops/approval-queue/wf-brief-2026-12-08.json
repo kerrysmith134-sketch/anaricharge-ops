@@ -1,0 +1,27 @@
+{
+ "id": "wf-brief-2026-12-08",
+ "workflow": "wf-brief",
+ "name": "每日仪表盘简报",
+ "created": "2026-12-08",
+ "status": "auto_done",
+ "approval": "auto_execute_readonly",
+ "steps": [
+  {
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "inquiries_d1: {\"available\": true, \"total\": 2, \"consent_1\": 0, \"consent_0\": 2}",
+    "AI 可见度: GA4 AI 引荐 5 sessions | GEO 引用率 29.4% | GSC 生成式 AI unavailable(API 无该类型)",
+    "inquiries: {\"d1_total\": 2, \"ga4_form_submit\": 6, \"ga4_generate_lead\": 12, \"brevo\": {\"available\": false, \"reason\": \"BREVO_API_KEY 只存在于 Worker secret，本地不可读；Brevo 数字需人工在后台核对，不并入本文件\"}, \"note\": \"询盘唯一真实口径 = D1 submissions；GA4 事件含内部测试，仅链路观测；Brevo 与 D1 分列，不合并。\"}"
+   ]
+  }
+ ],
+ "produces": {
+  "type": "brief",
+  "file": "08-execution/daily/2026-12-08-daily-brief.md"
+ },
+ "guards": [
+  "GSC 页面维度 + 301 剔除",
+  "窗口 PT + T+2"
+ ]
+}

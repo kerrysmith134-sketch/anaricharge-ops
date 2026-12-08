@@ -1,0 +1,27 @@
+{
+ "id": "wf-trigger-index-2026-12-08",
+ "workflow": "wf-trigger-index",
+ "name": "indexed<92% → 自动生成补提清单",
+ "created": "2026-12-08",
+ "trigger": "indexed_pct < 92",
+ "trigger_value": 85.2,
+ "status": "auto_done",
+ "approval": "auto_execute_readonly",
+ "steps": [
+  {
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "/Users/kerrychu/anari-charge-website/08-execution/index/auto-submit-2026-12-08.md | 候选 5 / 未收录 61"
+   ]
+  }
+ ],
+ "produces": {
+  "type": "index_submit_list",
+  "file": "08-execution/index/auto-submit-2026-12-08.md"
+ },
+ "guards": [
+  "≤5 URL/日",
+  "跳过已提交过的 URL"
+ ]
+}

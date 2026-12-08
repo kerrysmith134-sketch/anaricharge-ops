@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-07",
+ "updated_at": "2026-12-08",
  "cycle": "W50 (2026-12-07 → 2026-12-13)",
  "manager": "R1",
  "members": [
@@ -36,9 +36,9 @@
    "id": "G3",
    "metric": "外联有效动作 C.outreach_actions",
    "target": "≥40",
-   "current": "39/40",
+   "current": "41/40",
    "owner": "R4",
-   "status": "at_risk",
+   "status": "on_track",
    "action": "R4：12-09 前补 1 次有效外联动作（本周 39/40）；若仍缺，周五复盘时改口径而非改数字"
   },
   {
@@ -54,7 +54,7 @@
    "id": "G5",
    "metric": "内容上线",
    "target": "≥5 篇/周",
-   "current": "本周 47 篇",
+   "current": "本周 48 篇",
    "owner": "R3",
    "status": "on_track"
   },
@@ -62,7 +62,7 @@
    "id": "G6",
    "metric": "GA4 数据链路",
    "target": "page_view + 4 漏斗事件可用",
-   "current": "昨日 page_view 7 / form_start 4",
+   "current": "昨日 page_view 1 / form_start None",
    "owner": "R6",
    "status": "on_track"
   },
@@ -70,9 +70,9 @@
    "id": "G7",
    "metric": "社媒发布",
    "target": "≥3 条/周且 0 失败",
-   "current": "本周 1 条",
+   "current": "本周 3 条",
    "owner": "R5",
-   "status": "at_risk"
+   "status": "on_track"
   }
  ],
  "tasks": [
@@ -378,8 +378,11 @@
    "subject": "外联最小动作：提交 1 家目录（EE Power）+ 把 3 封跟进稿置为待发",
    "owner": "R4",
    "due": "2026-11-30",
-   "status": "open",
-   "evidence": [],
+   "status": "done",
+   "evidence": [
+    "08-execution/marketing-outbound/2026-12-07-auto-directory-draft.md",
+    "ops/outreach-ledger.jsonl"
+   ],
    "result": "1 条提交回执 + 跟进稿 3 封待授权",
    "started": "2026-11-29",
    "expect_metric": "",
@@ -387,7 +390,9 @@
    "boost_reason": "连续2天无产出→拆小",
    "parent": "P1-4",
    "last_attempt": "12-01 巡检未提交（form 需浏览器人工提交，反爬/reCAPTCHA）",
-   "blocked_by_authorization": "目录表单提交=对外动作，需用户授权（R6）；3 封跟进稿同样待授权"
+   "blocked_by_authorization": "目录表单提交=对外动作，需用户授权（R6）；3 封跟进稿同样待授权",
+   "closed_note": "12-07 EE Power 投稿已发（industryarticles@eetech.com, Brevo 201）+ Balkan Green 观点稿已发；外联动作 41/40 达标；真实投递/回执等回信",
+   "closed_at": "2026-12-08"
   },
   {
    "id": "D-20261129-3",

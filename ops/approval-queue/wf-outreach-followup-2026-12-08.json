@@ -1,0 +1,27 @@
+{
+ "id": "wf-outreach-followup-2026-12-08",
+ "workflow": "wf-outreach-followup",
+ "name": "外联跟进窗口 → 草稿",
+ "created": "2026-12-08",
+ "status": "pending_approval",
+ "approval": "requires_user",
+ "steps": [
+  {
+   "ok": true,
+   "code": 0,
+   "tail": [
+    "  \"targets_with_email\": 14,",
+    "  \"targets_form_only\": 2",
+    "}"
+   ]
+  }
+ ],
+ "produces": {
+  "type": "outreach_draft",
+  "file": "08-execution/marketing-outbound/2026-12-08-followups-drafted.md"
+ },
+ "guards": [
+  "每目标只跟一次",
+  "发前 suppression + channel_lock + 24h 去重"
+ ]
+}
