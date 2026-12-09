@@ -32,6 +32,23 @@ def now():
     return dt.datetime.now().astimezone().isoformat(timespec="seconds")
 
 
+def _auto_slot(agent):
+    """没有显式 --slot 时，用 ops/slot-agent-map.json 反查排期 id（2026-12-09）。
+
+    排期标题与 run log 的 agent 名没有稳定映射，靠标题猜会误报（实测 18 条误报）。
+    映射表由排期提示词里的 --agent X 自动提取；未命中的返回空串（不猜）。
+    """
+    try:
+        import json as _j, os as _os
+        here = _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+        fp = _os.path.join(here, "ops", "slot-agent-map.json")
+        if not _os.path.exists(fp):
+            return ""
+        return (_j.load(open(fp, encoding="utf-8")).get("map") or {}).get(agent, "") or ""
+    except Exception:  # noqa: BLE001
+        return ""
+
+
 def append(a):
     rec = {
         "run_id": a.run_id or uuid.uuid4().hex[:12],
@@ -47,7 +64,7 @@ def append(a):
         "published_url": a.published or "",
         "review_due": a.review_due or "",
         "note": a.note or "",
-        "slot_id": getattr(a, "slot", "") or "",
+        "slot_id": getattr(a, "slot", "") or _auto_slot(a.agent),
     }
     os.makedirs(os.path.dirname(LOG), exist_ok=True)
     with open(LOG, "a", encoding="utf-8") as f:
