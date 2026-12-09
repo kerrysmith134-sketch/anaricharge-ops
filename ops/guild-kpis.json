@@ -1,0 +1,26 @@
+{
+  "generated_at": "2026-12-09",
+  "note": "v7 Guild 层 KPI 归属：每个 KPI 只归一个 Guild，避免重复负责（管理层的『谁对什么负责』）",
+  "guilds": {
+    "G-Content": {
+      "owner": "G-Content Lead（R3 兼）",
+      "kpis": ["内容上线篇数/周", "社媒发布条数/周"],
+      "sources": ["team-board.weekly_goals:G5", "team-board.weekly_goals:G7"]
+    },
+    "G-TechGEO": {
+      "owner": "G-TechGEO Lead（R2 兼）",
+      "kpis": ["收录率", "引用域数", "AI 被引率（GEO 采样）"],
+      "sources": ["team-board.weekly_goals:G1", "team-board.weekly_goals:G4", "knowledge/experiments/geo-repeat-samples.jsonl"]
+    },
+    "G-Revenue": {
+      "owner": "G-Revenue Lead（R4 兼）",
+      "kpis": ["D1 询盘", "外联有效动作", "SAQO", "Pipeline USD"],
+      "sources": ["team-board.weekly_goals:G2", "team-board.weekly_goals:G3", "lead_lifecycle"]
+    },
+    "G-Ops": {
+      "owner": "Control（R1）",
+      "kpis": ["档位健康（失败率/空跑）", "浏览器残留", "部署一致性", "推送时效"],
+      "sources": ["run-log", "browser-patrol.jsonl", "deploy-manifest", "push_guard"]
+    }
+  }
+}
