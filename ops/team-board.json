@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-08",
+ "updated_at": "2026-12-09",
  "cycle": "W50 (2026-12-07 → 2026-12-13)",
  "manager": "R1",
  "members": [
@@ -62,9 +62,9 @@
    "id": "G6",
    "metric": "GA4 数据链路",
    "target": "page_view + 4 漏斗事件可用",
-   "current": "昨日 page_view 1 / form_start None",
+   "current": "昨日 page_view 0 / form_start None",
    "owner": "R6",
-   "status": "on_track"
+   "status": "at_risk"
   },
   {
    "id": "G7",
