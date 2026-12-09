@@ -61,8 +61,13 @@ def main():
         alarm = any(k in str(r.get("note") or "") for r in fails for k in ALARM_WORDS)
         consecutive_fail = len(fails) >= 2 and tail[-1].get("qa") == "fail" and not alarm
         # B. 连续空跑：output 指向的文件不存在（只判有 output 字段的记录）
-        empty = [r for r in tail if r.get("output") and not os.path.exists(
-            r["output"] if os.path.isabs(str(r["output"])) else os.path.join(WS, str(r["output"])))]
+        def _out(r):
+            outs = r.get("outputs")
+            if isinstance(outs, list) and outs:
+                return str(outs[0])
+            return str(r.get("output") or "")
+        empty = [r for r in tail if _out(r) and not os.path.exists(
+            _out(r) if os.path.isabs(_out(r)) else os.path.join(WS, _out(r)))]
         consecutive_empty = len(empty) >= 2
         if consecutive_fail or consecutive_empty:
             why = ("连续失败（非红线）" if consecutive_fail else "连续空跑（产物不存在）")

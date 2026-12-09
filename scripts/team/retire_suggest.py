@@ -82,7 +82,10 @@ def main():
             parts = _re.split(r"[（）()·,，、/\s]+", title)
             return [x for x in parts if len(x) >= 2][:6]
 
-        tasks = [(str(r.get("at") or "")[:10], str(r.get("task") or "")) for r in rows]
+        # 2026-12-09：优先用 slot_id（run_log 自本日起记录）；没有 slot_id 的记录不参与沉默判定，
+        # 避免"标题分词匹配"的误报（实测把每日进度播报误判）。
+        tasks = [(str(r.get("at") or "")[:10], str(r.get("slot_id") or "")) for r in rows
+                 if r.get("slot_id")]
         for c in contracts:
             cad = str(c.get("cadence") or "")
             if "MONTHLY" in cad or "COUNT=1" in cad:
@@ -91,7 +94,8 @@ def main():
             toks = tokens(title)
             if not toks:
                 continue
-            hit = any(tok in task and at >= cut for at, task in tasks for tok in toks)
+            sid = str(c.get("id") or "")
+            hit = any(at >= cut and task == sid for at, task in tasks)
             if not hit:
                 sugg.append({"id": c.get("id"), "title": title,
                              "reason": "日/周档位近 21 天无 run log 记录",

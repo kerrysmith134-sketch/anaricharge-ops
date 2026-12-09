@@ -54,8 +54,10 @@ def main():
         at = (r.get("at") or r.get("date") or "")[:10]
         if at > x["last"]:
             x["last"] = at
-        if r.get("output"):
-            x["out"].add(os.path.basename(str(r["output"])))
+        _o = r.get("outputs")
+        _o = str(_o[0]) if isinstance(_o, list) and _o else str(r.get("output") or "")
+        if _o:
+            x["out"].add(os.path.basename(_o))
 
     # 浏览器残留（按会话近似到 agent 名，无法精确映射的标 unowned）
     leash = Counter()
