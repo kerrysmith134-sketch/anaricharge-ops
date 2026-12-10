@@ -128,7 +128,7 @@ def main():
           f"({win.get('start')}..{win.get('end')})")
     print()
 
-    regressions = 0
+    flagged = set()
     for cluster, urls in CLUSTERS.items():
         print(f"== {cluster}")
         print(f"  {'page':52s} {'imp':>5s} {'Δimp':>6s} {'pos':>6s} {'Δpos':>6s} {'clk':>4s}")
@@ -139,13 +139,19 @@ def main():
             dimp = c["imp"] - bimp
             dpos = (round(c["pos"] - bpos, 1)
                     if (c.get("pos") is not None and bpos is not None) else None)
+            pos_better = (dpos is not None and bpos and dpos / bpos <= -0.15)
+            pos_worse = (dpos is not None and bpos and dpos / bpos >= 0.2)
             flag = ""
-            if dpos is not None and bpos and dpos / bpos >= 0.2:
+            if pos_worse:
                 flag = " ⚠ 位次恶化"
-                regressions += 1
+                flagged.add(u)
             if bimp and dimp / bimp <= -0.3:
-                flag += " ⚠ 展示下降"
-                regressions += 1
+                if pos_better:
+                    # 展示收窄但位次明显改善：不是回归，是排名集中（CTR 通常上升）
+                    flag += " ℹ 展示收窄·位次改善"
+                else:
+                    flag += " ⚠ 展示下降"
+                    flagged.add(u)
             print(f"  {u:52s} {c['imp']:5d} {dimp:+6d} "
                   f"{(c['pos'] if c['pos'] is not None else '-'):>6} "
                   f"{(f'{dpos:+.1f}' if dpos is not None else '-'):>6} {c['clk']:4d}{flag}")
@@ -171,8 +177,11 @@ def main():
     else:
         print("(基线无查询快照；跑一次 --seed-queries 后即可对比查询级变动)\n")
 
-    print(f"回归信号：{regressions}")
-    sys.exit(2 if regressions else 0)
+    print(f"回归信号：{len(flagged)}")
+    if flagged:
+        for u in sorted(flagged):
+            print(f"  - {u}")
+    sys.exit(2 if flagged else 0)
 
 
 if __name__ == "__main__":
