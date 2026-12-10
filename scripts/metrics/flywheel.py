@@ -1220,6 +1220,18 @@ FIX = {
 # 为什么写进代码：规则只写在提示词里时，11-21 的 3 条动作 0 条带 assignee、
 # 105 条进化记录 0 条带 assignee —— 判定写了没人执行，飞轮看起来就是空转。
 # 路由值 = (schedule id, 档位名, due 天数, 下次复盘怎么验证它做了)。
+# 档位的运行节律（天）。2026-12-10 事故：给 R2（只在周一跑）设了周四到期，
+# 结构上不可能达成 —— 完成率因此被自己的排期设计拉低。propose 的 due 取 max(ROUTE, CADENCE)。
+CADENCE = {
+    "schedule-74e5b711-4869-4674-83eb-ce4c2f2280e6": 7,   # R2 技术 SEO：周一
+    "schedule-43caec01-5ddd-4c33-9612-d75ffb67e115": 7,   # Pod C 外链：每周
+    "schedule-48b5bcf4-027a-45e2-93aa-109be6be2558": 1,   # 守夜：每日 4 次
+    "schedule-c445c15d-3d89-45e9-9740-2ec5c3806004": 7,   # 存量刷新：每周
+    "schedule-3c4c14ea-e317-4301-b7bc-13fb8a5ae514": 7,   # GEO：每周
+    "schedule-fc8a1568-c149-4f0e-9097-ba3e5cf585d6": 7,   # 社媒分发：每周
+    "schedule-64b5e246-e09c-401f-8219-e5e20906f41a": 7,   # 飞轮：周一
+}
+
 ROUTE = {
     "A.index_coverage_pct": (
         "schedule-74e5b711-4869-4674-83eb-ce4c2f2280e6", "技术 SEO 巡检 + 收录覆盖（R2）", 3,
@@ -1319,6 +1331,7 @@ def propose(kpis, gap_rows, snap, only=None):
         kind, action = FIX.get(kpi, ("strengthen", "未达标，需要加强"))
         k = kpis.get(kpi, {})
         aid, atitle, days, evidence_expected = ROUTE.get(kpi) or ROUTE_DEFAULT
+        days = max(days, CADENCE.get(aid, 1))   # due 不能早于承接档位的下一次运行
         sug.append({"type": kind, "pod": pod, "kpi": kpi,
                     "action": action,
                     "assignee": aid, "assignee_title": atitle,
