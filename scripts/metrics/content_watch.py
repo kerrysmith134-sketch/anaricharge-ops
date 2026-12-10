@@ -141,17 +141,28 @@ def main():
                     if (c.get("pos") is not None and bpos is not None) else None)
             pos_better = (dpos is not None and bpos and dpos / bpos <= -0.15)
             pos_worse = (dpos is not None and bpos and dpos / bpos >= 0.2)
+            bclk = b.get("clk", 0)
+            clk_worse = c["clk"] < bclk
+            imp_worse = bool(bimp and dimp / bimp <= -0.3)
+            # 2026-12-10：位次/展示是聚合值，会随查询组合变化而抖动（实例见
+            # 08-execution/tech/2026-12-08-watch-regression-diagnosis.md）。只有点击同步恶化，
+            # 或展示腰斩且位次同时变差，才算回归；否则只报信息，不置退出码 2。
             flag = ""
             if pos_worse:
-                flag = " ⚠ 位次恶化"
-                flagged.add(u)
-            if bimp and dimp / bimp <= -0.3:
-                if pos_better:
+                if clk_worse or imp_worse:
+                    flag = " ⚠ 位次恶化"
+                    flagged.add(u)
+                else:
+                    flag = " ℹ 位次波动（展示/点击未降）"
+            if imp_worse:
+                if pos_better and not clk_worse:
                     # 展示收窄但位次明显改善：不是回归，是排名集中（CTR 通常上升）
                     flag += " ℹ 展示收窄·位次改善"
-                else:
+                elif clk_worse:
                     flag += " ⚠ 展示下降"
                     flagged.add(u)
+                else:
+                    flag += " ℹ 展示收窄（点击未降）"
             print(f"  {u:52s} {c['imp']:5d} {dimp:+6d} "
                   f"{(c['pos'] if c['pos'] is not None else '-'):>6} "
                   f"{(f'{dpos:+.1f}' if dpos is not None else '-'):>6} {c['clk']:4d}{flag}")
