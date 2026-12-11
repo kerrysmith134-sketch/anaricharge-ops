@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-10",
+ "updated_at": "2026-12-11",
  "cycle": "W50 (2026-12-07 → 2026-12-13)",
  "manager": "R1",
  "members": [
@@ -54,7 +54,7 @@
    "id": "G5",
    "metric": "内容上线",
    "target": "≥5 篇/周",
-   "current": "本周 48 篇",
+   "current": "本周 49 篇",
    "owner": "R3",
    "status": "on_track"
   },
@@ -62,7 +62,7 @@
    "id": "G6",
    "metric": "GA4 数据链路",
    "target": "page_view + 4 漏斗事件可用",
-   "current": "昨日 page_view 2 / form_start None",
+   "current": "昨日 page_view 18 / form_start 4",
    "owner": "R6",
    "status": "on_track"
   },
@@ -70,7 +70,7 @@
    "id": "G7",
    "metric": "社媒发布",
    "target": "≥3 条/周且 0 失败",
-   "current": "本周 7 条",
+   "current": "本周 9 条",
    "owner": "R5",
    "status": "on_track"
   }
