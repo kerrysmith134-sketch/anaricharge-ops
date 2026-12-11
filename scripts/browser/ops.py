@@ -68,6 +68,13 @@ def _verify_quora_published(wb, canon, text):
         wb.nav(canon, new_tab=False)
         time.sleep(wait_s)
         body = wb.text() or ""
+        # 2026-12-11：标签可能没真的导航（旧页面残留），导致读到**别的问题**、
+        # 横幅/片段全部误判。导航后先核对 URL，不一致就下一轮重试。
+        cur = (wb.url() or "").split("?")[0].rstrip("/")
+        want = canon.split("?")[0].rstrip("/")
+        if cur and want and cur != want:
+            verdict = {"url_mismatch": True, "url": cur, "want": want}
+            continue
         verdict = {
             "body_has_snippet": snippet in body,
             "answered_banner": "you've written an answer" in body.lower(),
