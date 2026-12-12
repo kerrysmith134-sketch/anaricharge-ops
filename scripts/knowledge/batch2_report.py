@@ -15,7 +15,8 @@ import argparse, json, os, sys
 WS = "/Users/kerrychu/anari-charge-website"
 PAGES = [
     "/blog/ev-charging-station-maintenance",
-    "/blog/ev-charger-maintenance-contracts",
+    # 2026-12-12 修正案 A：该页在 12-14 执行前已被存量刷新档位改过 title → 剔除主判
+    # "/blog/ev-charger-maintenance-contracts",
     "/regulations/eu-afir",
     "/blog/ev-charging-business-plan",
     "/blog/gas-station-ev-charging-retrofit",
@@ -43,7 +44,7 @@ def main():
              f"- 窗口：{win.get('start','?')} ~ {win.get('end','?')}（预注册要求 {WINDOW[0]}~{WINDOW[1]}）",
              f"- 判定日：{JUDGE_DAY}",
              f"- 预注册：`{a.prereg}`",
-             f"- 基线：6 页合计点击 **{BASELINE_CLICKS}**（11-08~12-05）",
+             f"- 基线：**5 页**合计点击 **{BASELINE_CLICKS}**（11-08~12-05；第 6 页 maintenance-contracts 因窗口前被改 title，已剔除主判）",
              f"- 阈值：PASS ≥{PASS_MIN} · 部分 {PARTIAL_MIN}–{PASS_MIN-1} · FAIL ≤{FAIL_MAX}\n",
              "## 逐页数据\n",
              "| 页面 | 点击 | 展示 | CTR | 位次 |",

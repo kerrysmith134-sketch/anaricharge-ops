@@ -24,7 +24,34 @@ mkdir -p "$(dirname "$LOG")"
 BEHIND="$({ cd "$SITE" && git fetch -q origin main 2>/dev/null; git rev-list --count HEAD..origin/main 2>/dev/null; } || echo 0)"
 export BEHIND
 
+# 2026-12-12 补盲点：sync-check 只比 sitemap 指纹，**不改 sitemap 的提交**（如 ops/indexnow-state.json）
+# 会被判"已同步"而实际未部署。这里额外比 manifest 的 commit 与本地 HEAD。
+COMMIT_LAG=""
+MANIFEST_URL="${DG_MANIFEST_URL:-https://www.anaricharge.com/deploy-manifest.json}"
+_head="$(cd "$SITE" && git rev-parse --short HEAD 2>/dev/null)"
+for _try in 1 2 3; do
+  _live="$(curl -s -m 20 "${MANIFEST_URL}?cb=$(date +%s)" 2>/dev/null \
+    | python3 -c 'import sys,json;print(json.load(sys.stdin).get("commit_short",""))' 2>/dev/null)"
+  [ -n "$_live" ] && break
+  sleep 3
+done
+if [ -n "$_live" ] && [ -n "$_head" ] && [ "$_live" != "$_head" ]; then
+  if (cd "$SITE" && git cat-file -e "${_live}^{commit}" 2>/dev/null); then
+    COMMIT_LAG="${_live}->${_head}"
+  fi
+fi
+
 before="$(cd "$SITE" && bash scripts/tools/deploy-sync-check.sh 2>&1)"
+if [ -n "$COMMIT_LAG" ] && echo "$before" | grep -q "线上已同步"; then
+  echo "⚠️ sitemap 一致，但线上 commit 落后：${COMMIT_LAG}（该提交不改 sitemap，指纹看不到）"
+  if [ "$MODE" = "--check" ]; then exit 1; fi
+  ( cd "$SITE" && bash scripts/tools/deploy-site.sh 2>&1 | tail -3 )
+  _live2="$(curl -s -m 20 "${MANIFEST_URL}?cb=$(date +%s)" 2>/dev/null \
+    | python3 -c 'import sys,json;print(json.load(sys.stdin).get("commit_short",""))' 2>/dev/null)"
+  echo "   部署后 manifest: ${_live2:-读取失败}（本地 ${_head}）"
+  exit 0
+fi
+
 if echo "$before" | grep -q "线上已同步"; then
   # 一致：静默（L1 档位不该刷屏），只在台账留痕
   STATE_HINT=$([ "${BEHIND:-0}" -gt 0 ] 2>/dev/null && echo synced_remote_ahead || echo synced)

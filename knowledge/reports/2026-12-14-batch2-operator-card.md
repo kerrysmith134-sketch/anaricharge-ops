@@ -77,3 +77,9 @@ bash scripts/tools/deploy-sync-check.sh   # 期望 0
 - 不要动 12-13 队列的 11 页（观察窗 12-13~12-26）
 - 不要一页一部署（6 页合成一次发布）
 - 不要在 7 天内再改同一页（会污染 12-29 判定）
+
+## ⚠️ 2026-12-12 修正：该页已剔除主判
+`/blog/ev-charger-maintenance-contracts` 在 **12-12 04:05** 被存量刷新档位改过 title
+（`12 Clauses Buyers Miss` → `12 Clauses That Cap Cost`）→ **它不再是未干预基线页**。
+- 主判从 6 页改为 **5 页**，基线仍 **7 点击**，PASS 仍 **≥14**
+- 该页可继续按草案执行（作为二次观察），但**不计入 12-29 主判**
