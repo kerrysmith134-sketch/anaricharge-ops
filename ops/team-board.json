@@ -530,13 +530,17 @@
    "subject": "Quora 发布重试：酒店 host 收益分成答案（12-05 限流 Try again）",
    "owner": "R5",
    "due": "2026-12-06",
-   "status": "open",
-   "evidence": [],
+   "status": "done",
+   "evidence": [
+    "08-execution/community/published/2026-12-12-quora-host-revenue-share.md"
+   ],
    "result": "答案上线并逐页实核（answer URL）",
    "started": "2026-12-05",
    "expect_metric": "",
    "priority": "P1",
-   "boost_reason": "发布被限流"
+   "boost_reason": "发布被限流",
+   "closed_note": "12-12 已发布（Edge+CUA 桌面自动化）：answer/Kerry-Chu-8，正文 1408 字符，页面 AX 树核验",
+   "closed_at": "2026-12-12"
   },
   {
    "id": "D-20261205-2",
