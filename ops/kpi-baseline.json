@@ -86,14 +86,29 @@
    "decision": "gate 主门改为点击，CTR 降为诊断项（用户批准 2026-12-05）"
   },
   "2026-12-12": {
-   "clicks_28d_min": 75,
-   "real_inquiry_min": 1,
-   "diagnostics": {
-    "ctr_target": 0.9,
-    "deep_pages_to_le15": 8
+   "status": "failed",
+   "actual": {
+    "clicks_28d": 81,
+    "clicks_gate": 75,
+    "inquiries_new": 0,
+    "ctr": 0.71,
+    "weekly_clicks": [
+     23,
+     23,
+     21,
+     19
+    ],
+    "weekly_impressions": [
+     3910,
+     3823
+    ],
+    "indexed_pages": 352,
+    "zero_click_pages": 44
    },
-   "on_miss": "停 pSEO 扩页，转 W1/W2 精修 + R4 外联"
+   "verdict": "点击形式达标（81≥75）但询盘 0/1；周点击 19 vs 27 = -29.6%，CTR 0.50% → 判未通过",
+   "stop_loss_executed": "停 pSEO 扩页；转 W1/W2 五页精修 + R4 外联（见 funnel-solution §8）",
+   "restart_condition": "周点击连续 3 周 ≥30，或 5 页精修中 3 页进 ≤15"
   }
  },
- "gate_note": "2026-12-05 经用户批准：主门=点击/询盘；CTR 仅诊断（原因：曝光+83%、收录97.3%，CTR 被新页结构稀释）"
+ "gate_note": "2026-12-05 经用户批准：主门=点击/询盘；CTR 仅诊断（原因：曝光+83%、收录97.3%，CTR 被新页结构稀释） | 2026-12-12 裁定未通过（询盘 0/1，周点击 -29.6%），止损：停扩页→精修+外联"
 }
