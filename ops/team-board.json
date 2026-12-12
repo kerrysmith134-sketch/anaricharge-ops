@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11",
+ "updated_at": "2026-12-12",
  "cycle": "W50 (2026-12-07 → 2026-12-13)",
  "manager": "R1",
  "members": [
@@ -54,7 +54,7 @@
    "id": "G5",
    "metric": "内容上线",
    "target": "≥5 篇/周",
-   "current": "本周 49 篇",
+   "current": "本周 50 篇",
    "owner": "R3",
    "status": "on_track"
   },
@@ -62,7 +62,7 @@
    "id": "G6",
    "metric": "GA4 数据链路",
    "target": "page_view + 4 漏斗事件可用",
-   "current": "昨日 page_view 18 / form_start 4",
+   "current": "昨日 page_view 4 / form_start 2",
    "owner": "R6",
    "status": "on_track"
   },
@@ -579,7 +579,7 @@
    "id": "P2-10",
    "owner": "P3",
    "priority": "P1",
-   "status": "open",
+   "status": "blocked",
    "why": "55 markets 页 0 展示；EN-only 删除会破坏 hreflang 对称与 hub ItemList 测试（已实测 4 红）",
    "due": "2026-12-13",
    "blocked_by": [
@@ -590,7 +590,8 @@
    ],
    "result": "三语 wave 完成、4 门禁全绿、sitemap 与 redirects 一致",
    "subject": "pSEO 第二刀：三语同步合并 guide-only 市场页（19×3）+ 301 + 更新 site.test.js 期望",
-   "description": "55 markets 页 0 展示；EN-only 删除会破坏 hreflang 对称与 hub ItemList 测试（已实测 4 红）"
+   "description": "55 markets 页 0 展示；EN-only 删除会破坏 hreflang 对称与 hub ItemList 测试（已实测 4 红）",
+   "blocked_reason": "12-12 门禁未通过（询盘 0/1、周点击 -29.6%）→ 止损停扩页；pSEO 扩页与 301 需等门禁重开"
   }
  ],
  "feedback_rules": {
