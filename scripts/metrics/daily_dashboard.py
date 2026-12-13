@@ -117,6 +117,39 @@ def _sitemap_paths():
     return out
 
 
+
+def _audit_rows_ok(d):
+    """审计文件的逐页数组是否可信：>=50 条、且 >=80% 是单条 http URL。
+
+    2026-12-13 事故：某次全量审计只写了 1 条结果，url 字段是逗号拼接的 400+ 个 URL，
+    看板照单全收 → 「已收录 0 页 / 未收录 414」。坏文件不能当数据用。
+    """
+    rows = d.get("rows") or d.get("results") or []
+    if not isinstance(rows, list) or len(rows) < 50:
+        return []
+    ok = 0
+    for r in rows:
+        u = r.get("url") if isinstance(r, dict) else None
+        if isinstance(u, str) and u.startswith("http") and "," not in u:
+            ok += 1
+    return rows if ok >= 0.8 * len(rows) else []
+
+
+def _pick_audit():
+    """从新到旧挑第一个可信的全量审计文件；跳过坏文件。"""
+    import glob as _g
+    cands = [x for x in _g.glob(os.path.join(WS, "08-execution", "tech", "index-coverage*.json"))
+             if "full" in os.path.basename(x)]
+    for p in sorted(cands, key=os.path.getmtime, reverse=True):
+        try:
+            d = json.load(open(p, encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            continue
+        rows = _audit_rows_ok(d)
+        if rows:
+            return p, d, rows
+    return None, None, []
+
 def _page_file(path):
     base = os.path.join(REPO, "site")
     p = path.strip("/")
@@ -340,15 +373,11 @@ def cohort_block(gsc_pages, day, days, want_cache=False):
 
     # 补充口径（更客观）：按「是否已收录」拆，不依赖 git 年龄
     try:
-        import glob as _g
-        cands = [x for x in _g.glob(os.path.join(WS, "08-execution", "tech", "index-coverage*.json"))
-                 if "full" in os.path.basename(x)]
-        if cands:
-            latest = max(cands, key=os.path.getmtime)
-            cov = json.load(open(latest, encoding="utf-8"))
+        latest, cov, _rows = _pick_audit()
+        if latest:
             idx = {}
             # 2026-12-05：新审计输出把逐页数组放在 results（旧版是 rows），两种都认
-            for r in (cov.get("rows") or cov.get("results") or []):
+            for r in _rows:
                 u = (r.get("url") or "").replace("http://", "https://")
                 key = u.replace("https://www.anaricharge.com", "").rstrip("/") or "/"
                 idx[key] = (r.get("verdict") == "PASS")
@@ -732,15 +761,11 @@ def build(day, days, raw_path, lag_days=2, end_override=None):
 
     # --- 收录覆盖（W19 指标卡「收录/URL」）；只信 scope=full 的全量审计 ---
     try:
-        import glob as _glob
-        cands = [p for p in _glob.glob(os.path.join(WS, "08-execution", "tech",
-                                                    "index-coverage*.json"))
-                 if "full" in os.path.basename(p)]
-        if cands:
-            latest = max(cands, key=os.path.getmtime)
-            d = json.load(open(latest, encoding="utf-8"))
-            insp = int(d.get("inspected") or 0)
-            passed = int((d.get("verdict_dist") or {}).get("PASS") or 0)
+        latest, d, rows = _pick_audit()
+        if latest:
+            insp = int(d.get("inspected") or len(rows) or 0)
+            passed = int((d.get("verdict_dist") or {}).get("PASS") or
+                         sum(1 for r in rows if r.get("verdict") == "PASS"))
             out["indexing"] = {
                 "source": os.path.basename(latest),
                 "audited_at": d.get("generated_at"),
