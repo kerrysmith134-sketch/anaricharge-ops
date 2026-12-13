@@ -1,0 +1,35 @@
+{
+ "authorized_at": "2026-12-13T11:26:10+02:00",
+ "authorized_by": "用户（会话内「授权」，2026-12-13）",
+ "scope": {
+  "channel": "outbound_email",
+  "campaign": "MKT-OUTREACH-PR-WAVE4-MEDIA",
+  "max_sends": 10,
+  "window": "2026-12-13..2026-12-20",
+  "sender": "kerry@anaricharge.com",
+  "content": "复用 sequence-mkt-pr-2026h2.json（WAVE1-3 已验证，回复率 33-46%）",
+  "no_paid_placement": true
+ },
+ "guards": [
+  "发送前逐一查 ops/suppression.json（邮箱/域名/机构任一命中即 HOLD）",
+  "channel_lock outbound 持有期间方可发送",
+  "同收件人 24h 内不得重复（send_guard record）",
+  "前 5 封出现 ≥1 封硬退 → 立即暂停并停发本周剩余",
+  "只在工作日 09:00-18:00（campaign_schedule）发送"
+ ],
+ "budget": {
+  "authority_monthly_usd_max": 100,
+  "note": "用户同日批准权威度小额预算 ≤$100/月（行业目录/数据平台账号）；单笔支出仍需用户确认"
+ },
+ "source_quote": "授权",
+ "execution": {
+  "campaign_id": "9ba53c65-da75-4722-97d4-a56e2016e0d0",
+  "campaign_name": "MKT-OUTREACH-PR-WAVE4-MEDIA",
+  "leads_loaded": 10,
+  "daily_limit": 5,
+  "state_at_check": "out_of_schedule（周日；排期周一至周五 09:00-18:00 CET）",
+  "first_send_expected": "2026-12-14 09:00 CET（周一）",
+  "greeting_fix": "inbox 型目标没有联系人姓名，序列里的 Hi {{firstName}} 已改为 Hello,",
+  "shortlist": "08-execution/marketing-outbound/wave4-shortlist-20261213.json（26 条池 → 去重去抑制后 19 条，取前 10）"
+ }
+}
