@@ -101,18 +101,21 @@ def _latest(pattern):
 
 def collect_metrics():
     m = {"date": dt.date.today().isoformat()}
-    f = _latest("08-execution/tech/index-coverage*.json")
-    if f:
-        d = json.load(open(f, encoding="utf-8"))
-        inspected = d.get("inspected") or 0
-        # 2026-12-06：兼容新审计 schema（summary.by_verdict），否则收录显示 "?"
-        _sum = d.get("summary") or {}
-        idx = ((d.get("verdict_dist") or {}).get("PASS")
-               or (_sum.get("by_verdict") or {}).get("PASS"))
-        m["indexed_pct"] = d.get("indexed_pct") or (idx / inspected * 100 if inspected and idx is not None else None)
-        m["inspected"] = inspected
-        m["sitemap_urls"] = d.get("sitemap_urls")
-        m["index_audit"] = os.path.basename(f)
+    # 2026-12-13：只认全量审计（inspected>=300），防止部分执行文件把收录算成 0%/10%
+    _audit = None
+    try:
+        import sys as _sys
+        _sys.path.insert(0, os.path.join(WS, "scripts", "metrics"))
+        from audit_latest import latest_valid_audit, audit_metrics
+        _audit = audit_metrics(latest_valid_audit())
+    except Exception:
+        _audit = None
+    if _audit:
+        m["indexed_pct"] = _audit.get("indexed_pct")
+        m["indexed"] = _audit.get("indexed")
+        m["inspected"] = _audit.get("inspected")
+        m["index_audit"] = _audit.get("file")
+        m["sitemap_urls"] = _audit.get("sitemap_urls")
     try:
         out = subprocess.run([sys.executable, os.path.join(WS, "scripts", "metrics", "d1_query.py"), "counts"],
                              capture_output=True, text=True, timeout=90).stdout

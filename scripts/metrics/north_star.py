@@ -252,27 +252,18 @@ def main():
     # 3) 营销外联
     ns["sections"]["marketing_outbound"] = marketing_snapshot()
 
-    # 4) 收录覆盖 —— 按 mtime 取最新一份（原来找 index-<day>.json，实际文件名是
-    #    index-coverage-*.json，导致看板永远显示"无当日索引文件"）
-    import glob as _g
-    cand = _g.glob(os.path.join(WS, "08-execution", "tech", "index-coverage*.json"))
-    if cand:
-        latest = max(cand, key=os.path.getmtime)
-        d = local_json(latest, {}) or {}
-        inspected = int(d.get("inspected") or 0)
-        # 2026-12-04：新审计脚本把统计放在 summary.by_verdict / summary.by_coverage
-        # （旧版是 verdict_dist）。两套都读，否则新版文件会被算成 0% —— 今天正是这样错的。
-        _sum = d.get("summary") or {}
-        passed = int((d.get("verdict_dist") or {}).get("PASS")
-                     or (_sum.get("by_verdict") or {}).get("PASS") or 0)
-        ns["sections"]["indexing"] = {
-            "file": os.path.basename(latest),
-            "inspected": inspected,
-            "indexed": passed,
-            "indexed_pct": round(passed / inspected * 100, 1) if inspected else None,
-            "sitemap_urls": d.get("sitemap_urls"),
-            "not_indexed": d.get("coverage_dist") or (_sum.get("by_coverage") or None),
-        }
+    # 4) 收录覆盖 —— 2026-12-13 起用统一选择器：只认 inspected>=300 的全量审计，
+    #    避免部分执行的审计（inspected=1/10）把收录率算成 0% / 10%。
+    try:
+        import sys as _sys
+        _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from audit_latest import latest_valid_audit, audit_metrics
+        _p = latest_valid_audit()
+        _m = audit_metrics(_p) if _p else {}
+    except Exception:
+        _m = {}
+    if _m:
+        ns["sections"]["indexing"] = _m
     else:
         ns["sections"]["indexing"] = {"note": "尚无 index-coverage*.json（跑 scripts/index_coverage.py）"}
 

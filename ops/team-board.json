@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-12",
+ "updated_at": "2026-12-13",
  "cycle": "W50 (2026-12-07 → 2026-12-13)",
  "manager": "R1",
  "members": [
@@ -54,7 +54,7 @@
    "id": "G5",
    "metric": "内容上线",
    "target": "≥5 篇/周",
-   "current": "本周 50 篇",
+   "current": "本周 52 篇",
    "owner": "R3",
    "status": "on_track"
   },
@@ -62,15 +62,15 @@
    "id": "G6",
    "metric": "GA4 数据链路",
    "target": "page_view + 4 漏斗事件可用",
-   "current": "昨日 page_view 4 / form_start 2",
+   "current": "昨日 page_view 0 / form_start None",
    "owner": "R6",
-   "status": "on_track"
+   "status": "at_risk"
   },
   {
    "id": "G7",
    "metric": "社媒发布",
    "target": "≥3 条/周且 0 失败",
-   "current": "本周 9 条",
+   "current": "本周 13 条",
    "owner": "R5",
    "status": "on_track"
   }
@@ -596,6 +596,19 @@
    "subject": "pSEO 第二刀：三语同步合并 guide-only 市场页（19×3）+ 301 + 更新 site.test.js 期望",
    "description": "55 markets 页 0 展示；EN-only 删除会破坏 hreflang 对称与 hub ItemList 测试（已实测 4 红）",
    "blocked_reason": "12-12 门禁未通过（询盘 0/1、周点击 -29.6%）→ 止损停扩页；pSEO 扩页与 301 需等门禁重开"
+  },
+  {
+   "id": "D-20261213-3",
+   "subject": "GA4 事件核查：今日 page_view=0，复测链路",
+   "owner": "R6",
+   "due": "2026-11-28",
+   "status": "open",
+   "evidence": [],
+   "result": "当日 page_view ≥1 或给出断点",
+   "started": "2026-12-13",
+   "expect_metric": "",
+   "priority": "P1",
+   "boost_reason": "数据反馈新增"
   }
  ],
  "feedback_rules": {

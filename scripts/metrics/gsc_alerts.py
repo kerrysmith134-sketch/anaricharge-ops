@@ -109,8 +109,17 @@ def path_allowed(rules, path):
 
 
 def latest_audits():
-    fs = sorted(glob.glob(os.path.join(WS, "08-execution/tech/index-coverage-full-*.json")),
-                key=os.path.getmtime)
+    """只取"全量审计"（inspected>=300）的最新两份，避免部分执行文件污染对比。"""
+    fs = []
+    for p in glob.glob(os.path.join(WS, "08-execution/tech/index-coverage-full-*.json")):
+        try:
+            import json as _json
+            d = _json.load(open(p, encoding="utf-8"))
+        except Exception:
+            continue
+        if int(d.get("inspected") or 0) >= 300:
+            fs.append(p)
+    fs.sort(key=os.path.getmtime)
     return fs[-2:] if len(fs) >= 2 else fs
 
 
