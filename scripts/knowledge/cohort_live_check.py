@@ -45,8 +45,11 @@ def main():
             missing.append(p["url"]); continue
         m = re.search(r"<title>(.*?)</title>", html, re.S | re.I)
         title = re.sub(r"\s+", " ", m.group(1)).strip() if m else ""
-        old = (p["patch"].get("old_title") or "").strip()
-        new = (p["patch"].get("title") or "").strip()
+        # 2026-12-13 修：队列 JSON 字段已改名为 new_title/old_title；旧代码读 patch["title"] 恒为空 →
+        # --expect new 恒报「都不匹配」（假失败，会挡住执行后的验收）。
+        _pt = p["patch"]
+        old = (_pt.get("old_title") or _pt.get("title") or "").strip()
+        new = (_pt.get("new_title") or _pt.get("title") or "").strip()
         want, other = (old, new) if a.expect == "old" else (new, old)
         # 比较时容忍实体/大小写差异
         def norm(s):
