@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-13",
+ "updated_at": "2026-12-14",
  "cycle": "W50 (2026-12-07 → 2026-12-13)",
  "manager": "R1",
  "members": [
@@ -20,9 +20,9 @@
    "id": "G1",
    "metric": "收录率",
    "target": "≥90%",
-   "current": "85.2% (413/413, index-coverage-full-20261207.json)",
+   "current": "92.8% (414/414, index-coverage-full-20261214.json)",
    "owner": "R2",
-   "status": "at_risk"
+   "status": "on_track"
   },
   {
    "id": "G2",
@@ -54,7 +54,7 @@
    "id": "G5",
    "metric": "内容上线",
    "target": "≥5 篇/周",
-   "current": "本周 52 篇",
+   "current": "本周 54 篇",
    "owner": "R3",
    "status": "on_track"
   },
@@ -70,9 +70,9 @@
    "id": "G7",
    "metric": "社媒发布",
    "target": "≥3 条/周且 0 失败",
-   "current": "本周 13 条",
+   "current": "本周 1 条",
    "owner": "R5",
-   "status": "on_track"
+   "status": "at_risk"
   }
  ],
  "tasks": [

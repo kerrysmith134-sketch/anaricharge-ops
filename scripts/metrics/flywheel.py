@@ -1203,16 +1203,18 @@ FIX = {
                                        "同时检查 ready 是否卡在『已就绪但没发首触』"),
     "A.index_coverage_pct": ("strengthen", "收录先分因：新页未收录（unknown/discovered）→ 集中点索引 + 新页内链；"
                                           "老页掉收录 → 查 canonical/robots/状态码。每周一次 --scope full 全量审计作基线"),
-    "C.referring_domains": ("method", "引用域卡死且编辑投稿被『AI 写稿』判死（4 投 0 收录、2 家明拒）→ "
-                                     "改两条：人工客稿（Kerry 亲写）或数据集/目录型引用（不看编辑判断）；先拿后者"),
+    "C.referring_domains": ("method", "引用域第 4 种方法：停『编辑投稿/目录注册』（都要对方点头、3 次为 0）→ "
+                                     "改伙伴/供应商/客户页互链 + 已有客稿的数据复用；先拿不依赖编辑审核的那 1 个域"),
     "B.high_intent_conversations": ("build", "高意向对话恒 0/不可测 → 给 WhatsApp/来电一条进 CRM 的入口，"
                                              "让自动源能看见，而不是继续要求人工填台账"),
     "C.social_drafts_ready": ("build", "待确认草稿恒 0 是结构性的（Quora 已授权直发）→ "
                                        "只有未授权渠道（Reddit 等）才有意义，排 1 条真草稿而不是刷数"),
     "C.outreach_sent": ("strengthen", "活动已 armed 但没发出去 → 检查 start_date 与发送窗口，不是加名单"),
     "C.outreach_reply_rate_pct": ("measure", "发了但回复率无数据 → 等首批发出后统计 unique reply"),
-    "C.geo_cited": ("build", "GEO 基线 20 条查询 0 露出 → 不做泛化内容，先抢出现最多的位置："
-                             "给 cost/grid 两簇各做一个可被引用的数据页（带可核对数字与日期）"),
+    "C.outreach_actions": ("strengthen", "外联有效动作：把『等授权』的队列压成一条可回答清单（本周哪几封发/不发）；"
+                                         "已授权未发的 5 封媒体收尾 + 3 封引用包跟进 + 1 封拒报价按优先级发出；每周新增 3 个首触"),
+    "C.geo_cited": ("strengthen", "GEO 按 v2 判据继续：按查询多次采样报命中率（panel 中位 1/3，Q16 单查询 40%），"
+                                  "聚焦能赢的查询；不再做泛化数据页"),
 }
 
 # ---------------------------------------------------------------- 指派路由（2026-11-23）
@@ -1265,11 +1267,17 @@ ROUTE = {
         "referring-domain 台账新增 ≥1 条 dofollow（逐页抓取验证），或 3 家媒体的数据引用请求已排队"),
     "C.geo_cited": (
         "schedule-3c4c14ea-e317-4301-b7bc-13fb8a5ae514", "GEO / AI 可见度（P4，两层测量）", 7,
-        "11-27 复测同 4 条查询，sources 出现 anaricharge.com；仍 0 则按 12-04 预案停专项"),
+        "geo-citations-ai 中位 ≥3（按查询多次采样）或指定查询命中率 ≥40%（连续 3 次）"),
     "C.social_drafts_ready": (
         "schedule-fc8a1568-c149-4f0e-9097-ba3e5cf585d6", "社媒分发（P6）", 7,
         "community/pending/ 出现 ≥1 条未授权渠道（非 Quora）草稿，带 approval.py 约定的首行 meta"),
 }
+ROUTE["C.outreach_actions"] = (
+    "schedule-0fc0c28c-1ec4-4419-90d1-a1476a55dbbb", "营销外联（Pod C）", 7,
+    "ops/outreach-ledger.jsonl 新增 ≥5 个动作（逐条带 Gmail Sent 证据），且待授权清单有明确结论")
+ROUTE["C.outreach_reply_rate_pct"] = (
+    "schedule-0fc0c28c-1ec4-4419-90d1-a1476a55dbbb", "营销外联（Pod C）", 7,
+    "reply_rate 按 unique 回复统计；样本 <10 只作观测")
 ROUTE_DEFAULT = ("schedule-64b5e246-e09c-401f-8219-e5e20906f41a", "数据飞轮复盘（L3）", 7,
                  "下轮复盘可见该 KPI 的处置记录，否则算未执行")
 
