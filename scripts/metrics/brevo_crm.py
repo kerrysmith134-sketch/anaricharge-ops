@@ -87,6 +87,19 @@ def ledger():
     return list(L.load().values())
 
 
+def pushable_records():
+    """Qualified sales records only; an unverified D1 capture is not a CRM Deal."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import lead_lifecycle as L
+    records = ledger()
+    candidates = [r for r in records if r.get("status") in PUSH_STATUSES]
+    ready = [r for r in candidates if L.is_intake_eligible(r)]
+    withheld = len(candidates) - len(ready)
+    if withheld:
+        print(f"⏸ {withheld} 条已到销售阶段但 intake_review 未通过的记录，已阻止同步到 Brevo。")
+    return ready
+
+
 def all_deals(limit=100):
     """Fetch a complete, stable Deal snapshot or fail closed.
 
@@ -256,7 +269,7 @@ def cmd_deals(a):
 
 
 def cmd_push(a):
-    recs = [r for r in ledger() if r.get("status") in PUSH_STATUSES]
+    recs = pushable_records()
     if not recs:
         print("账本里没有 mql/sal/saqo/won/lost 的记录（new 不推）——先 qualify 再 push。")
         return 0
@@ -319,7 +332,12 @@ def cmd_verify(a):
     Exit codes: 0 = verified consistent, 1 = confirmed drift, 2 = unverifiable.
     Network/auth failures must never be reported to automation as a successful check.
     """
-    recs = [r for r in ledger() if r.get("status") in PUSH_STATUSES]
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import lead_lifecycle as L
+    all_recs = ledger()
+    candidates = [r for r in all_recs if r.get("status") in PUSH_STATUSES]
+    recs = [r for r in candidates if L.is_intake_eligible(r)]
+    withheld = [r for r in candidates if not L.is_intake_eligible(r)]
     try:
         ds = all_deals()
     except SystemExit as e:
@@ -329,7 +347,10 @@ def cmd_verify(a):
     pushed = {r["submission_id"] for r in recs}
     in_brevo = set(deal_by_sid)
     missing = pushed - in_brevo
-    orphan = in_brevo - {r["submission_id"] for r in ledger()}
+    all_ledger_sids = {r["submission_id"] for r in all_recs}
+    orphan = in_brevo - all_ledger_sids
+    withheld_sids = {r["submission_id"] for r in withheld}
+    unreviewed_deals = withheld_sids & in_brevo
     missing_contact = []
     unlinked = []
     contact_cache = {}
@@ -366,14 +387,18 @@ def cmd_verify(a):
         print(f"  ⚠ 缺少 Brevo CRM 联系人 {len(missing_contact)} 条：{missing_contact[:5]}")
     if unlinked:
         print(f"  ⚠ Deal 未关联对应联系人 {len(unlinked)} 条：{unlinked[:5]}")
+    if withheld:
+        print(f"  ⏸ {len(withheld)} 条 intake review 未通过的销售阶段记录被排除在同步核验之外")
+    if unreviewed_deals:
+        print(f"  ❌ 未通过 intake review 的记录却已有 Brevo Deals：{sorted(unreviewed_deals)[:10]}")
     if duplicate_deals:
         print(
             f"  ❌ 重复 submission_id 对应多个 Deals {len(duplicate_deals)} 组："
             + ", ".join(f"{sid} ({len(rows)} Deals)" for sid, rows in sorted(duplicate_deals.items())[:10])
         )
-    if not any((missing, orphan, missing_contact, unlinked, duplicate_deals)):
+    if not any((missing, orphan, missing_contact, unlinked, duplicate_deals, unreviewed_deals)):
         print("  ✅ Deal、D1 账本与联系人关联一致")
-    return 0 if not any((missing, missing_contact, unlinked, duplicate_deals)) else 1
+    return 0 if not any((missing, missing_contact, unlinked, duplicate_deals, unreviewed_deals)) else 1
 
 
 def cmd_delete(a):
