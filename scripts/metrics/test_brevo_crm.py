@@ -97,5 +97,19 @@ class BrevoCRMContactLinkTests(unittest.TestCase):
         self.assertEqual(result, 0)
 
 
+    def test_verify_returns_unverifiable_when_deal_list_cannot_be_read(self):
+        rec = {"submission_id": "sid-unavailable", "status": "mql", "email": "buyer@example.com"}
+        with patch.object(CRM, "ledger", return_value=[rec]), patch.object(CRM, "all_deals", side_effect=SystemExit("Brevo API unavailable")):
+            result = CRM.cmd_verify(Namespace())
+        self.assertEqual(result, CRM.VERIFY_UNVERIFIABLE)
+
+    def test_verify_returns_unverifiable_when_contact_lookup_fails(self):
+        rec = {"submission_id": "sid-contact-unavailable", "status": "mql", "email": "buyer@example.com"}
+        deal = {"id": "deal-contact-unavailable", "attributes": {"deal_description": "submission_id=sid-contact-unavailable"}, "linkedContactsIds": []}
+        with patch.object(CRM, "ledger", return_value=[rec]), patch.object(CRM, "all_deals", return_value=[deal]), patch.object(CRM, "find_contact_id", side_effect=RuntimeError("HTTP 403 forbidden")):
+            result = CRM.cmd_verify(Namespace())
+        self.assertEqual(result, CRM.VERIFY_UNVERIFIABLE)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
