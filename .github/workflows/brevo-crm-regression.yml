@@ -6,6 +6,7 @@ on:
       - 'scripts/metrics/brevo_crm.py'
       - 'scripts/metrics/lead_lifecycle.py'
       - 'scripts/metrics/test_brevo_crm.py'
+      - 'scripts/metrics/test_lead_lifecycle.py'
       - '.github/workflows/brevo-crm-regression.yml'
   push:
     branches: [main]
@@ -37,7 +38,9 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Compile CRM modules
-        run: python -m py_compile scripts/metrics/brevo_crm.py scripts/metrics/lead_lifecycle.py scripts/metrics/test_brevo_crm.py
+      - name: Compile CRM and lifecycle modules
+        run: python -m py_compile scripts/metrics/brevo_crm.py scripts/metrics/lead_lifecycle.py scripts/metrics/test_brevo_crm.py scripts/metrics/test_lead_lifecycle.py
       - name: Run offline Brevo CRM regression tests
         run: python scripts/metrics/test_brevo_crm.py
+      - name: Run offline lifecycle ledger integrity tests
+        run: python scripts/metrics/test_lead_lifecycle.py
