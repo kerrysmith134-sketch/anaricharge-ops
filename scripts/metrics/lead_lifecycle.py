@@ -55,7 +55,10 @@ LEDGER = os.path.join(WS, "08-execution", "inquiry", "lifecycle.jsonl")
 STATES = ["new", "mql", "sal", "saqo", "won", "lost", "disqualified"]
 ADVANCE = {"new", "mql", "sal", "saqo", "won"}   # 只这些会推进"历史最高阶段"
 QUAL_KEYS = ["real_contact", "icp", "market", "need", "trigger", "accepted"]
-INTAKE_REVIEW_REQUIRED_SOURCE_STATUSES = {"turnstile_failed", "unknown"}
+KNOWN_D1_SOURCE_STATUSES = {
+    "stored", "pending_brevo", "sent", "dead", "suppressed",
+    "email_fallback", "turnstile_failed",
+}
 ORDER = {s: i for i, s in enumerate(STATES)}
 
 
@@ -233,7 +236,9 @@ def cmd_sync(a):
             if not sid:
                 continue
             source_status = str(r.get("status") or "unknown").strip() or "unknown"
-            needs_review = source_status in INTAKE_REVIEW_REQUIRED_SOURCE_STATUSES
+            # Explicit allowlist: new/legacy/unknown Worker statuses are retained,
+            # but held for human review until their capture semantics are understood.
+            needs_review = source_status not in KNOWN_D1_SOURCE_STATUSES
             if sid in recs:
                 rec = recs[sid]
                 if rec.get("source_status") != source_status:
