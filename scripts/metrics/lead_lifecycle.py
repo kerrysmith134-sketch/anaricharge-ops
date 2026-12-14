@@ -135,24 +135,56 @@ def edit_ledger():
 
 
 
-def d1_submissions():
-    """复用 d1_query 的取数（三级降级已在那边实现）。"""
+def d1_submissions(page_size=500, max_pages=1000):
+    """Read every D1 submission page or fail without returning a partial snapshot.
+
+    Stable ascending (created_at, submission_id) ordering prevents new inbound
+    submissions at the end of the dataset from shifting already-read offset pages.
+    """
+    if not isinstance(page_size, int) or page_size < 1:
+        raise ValueError("D1 page_size must be a positive integer")
+    if not isinstance(max_pages, int) or max_pages < 1:
+        raise ValueError("D1 max_pages must be a positive integer")
+
     sys.path.insert(0, HERE)
     import d1_query  # noqa: WPS433
     # 真实 schema（PRAGMA table_info 核过）：没有 id / country / project_type 列，
     # 国家与项目类型在 payload JSON 里。别再猜列名 —— 猜错会表现为 D1 报错+清空账本。
-    sql = ("SELECT submission_id, email, form_type, payload, consent, status, "
-           "retry_count, created_at, attr_first, attr_last, content_path "
-           "FROM submissions ORDER BY created_at DESC LIMIT 500")
-    for via in ("wrangler", "auto"):      # token 常 403（账号权限），wrangler OAuth 可用
-        try:
-            rows = d1_query.query(sql, via=via)
-            if rows is not None:
-                return rows          # 注意：[] 是"成功但没有询盘"，不是失败
-        except SystemExit as e:
-            print(f"  via={via} 失败：{str(e)[:120]}")
-        except Exception as e:
-            print(f"  via={via} 异常：{type(e).__name__}: {str(e)[:120]}")
+    base_sql = (
+        "SELECT submission_id, email, form_type, payload, consent, status, "
+        "retry_count, created_at, attr_first, attr_last, content_path "
+        "FROM submissions ORDER BY created_at ASC, submission_id ASC"
+    )
+    all_rows = []
+    offset = 0
+
+    for page_no in range(max_pages):
+        sql = f"{base_sql} LIMIT {page_size} OFFSET {offset}"
+        page = None
+        for via in ("wrangler", "auto"):      # token 常 403（账号权限），wrangler OAuth 可用
+            try:
+                rows = d1_query.query(sql, via=via)
+                if rows is not None:
+                    page = rows          # [] 是"成功但没有询盘"，不是失败
+                    break
+            except SystemExit as e:
+                print(f"  via={via} 失败：{str(e)[:120]}")
+            except Exception as e:
+                print(f"  via={via} 异常：{type(e).__name__}: {str(e)[:120]}")
+
+        if page is None:
+            print(f"D1 submissions 第 {page_no + 1} 页读取失败；拒绝返回部分快照。")
+            return None
+        if not isinstance(page, list) or len(page) > page_size:
+            print(f"D1 submissions 第 {page_no + 1} 页格式或数量异常；拒绝返回部分快照。")
+            return None
+
+        all_rows.extend(page)
+        if len(page) < page_size:
+            return all_rows
+        offset += len(page)
+
+    print(f"D1 submissions 达到分页安全上限 {max_pages}；拒绝返回不完整快照。")
     return None
 
 
