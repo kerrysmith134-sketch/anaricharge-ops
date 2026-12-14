@@ -50,3 +50,43 @@
 - Both matrix jobs passed `py_compile` and ran the mocked Brevo CRM suite: **10/10 tests passed per Python version**.
 - Tests cover contact lookup/create, no marketing-list enrollment on CRM-only contact create, fail-closed permission handling, Deal create/update association, dry-run write prohibition, and `verify` detecting/accepting contact associations.
 - This validates the mocked client behaviour only. It does not verify Brevo production scopes, real contact/Deal data, D1 reconciliation, or deployment. PR #2 remains Draft pending controlled staging verification.
+
+
+---
+
+## 2026-12-14 follow-up: lifecycle integrity and release-gate evidence
+
+### Lifecycle ledger P0 findings (implemented on website/Ops PR #2 branch)
+
+A deeper read of `scripts/metrics/lead_lifecycle.py` found four integrity gaps that directly affect the SAQO / attributable Pipeline North Star:
+
+1. `load()` silently skipped malformed JSONL rows. A later save could permanently remove the skipped source record.
+2. Qualification flags were mutable without an appended audit event.
+3. `set --value` could assign Pipeline value before SAQO/Won.
+4. Read-modify-write was not serialized, so concurrent operators/agents could overwrite each other's changes.
+
+These are now addressed on Ops PR #2: strict fail-closed JSONL parsing (including duplicate/missing IDs), atomic temp-file + fsync + replace, an exclusive file lock around transactions, before/after qualification events, and stage-gated nonnegative Pipeline amounts with event history.
+
+**CI evidence:** PR #2 head `85fe429e25bdbf0c8093d70e72223effcddb1d78`, Actions run [49255929834](https://github.com/kerrysmith134-sketch/anaricharge-ops/actions/runs/49255929834) passed on Python 3.12 and 3.13. Each runtime completed 10 Brevo CRM tests + 11 lifecycle-ledger integrity tests (21/21 per runtime). These are offline mocked/unit tests; they do not validate the production D1 database, the actual local JSONL file, filesystem permissions, or a real Brevo tenant.
+
+### Website PR gatekeeper interpretation
+
+The current `.github/workflows/pr-gatekeeper.yml` intentionally treats `ops/*.md` as Tier B and `.github/workflows/*` as Tier C. Tier B/C runs the human-review checklist and exits non-zero. Therefore PR #57's Gatekeeper failure (Tier B docs) and PR #58's Gatekeeper failure (Tier C workflow change) are deliberate manual-review barriers, not failed page-content validations. Do not bypass this control merely to turn checks green.
+
+### Cloudflare Workers Builds scope
+
+The site repo's Cloudflare Workers Build integration reports failed branch builds on PR #56, #57 and #58, including docs-only PR #57. Cloudflare's current documentation states that Workers Builds settings (including Build watch paths) are managed in Workers Builds project settings, not Wrangler config. The relevant dashboard setting is Workers project → Settings → Build → Build watch paths. Restrict it to actual deployed/runtime inputs after the owner confirms the complete build input set. This should prevent docs-only branches from triggering irrelevant builds, but it does **not** explain the current build failures and must not be presented as a diagnosis.
+
+### Current release blocks
+
+- PR #56: Site Gates and Browser Audit failures remain unexplained because the available Actions API exposed no step/log artifacts. Cloudflare branch build is also reported failed. Do not merge/deploy until the failed Site Gates/Browser Audit are diagnosable and pass.
+- PR #57: documentation only; Gatekeeper intentionally requires human review; Browser Audit failure logs remain unavailable.
+- PR #58: path-check was changed to fail open (run Browser Audit whenever commit comparison cannot be established), but the latest scope-check still fails before visible step logs; rerun did not resolve it. Keep Draft until there is a successful observable run.
+- No production D1/Brevo read/write, live Worker deployment or production site promotion was performed as part of this follow-up.
+
+### Operator preflight before production promotion
+
+1. Run strict read-only `lead_lifecycle.py list/show` against the actual operator ledger and resolve any malformed or duplicate records before the new fail-closed writer is used.
+2. Validate `fcntl` lock behaviour and file ownership/permissions on the actual operator host (macOS/Linux only).
+3. Run a controlled Brevo staging test with an approved test contact/deal: create/reuse contact, create/link Deal, re-read linked IDs, verify reconciliation, and confirm no marketing list membership unless consent explicitly exists.
+4. Verify D1 rows, outbox delivery, sales notification and Brevo Deal link for one synthetic end-to-end inquiry; do not use a real prospect as the first test.
