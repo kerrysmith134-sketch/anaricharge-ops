@@ -88,16 +88,60 @@ def ledger():
 
 
 def all_deals(limit=100):
+    """Fetch a complete, stable Deal snapshot or fail closed.
+
+    Offset pagination must never silently return a truncated snapshot: cmd_push
+    uses this set to decide whether to create or update Deals. A repeated/overlapping
+    page is treated as unverifiable rather than as a clean partial result.
+    """
+    if not isinstance(limit, int) or limit < 1:
+        raise ValueError("deal page limit must be a positive integer")
+
     out, offset = [], 0
+    seen_ids = set()
+    seen_pages = set()
+    max_pages = 1000  # hard safety bound; reaching it is an incomplete snapshot
+    page_count = 0
+
     while True:
-        code, d = call("GET", f"/crm/deals?limit={limit}&offset={offset}")
+        code, d = call("GET", f"/crm/deals?limit={limit}&offset={offset}&sort=asc")
         if code != 200:
-            raise SystemExit(f"读取 deals 失败 HTTP {code}: {d.get('error')}")
-        items = d.get("items") or []
-        out.extend(items)
-        offset += limit
-        if len(items) < limit or offset > 1000:
+            detail = d.get("error", "") if isinstance(d, dict) else str(d)
+            raise SystemExit(f"读取 deals 失败 HTTP {code}: {detail}")
+
+        items = d.get("items")
+        if not isinstance(items, list):
+            raise SystemExit("Brevo deals 响应缺少有效 items 数组；拒绝使用不完整快照")
+        if len(items) > limit:
+            raise SystemExit("Brevo deals 返回数量超过请求 limit；拒绝使用异常分页结果")
+        if not items:
             break
+
+        page_ids = []
+        for item in items:
+            if not isinstance(item, dict) or not item.get("id"):
+                raise SystemExit("Brevo deals 分页包含无效记录或缺少 id；拒绝使用不完整快照")
+            deal_id = str(item["id"])
+            if deal_id in seen_ids:
+                raise SystemExit(f"Brevo deals 分页出现重复 id={deal_id}；拒绝使用不一致快照")
+            seen_ids.add(deal_id)
+            page_ids.append(deal_id)
+
+        signature = tuple(page_ids)
+        if signature in seen_pages:
+            raise SystemExit("Brevo deals 分页重复；拒绝无限循环或静默截断")
+        seen_pages.add(signature)
+        out.extend(items)
+        page_count += 1
+
+        if len(items) < limit:
+            break
+        if page_count >= max_pages:
+            raise SystemExit(
+                f"Brevo deals 分页达到安全上限 {max_pages}；快照不完整，拒绝继续同步"
+            )
+        offset += len(items)
+
     return out
 
 
@@ -108,6 +152,21 @@ def sid_of(deal):
         if part.startswith("submission_id="):
             return part.split("=", 1)[1].strip()
     return ""
+
+
+def index_deals_by_sid(deals):
+    """Index CRM Deals by lifecycle submission_id and preserve duplicate evidence."""
+    by_sid = {}
+    duplicates = {}
+    for deal in deals:
+        sid = sid_of(deal)
+        if not sid:
+            continue
+        if sid in by_sid:
+            duplicates.setdefault(sid, [by_sid[sid]]).append(deal)
+        else:
+            by_sid[sid] = deal
+    return by_sid, duplicates
 
 
 def find_contact_id(email):
@@ -201,7 +260,13 @@ def cmd_push(a):
     if not recs:
         print("账本里没有 mql/sal/saqo/won/lost 的记录（new 不推）——先 qualify 再 push。")
         return 0
-    existing = {sid_of(d): d for d in all_deals()}
+    existing, duplicates = index_deals_by_sid(all_deals())
+    if duplicates:
+        detail = ", ".join(
+            f"{sid} ({len(rows)} Deals)" for sid, rows in sorted(duplicates.items())
+        )
+        print(f"❌ Brevo 存在重复 submission_id，拒绝任何 push：{detail}")
+        return 1
     created = updated = failed = 0
     for rec in recs:
         sid = rec["submission_id"]
@@ -260,7 +325,7 @@ def cmd_verify(a):
     except SystemExit as e:
         print(f"⚠ [UNVERIFIABLE] 无法连接 Brevo，本次跳过对账：{str(e)[:120]}")
         return VERIFY_UNVERIFIABLE
-    deal_by_sid = {sid_of(d): d for d in ds if sid_of(d)}
+    deal_by_sid, duplicate_deals = index_deals_by_sid(ds)
     pushed = {r["submission_id"] for r in recs}
     in_brevo = set(deal_by_sid)
     missing = pushed - in_brevo
@@ -301,9 +366,14 @@ def cmd_verify(a):
         print(f"  ⚠ 缺少 Brevo CRM 联系人 {len(missing_contact)} 条：{missing_contact[:5]}")
     if unlinked:
         print(f"  ⚠ Deal 未关联对应联系人 {len(unlinked)} 条：{unlinked[:5]}")
-    if not any((missing, orphan, missing_contact, unlinked)):
+    if duplicate_deals:
+        print(
+            f"  ❌ 重复 submission_id 对应多个 Deals {len(duplicate_deals)} 组："
+            + ", ".join(f"{sid} ({len(rows)} Deals)" for sid, rows in sorted(duplicate_deals.items())[:10])
+        )
+    if not any((missing, orphan, missing_contact, unlinked, duplicate_deals)):
         print("  ✅ Deal、D1 账本与联系人关联一致")
-    return 0 if not any((missing, missing_contact, unlinked)) else 1
+    return 0 if not any((missing, missing_contact, unlinked, duplicate_deals)) else 1
 
 
 def cmd_delete(a):
