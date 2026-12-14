@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Offline integrity tests for the inquiry lifecycle JSONL ledger.
+
+Run: python scripts/metrics/test_lead_lifecycle.py
+No D1 or Brevo API calls are made.
+"""
+import json
+import os
+import tempfile
+import unittest
+from argparse import Namespace
+from unittest.mock import patch
+
+import lead_lifecycle as L
+
+
+def record(status="new", submission_id="sid-1", **extra):
+    rec = {
+        "submission_id": submission_id,
+        "status": status,
+        "qualification": {},
+        "pipeline_value": 0,
+        "events": [],
+        "created_at": "2026-12-14T00:00:00+00:00",
+    }
+    rec.update(extra)
+    return rec
+
+
+class LifecycleLedgerIntegrityTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.ledger_path = os.path.join(self.tmp.name, "lifecycle.jsonl")
+        self.patch_ledger = patch.object(L, "LEDGER", self.ledger_path)
+        self.patch_ledger.start()
+
+    def tearDown(self):
+        self.patch_ledger.stop()
+        self.tmp.cleanup()
+
+    def put(self, rec):
+        L.save({rec["submission_id"]: rec})
+
+    def test_load_refuses_malformed_line_without_rewriting_file(self):
+        original = (
+            json.dumps(record(), ensure_ascii=False) + "\n"
+            + "{not valid json\n"
+        )
+        with open(self.ledger_path, "w", encoding="utf-8") as f:
+            f.write(original)
+        with self.assertRaisesRegex(ValueError, "line 2"):
+            L.load()
+        with open(self.ledger_path, encoding="utf-8") as f:
+            self.assertEqual(f.read(), original)
+
+    def test_load_rejects_duplicate_submission_ids(self):
+        payload = json.dumps(record(), ensure_ascii=False)
+        with open(self.ledger_path, "w", encoding="utf-8") as f:
+            f.write(payload + "\n" + payload + "\n")
+        with self.assertRaisesRegex(ValueError, "duplicate submission_id"):
+            L.load()
+
+    def test_load_rejects_missing_submission_id(self):
+        with open(self.ledger_path, "w", encoding="utf-8") as f:
+            f.write(json.dumps({"status": "new"}) + "\n")
+        with self.assertRaisesRegex(ValueError, "submission_id"):
+            L.load()
+
+    def test_atomic_save_round_trips_records(self):
+        expected = record()
+        L.save({expected["submission_id"]: expected})
+        self.assertEqual(L.load(), {expected["submission_id"]: expected})
+        self.assertEqual(
+            [name for name in os.listdir(self.tmp.name) if name.endswith(".tmp")],
+            [],
+        )
+
+    def test_edit_ledger_commits_under_lock(self):
+        with L.edit_ledger() as (recs, commit):
+            recs["sid-1"] = record()
+            commit()
+        self.assertEqual(L.load()["sid-1"]["status"], "new")
+        self.assertTrue(os.path.exists(self.ledger_path + ".lock"))
+
+    def test_qualification_change_writes_before_after_audit_event(self):
+        self.put(record())
+        args = Namespace(
+            submission_id="sid-1", real_contact=True, icp=False, market=None,
+            need=None, trigger=None, accepted=None, by="operator-1", note="checked website",
+        )
+        self.assertEqual(L.cmd_qualify(args), 0)
+        saved = L.load()["sid-1"]
+        event = saved["events"][-1]
+        self.assertEqual(event["reason"], "qualification_update")
+        self.assertEqual(event["by"], "operator-1")
+        self.assertEqual(event["note"], "checked website")
+        self.assertEqual(event["qualification_before"], {"real_contact": False, "icp": False})
+        self.assertEqual(event["qualification_after"], {"real_contact": True, "icp": False})
+        self.assertEqual(event["changed"], ["real_contact"])
+
+    def test_qualification_noop_does_not_add_a_fake_event(self):
+        self.put(record(qualification={"real_contact": True}, events=[]))
+        args = Namespace(
+            submission_id="sid-1", real_contact=True, icp=None, market=None,
+            need=None, trigger=None, accepted=None, by="operator-1", note="",
+        )
+        self.assertEqual(L.cmd_qualify(args), 0)
+        self.assertEqual(L.load()["sid-1"]["events"], [])
+
+    def test_closed_lead_cannot_be_requalified(self):
+        self.put(record(status="lost"))
+        args = Namespace(
+            submission_id="sid-1", real_contact=True, icp=None, market=None,
+            need=None, trigger=None, accepted=None, by="operator-1", note="",
+        )
+        self.assertEqual(L.cmd_qualify(args), 1)
+        self.assertEqual(L.load()["sid-1"]["events"], [])
+
+    def test_pipeline_value_is_rejected_before_saqo(self):
+        self.put(record(status="mql"))
+        args = Namespace(
+            submission_id="sid-1", status="sal", value=120000, reason="",
+            by="operator-1", note="", owner="",
+        )
+        self.assertEqual(L.cmd_set(args), 1)
+        saved = L.load()["sid-1"]
+        self.assertEqual(saved["pipeline_value"], 0)
+        self.assertEqual(saved["status"], "mql")
+        self.assertEqual(saved["events"], [])
+
+    def test_saqo_pipeline_value_is_recorded_in_status_event(self):
+        self.put(record(status="sal", qualification={k: True for k in L.QUAL_KEYS}))
+        args = Namespace(
+            submission_id="sid-1", status="saqo", value=240000, reason="accepted",
+            by="operator-1", note="budget confirmed", owner="sales-owner",
+        )
+        self.assertEqual(L.cmd_set(args), 0)
+        saved = L.load()["sid-1"]
+        self.assertEqual(saved["pipeline_value"], 240000)
+        self.assertEqual(saved["status"], "saqo")
+        event = saved["events"][-1]
+        self.assertEqual(event["pipeline_before"], 0)
+        self.assertEqual(event["pipeline_after"], 240000)
+        self.assertEqual(event["by"], "operator-1")
+
+    def test_negative_pipeline_value_is_rejected(self):
+        self.put(record(status="saqo"))
+        args = Namespace(
+            submission_id="sid-1", value=-1, by="operator-1", note="",
+        )
+        self.assertEqual(L.cmd_revalue(args), 1)
+        self.assertEqual(L.load()["sid-1"]["pipeline_value"], 0)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
