@@ -5,6 +5,7 @@
 Run: python scripts/metrics/test_lead_lifecycle.py
 No D1 or Brevo API calls are made.
 """
+import io
 import json
 import multiprocessing
 import os
@@ -12,6 +13,7 @@ import tempfile
 import time
 import unittest
 from argparse import Namespace
+from contextlib import redirect_stdout
 from types import SimpleNamespace
 from unittest.mock import patch
 
@@ -291,6 +293,44 @@ class LifecycleLedgerIntegrityTests(unittest.TestCase):
         )
         self.assertEqual(L.cmd_qualify(args), 1)
         self.assertEqual(L.load()["sid-1"]["qualification"], {})
+
+    def test_pipeline_revalue_is_blocked_until_intake_review(self):
+        self.put(record(status="saqo", pipeline_value=120000, intake_review="pending"))
+        args = Namespace(submission_id="sid-1", value=150000, by="operator-1", note="revised estimate")
+        self.assertEqual(L.cmd_revalue(args), 1)
+        saved = L.load()["sid-1"]
+        self.assertEqual(saved["pipeline_value"], 120000)
+        self.assertEqual(saved["events"], [])
+
+    def test_report_excludes_pending_and_rejected_intake_from_sales_funnel(self):
+        records = {
+            "sid-safe": record(
+                status="saqo", submission_id="sid-safe",
+                max_stage=L.ORDER["saqo"], pipeline_value=1000,
+                intake_review="not_required",
+            ),
+            "sid-pending": record(
+                status="saqo", submission_id="sid-pending",
+                max_stage=L.ORDER["saqo"], pipeline_value=2000,
+                intake_review="pending",
+            ),
+            "sid-rejected": record(
+                status="saqo", submission_id="sid-rejected",
+                max_stage=L.ORDER["saqo"], pipeline_value=3000,
+                intake_review="rejected",
+            ),
+        }
+        L.save(records)
+        output = io.StringIO()
+        with redirect_stdout(output):
+            self.assertEqual(L.cmd_report(Namespace(days=365)), 0)
+        report = output.getvalue()
+        self.assertIn("D1 已记录提交       3", report)
+        self.assertIn("待人工复核           1", report)
+        self.assertIn("复核拒绝             1", report)
+        self.assertIn("可进入销售漏斗       1", report)
+        self.assertIn("SAQO（北极星）     1", report)
+        self.assertIn("Pipeline (USD)    1,000", report)
 
     def test_d1_submissions_reads_all_pages_in_stable_order(self):
         pages = [
