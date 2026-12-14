@@ -450,6 +450,9 @@ def cmd_revalue(a):
         if not rec:
             print(f"账本里没有 {a.submission_id}。先 sync。")
             return 1
+        if not is_intake_eligible(rec):
+            print(f"采集状态尚未通过复核（intake_review={rec.get('intake_review')}）；不能修改销售 pipeline 金额。")
+            return 1
         if rec.get("status") not in ("saqo", "won"):
             print(f"只有 saqo/won 才有 pipeline 金额意义；当前是 {rec.get('status')}。")
             return 1
@@ -555,7 +558,7 @@ def cmd_report(a):
     print(f"  MQL               {mql}" + (f"   {mql / valid * 100:.0f}%" if valid else ""))
     print(f"  SAL（销售接受）    {sal}" + (f"   {sal / valid * 100:.0f}%" if valid else ""))
     # 北极星只认「当前状态」；max_stage（历史最高）另列，避免回退后口径打架
-    saqo_cur = sum(1 for r in scope if r["status"] in ("saqo", "won"))
+    saqo_cur = sum(1 for r in eligible_scope if r["status"] in ("saqo", "won"))
     print(f"  SAQO（北极星）     {saqo_cur}")
     if saqo != saqo_cur:
         print(f"    ↳ 历史最高曾到 {saqo}（{saqo - saqo_cur} 条已按六条件回退，"
