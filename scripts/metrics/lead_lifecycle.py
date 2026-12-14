@@ -10,9 +10,7 @@ Opportunity，销售接受的合格项目机会）及其 pipeline value**。
   - 询盘数 = 0 时看不出是「没人来」还是「来了没被当机会」；
   - 销售拒绝的样本无法反哺内容与 ICP 判断。
 
-**为什么先不做 CRM 集成**：HubSpot 目前只出现在文档里，没有代码集成也没有确认订阅。
-在账号和 API key 落地前，用**本地账本 + D1 为询盘系统记录**是正确的中间态：
-不假装有 CRM，也不阻塞 P0。等 HubSpot 上线，按 submission_id 迁移即可。
+**当前 CRM 架构（2026-12-14）**：D1 submissions 是询盘事实源；本地生命周期账本负责可审计的 MQL/SAL/SAQO 状态；Brevo CRM Deals 是销售工作台，由 brevo_crm.py 同步 MQL 及以上记录。HubSpot 已于 2026-11-08 决策中明确否决，不得再按旧文档规划迁移。Brevo CRM 联系人与营销订阅分离：创建 CRM contact 不传 listIds；营销培育必须单独遵守 consent。
 
 ## SAQO 六条件（按 Growth OS 计划收紧；用户 2026-11-08 确认"要有效询盘"）
 进 `saqo` 必须**六项全部为真**，缺一项只能是 `sal`（销售接受）或留在 `mql`：
@@ -423,3 +421,4 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
