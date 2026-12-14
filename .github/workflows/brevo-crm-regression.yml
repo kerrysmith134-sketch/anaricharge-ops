@@ -14,6 +14,7 @@ on:
       - 'scripts/metrics/brevo_crm.py'
       - 'scripts/metrics/lead_lifecycle.py'
       - 'scripts/metrics/test_brevo_crm.py'
+      - 'scripts/metrics/test_lead_lifecycle.py'
       - '.github/workflows/brevo-crm-regression.yml'
 
 permissions:
