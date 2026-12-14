@@ -149,6 +149,7 @@ def ensure_contact_id(rec):
 
     raise RuntimeError(f"Brevo contact creation failed HTTP {code}: {data.get('error', '')[:160]}")
 
+
 def deal_payload(rec, contact_id=None):
     status = rec.get("status", "new")
     q = rec.get("qualification") or {}
@@ -167,6 +168,7 @@ def deal_payload(rec, contact_id=None):
     if contact_id is not None:
         payload["linkedContactsIds"] = [int(contact_id)]
     return payload
+
 
 def cmd_whoami(a):
     code, d = call("GET", "/account")
@@ -244,6 +246,7 @@ def cmd_push(a):
     print(f"\n{'预览' if a.dry else '完成'}：新建 {created} · 更新 {updated} · 失败 {failed}")
     return 1 if failed else 0
 
+
 def cmd_verify(a):
     """Read-only reconciliation of qualified D1 leads, Brevo Deals and contact links.
 
@@ -281,9 +284,6 @@ def cmd_verify(a):
         if contact_id is None:
             missing_contact.append(sid)
             continue
-        if contact_id is None:
-            missing_contact.append(sid)
-            continue
         linked = {int(x) for x in (deal.get("linkedContactsIds") or [])}
         if contact_id not in linked:
             unlinked.append(sid)
@@ -299,6 +299,7 @@ def cmd_verify(a):
     if not any((missing, orphan, missing_contact, unlinked)):
         print("  ✅ Deal、D1 账本与联系人关联一致")
     return 0 if not any((missing, missing_contact, unlinked)) else 1
+
 
 def cmd_delete(a):
     """删测试残留 deal。默认 dry-run；账本里的真实商机拒绝删除（护栏）。
