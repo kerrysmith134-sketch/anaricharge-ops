@@ -687,6 +687,13 @@ def build(day, days, raw_path, lag_days=2, end_override=None):
         out.setdefault("errors", []).append("cohort 计算失败: %s" % str(e)[:160])
 
     # --- 衍生指标②：本周 vs 上周（任务书字面窗口）---
+    # 2026-12-14：末端那天常「有数未定稿」，先退到 effective_end-1 再取 7 天，
+    # 与 weekly_five.py 同口径（否则周点击会被低估，12-05..11 只有 14 vs 真实的 18）。
+    if effective_end:
+        wk_end = min(end, effective_end - dt.timedelta(days=1))
+        wk_start = wk_end - dt.timedelta(days=6)
+        pw_end = wk_start - dt.timedelta(days=1)
+        pw_start = pw_end - dt.timedelta(days=6)
     wk = totals(gp.gsc([], _iso(wk_start), _iso(wk_end), 1000, at))
     pw = totals(gp.gsc([], _iso(pw_start), _iso(pw_end), 1000, at))
     wow = {
