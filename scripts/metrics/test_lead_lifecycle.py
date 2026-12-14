@@ -10,6 +10,7 @@ import os
 import tempfile
 import unittest
 from argparse import Namespace
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import lead_lifecycle as L
@@ -151,6 +152,37 @@ class LifecycleLedgerIntegrityTests(unittest.TestCase):
         )
         self.assertEqual(L.cmd_revalue(args), 1)
         self.assertEqual(L.load()["sid-1"]["pipeline_value"], 0)
+
+    def test_d1_submissions_reads_all_pages_in_stable_order(self):
+        pages = [
+            [{"submission_id": "sid-1"}, {"submission_id": "sid-2"}],
+            [{"submission_id": "sid-3"}, {"submission_id": "sid-4"}],
+            [{"submission_id": "sid-5"}],
+        ]
+        query = patch("builtins.print")
+        fake = SimpleNamespace(query=lambda sql, via: pages.pop(0))
+        with patch.dict("sys.modules", {"d1_query": fake}):
+            rows = L.d1_submissions(page_size=2)
+        self.assertEqual([r["submission_id"] for r in rows],
+                         ["sid-1", "sid-2", "sid-3", "sid-4", "sid-5"])
+
+    def test_d1_submissions_returns_none_when_a_later_page_fails(self):
+        page = [{"submission_id": "sid-1"}, {"submission_id": "sid-2"}]
+        responses = [page, None, None]
+        def query(sql, via):
+            return responses.pop(0)
+        fake = SimpleNamespace(query=query)
+        with patch.dict("sys.modules", {"d1_query": fake}):
+            rows = L.d1_submissions(page_size=2)
+        self.assertIsNone(rows)
+
+    def test_cmd_sync_leaves_ledger_unchanged_when_d1_snapshot_is_incomplete(self):
+        original = record(status="mql", submission_id="existing")
+        self.put(original)
+        with patch.object(L, "d1_submissions", return_value=None):
+            result = L.cmd_sync(Namespace())
+        self.assertEqual(result, 1)
+        self.assertEqual(L.load(), {"existing": original})
 
 
 if __name__ == "__main__":
