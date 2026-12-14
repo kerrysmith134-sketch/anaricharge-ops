@@ -17,6 +17,22 @@ import brevo_crm as CRM  # noqa: E402
 
 
 class BrevoCRMContactLinkTests(unittest.TestCase):
+    def test_push_does_not_create_deals_for_pending_intake_review(self):
+        rec = {
+            "submission_id": "sid-unverified",
+            "status": "mql",
+            "email": "buyer@example.com",
+            "intake_review": "pending",
+            "source_status": "turnstile_failed",
+        }
+        with patch.object(CRM, "ledger", return_value=[rec]), \
+             patch.object(CRM, "all_deals") as deals, \
+             patch.object(CRM, "call") as api:
+            result = CRM.cmd_push(Namespace(dry=False))
+        self.assertEqual(result, 0)
+        deals.assert_not_called()
+        api.assert_not_called()
+
     def test_existing_contact_is_reused(self):
         with patch.object(CRM, "call", return_value=(200, {"id": 17})) as api:
             result = CRM.ensure_contact_id({"email": "lead+tag@example.com"})
