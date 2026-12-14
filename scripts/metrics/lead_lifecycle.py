@@ -10,7 +10,7 @@ Opportunity，销售接受的合格项目机会）及其 pipeline value**。
   - 询盘数 = 0 时看不出是「没人来」还是「来了没被当机会」；
   - 销售拒绝的样本无法反哺内容与 ICP 判断。
 
-**当前 CRM 架构（2026-12-14）**：D1 submissions 是询盘事实源；本地生命周期账本负责可审计的 MQL/SAL/SAQO 状态；Brevo CRM Deals 是销售工作台，由 brevo_crm.py 同步 MQL 及以上记录。HubSpot 已于 2026-11-08 决策中明确否决，不得再按旧文档规划迁移。Brevo CRM 联系人与营销订阅分离：创建 CRM contact 不传 listIds；营销培育必须单独遵守 consent。
+**当前 CRM 架构（2026-12-14）**：D1 submissions 是询盘事实源；本地生命周期账本负责可审计的 MQL/SAL/SAQO 状态；Brevo CRM Deals 是销售工作台，由 brevo_crm.py 同步 MQL 及以上记录。HubSpot 已于 2026-11-08 决策中明确否决，不得再按旧文档规划迁移。Brevo CRM 联系人与营销订阅分离：创建 CRM contact 不传 listIds；营销培育必须单独遵守 consent。D1 的 `turnstile_failed` 只代表未通过/未完成反机器人校验的待人工复核提交，不能自动算作有效销售询盘或推入 Brevo；它会保留在账本中，但必须先执行 `review --decision approve|reject`。
 
 ## SAQO 六条件（按 Growth OS 计划收紧；用户 2026-11-08 确认"要有效询盘"）
 进 `saqo` 必须**六项全部为真**，缺一项只能是 `sal`（销售接受）或留在 `mql`：
@@ -23,8 +23,9 @@ Opportunity，销售接受的合格项目机会）及其 pipeline value**。
 **不因为是"看起来像机会"就放行** —— 放宽标准等于制造漂亮假数字。
 
 ## 口径
-- **能进账本的只有 D1 `submissions` 里的真实询盘**（D1 是询盘唯一真实口径）。
-- 状态机：`new → mql → sal → saqo → won | lost`，`disqualified` 表示确认不是机会。
+- **D1 `submissions` 是采集事实源，不等于每一行都已验证为有效询盘**；`turnstile_failed` 必须先人工复核。营销同意 `consent` 与销售资格、CRM contact 创建彼此独立。
+- 每条账本记录有独立的 `intake_review`：`pending` / `approved` / `rejected` / `not_required`。旧账本缺少该字段时按 `not_required` 兼容。
+- 状态机：`new → mql → sal → saqo → won | lost`，`disqualified` 表示确认不是机会。未完成 intake review 的记录不得推进销售阶段或同步为 Brevo Deal。
   只允许向前或在同层内改判；`lost`/`disqualified` 必须写原因。
 - **pipeline_value** 只在 `saqo` 及以后有意义（未加权金额）。
 - 每条变更写 `events`，带时间、操作人、理由——这是"可解释"的最低要求。
@@ -32,6 +33,7 @@ Opportunity，销售接受的合格项目机会）及其 pipeline value**。
 ## 用法
   python3 scripts/metrics/lead_lifecycle.py sync            # 拉 D1，补齐账本里没有的询盘
   python3 scripts/metrics/lead_lifecycle.py list [--all]    # 列表（默认只看未结案）
+  python3 scripts/metrics/lead_lifecycle.py review <sid> --decision approve --by kerry --reason "人工确认客户提交"
   python3 scripts/metrics/lead_lifecycle.py set <sid> mql --by kerry --note "有明确项目"
   python3 scripts/metrics/lead_lifecycle.py set <sid> saqo --value 180000 --by kerry
   python3 scripts/metrics/lead_lifecycle.py set <sid> lost --reason "只买配件"
@@ -53,7 +55,18 @@ LEDGER = os.path.join(WS, "08-execution", "inquiry", "lifecycle.jsonl")
 STATES = ["new", "mql", "sal", "saqo", "won", "lost", "disqualified"]
 ADVANCE = {"new", "mql", "sal", "saqo", "won"}   # 只这些会推进"历史最高阶段"
 QUAL_KEYS = ["real_contact", "icp", "market", "need", "trigger", "accepted"]
+INTAKE_REVIEW_REQUIRED_SOURCE_STATUSES = {"turnstile_failed", "unknown"}
 ORDER = {s: i for i, s in enumerate(STATES)}
+
+
+def is_intake_eligible(rec):
+    """Return whether a D1 capture has cleared intake review for sales processing.
+
+    Missing intake_review is the legacy-compatible state for records created
+    before this field existed. Unknown explicit values fail closed.
+    """
+    state = rec.get("intake_review")
+    return state is None or state in ("not_required", "approved")
 # 受控回退：只能退一级，且必须写原因（2026-11-23 新增）。
 # 起因：ad436b61 被标 saqo，但六条件缺 trigger/accepted；状态机只有前进与结案，
 # 没有回退路径 → 只能靠手改 jsonl，既不审计也不可复用。这里给出唯一合法回退口。
@@ -213,23 +226,36 @@ def cmd_sync(a):
         return 1
     if not rows:
         print("D1 里 0 条询盘（查询成功）。账本保持不变；北极星为 0 时先看流量与转化。")
-    added = 0
+    added = updated = review_flagged = 0
     with edit_ledger() as (recs, commit):
         for r in rows:
             sid = (r.get("submission_id") or "").strip()
             if not sid:
                 continue
+            source_status = str(r.get("status") or "unknown").strip() or "unknown"
+            needs_review = source_status in INTAKE_REVIEW_REQUIRED_SOURCE_STATUSES
             if sid in recs:
+                rec = recs[sid]
+                if rec.get("source_status") != source_status:
+                    rec["source_status"] = source_status
+                    updated += 1
+                if rec.get("intake_review") is None:
+                    rec["intake_review"] = "pending" if needs_review else "not_required"
+                    if needs_review:
+                        review_flagged += 1
+                    updated += 1
                 continue
-            payload = r.get("payload") or ""
+            payload = r.get("payload") or {}
             if isinstance(payload, str):
                 try:
                     payload = json.loads(payload)
                 except Exception:
                     payload = {}
+            if not isinstance(payload, dict):
+                payload = {}
             recs[sid] = {
                 "submission_id": sid,
-                "email": r.get("email") or (payload or {}).get("email") or "",
+                "email": (r.get("email") or pick_ci(payload, "email") or "").strip().lower(),
                 "country": pick_ci(payload, "country") or r.get("country") or "",
                 "project_type": pick_ci(payload, "product") or pick_ci(payload, "project_type") or r.get("project_type") or "",
                 "name": pick_ci(payload, "firstname") or r.get("firstname") or "",
@@ -237,6 +263,8 @@ def cmd_sync(a):
                 "project_note": (pick_ci(payload, "project") or r.get("project") or "")[:400],
                 "form_type": r.get("form_type") or "",
                 "consent": r.get("consent"),
+                "source_status": source_status,
+                "intake_review": "pending" if needs_review else "not_required",
                 "attr_first": r.get("attr_first") or "",
                 "content_path": r.get("content_path") or "",
                 "created_at": r.get("created_at") or "",
@@ -247,14 +275,23 @@ def cmd_sync(a):
                 "currency": "USD",
                 "events": [{"at": now(), "from": None, "to": "new", "by": "sync", "reason": ""}],
             }
+            if needs_review:
+                review_flagged += 1
             added += 1
-        if added:
+        if added or updated:
             commit()
-    print(f"sync 完成：D1 询盘 {len(rows)} 条，本次新增 {added} 条（账本共 {len(recs)} 条）")
+    print(
+        f"sync 完成：D1 记录 {len(rows)} 条，本次新增 {added} 条、元数据更新 {updated} 条，"
+        f"待人工复核 {review_flagged} 条（账本共 {len(recs)} 条）"
+    )
     if added:
-        new_sid = next(k for k, v in recs.items() if v["status"] == "new")
-        print("下一步：给每条打 mql / sal / saqo / disqualified —— 例：")
-        print(f"  python3 scripts/metrics/lead_lifecycle.py set {new_sid} mql --note \"有明确项目\"")
+        new_sid = next(
+            (k for k, v in recs.items() if v["status"] == "new" and is_intake_eligible(v)),
+            None,
+        )
+        if new_sid:
+            print("下一步：先确认真实询盘，再给符合条件的记录打 MQL / SAL / SAQO。例：")
+            print(f"  python3 scripts/metrics/lead_lifecycle.py set {new_sid} mql --note \"有明确项目\"")
     return 0
 
 
@@ -268,11 +305,13 @@ def cmd_list(a):
     if not a.all:
         rows = [r for r in rows if r["status"] not in ("won", "lost", "disqualified")]
     rows.sort(key=lambda r: ORDER.get(r["status"], 9))
-    print(f"{'status':<13} {'qual':<6} {'country':<12} {'created':<12} {'value':>9}  submission_id / email")
+    print(f"{'status':<13} {'intake':<10} {'qual':<6} {'country':<12} {'created':<12} {'value':>9}  submission_id / email")
     for r in rows:
         q = r.get("qualification") or {}
         qn = f"{sum(1 for k in QUAL_KEYS if q.get(k))}/6"
-        print(f"{r['status']:<13} {qn:<6} {(r.get('country') or '-')[:11]:<12} "
+        intake = r.get("intake_review") or "not_required"
+        intake_label = "-" if intake == "not_required" else intake
+        print(f"{r['status']:<13} {intake_label:<10} {qn:<6} {(r.get('country') or '-')[:11]:<12} "
               f"{(r.get('created_at') or '-')[:10]:<12} {r.get('pipeline_value') or 0:>9}  "
               f"{r['submission_id'][:14]} / {r.get('email', '')[:28]}")
     print(f"\n共 {len(rows)} 条" + ("" if a.all else "（未结案）"))
@@ -309,6 +348,40 @@ def cmd_revert(a):
 
 
 
+def cmd_review(a):
+    """Resolve an unverified D1 intake without conflating it with sales qualification."""
+    with edit_ledger() as (recs, commit):
+        rec = recs.get(a.submission_id)
+        if not rec:
+            print(f"账本里没有 {a.submission_id}。先 sync。")
+            return 1
+        current = rec.get("intake_review") or "not_required"
+        if current != "pending":
+            print(f"该记录当前 intake_review={current}；只有 pending 记录可复核。")
+            return 1
+        decision = "approved" if a.decision == "approve" else "rejected"
+        timestamp = now()
+        rec.setdefault("events", []).append({
+            "at": timestamp,
+            "from": rec.get("status"),
+            "to": rec.get("status"),
+            "by": a.by,
+            "reason": "intake_review_" + decision,
+            "note": a.reason,
+            "intake_review_before": current,
+            "intake_review_after": decision,
+            "source_status": rec.get("source_status") or "unknown",
+        })
+        rec["intake_review"] = decision
+        rec["intake_review_reason"] = a.reason
+        rec["intake_review_by"] = a.by
+        rec["intake_review_at"] = timestamp
+        rec["updated_at"] = timestamp
+        commit()
+    print(f"{a.submission_id}: intake_review {current} → {decision}（{a.by}：{a.reason}）")
+    return 0
+
+
 def cmd_set(a):
     with edit_ledger() as (recs, commit):
         rec = recs.get(a.submission_id)
@@ -317,6 +390,12 @@ def cmd_set(a):
             return 1
         target = a.status
         cur = rec["status"]
+        if not is_intake_eligible(rec):
+            print(
+                f"采集状态尚未通过复核（intake_review={rec.get('intake_review')}）；"
+                "请先执行 review --decision approve 或 reject。"
+            )
+            return 1
         if target not in FORWARD.get(cur, set()):
             print(f"不允许 {cur} → {target}。允许：{sorted(FORWARD.get(cur, [])) or '无（已结案）'}")
             return 1
@@ -395,6 +474,9 @@ def cmd_qualify(a):
         if not rec:
             print(f"账本里没有 {a.submission_id}。先 sync。")
             return 1
+        if not is_intake_eligible(rec):
+            print(f"采集状态尚未通过复核（intake_review={rec.get('intake_review')}）；不能做销售资格判断。")
+            return 1
         if rec.get("status") in ("won", "lost", "disqualified"):
             print(f"当前状态 {rec.get('status')} 已结案，不能再修改资格条件。")
             return 1
@@ -446,23 +528,30 @@ def cmd_report(a):
     scope = recent or recs
     label = f"最近 {a.days} 天" if recent else "全部（窗口内无新询盘）"
 
+    eligible_scope = [r for r in scope if is_intake_eligible(r)]
+    review_pending = sum(1 for r in scope if r.get("intake_review") == "pending")
+    review_rejected = sum(1 for r in scope if r.get("intake_review") == "rejected")
+
     def stage(r):
         # 历史最高阶段；老记录没有 max_stage 时退回当前状态
         return r.get("max_stage") if r.get("max_stage") is not None else ORDER.get(r["status"], 0)
 
     def cnt(s):
-        return sum(1 for r in scope if stage(r) >= ORDER[s])
+        return sum(1 for r in eligible_scope if stage(r) >= ORDER[s])
 
-    valid = len(scope)
+    valid = len(eligible_scope)
     mql = cnt("mql")
     sal = cnt("sal")
     saqo = cnt("saqo")
-    won = sum(1 for r in scope if r["status"] == "won")
-    lost = [r for r in scope if r["status"] in ("lost", "disqualified")]
-    pipeline = sum((r.get("pipeline_value") or 0) for r in scope
+    won = sum(1 for r in eligible_scope if r["status"] == "won")
+    lost = [r for r in eligible_scope if r["status"] in ("lost", "disqualified")]
+    pipeline = sum((r.get("pipeline_value") or 0) for r in eligible_scope
                    if r["status"] in ("saqo", "won"))
     print(f"=== 生命周期漏斗（{label}）===")
-    print(f"  有效询盘 (D1)      {valid}")
+    print(f"  D1 已记录提交       {len(scope)}")
+    print(f"  待人工复核           {review_pending}")
+    print(f"  复核拒绝             {review_rejected}")
+    print(f"  可进入销售漏斗       {valid}")
     print(f"  MQL               {mql}" + (f"   {mql / valid * 100:.0f}%" if valid else ""))
     print(f"  SAL（销售接受）    {sal}" + (f"   {sal / valid * 100:.0f}%" if valid else ""))
     # 北极星只认「当前状态」；max_stage（历史最高）另列，避免回退后口径打架
@@ -490,6 +579,11 @@ def main():
     sub.add_parser("sync")
     p = sub.add_parser("list")
     p.add_argument("--all", action="store_true")
+    review = sub.add_parser("review", help="复核 Turnstile 未通过/来源不明的提交")
+    review.add_argument("submission_id")
+    review.add_argument("--decision", choices=("approve", "reject"), required=True)
+    review.add_argument("--by", required=True)
+    review.add_argument("--reason", required=True)
     p = sub.add_parser("set")
     p.add_argument("submission_id")
     p.add_argument("status", choices=STATES)
@@ -524,7 +618,7 @@ def main():
     p.add_argument("--days", type=int, default=30)
     a = ap.parse_args()
     rvb.set_defaults(func=cmd_revert)
-    return {"sync": cmd_sync, "list": cmd_list, "set": cmd_set, "qualify": cmd_qualify,
+    return {"sync": cmd_sync, "list": cmd_list, "review": cmd_review, "set": cmd_set, "qualify": cmd_qualify,
             "show": cmd_show, "report": cmd_report, "revalue": cmd_revalue,
             "revert": cmd_revert}[a.cmd](a)
 
