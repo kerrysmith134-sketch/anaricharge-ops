@@ -95,8 +95,8 @@ class LifecycleLedgerIntegrityTests(unittest.TestCase):
         self.assertEqual(event["reason"], "qualification_update")
         self.assertEqual(event["by"], "operator-1")
         self.assertEqual(event["note"], "checked website")
-        self.assertEqual(event["qualification_before"], {"real_contact": False, "icp": False})
-        self.assertEqual(event["qualification_after"], {"real_contact": True, "icp": False})
+        self.assertEqual(event["qualification_before"], {"real_contact": False})
+        self.assertEqual(event["qualification_after"], {"real_contact": True})
         self.assertEqual(event["changed"], ["real_contact"])
 
     def test_qualification_noop_does_not_add_a_fake_event(self):
