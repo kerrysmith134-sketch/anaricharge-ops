@@ -42,3 +42,11 @@
 3. 执行第二批 6 页实验：先核对操作卡的所有前置条件与当前网站仓库状态；不能仅因为执行日期已到就跳过门禁。
 4. 生产询盘真实验收：需对 EN/ES/RU/PT 表单、D1 写入、submission_id 幂等、fallback、通知和销售跟进做经授权的受控测试，避免把测试询盘混入真实商业统计。
 5. 取得最新 GSC/D1/CRM 数据：当前轮没有 OAuth/生产 DB 权限，必须在授权数据连接/本地任务环境里运行官方拉数脚本。
+
+## 2026-12-14 additional verification after the initial audit
+
+- A new offline regression workflow was added in Ops PR #2: `.github/workflows/brevo-crm-regression.yml`.
+- GitHub Actions run `49239835855` completed successfully on both Python 3.12 and Python 3.13.
+- Both matrix jobs passed `py_compile` and ran the mocked Brevo CRM suite: **10/10 tests passed per Python version**.
+- Tests cover contact lookup/create, no marketing-list enrollment on CRM-only contact create, fail-closed permission handling, Deal create/update association, dry-run write prohibition, and `verify` detecting/accepting contact associations.
+- This validates the mocked client behaviour only. It does not verify Brevo production scopes, real contact/Deal data, D1 reconciliation, or deployment. PR #2 remains Draft pending controlled staging verification.
