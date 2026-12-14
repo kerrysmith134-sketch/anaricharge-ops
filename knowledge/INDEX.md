@@ -2,6 +2,11 @@
 
 > **先读 [`PLAYBOOK.md`](PLAYBOOK.md)**：每天/每周/每月该跑什么、出问题查哪里。
 
+## 当前入口（2026-12-14）
+
+- **增长北极星与日常运营章程**：[`GROWTH-OPERATING-CHARTER.md`](GROWTH-OPERATING-CHARTER.md)
+- **最新状态附录**：[`STATUS.md`](STATUS.md) 顶部 2026-12-14 附录；下面旧数据仅为历史记录。
+
 ## 一分钟理解这套东西
 ```
 书（L1 框架）  +  论文/博客/官方（L2 操作）  +  自有数据（L3 判定）  →  原理卡  →  skill 变更  →  14 天 KPI 验证
@@ -12,7 +17,7 @@
 | 路径 | 是什么 | 什么时候看 |
 |---|---|---|
 | `knowledge/methods/` | **8 份方法论**（L1/L2/L3 分层） | 做任何域的工作前先读对应一份 |
-| `knowledge/cards/2026-12.json` | **65 张原理卡**（claim + falsifier + 出处 + 动作 + KPI） | 需要"这条结论凭什么"时 |
+| `knowledge/cards/2026-12.json` | **131 张原理卡**（以 `cards/2026-12.json` 实际文件为准）（claim + falsifier + 出处 + 动作 + KPI） | 需要"这条结论凭什么"时 |
 | `knowledge/books/` | 43 本书的公开摘要提炼 + 12 本跳过理由 | 想知道某条框架来自哪本书 |
 | `knowledge/books.json` | 55 本书单（core/extended/skip + 接哪个 skill） | 安排阅读顺序 |
 | `knowledge/sources_110.json` | 114 个来源（A/B/C 分级） | 找某个领域的权威源 |
