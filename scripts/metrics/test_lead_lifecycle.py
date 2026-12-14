@@ -191,6 +191,41 @@ class LifecycleLedgerIntegrityTests(unittest.TestCase):
         self.assertEqual(L.cmd_revalue(args), 1)
         self.assertEqual(L.load()["sid-1"]["pipeline_value"], 0)
 
+    def test_unknown_source_status_fails_closed_but_known_worker_statuses_do_not(self):
+        known = [
+            "stored", "pending_brevo", "sent", "dead", "suppressed",
+            "email_fallback", "turnstile_failed",
+        ]
+        rows = [
+            {
+                "submission_id": f"sid-known-{status}",
+                "email": f"{status}@example.com",
+                "form_type": "inquiry",
+                "payload": "{}",
+                "consent": 0,
+                "status": status,
+            }
+            for status in known
+        ]
+        rows.append({
+            "submission_id": "sid-future-state",
+            "email": "future@example.com",
+            "form_type": "inquiry",
+            "payload": "{}",
+            "consent": 0,
+            "status": "future_worker_state",
+        })
+        with patch.object(L, "d1_submissions", return_value=rows):
+            self.assertEqual(L.cmd_sync(Namespace()), 0)
+        saved = L.load()
+        for status in known:
+            self.assertTrue(
+                L.is_intake_eligible(saved[f"sid-known-{status}"]),
+                status,
+            )
+        self.assertEqual(saved["sid-known-turnstile_failed"]["intake_review"], "pending")
+        self.assertEqual(saved["sid-future-state"]["intake_review"], "pending")
+
     def test_sync_marks_turnstile_failed_as_pending_manual_review(self):
         rows = [
             {
