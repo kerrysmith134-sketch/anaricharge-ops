@@ -6,8 +6,10 @@ Run: python scripts/metrics/test_lead_lifecycle.py
 No D1 or Brevo API calls are made.
 """
 import json
+import multiprocessing
 import os
 import tempfile
+import time
 import unittest
 from argparse import Namespace
 from types import SimpleNamespace
@@ -27,6 +29,14 @@ def record(status="new", submission_id="sid-1", **extra):
     }
     rec.update(extra)
     return rec
+
+
+def add_record_in_process(ledger_path, submission_id):
+    L.LEDGER = ledger_path
+    with L.edit_ledger() as (recs, commit):
+        time.sleep(0.03)  # widen the race window for competing writers
+        recs[submission_id] = record(submission_id=submission_id)
+        commit()
 
 
 class LifecycleLedgerIntegrityTests(unittest.TestCase):
@@ -83,6 +93,32 @@ class LifecycleLedgerIntegrityTests(unittest.TestCase):
             commit()
         self.assertEqual(L.load()["sid-1"]["status"], "new")
         self.assertTrue(os.path.exists(self.ledger_path + ".lock"))
+
+    def test_atomic_save_fsyncs_file_and_parent_directory(self):
+        real_fsync = os.fsync
+        with patch.object(L.os, "fsync", wraps=real_fsync) as fsync:
+            L.save({"sid-1": record()})
+        self.assertEqual(fsync.call_count, 2)
+
+    def test_concurrent_process_writers_do_not_lose_ledger_records(self):
+        ids = [f"sid-concurrent-{i}" for i in range(4)]
+        ctx = multiprocessing.get_context("spawn")
+        processes = [
+            ctx.Process(target=add_record_in_process, args=(self.ledger_path, sid))
+            for sid in ids
+        ]
+        for process in processes:
+            process.start()
+        for process in processes:
+            process.join(timeout=15)
+        for process in processes:
+            if process.is_alive():
+                process.terminate()
+                process.join()
+                self.fail("concurrent lifecycle writer timed out waiting for ledger lock")
+            self.assertEqual(process.exitcode, 0)
+        saved = L.load()
+        self.assertTrue(set(ids).issubset(saved))
 
     def test_qualification_change_writes_before_after_audit_event(self):
         self.put(record())
