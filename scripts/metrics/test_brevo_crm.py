@@ -111,5 +111,51 @@ class BrevoCRMContactLinkTests(unittest.TestCase):
         self.assertEqual(result, CRM.VERIFY_UNVERIFIABLE)
 
 
+    def test_all_deals_reads_every_page_and_uses_stable_ascending_order(self):
+        pages = [
+            {"items": [{"id": "deal-1"}, {"id": "deal-2"}]},
+            {"items": [{"id": "deal-3"}, {"id": "deal-4"}]},
+            {"items": [{"id": "deal-5"}]},
+        ]
+        with patch.object(CRM, "call", side_effect=[(200, p) for p in pages]) as api:
+            result = CRM.all_deals(limit=2)
+        self.assertEqual([d["id"] for d in result], ["deal-1", "deal-2", "deal-3", "deal-4", "deal-5"])
+        self.assertEqual(
+            [c.args[1] for c in api.call_args_list],
+            [
+                "/crm/deals?limit=2&offset=0&sort=asc",
+                "/crm/deals?limit=2&offset=2&sort=asc",
+                "/crm/deals?limit=2&offset=4&sort=asc",
+            ],
+        )
+
+    def test_all_deals_fails_closed_on_repeated_page(self):
+        page = {"items": [{"id": "deal-1"}, {"id": "deal-2"}]}
+        with patch.object(CRM, "call", side_effect=[(200, page), (200, page)]):
+            with self.assertRaises(SystemExit):
+                CRM.all_deals(limit=2)
+
+    def test_verify_detects_duplicate_deals_for_one_submission(self):
+        rec = {"submission_id": "sid-duplicate", "status": "mql", "email": "buyer@example.com"}
+        deals = [
+            {"id": "deal-a", "attributes": {"deal_description": "submission_id=sid-duplicate"}, "linkedContactsIds": [55]},
+            {"id": "deal-b", "attributes": {"deal_description": "submission_id=sid-duplicate"}, "linkedContactsIds": [55]},
+        ]
+        with patch.object(CRM, "ledger", return_value=[rec]), patch.object(CRM, "all_deals", return_value=deals), patch.object(CRM, "find_contact_id", return_value=55):
+            result = CRM.cmd_verify(Namespace())
+        self.assertEqual(result, 1)
+
+    def test_push_refuses_duplicate_deals_before_any_write(self):
+        rec = {"submission_id": "sid-duplicate", "status": "mql", "email": "buyer@example.com"}
+        deals = [
+            {"id": "deal-a", "attributes": {"deal_description": "submission_id=sid-duplicate"}},
+            {"id": "deal-b", "attributes": {"deal_description": "submission_id=sid-duplicate"}},
+        ]
+        with patch.object(CRM, "ledger", return_value=[rec]), patch.object(CRM, "all_deals", return_value=deals), patch.object(CRM, "call") as api:
+            result = CRM.cmd_push(Namespace(dry=False))
+        self.assertEqual(result, 1)
+        api.assert_not_called()
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
