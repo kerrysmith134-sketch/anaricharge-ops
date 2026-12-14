@@ -66,11 +66,14 @@ def scrape():
     for r in rows[1:]:
         if len(r) < 5:
             continue
-        title = r[idx.get("Post title", 0)]
-        # 标题单元格末尾带 "Posted by ... <date>"; 只留正文前 160 字
-        title = re.split(r"\s+Posted by\s+", title)[0].strip()
+        cell = r[idx.get("Post title", 0)]
+        # 标题单元格末尾带 "Posted by ... <date>"；正文只留前 160 字，日期单独抽出来
+        m = re.search(r"Posted by\s+(.*)$", cell)
+        posted = parse_date(m.group(1)) if m else None
+        title = re.split(r"\s+Posted by\s+", cell)[0].strip()
         out.append({
             "title": title[:160],
+            "posted": posted,
             "impressions": num(r[idx.get("Impressions", 3)]),
             "views": num(r[idx.get("Views", 4)]),
             "clicks": num(r[idx.get("Clicks", 5)]),
@@ -80,6 +83,60 @@ def scrape():
             "reposts": num(r[idx.get("Reposts", 9)]),
         })
     return out, "ok"
+
+
+def parse_date(s):
+    """从 "Kerry Chu, Dec 9, 2026" / "2026-12-09" / "12/09/2026" 里抽日期；抽不到返回 None。"""
+    s = s or ""
+    for pat, fmt in (
+        (r"(\d{4})-(\d{2})-(\d{2})", "%Y-%m-%d"),
+        (r"([A-Z][a-z]{2}) (\d{1,2}), (\d{4})", "%b %d %Y"),
+        (r"(\d{1,2})/(\d{1,2})/(\d{4})", "%m/%d/%Y"),
+        (r"(\d{1,2}) (\w{3}) (\d{4})", "%d %b %Y"),
+    ):
+        m = re.search(pat, s)
+        if m:
+            try:
+                return dt.datetime.strptime(m.group(0).replace(",", ""), fmt).date().isoformat()
+            except ValueError:
+                continue
+    return None
+
+
+def age_days(posted, snap_date):
+    if not posted:
+        return None
+    return (dt.date.fromisoformat(snap_date) - dt.date.fromisoformat(posted)).days
+
+
+def cohorts(rows, snap_date):
+    """按「发布后几天」分桶，给每桶的曝光中位数。
+
+    为什么要它：Analytics 只给最近 10 帖，新帖一进来老帖就滚出，混在一起取中位会把
+    "样本换了一批更年轻的帖子" 误读成 "内容变差了"（2026-12-13 实测中位从 220 掉到 135）。
+    """
+    buckets = {"0-7d": [], "8-14d": [], "15-30d": [], "30d+": [], "unknown": []}
+    for r in rows:
+        if r.get("impressions") is None:
+            continue
+        a = age_days(r.get("posted"), snap_date)
+        if a is None:
+            buckets["unknown"].append(r["impressions"])
+        elif a <= 7:
+            buckets["0-7d"].append(r["impressions"])
+        elif a <= 14:
+            buckets["8-14d"].append(r["impressions"])
+        elif a <= 30:
+            buckets["15-30d"].append(r["impressions"])
+        else:
+            buckets["30d+"].append(r["impressions"])
+    def med(xs):
+        xs = sorted(xs)
+        if not xs:
+            return None
+        n = len(xs)
+        return xs[n // 2] if n % 2 else (xs[n // 2 - 1] + xs[n // 2]) / 2
+    return {k: {"n": len(v), "median": med(v)} for k, v in buckets.items() if v}
 
 
 def store(rows):
@@ -107,6 +164,7 @@ def show(rows, n=5):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--show", action="store_true")
+    ap.add_argument("--cohorts", action="store_true", help="按发布天数分桶看曝光中位数")
     a = ap.parse_args()
 
     if a.show:
@@ -120,6 +178,20 @@ def main():
             print("台账为空"); return 2
         print("最近一次快照：%s（%d 帖）" % (last["date"], len(last["rows"])))
         show(last["rows"])
+        return 0
+
+    if a.cohorts:
+        if not os.path.exists(LEDGER):
+            print("台账不存在，先抓一次"); return 2
+        last = None
+        for line in open(LEDGER, encoding="utf-8"):
+            if line.strip():
+                last = json.loads(line)
+        if not last:
+            print("台账为空"); return 2
+        print("快照 %s" % last["date"])
+        for k, v in cohorts(last["rows"], last["date"]).items():
+            print("  %-8s n=%-3d median impressions=%s" % (k, v["n"], v["median"]))
         return 0
 
     rows, why = scrape()
