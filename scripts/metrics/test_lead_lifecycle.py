@@ -189,6 +189,109 @@ class LifecycleLedgerIntegrityTests(unittest.TestCase):
         self.assertEqual(L.cmd_revalue(args), 1)
         self.assertEqual(L.load()["sid-1"]["pipeline_value"], 0)
 
+    def test_sync_marks_turnstile_failed_as_pending_manual_review(self):
+        rows = [
+            {
+                "submission_id": "sid-turnstile",
+                "email": "buyer@example.com",
+                "form_type": "lead_chat_project_brief",
+                "payload": json.dumps({"EMAIL": "buyer@example.com", "COUNTRY": "Kenya"}),
+                "consent": 0,
+                "status": "turnstile_failed",
+                "created_at": "2026-12-14T00:00:00+00:00",
+            },
+            {
+                "submission_id": "sid-stored",
+                "email": "other@example.com",
+                "form_type": "lead_chat_project_brief",
+                "payload": json.dumps({"EMAIL": "other@example.com", "COUNTRY": "Ghana"}),
+                "consent": 0,
+                "status": "stored",
+                "created_at": "2026-12-14T00:00:01+00:00",
+            },
+        ]
+        with patch.object(L, "d1_submissions", return_value=rows):
+            self.assertEqual(L.cmd_sync(Namespace()), 0)
+        saved = L.load()
+        self.assertEqual(saved["sid-turnstile"]["source_status"], "turnstile_failed")
+        self.assertEqual(saved["sid-turnstile"]["intake_review"], "pending")
+        self.assertFalse(L.is_intake_eligible(saved["sid-turnstile"]))
+        self.assertEqual(saved["sid-stored"]["intake_review"], "not_required")
+        self.assertTrue(L.is_intake_eligible(saved["sid-stored"]))
+
+    def test_sync_backfills_review_state_for_existing_turnstile_rows(self):
+        existing = record(status="new", submission_id="sid-old")
+        self.put(existing)
+        rows = [{
+            "submission_id": "sid-old",
+            "email": "buyer@example.com",
+            "form_type": "inquiry",
+            "payload": "{}",
+            "consent": 0,
+            "status": "turnstile_failed",
+        }]
+        with patch.object(L, "d1_submissions", return_value=rows):
+            self.assertEqual(L.cmd_sync(Namespace()), 0)
+        saved = L.load()["sid-old"]
+        self.assertEqual(saved["intake_review"], "pending")
+        self.assertEqual(saved["source_status"], "turnstile_failed")
+        self.assertEqual(saved["status"], "new")
+
+    def test_sales_stage_is_blocked_until_intake_review_approved(self):
+        self.put(record(status="new", intake_review="pending", source_status="turnstile_failed"))
+        args = Namespace(
+            submission_id="sid-1", status="mql", value=None, reason="",
+            by="operator-1", note="qualified", owner="",
+        )
+        self.assertEqual(L.cmd_set(args), 1)
+        saved = L.load()["sid-1"]
+        self.assertEqual(saved["status"], "new")
+        self.assertEqual(saved["events"], [])
+
+    def test_manual_intake_approval_is_audited_and_unlocks_sales_stage(self):
+        self.put(record(status="new", intake_review="pending", source_status="turnstile_failed"))
+        review = Namespace(
+            submission_id="sid-1", decision="approve", by="operator-1",
+            reason="Reviewed the customer email and request.",
+        )
+        self.assertEqual(L.cmd_review(review), 0)
+        saved = L.load()["sid-1"]
+        self.assertEqual(saved["intake_review"], "approved")
+        self.assertTrue(L.is_intake_eligible(saved))
+        self.assertEqual(saved["events"][-1]["reason"], "intake_review_approved")
+        stage = Namespace(
+            submission_id="sid-1", status="mql", value=None, reason="",
+            by="operator-1", note="qualified", owner="",
+        )
+        self.assertEqual(L.cmd_set(stage), 0)
+        self.assertEqual(L.load()["sid-1"]["status"], "mql")
+
+    def test_rejected_intake_cannot_be_qualified(self):
+        self.put(record(status="new", intake_review="pending", source_status="turnstile_failed"))
+        review = Namespace(
+            submission_id="sid-1", decision="reject", by="operator-1",
+            reason="No real customer submission could be confirmed.",
+        )
+        self.assertEqual(L.cmd_review(review), 0)
+        saved = L.load()["sid-1"]
+        self.assertEqual(saved["intake_review"], "rejected")
+        self.assertFalse(L.is_intake_eligible(saved))
+        stage = Namespace(
+            submission_id="sid-1", status="mql", value=None, reason="",
+            by="operator-1", note="", owner="",
+        )
+        self.assertEqual(L.cmd_set(stage), 1)
+        self.assertEqual(L.load()["sid-1"]["status"], "new")
+
+    def test_qualification_is_blocked_for_pending_intake(self):
+        self.put(record(status="new", intake_review="pending"))
+        args = Namespace(
+            submission_id="sid-1", real_contact=True, icp=True, market=True,
+            need=True, trigger=True, accepted=True, by="operator-1", note="",
+        )
+        self.assertEqual(L.cmd_qualify(args), 1)
+        self.assertEqual(L.load()["sid-1"]["qualification"], {})
+
     def test_d1_submissions_reads_all_pages_in_stable_order(self):
         pages = [
             [{"submission_id": "sid-1"}, {"submission_id": "sid-2"}],
