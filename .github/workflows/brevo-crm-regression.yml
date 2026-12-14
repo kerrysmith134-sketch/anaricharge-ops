@@ -1,0 +1,43 @@
+name: Brevo CRM Regression
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/metrics/brevo_crm.py'
+      - 'scripts/metrics/lead_lifecycle.py'
+      - 'scripts/metrics/test_brevo_crm.py'
+      - '.github/workflows/brevo-crm-regression.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/metrics/brevo_crm.py'
+      - 'scripts/metrics/lead_lifecycle.py'
+      - 'scripts/metrics/test_brevo_crm.py'
+      - '.github/workflows/brevo-crm-regression.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: brevo-crm-regression-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  offline-regression:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.12', '3.13']
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Compile CRM modules
+        run: python -m py_compile scripts/metrics/brevo_crm.py scripts/metrics/lead_lifecycle.py scripts/metrics/test_brevo_crm.py
+      - name: Run offline Brevo CRM regression tests
+        run: python scripts/metrics/test_brevo_crm.py
