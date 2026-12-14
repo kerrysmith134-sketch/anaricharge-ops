@@ -15,9 +15,9 @@
   ⇒ 本脚本不猜 stage id：**stage 留给销售在 UI 里推进**，
   我们在 `deal_name` 与 `deal_description` 里写清楚状态、六条件进度与 submission_id。
 
-## 幂等
-按 `deal_description` 里的 `submission_id=` 匹配已有 deal：
-有则 PATCH，无则 POST。重复跑不会产生重复商机。
+## 幂等与联系人关联
+按 deal_description 里的 submission_id 匹配已有 deal：有则 PATCH，无则 POST。重复跑不会产生重复商机。
+每个商机都必须关联 Brevo Contact：按 D1 email 查找，缺失时仅创建 CRM contact（不传 listIds，不自动订阅营销邮件），再通过 linkedContactsIds 或 link-unlink API 关联。
 
 ## 用法
   python3 scripts/metrics/brevo_crm.py whoami
@@ -38,6 +38,7 @@ import json
 import os
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 
 WS = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -108,7 +109,40 @@ def sid_of(deal):
     return ""
 
 
-def deal_payload(rec):
+def ensure_contact_id(rec):
+    """Return the Brevo contact ID for a D1 lead, creating a CRM-only contact if needed.
+
+    Deliberately omits listIds: a sales CRM contact is not automatically a marketing opt-in.
+    """
+    email = (rec.get("email") or "").strip()
+    if not email or "@" not in email:
+        raise ValueError("D1 lead has no usable email; refusing to create an unlinked deal")
+
+    path = "/contacts/" + urllib.parse.quote(email, safe="")
+    code, data = call("GET", path)
+    if code == 200:
+        contact_id = data.get("id")
+        if contact_id is not None:
+            return int(contact_id)
+        raise RuntimeError("Brevo returned contact without id")
+    if code != 404:
+        raise RuntimeError(f"Brevo contact lookup failed HTTP {code}: {data.get('error', '')[:160]}")
+
+    # Create a CRM contact only. No listIds / marketing list mutation is permitted here.
+    code, data = call("POST", "/contacts", {"email": email})
+    if code in (200, 201) and data.get("id") is not None:
+        return int(data["id"])
+
+    # A concurrent run may have created the same contact after the 404 lookup.
+    if code == 400:
+        retry_code, retry_data = call("GET", path)
+        if retry_code == 200 and retry_data.get("id") is not None:
+            return int(retry_data["id"])
+
+    raise RuntimeError(f"Brevo contact creation failed HTTP {code}: {data.get('error', '')[:160]}")
+
+
+def deal_payload(rec, contact_id=None):
     status = rec.get("status", "new")
     q = rec.get("qualification") or {}
     qn = sum(1 for v in q.values() if v)
@@ -119,15 +153,13 @@ def deal_payload(rec):
     name = f"{STATUS_LABEL.get(status, status)} · {rec.get('country') or 'Unknown market'} · " \
            f"{rec.get('project_type') or 'project'}"
     attrs = {"deal_name": name[:120], "deal_description": desc[:1000]}
-    # 2026-11-21 修：pipeline 被清零（180k→0）时，原逻辑因 falsy 不清空 Brevo 的 amount，
-    # 导致 CRM 里仍显示 180,000（与账本不一致）。只要账本有该字段就同步，包括 0。
+    # 2026-11-21 修：pipeline 被清零（180k→0）时，原逻辑因 falsy 不清空 Brevo 的 amount。
     if "pipeline_value" in rec:
         attrs["amount"] = rec.get("pipeline_value") or 0
-    return {"name": name[:120],
-            "attributes": attrs,
-            "linkedContactsIds": [],
-            "linkedCompaniesIds": []}
-
+    payload = {"name": name[:120], "attributes": attrs}
+    if contact_id is not None:
+        payload["linkedContactsIds"] = [int(contact_id)]
+    return payload
 
 def cmd_whoami(a):
     code, d = call("GET", "/account")
@@ -163,31 +195,47 @@ def cmd_push(a):
     created = updated = failed = 0
     for rec in recs:
         sid = rec["submission_id"]
-        payload = deal_payload(rec)
+        if a.dry:
+            verb = "UPDATE" if sid in existing else "CREATE"
+            name = deal_payload(rec)["name"]
+            print(f"  [dry] {verb} {sid} → {name[:60]} · contact will be resolved by email; no marketing list added")
+            continue
+
+        try:
+            contact_id = ensure_contact_id(rec)
+        except (ValueError, RuntimeError) as e:
+            failed += 1
+            print(f"  ❌ SKIP {sid}: contact resolution failed: {str(e)[:180]}")
+            continue
+
+        payload = deal_payload(rec, contact_id)
         if sid in existing:
             did = existing[sid].get("id")
-            if a.dry:
-                print(f"  [dry] UPDATE {sid} → {payload['attributes']['deal_name'][:60]}")
-                updated += 1
+            code, d = call("PATCH", f"/crm/deals/{did}",
+                           {"name": payload["name"], "attributes": payload["attributes"]})
+            if code not in (200, 204):
+                failed += 1
+                print(f"  ❌ UPDATE {sid} HTTP {code} {d.get('error', '')[:120]}")
                 continue
-            code, d = call("PATCH", f"/crm/deals/{did}", {"attributes": payload["attributes"]})
-            ok = code in (200, 204)
-            updated += ok
-            failed += not ok
-            print(f"  {'✅' if ok else '❌'} UPDATE {sid} HTTP {code}")
+            # Add the current contact without replacing other manually linked contacts/companies.
+            link_code, link_data = call("PATCH", f"/crm/deals/link-unlink/{did}",
+                                        {"linkContactIds": [contact_id]})
+            if link_code not in (200, 204):
+                failed += 1
+                print(f"  ❌ LINK {sid} HTTP {link_code} {link_data.get('error', '')[:120]}")
+                continue
+            updated += 1
+            print(f"  ✅ UPDATE + LINK {sid} → contact {contact_id}")
         else:
-            if a.dry:
-                print(f"  [dry] CREATE {sid} → {payload['attributes']['deal_name'][:60]}")
-                created += 1
-                continue
             code, d = call("POST", "/crm/deals", payload)
-            ok = code in (200, 201)
-            created += ok
-            failed += not ok
-            print(f"  {'✅' if ok else '❌'} CREATE {sid} HTTP {code} {'' if ok else d.get('error','')[:120]}")
+            if code in (200, 201):
+                created += 1
+                print(f"  ✅ CREATE {sid} → deal {d.get('id')} · contact {contact_id}")
+            else:
+                failed += 1
+                print(f"  ❌ CREATE {sid} HTTP {code} {d.get('error', '')[:120]}")
     print(f"\n{'预览' if a.dry else '完成'}：新建 {created} · 更新 {updated} · 失败 {failed}")
     return 1 if failed else 0
-
 
 def cmd_verify(a):
     """两侧对账。**网络不通 ≠ 数据不一致**：连不上时只告警并返回 0，
