@@ -223,7 +223,6 @@ class LifecycleLedgerIntegrityTests(unittest.TestCase):
                 L.is_intake_eligible(saved[f"sid-known-{status}"]),
                 status,
             )
-        self.assertEqual(saved["sid-known-turnstile_failed"]["intake_review"], "pending")
         self.assertEqual(saved["sid-future-state"]["intake_review"], "pending")
 
     def test_sync_marks_turnstile_failed_as_pending_manual_review(self):
