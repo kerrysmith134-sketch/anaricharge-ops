@@ -94,6 +94,26 @@ class BrevoCRMContactLinkTests(unittest.TestCase):
         self.assertEqual(result, 0)
         api.assert_not_called()
 
+    def test_verify_detects_existing_deal_for_pending_intake_review(self):
+        rec = {
+            "submission_id": "sid-pending-deal",
+            "status": "mql",
+            "email": "buyer@example.com",
+            "intake_review": "pending",
+            "source_status": "turnstile_failed",
+        }
+        deal = {
+            "id": "deal-pending",
+            "attributes": {"deal_description": "submission_id=sid-pending-deal"},
+            "linkedContactsIds": [],
+        }
+        with patch.object(CRM, "ledger", return_value=[rec]), \
+             patch.object(CRM, "all_deals", return_value=[deal]), \
+             patch.object(CRM, "find_contact_id") as contact_lookup:
+            result = CRM.cmd_verify(Namespace())
+        self.assertEqual(result, 1)
+        contact_lookup.assert_not_called()
+
     def test_verify_detects_unlinked_contact(self):
         rec = {"submission_id": "sid-verify", "status": "mql", "email": "buyer@example.com"}
         deal = {"id": "deal-verify", "attributes": {"deal_description": "submission_id=sid-verify"},
