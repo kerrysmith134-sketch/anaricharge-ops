@@ -238,7 +238,10 @@ def cmd_sync(a):
             source_status = str(r.get("status") or "unknown").strip() or "unknown"
             # Explicit allowlist: new/legacy/unknown Worker statuses are retained,
             # but held for human review until their capture semantics are understood.
-            needs_review = source_status not in KNOWN_D1_SOURCE_STATUSES
+            needs_review = (
+                source_status == "turnstile_failed"
+                or source_status not in KNOWN_D1_SOURCE_STATUSES
+            )
             if sid in recs:
                 rec = recs[sid]
                 if rec.get("source_status") != source_status:
