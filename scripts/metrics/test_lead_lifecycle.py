@@ -159,7 +159,6 @@ class LifecycleLedgerIntegrityTests(unittest.TestCase):
             [{"submission_id": "sid-3"}, {"submission_id": "sid-4"}],
             [{"submission_id": "sid-5"}],
         ]
-        query = patch("builtins.print")
         fake = SimpleNamespace(query=lambda sql, via: pages.pop(0))
         with patch.dict("sys.modules", {"d1_query": fake}):
             rows = L.d1_submissions(page_size=2)
