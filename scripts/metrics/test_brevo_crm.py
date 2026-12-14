@@ -96,5 +96,6 @@ class BrevoCRMContactLinkTests(unittest.TestCase):
             result = CRM.cmd_verify(Namespace())
         self.assertEqual(result, 0)
 
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
