@@ -111,6 +111,14 @@ def save(recs):
             f.flush()
             os.fsync(f.fileno())
         os.replace(tmp_path, LEDGER)
+        # Persist the directory entry as well as file contents. Without this,
+        # a power loss after rename can still lose the replacement on filesystems
+        # that require a directory fsync for rename durability.
+        dir_fd = os.open(directory, os.O_RDONLY)
+        try:
+            os.fsync(dir_fd)
+        finally:
+            os.close(dir_fd)
     except Exception:
         try:
             os.unlink(tmp_path)
