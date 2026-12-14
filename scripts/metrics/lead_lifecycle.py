@@ -39,9 +39,12 @@ Opportunity，销售接受的合格项目机会）及其 pipeline value**。
 """
 import argparse
 import datetime as dt
+import fcntl
 import json
 import os
 import sys
+import tempfile
+from contextlib import contextmanager
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WS = os.path.dirname(os.path.dirname(HERE))
@@ -68,27 +71,68 @@ def now():
 
 
 def load():
+    """Read the ledger strictly; malformed or duplicate records must never be discarded."""
     if not os.path.exists(LEDGER):
         return {}
     out = {}
     with open(LEDGER, encoding="utf-8") as f:
-        for line in f:
+        for line_no, line in enumerate(f, start=1):
             line = line.strip()
             if not line:
                 continue
             try:
                 rec = json.loads(line)
-            except json.JSONDecodeError:
-                continue
-            out[rec["submission_id"]] = rec
+            except json.JSONDecodeError as exc:
+                raise ValueError(
+                    f"lifecycle ledger is invalid at line {line_no}: {exc}; refusing to overwrite"
+                ) from exc
+            if not isinstance(rec, dict):
+                raise ValueError(f"lifecycle ledger line {line_no} must be a JSON object")
+            sid = rec.get("submission_id")
+            if not isinstance(sid, str) or not sid.strip():
+                raise ValueError(f"lifecycle ledger line {line_no} has no valid submission_id")
+            if sid in out:
+                raise ValueError(
+                    f"lifecycle ledger contains duplicate submission_id={sid!r} at line {line_no}"
+                )
+            out[sid] = rec
     return out
 
 
 def save(recs):
-    os.makedirs(os.path.dirname(LEDGER), exist_ok=True)
-    with open(LEDGER, "w", encoding="utf-8") as f:
-        for r in sorted(recs.values(), key=lambda x: x.get("created_at") or ""):
-            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    """Atomically replace the JSONL ledger so a crash cannot leave a partial file."""
+    directory = os.path.dirname(LEDGER)
+    os.makedirs(directory, exist_ok=True)
+    fd, tmp_path = tempfile.mkstemp(prefix=".lifecycle-", suffix=".tmp", dir=directory)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            for r in sorted(recs.values(), key=lambda x: x.get("created_at") or ""):
+                f.write(json.dumps(r, ensure_ascii=False) + "\n")
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp_path, LEDGER)
+    except Exception:
+        try:
+            os.unlink(tmp_path)
+        except FileNotFoundError:
+            pass
+        raise
+
+
+@contextmanager
+def edit_ledger():
+    """Serialize read-modify-write transactions across concurrent local operators/agents."""
+    directory = os.path.dirname(LEDGER)
+    os.makedirs(directory, exist_ok=True)
+    lock_path = LEDGER + ".lock"
+    with open(lock_path, "a", encoding="utf-8") as lock:
+        fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
+        try:
+            recs = load()
+            yield recs, lambda: save(recs)
+        finally:
+            fcntl.flock(lock.fileno(), fcntl.LOCK_UN)
+
 
 
 def d1_submissions():
@@ -123,7 +167,6 @@ def pick_ci(d, key):
     return ""
 
 def cmd_sync(a):
-    recs = load()
     rows = d1_submissions()
     if rows is None:
         print("D1 查询失败（网络或权限）。账本未改动。")
@@ -131,49 +174,49 @@ def cmd_sync(a):
     if not rows:
         print("D1 里 0 条询盘（查询成功）。账本保持不变；北极星为 0 时先看流量与转化。")
     added = 0
-    for r in rows:
-        sid = (r.get("submission_id") or "").strip()
-        if not sid:
-            continue
-        if sid in recs:
-            continue
-        payload = r.get("payload") or ""
-        if isinstance(payload, str):
-            try:
-                payload = json.loads(payload)
-            except Exception:
-                payload = {}
-        recs[sid] = {
-            "submission_id": sid,
-            "email": r.get("email") or (payload or {}).get("email") or "",
-            # 2026-11-10 修：D1 submissions 表只存 payload JSON（没有 country/project_type 列），
-            # 旧代码用小写 key 读 → 永远空。首条真实询盘（乌拉圭/商业车队）就是这样丢的字段。
-            # Worker 的 normalize 写的是大写键（COUNTRY/PRODUCT/FIRSTNAME/COMPANY/PROJECT）。
-            "country": pick_ci(payload, "country") or r.get("country") or "",
-            "project_type": pick_ci(payload, "product") or pick_ci(payload, "project_type") or r.get("project_type") or "",
-            "name": pick_ci(payload, "firstname") or r.get("firstname") or "",
-            "company": pick_ci(payload, "company") or r.get("company") or "",
-            "project_note": (pick_ci(payload, "project") or r.get("project") or "")[:400],
-            "form_type": r.get("form_type") or "",
-            "consent": r.get("consent"),
-            "attr_first": r.get("attr_first") or "",
-            "content_path": r.get("content_path") or "",
-            "created_at": r.get("created_at") or "",
-            "status": "new",
-            "max_stage": ORDER["new"],
-            "qualification": {},
-            "pipeline_value": 0,
-            "currency": "USD",
-            "events": [{"at": now(), "from": None, "to": "new", "by": "sync", "reason": ""}],
-        }
-        added += 1
-    save(recs)
+    with edit_ledger() as (recs, commit):
+        for r in rows:
+            sid = (r.get("submission_id") or "").strip()
+            if not sid:
+                continue
+            if sid in recs:
+                continue
+            payload = r.get("payload") or ""
+            if isinstance(payload, str):
+                try:
+                    payload = json.loads(payload)
+                except Exception:
+                    payload = {}
+            recs[sid] = {
+                "submission_id": sid,
+                "email": r.get("email") or (payload or {}).get("email") or "",
+                "country": pick_ci(payload, "country") or r.get("country") or "",
+                "project_type": pick_ci(payload, "product") or pick_ci(payload, "project_type") or r.get("project_type") or "",
+                "name": pick_ci(payload, "firstname") or r.get("firstname") or "",
+                "company": pick_ci(payload, "company") or r.get("company") or "",
+                "project_note": (pick_ci(payload, "project") or r.get("project") or "")[:400],
+                "form_type": r.get("form_type") or "",
+                "consent": r.get("consent"),
+                "attr_first": r.get("attr_first") or "",
+                "content_path": r.get("content_path") or "",
+                "created_at": r.get("created_at") or "",
+                "status": "new",
+                "max_stage": ORDER["new"],
+                "qualification": {},
+                "pipeline_value": 0,
+                "currency": "USD",
+                "events": [{"at": now(), "from": None, "to": "new", "by": "sync", "reason": ""}],
+            }
+            added += 1
+        if added:
+            commit()
     print(f"sync 完成：D1 询盘 {len(rows)} 条，本次新增 {added} 条（账本共 {len(recs)} 条）")
     if added:
-        print("下一步：给每条打 mql / sal / saqo / disqualified —— 例：")
         new_sid = next(k for k, v in recs.items() if v["status"] == "new")
+        print("下一步：给每条打 mql / sal / saqo / disqualified —— 例：")
         print(f"  python3 scripts/metrics/lead_lifecycle.py set {new_sid} mql --note \"有明确项目\"")
     return 0
+
 
 
 def cmd_list(a):
@@ -198,71 +241,80 @@ def cmd_list(a):
 
 def cmd_revert(a):
     """把状态回退一级（saqo→sal / sal→mql / mql→new），必须写 --reason，并留审计事件。"""
-    recs = load()
-    rec = recs.get(a.submission_id)
-    if not rec:
-        print(f"账本里没有 {a.submission_id}。先 sync 或核对 ID。")
-        return 1
-    cur = rec.get("status")
-    target = a.to or BACK.get(cur)
-    if not target:
-        print(f"{cur} 没有可回退的上一级（won/lost/disqualified 是结案状态，不能回退）。")
-        return 1
-    if BACK.get(cur) != target:
-        print(f"只允许回退一级：{cur} → {BACK.get(cur)}；不允许 {cur} → {target}。")
-        return 1
-    if not a.reason:
-        print("回退必须写 --reason（为什么之前的判定是错的）。")
-        return 1
-    ev = {"at": now(), "from": cur, "to": target, "by": a.by,
-          "reason": a.reason, "note": a.note or "", "revert": True}
-    rec["events"].append(ev)
-    rec["status"] = target
-    rec["updated_at"] = now()
-    save(recs)
+    with edit_ledger() as (recs, commit):
+        rec = recs.get(a.submission_id)
+        if not rec:
+            print(f"账本里没有 {a.submission_id}。先 sync 或核对 ID。")
+            return 1
+        cur = rec.get("status")
+        target = a.to or BACK.get(cur)
+        if not target:
+            print(f"{cur} 没有可回退的上一级（won/lost/disqualified 是结案状态，不能回退）。")
+            return 1
+        if BACK.get(cur) != target:
+            print(f"只允许回退一级：{cur} → {BACK.get(cur)}；不允许 {cur} → {target}。")
+            return 1
+        if not a.reason:
+            print("回退必须写 --reason（为什么之前的判定是错的）。")
+            return 1
+        ev = {"at": now(), "from": cur, "to": target, "by": a.by,
+              "reason": a.reason, "note": a.note or "", "revert": True}
+        rec.setdefault("events", []).append(ev)
+        rec["status"] = target
+        rec["updated_at"] = now()
+        commit()
     print(f"{a.submission_id}: {cur} → {target}（回退，已留审计）")
     print("  原因:", a.reason)
     return 0
 
 
+
 def cmd_set(a):
-    recs = load()
-    rec = recs.get(a.submission_id)
-    if not rec:
-        print(f"账本里没有 {a.submission_id}。先 sync 或核对 ID。")
-        return 1
-    target = a.status
-    cur = rec["status"]
-    if target not in FORWARD.get(cur, set()):
-        print(f"不允许 {cur} → {target}。允许：{sorted(FORWARD.get(cur, [])) or '无（已结案）'}")
-        return 1
-    if target in ("lost", "disqualified") and not a.reason:
-        print(f"{target} 必须写 --reason（丢失原因要能反哺内容与 ICP 判断）。")
-        return 1
-    if target == "saqo":
-        checks = rec.get("qualification") or {}
-        missing = [k for k in QUAL_KEYS if not checks.get(k)]
-        if missing:
-            print(f"SAQO 需要六条件全部为真，缺：{', '.join(missing)}")
-            print("  逐项确认：python3 scripts/metrics/lead_lifecycle.py qualify <sid> \\")
-            print("            --real-contact --icp --market --need --trigger --accepted")
-            print("  未满足就只能是 sal —— 不要为了让 SAQO 有数字而放宽标准。")
+    with edit_ledger() as (recs, commit):
+        rec = recs.get(a.submission_id)
+        if not rec:
+            print(f"账本里没有 {a.submission_id}。先 sync 或核对 ID。")
             return 1
-    ev = {"at": now(), "from": cur, "to": target,
-          "by": a.by, "reason": a.reason or "", "note": a.note or ""}
-    if target == "saqo":
-        ev["qualification"] = dict(rec.get("qualification") or {})
-    rec["events"].append(ev)
-    rec["status"] = target
-    # 只有"前进路径"上的状态推进 max_stage；lost / disqualified 是结局，不是阶段。
-    if target in ADVANCE:
-        rec["max_stage"] = max(rec.get("max_stage") or 0, ORDER.get(target, 0))
-    rec["updated_at"] = now()
-    if a.value is not None:
-        rec["pipeline_value"] = a.value
-    if a.owner:
-        rec["owner"] = a.owner
-    save(recs)
+        target = a.status
+        cur = rec["status"]
+        if target not in FORWARD.get(cur, set()):
+            print(f"不允许 {cur} → {target}。允许：{sorted(FORWARD.get(cur, [])) or '无（已结案）'}")
+            return 1
+        if target in ("lost", "disqualified") and not a.reason:
+            print(f"{target} 必须写 --reason（丢失原因要能反哺内容与 ICP 判断）。")
+            return 1
+        if a.value is not None and target not in ("saqo", "won"):
+            print("pipeline_value 只能在状态进入 saqo/won 时设置；早期阶段不得写入。")
+            return 1
+        if a.value is not None and a.value < 0:
+            print("pipeline_value 不能为负数。")
+            return 1
+        if target == "saqo":
+            checks = rec.get("qualification") or {}
+            missing = [k for k in QUAL_KEYS if not checks.get(k)]
+            if missing:
+                print(f"SAQO 需要六条件全部为真，缺：{', '.join(missing)}")
+                print("  逐项确认：python3 scripts/metrics/lead_lifecycle.py qualify <sid> \\")
+                print("            --real-contact --icp --market --need --trigger --accepted")
+                print("  未满足就只能是 sal —— 不要为了让 SAQO 有数字而放宽标准。")
+                return 1
+        ev = {"at": now(), "from": cur, "to": target,
+              "by": a.by, "reason": a.reason or "", "note": a.note or ""}
+        if target == "saqo":
+            ev["qualification"] = dict(rec.get("qualification") or {})
+        if a.value is not None:
+            old_value = rec.get("pipeline_value") or 0
+            ev["pipeline_before"] = old_value
+            ev["pipeline_after"] = a.value
+            rec["pipeline_value"] = a.value
+        rec.setdefault("events", []).append(ev)
+        rec["status"] = target
+        if target in ADVANCE:
+            rec["max_stage"] = max(rec.get("max_stage") or 0, ORDER.get(target, 0))
+        rec["updated_at"] = now()
+        if a.owner:
+            rec["owner"] = a.owner
+        commit()
     print(f"{a.submission_id}: {cur} → {target}"
           + (f"（pipeline {rec['pipeline_value']}）" if a.value is not None else ""))
     return 0
@@ -270,55 +322,71 @@ def cmd_set(a):
 
 
 def cmd_revalue(a):
-    """只改 pipeline_value（不改状态），用于纠正"未确认金额"——事件里留痕，可审计。
-
-    为什么需要：FORWARD 只允许前进（saqo 之后只能 lost/won），所以发现 pipeline 是估算值时
-    无法用 set 修正。硬改文件又不可审计。这里提供受控入口：状态不动，金额可改，
-    每次改动写一条 from==to 的事件（by/reason/note 齐全）。
-    """
-    recs = load()
-    rec = recs.get(a.submission_id)
-    if not rec:
-        print(f"账本里没有 {a.submission_id}。先 sync。")
+    """只改 pipeline_value（不改状态），用于纠正金额；事件里留痕，可审计。"""
+    if a.value < 0:
+        print("pipeline_value 不能为负数。")
         return 1
-    if rec.get("status") not in ("saqo", "won"):
-        print(f"只有 saqo/won 才有 pipeline 金额意义；当前是 {rec.get('status')}。")
-        return 1
-    old = rec.get("pipeline_value") or 0
-    rec["events"].append({
-        "at": now(), "from": rec["status"], "to": rec["status"], "by": a.by,
-        "reason": "revalue", "note": a.note or "",
-        "pipeline_before": old, "pipeline_after": int(a.value),
-    })
-    rec["pipeline_value"] = int(a.value)
-    rec["updated_at"] = now()
-    save(recs)
+    with edit_ledger() as (recs, commit):
+        rec = recs.get(a.submission_id)
+        if not rec:
+            print(f"账本里没有 {a.submission_id}。先 sync。")
+            return 1
+        if rec.get("status") not in ("saqo", "won"):
+            print(f"只有 saqo/won 才有 pipeline 金额意义；当前是 {rec.get('status')}。")
+            return 1
+        old = rec.get("pipeline_value") or 0
+        rec.setdefault("events", []).append({
+            "at": now(), "from": rec["status"], "to": rec["status"], "by": a.by,
+            "reason": "revalue", "note": a.note or "",
+            "pipeline_before": old, "pipeline_after": int(a.value),
+        })
+        rec["pipeline_value"] = int(a.value)
+        rec["updated_at"] = now()
+        commit()
     print(f"{a.submission_id}: pipeline {old} → {int(a.value)}（状态仍为 {rec['status']}）")
     return 0
 
+
+
 def cmd_qualify(a):
-    """逐项确认 SAQO 六条件。全部为真才能 set saqo。"""
-    recs = load()
-    rec = recs.get(a.submission_id)
-    if not rec:
-        print(f"账本里没有 {a.submission_id}。先 sync。")
-        return 1
-    q = rec.setdefault("qualification", {})
-    flags = {"real_contact": a.real_contact, "icp": a.icp, "market": a.market,
-             "need": a.need, "trigger": a.trigger, "accepted": a.accepted}
-    changed = [k for k, v in flags.items() if v is not None]
-    if not changed:
-        print("至少给一项：--real-contact / --icp / --market / --need / --trigger / --accepted")
-        print("（对应 --no-real-contact 等可显式置假）")
-        return 1
-    for k in changed:
-        q[k] = bool(flags[k])
-    rec["updated_at"] = now()
-    save(recs)
-    missing = [k for k in QUAL_KEYS if not q.get(k)]
+    """逐项确认 SAQO 六条件；每次真实变更都写审计事件。"""
+    with edit_ledger() as (recs, commit):
+        rec = recs.get(a.submission_id)
+        if not rec:
+            print(f"账本里没有 {a.submission_id}。先 sync。")
+            return 1
+        if rec.get("status") in ("won", "lost", "disqualified"):
+            print(f"当前状态 {rec.get('status')} 已结案，不能再修改资格条件。")
+            return 1
+        flags = {"real_contact": a.real_contact, "icp": a.icp, "market": a.market,
+                 "need": a.need, "trigger": a.trigger, "accepted": a.accepted}
+        changed = [k for k, v in flags.items() if v is not None]
+        if not changed:
+            print("至少给一项：--real-contact / --icp / --market / --need / --trigger / --accepted")
+            print("（对应 --no-real-contact 等可显式置假）")
+            return 1
+        q = rec.setdefault("qualification", {})
+        before = {k: bool(q.get(k)) for k in changed}
+        after = {k: bool(flags[k]) for k in changed}
+        actual = [k for k in changed if before[k] != after[k]]
+        if not actual:
+            print(f"{a.submission_id} 资格条件没有变化；未新增审计事件。")
+            return 0
+        q.update(after)
+        rec.setdefault("events", []).append({
+            "at": now(), "from": rec.get("status"), "to": rec.get("status"),
+            "by": a.by, "reason": "qualification_update", "note": a.note or "",
+            "qualification_before": {k: before[k] for k in actual},
+            "qualification_after": {k: after[k] for k in actual},
+            "changed": actual,
+        })
+        rec["updated_at"] = now()
+        commit()
+    missing = [k for k in QUAL_KEYS if not (rec.get("qualification") or {}).get(k)]
     print(f"{a.submission_id} 六条件：通过 {len(QUAL_KEYS) - len(missing)}/6"
           + (f"  缺：{', '.join(missing)}" if missing else "  ✅ 可 set saqo"))
     return 0
+
 
 
 def cmd_show(a):
@@ -395,6 +463,8 @@ def main():
     for k in QUAL_KEYS:
         p.add_argument("--" + k.replace("_", "-"), dest=k, action="store_true", default=None)
         p.add_argument("--no-" + k.replace("_", "-"), dest=k, action="store_false", default=None)
+    p.add_argument("--by", default=os.environ.get("USER", "unknown"))
+    p.add_argument("--note", default="")
     p = sub.add_parser("show")
     p.add_argument("submission_id")
     p = sub.add_parser("report")
