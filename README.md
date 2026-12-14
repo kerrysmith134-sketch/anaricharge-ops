@@ -5,6 +5,24 @@
 
 ---
 
+## 当前权威入口（2026-12-14）
+
+> 本仓库 README 后续内容含 2026-11-07 接管时的历史盘点和旧目录引用。它们用于追溯历史，不应单独作为今天的执行依据。
+
+| 目的 | 当前文件 |
+|---|---|
+| 北极星、数据真值、每日优先级、技能调用和发布边界 | [knowledge/GROWTH-OPERATING-CHARTER.md](knowledge/GROWTH-OPERATING-CHARTER.md) |
+| 每日/每周/月度执行手册 | [knowledge/PLAYBOOK.md](knowledge/PLAYBOOK.md) |
+| 最新运营状态与 2026-12-14 更正 | [knowledge/STATUS.md](knowledge/STATUS.md) |
+| 证据与机制局限 | [knowledge/MECHANISM-LIMITS.md](knowledge/MECHANISM-LIMITS.md) |
+| 知识库、实验与脚本索引 | [knowledge/INDEX.md](knowledge/INDEX.md) |
+| 本轮双仓库审计记录 | [knowledge/reports/2026-12-14-growth-ops-audit.md](knowledge/reports/2026-12-14-growth-ops-audit.md) |
+| 网站事实、品牌口径与上线门禁 | 网站仓库的 [site/AGENTS.md](https://github.com/kerrysmith134-sketch/anaricharge-website/blob/main/site/AGENTS.md) |
+
+**今天的基线纪律：** 网站主仓以 `kerrysmith134-sketch/anaricharge-website` 的 `main` 为准；运营团队仓以 `kerrysmith134-sketch/anaricharge-ops` 的 `main` 为准。PR 未合并不等于已上线，CI/Cloudflare 部署未核验不等于已发布，旧窗口指标不等于当前实时数据。
+
+---
+
 ## 30 秒结论
 
 1. **接的东西比你说的「一个工作流 + 一些 skill」大得多**：是四层叠在一起——146 个技能 / 6 个在岗角色 + 25 个定时档 / 119 个线上页面 + 40 个构建脚本 + Cloudflare Worker / 60+ 份执行记录与一条 71 小节的 4 个月时间线。
