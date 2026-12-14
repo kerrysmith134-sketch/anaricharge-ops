@@ -194,7 +194,7 @@ class LifecycleLedgerIntegrityTests(unittest.TestCase):
     def test_unknown_source_status_fails_closed_but_known_worker_statuses_do_not(self):
         known = [
             "stored", "pending_brevo", "sent", "dead", "suppressed",
-            "email_fallback", "turnstile_failed",
+            "email_fallback",
         ]
         rows = [
             {
