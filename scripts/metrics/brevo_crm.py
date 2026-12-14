@@ -109,24 +109,32 @@ def sid_of(deal):
     return ""
 
 
+def find_contact_id(email):
+    """Read-only lookup. Returns None only for a confirmed 404; transport/auth errors raise."""
+    email = (email or "").strip()
+    if not email or "@" not in email:
+        raise ValueError("lead has no usable email")
+    path = "/contacts/" + urllib.parse.quote(email, safe="")
+    code, data = call("GET", path)
+    if code == 404:
+        return None
+    if code != 200:
+        raise RuntimeError(f"Brevo contact lookup failed HTTP {code}: {data.get('error', '')[:160]}")
+    contact_id = data.get("id")
+    if contact_id is None:
+        raise RuntimeError("Brevo returned contact without id")
+    return int(contact_id)
+
+
 def ensure_contact_id(rec):
     """Return the Brevo contact ID for a D1 lead, creating a CRM-only contact if needed.
 
     Deliberately omits listIds: a sales CRM contact is not automatically a marketing opt-in.
     """
     email = (rec.get("email") or "").strip()
-    if not email or "@" not in email:
-        raise ValueError("D1 lead has no usable email; refusing to create an unlinked deal")
-
-    path = "/contacts/" + urllib.parse.quote(email, safe="")
-    code, data = call("GET", path)
-    if code == 200:
-        contact_id = data.get("id")
-        if contact_id is not None:
-            return int(contact_id)
-        raise RuntimeError("Brevo returned contact without id")
-    if code != 404:
-        raise RuntimeError(f"Brevo contact lookup failed HTTP {code}: {data.get('error', '')[:160]}")
+    found = find_contact_id(email)
+    if found is not None:
+        return found
 
     # Create a CRM contact only. No listIds / marketing list mutation is permitted here.
     code, data = call("POST", "/contacts", {"email": email})
@@ -135,12 +143,11 @@ def ensure_contact_id(rec):
 
     # A concurrent run may have created the same contact after the 404 lookup.
     if code == 400:
-        retry_code, retry_data = call("GET", path)
-        if retry_code == 200 and retry_data.get("id") is not None:
-            return int(retry_data["id"])
+        found = find_contact_id(email)
+        if found is not None:
+            return found
 
     raise RuntimeError(f"Brevo contact creation failed HTTP {code}: {data.get('error', '')[:160]}")
-
 
 def deal_payload(rec, contact_id=None):
     status = rec.get("status", "new")
@@ -238,27 +245,54 @@ def cmd_push(a):
     return 1 if failed else 0
 
 def cmd_verify(a):
-    """两侧对账。**网络不通 ≠ 数据不一致**：连不上时只告警并返回 0，
-    避免把"Brevo 暂时不可达"误报成数据漂移（这个坑在 D1 上踩过一次）。"""
-    recs = ledger()
+    """Read-only reconciliation of qualified D1 leads, Brevo Deals and contact links.
+
+    Network/auth failures are reported as unverifiable, never misreported as CRM drift.
+    """
+    recs = [r for r in ledger() if r.get("status") in PUSH_STATUSES]
     try:
         ds = all_deals()
     except SystemExit as e:
         print(f"⚠ 无法连接 Brevo，本次跳过对账（不判失败）：{str(e)[:120]}")
         return 0
-    pushed = {r["submission_id"] for r in recs if r.get("status") in PUSH_STATUSES}
-    in_brevo = {sid_of(d) for d in ds if sid_of(d)}
+    deal_by_sid = {sid_of(d): d for d in ds if sid_of(d)}
+    pushed = {r["submission_id"] for r in recs}
+    in_brevo = set(deal_by_sid)
     missing = pushed - in_brevo
-    orphan = in_brevo - {r["submission_id"] for r in recs}
+    orphan = in_brevo - {r["submission_id"] for r in ledger()}
+    missing_contact = []
+    unlinked = []
+    for rec in recs:
+        sid = rec["submission_id"]
+        deal = deal_by_sid.get(sid)
+        if not deal:
+            continue
+        try:
+            contact_id = find_contact_id(rec.get("email"))
+        except RuntimeError as e:
+            print(f"⚠ 联系人关联核验暂不可用（不判不一致）：{str(e)[:140]}")
+            return 0
+        except ValueError:
+            missing_contact.append(sid)
+            continue
+        if contact_id is None:
+            missing_contact.append(sid)
+            continue
+        linked = {int(x) for x in (deal.get("linkedContactsIds") or [])}
+        if contact_id not in linked:
+            unlinked.append(sid)
     print(f"账本里该推的 {len(pushed)} 条 · Brevo 有 {len(in_brevo)} 条")
     if missing:
         print(f"  ⚠ 账本有但 Brevo 没有 {len(missing)} 条：{sorted(missing)[:5]}")
     if orphan:
         print(f"  ⚠ Brevo 有但账本没有 {len(orphan)} 条（可能是人工建的）：{sorted(orphan)[:5]}")
-    if not missing and not orphan:
-        print("  ✅ 两侧一致")
-    return 0 if not missing else 1
-
+    if missing_contact:
+        print(f"  ⚠ 缺少 Brevo CRM 联系人 {len(missing_contact)} 条：{missing_contact[:5]}")
+    if unlinked:
+        print(f"  ⚠ Deal 未关联对应联系人 {len(unlinked)} 条：{unlinked[:5]}")
+    if not any((missing, orphan, missing_contact, unlinked)):
+        print("  ✅ Deal、D1 账本与联系人关联一致")
+    return 0 if not any((missing, missing_contact, unlinked)) else 1
 
 def cmd_delete(a):
     """删测试残留 deal。默认 dry-run；账本里的真实商机拒绝删除（护栏）。
