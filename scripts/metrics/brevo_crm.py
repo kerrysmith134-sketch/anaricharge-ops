@@ -49,6 +49,7 @@ STATUS_LABEL = {
     "saqo": "SAQO", "won": "Won", "lost": "Lost", "disqualified": "Disqualified",
 }
 PUSH_STATUSES = {"mql", "sal", "saqo", "won", "lost"}   # new 不推：还没被当机会
+VERIFY_UNVERIFIABLE = 2  # 0=verified clean, 1=verified drift, 2=unable to verify
 
 
 def key():
@@ -250,14 +251,15 @@ def cmd_push(a):
 def cmd_verify(a):
     """Read-only reconciliation of qualified D1 leads, Brevo Deals and contact links.
 
-    Network/auth failures are reported as unverifiable, never misreported as CRM drift.
+    Exit codes: 0 = verified consistent, 1 = confirmed drift, 2 = unverifiable.
+    Network/auth failures must never be reported to automation as a successful check.
     """
     recs = [r for r in ledger() if r.get("status") in PUSH_STATUSES]
     try:
         ds = all_deals()
     except SystemExit as e:
-        print(f"⚠ 无法连接 Brevo，本次跳过对账（不判失败）：{str(e)[:120]}")
-        return 0
+        print(f"⚠ [UNVERIFIABLE] 无法连接 Brevo，本次跳过对账：{str(e)[:120]}")
+        return VERIFY_UNVERIFIABLE
     deal_by_sid = {sid_of(d): d for d in ds if sid_of(d)}
     pushed = {r["submission_id"] for r in recs}
     in_brevo = set(deal_by_sid)
@@ -276,8 +278,11 @@ def cmd_verify(a):
             try:
                 contact_cache[email] = find_contact_id(email)
             except RuntimeError as e:
-                print(f"⚠ 联系人关联核验暂不可用（不判不一致）：{str(e)[:140]}")
-                return 0
+                print(f"⚠ [UNVERIFIABLE] 联系人关联核验暂不可用：{str(e)[:140]}")
+                return VERIFY_UNVERIFIABLE
+            except SystemExit as e:
+                print(f"⚠ [UNVERIFIABLE] Brevo 凭据/配置不可用：{str(e)[:140]}")
+                return VERIFY_UNVERIFIABLE
             except ValueError:
                 contact_cache[email] = None
         contact_id = contact_cache[email]
