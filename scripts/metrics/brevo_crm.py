@@ -262,17 +262,23 @@ def cmd_verify(a):
     orphan = in_brevo - {r["submission_id"] for r in ledger()}
     missing_contact = []
     unlinked = []
+    contact_cache = {}
     for rec in recs:
         sid = rec["submission_id"]
         deal = deal_by_sid.get(sid)
         if not deal:
             continue
-        try:
-            contact_id = find_contact_id(rec.get("email"))
-        except RuntimeError as e:
-            print(f"⚠ 联系人关联核验暂不可用（不判不一致）：{str(e)[:140]}")
-            return 0
-        except ValueError:
+        email = (rec.get("email") or "").strip().lower()
+        if email not in contact_cache:
+            try:
+                contact_cache[email] = find_contact_id(email)
+            except RuntimeError as e:
+                print(f"⚠ 联系人关联核验暂不可用（不判不一致）：{str(e)[:140]}")
+                return 0
+            except ValueError:
+                contact_cache[email] = None
+        contact_id = contact_cache[email]
+        if contact_id is None:
             missing_contact.append(sid)
             continue
         if contact_id is None:
