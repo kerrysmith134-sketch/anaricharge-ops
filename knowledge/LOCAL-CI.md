@@ -36,3 +36,14 @@ SITE_DIR=/path/to/worktree bash scripts/tools/local_ci.sh --site-only
 2. GitHub 上红叉若 annotation 是 billing → 记录"未运行"，不当测试失败；不重试、不充值。
 3. 本地 CI 有失败 → 真失败，先修。
 4. `--site-only` 的 site 检验最好在 **merge main 之后的 worktree** 上跑（PR 分支通常落后 main）。
+
+
+## Worker 的 wrangler 认证（2026-12-15 修复）
+- **坑 1**：直接跑 wrangler → HOME=~kerrychu → 用已过期/未登录的 ~/.wrangler → `Not logged in`
+- **坑 2**：`.secrets/cf_token` 的 API token 已失效（whoami: Failed to retrieve account IDs）
+- **可用**：`.tools/home` 下的 OAuth（kerrysmith134@gmail.com，scopes 含 workers_scripts:write / d1:write）
+```bash
+bash scripts/tools/wrangler_oauth.sh whoami          # 设置 HOME=.tools/home 并 unset CLOUDFLARE_API_TOKEN
+cd 06-site/anari-new-site/workers && bash ../../../scripts/tools/wrangler_oauth.sh deploy
+```
+- 记录：2026-12-15 用 OAuth 部署 anari-leads → Version ID `d6c0b698-e9c4-41ca-b6d5-81e7979e4420`；PR #59 已合并+站点已发布
