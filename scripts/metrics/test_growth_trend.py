@@ -21,6 +21,16 @@ class GrowthTrendTests(unittest.TestCase):
             ],
         )
 
+    def test_week_windows_applies_t_plus_two_when_as_of_sunday(self):
+        windows = gt.week_windows(2, dt.date(2026, 12, 13))
+        self.assertEqual(
+            windows,
+            [
+                (dt.date(2026, 11, 23), dt.date(2026, 11, 29)),
+                (dt.date(2026, 11, 30), dt.date(2026, 12, 6)),
+            ],
+        )
+
     def test_week_windows_rejects_less_than_two_weeks(self):
         with self.assertRaises(ValueError):
             gt.week_windows(1, dt.date(2026, 12, 15))
@@ -104,16 +114,40 @@ class GrowthTrendTests(unittest.TestCase):
         self.assertIn("low-CTR", by_path["/blog/low-ctr"])
         self.assertIn("ranking/coverage", by_path["/markets/deep-ranking"])
 
-    def test_registered_cohort_pages_are_held_during_observation_window(self):
+    def test_registered_cohort_pages_are_held_out_of_edit_recommendations(self):
         pages = {
             "/blog/ev-charging-revenue-share-hotels-parking": {
                 "impressions": 100, "clicks": 0, "ctr_pct": 0.0, "position": 5.0
-            }
+            },
+            "/blog/other-opportunity": {
+                "impressions": 200, "clicks": 0, "ctr_pct": 0.0, "position": 8.0
+            },
         }
         held = {"/blog/ev-charging-revenue-share-hotels-parking"}
         result = gt.page_opportunities(pages, held)
-        self.assertTrue(result[0]["hold"])
-        self.assertIn("do not edit", result[0]["issue"])
+        self.assertEqual([item["path"] for item in result], ["/blog/other-opportunity"])
+
+    def test_report_lists_held_pages_separately_from_actionable_opportunities(self):
+        data = self.fixture()
+        hold = "/blog/a"
+        week = gt.build_week_record(
+            dt.date(2026, 12, 7), dt.date(2026, 12, 13), data
+        )
+        payload, _ = gt.make_report([week], {hold})
+        self.assertEqual(
+            [item["path"] for item in payload["weeks"][0]["held_pages"]],
+            [hold],
+        )
+        self.assertNotIn(
+            hold,
+            [item["path"] for item in payload["weeks"][0]["opportunities"]],
+        )
+
+    def test_missing_cohort_file_fails_closed(self):
+        with tempfile.TemporaryDirectory() as td:
+            with patch.object(gt, "COHORT_FILE", Path(td) / "missing.json"):
+                with self.assertRaises(gt.DataQualityError):
+                    gt.load_cohort_holds(dt.date(2026, 12, 15))
 
     def test_failed_pull_is_reported_not_accepted_as_empty_week(self):
         with tempfile.TemporaryDirectory() as td:
