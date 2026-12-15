@@ -37,6 +37,13 @@ def due(wf, today):
     return "daily" in cad or DOW[today.weekday()] in cad
 
 
+def workflow_status(results, approval):
+    """A workflow is done only when every step succeeded."""
+    if any(not result.get("ok") for result in results):
+        return "failed"
+    return "pending_approval" if approval == "requires_user" else "auto_done"
+
+
 def run_step(step):
     cmd = step.get("run", "")
     if not cmd:
@@ -65,7 +72,7 @@ def cmd_run_due(wf):
         results = [run_step(s) for s in w.get("steps", [])]
         ok = all(r.get("ok") for r in results) if results else True
         item = {"id": "%s-%s" % (w["id"], today.isoformat()), "workflow": w["id"], "name": w.get("name"),
-                "created": today.isoformat(), "status": "pending_approval" if w.get("approval") == "requires_user" else "auto_done",
+                "created": today.isoformat(), "status": workflow_status(results, w.get("approval")),
                 "approval": w.get("approval"), "steps": results,
                 "produces": resolve_produces(w.get("produces"), today), "guards": w.get("guards", [])}
         path = os.path.join(QDIR, item["id"] + ".json")
@@ -91,12 +98,25 @@ def cmd_queue(_wf):
         d = json.load(open(os.path.join(QDIR, f), encoding="utf-8"))
         if d.get("status") == "pending_approval":
             items.append(d)
+    failed = []
+    for f in sorted(os.listdir(QDIR)):
+        if not f.endswith(".json"):
+            continue
+        d = json.load(open(os.path.join(QDIR, f), encoding="utf-8"))
+        if d.get("status") == "failed":
+            failed.append(d)
     if not items:
         print("待审批：0")
+        print("失败工作流：%d" % len(failed))
+        for d in failed:
+            print("  %s | %s | steps=%s" % (d.get("id"), d.get("name"), d.get("steps")))
         return
     print("待审批 %d 项：" % len(items))
     for d in items:
         print("  %s | %s | produces=%s" % (d["id"], d["name"], (d.get("produces") or {}).get("file")))
+    print("失败工作流：%d" % len(failed))
+    for d in failed:
+        print("  %s | %s | steps=%s" % (d.get("id"), d.get("name"), d.get("steps")))
 
 
 def resolve_produces(prod, today):
@@ -181,7 +201,7 @@ def cmd_run_triggered(wf):
         results = [run_step(step) for step in w.get("steps", [])]
         item = {"id": "%s-%s" % (w["id"], today.isoformat()), "workflow": w["id"], "name": w.get("name"),
                 "created": today.isoformat(), "trigger": tr, "trigger_value": sig.get(tr.split()[0]),
-                "status": "pending_approval" if w.get("approval") == "requires_user" else "auto_done",
+                "status": workflow_status(results, w.get("approval")),
                 "approval": w.get("approval"), "steps": results,
                 "produces": resolve_produces(w.get("produces"), today), "guards": w.get("guards", [])}
         json.dump(item, open(os.path.join(QDIR, item["id"] + ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
@@ -222,8 +242,9 @@ def main():
         today = dt.date.today()
         os.makedirs(QDIR, exist_ok=True)
         results = [run_step(s) for s in w.get("steps", [])]
+        status = workflow_status(results, w.get("approval"))
         item = {"id": "%s-%s" % (w["id"], today.isoformat()), "workflow": w["id"], "name": w.get("name"),
-                "created": today.isoformat(), "status": "pending_approval" if w.get("approval") == "requires_user" else "auto_done",
+                "created": today.isoformat(), "status": status,
                 "approval": w.get("approval"), "steps": results, "produces": resolve_produces(w.get("produces"), today), "guards": w.get("guards", [])}
         json.dump(item, open(os.path.join(QDIR, item["id"] + ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print("已运行 %s → %s（队列项 %s）" % (w["id"], item["status"], item["id"]))
