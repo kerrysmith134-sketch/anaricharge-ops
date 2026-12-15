@@ -100,6 +100,57 @@ class GrowthTrendTests(unittest.TestCase):
         self.assertEqual(gt.group_of("/markets/france"), "markets")
         self.assertEqual(gt.group_of("/"), "home")
 
+
+    def test_age_cohorts_separate_mature_new_and_unknown_pages(self):
+        pages = {
+            "/blog/established": {
+                "impressions": 700, "clicks": 7, "ctr_pct": 1.0, "position": 9.0
+            },
+            "/markets/recent": {
+                "impressions": 200, "clicks": 1, "ctr_pct": 0.5, "position": 25.0
+            },
+            "/blog/untracked": {
+                "impressions": 100, "clicks": 0, "ctr_pct": 0.0, "position": 40.0
+            },
+        }
+        dates = {
+            "/blog/established": dt.date(2026, 10, 1),
+            "/markets/recent": dt.date(2026, 12, 10),
+        }
+        with patch.object(
+            gt, "first_commit_date", side_effect=lambda path, cache: dates.get(path)
+        ):
+            cohorts = gt.age_cohort_metrics(pages, dt.date(2026, 12, 13), {})
+        self.assertEqual(cohorts["mature_ge14d"]["impressions"], 700)
+        self.assertEqual(cohorts["new_lt14d"]["impressions"], 200)
+        self.assertEqual(cohorts["unknown_age"]["impressions"], 100)
+        self.assertEqual(pages["/blog/established"]["age_cohort"], "mature_ge14d")
+
+    def test_mature_page_loss_plus_new_page_share_gain_emits_mix_warning(self):
+        base = {
+            "start": "2026-11-30", "end": "2026-12-06", "days": 7,
+            "impressions_per_day": 1000, "clicks_per_day": 10, "position": 20.0,
+            "pages": {}, "groups": {}, "churn": {},
+            "age_cohorts": {
+                "mature_ge14d": {"impressions": 7000, "impression_share_pct": 70},
+                "new_lt14d": {"impressions": 3000, "impression_share_pct": 30},
+                "unknown_age": {"impressions": 0, "impression_share_pct": 0},
+            },
+        }
+        current = {
+            "start": "2026-12-07", "end": "2026-12-13", "days": 7,
+            "impressions_per_day": 1000, "clicks_per_day": 10, "position": 20.0,
+            "pages": {}, "groups": {}, "churn": {},
+            "age_cohorts": {
+                "mature_ge14d": {"impressions": 3500, "impression_share_pct": 50},
+                "new_lt14d": {"impressions": 3500, "impression_share_pct": 50},
+                "unknown_age": {"impressions": 0, "impression_share_pct": 0},
+            },
+        }
+        payload, alerts = gt.make_report([base, current], set())
+        self.assertTrue(any("mix-shift warning" in item for item in alerts))
+        self.assertEqual(payload["weeks"][1]["age_mix_wow"]["new_page_impression_share_delta_pp"], 20)
+
     def test_priority_classifier_separates_ctr_and_ranking_opportunities(self):
         pages = {
             "/blog/low-ctr": {
