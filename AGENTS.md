@@ -52,6 +52,8 @@ scripts/        当前可复跑的数据、质量、审计和运营脚本
 | R15 | **迭代即推（2026-12-07 用户要求）**：**任何更新、进化迭代完成后，当轮必须 commit + push 到 GitHub**，不允许"先攒着"。运营仓 = `kerrysmith134-sketch/anaricharge-ops`（2026-12-07 用户确认沿用此仓；`anari-marketing-team` 为误建、已不用）。收尾前跑 `python3 scripts/tools/push_guard.py --strict`（运营仓 + 站点仓 ahead/未提交任一 >0 → exit 1）；已接进周检。**起因**：此前 `.gitignore` 4 条规则带行内注释导致失效（02-skills/03-workflows/06-site/08-execution 实际未被忽略），且多处改动长期只在本地。 | 用户要求 2026-12-07 |
 | R16 | **内容扩页硬冻结（2026-12-15 用户批准）**：站点自 2026-12-09 起站点级下滑（周点击 18→14，−21.7%；日均曝光 655→262），与 Google December 2026 spam update（12-08~12-09 PT）时间吻合，暴露面是近 30 天新增的 250 个 HTML（含 145 个翻译页）。**冻结期 2026-12-15 ~ 2027-01-05：禁止新增任何内容页（含 pSEO 批量页、翻译页）、禁止批量 title/meta 改写（>2 页/天）、禁止合并/删除/301、禁止模板级改动**；只允许修复类改动（门禁红、断链/5xx、事实错误、noindex 清洗）。守卫：`python3 scripts/tools/freeze_check.py`（读 `ops/FREEZE.json`）；所有会话动手前先看它。解冻条件：12-22 看是否止跌、01-05 周曝光回到 ≥3,800 再议；解冻需用户书面批准。 | 用户要求 2026-12-15 |
 
+| R17 | **本地 CI 替代 GitHub Actions（2026-12-15 用户指令）**：Private 站点仓 Actions 因 billing 被拒跑（runner 空、steps=0）；**不充值**。门禁改用 `bash scripts/tools/local_ci.sh`（site: verify-gates 7 道+lint+lead-capture tests；ops: unittest/compile），报告落 `08-execution/tech/local-ci/`。**PR 合并前必须本地 CI 全绿**；GitHub 上 billing 红叉≠测试失败，记“未运行”。详见 `knowledge/LOCAL-CI.md`。 | 用户 2026-12-15 |
+
 ---
 
 ### R10 补充：浏览器「点名制」（2026-12-07 用户指出有人跑完不关标签）
