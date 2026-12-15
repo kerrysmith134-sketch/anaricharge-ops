@@ -1,3 +1,21 @@
+# 2026-12-14 最新状态附录（覆盖旧状态叙述）
+
+> 本文件主体最初更新于 2026-12-06。以下附录按 2026-12-14 当前仓库证据追加；与下方旧计划/旧状态矛盾时，以本附录和具体实验登记表为准。
+
+## 2026-12-14 当前已核实状态
+- **网站 main HEAD**：`1d03ca1fe214b72e9d3dbaa2efb6eaf3f186dc70`。12-14 仍有 SEO title、内容和 IndexNow 提交。
+- **第一批 11 页实验**：已在 2026-12-13 执行并上线，commit `4cbdc89a5eef0eae6b805c0b33b6b3a3fc91b9d7`；现有执行记录报告 11/11 页面核验、IndexNow 13/13 接受。观察窗口 12-13 至 12-26；12-20 只作方向读数，12-28 才按预注册规则判定。
+- **第二批 6 页实验**：登记仍为 `planned`。执行前必须重新核对操作卡、草案门禁、页面污染、网站仓库状态及发布门禁；不可因日期已到而视为自动获准。
+- **首页产品事实修正 PR #56**：当前 Draft/open，head `a26e55d42c55d93ac3cfda198533200ed86f3bd8`，未合并。PR 中的修正不在 main，首页相关旧文案不能记为已修复。
+- **PR #56 CI/部署**：Site Gates、Browser Audit 均失败；PR Gatekeeper skipped；Cloudflare Workers bot 报该提交部署失败。当前审计接口没有提供失败作业步骤/日志，根因未知。不可猜测为代码错/Runner 故障，不可绕过门禁合并。
+- **最近可明确引用的 GSC 基线**：2026-12-04 基线文件所记录窗口 2026-11-05~12-02：69 clicks / 10,076 impressions / CTR 0.68% / weighted position 20.16。该值不是 12-14 实时数据，更新数据要重新拉取并写明时区、dataState 和窗口。
+- **询盘基线**：同一 2026-12-04 基线记录 2 条 D1 询盘。D1 `submissions` 是询盘真值；GA4 `generate_lead` 不能代替 D1。Consent Mode 默认 denied 后 GA4 外部会话不可完整观测，不能计算可信网站转化率。
+- **知识库数量**：当前 `knowledge/cards/2026-12.json` 经直接读取含 131 张卡；原 `knowledge/INDEX.md` 的 65 张数字已过期，已在本轮同步修正。
+
+## 当前运营入口
+请以 [GROWTH-OPERATING-CHARTER.md](GROWTH-OPERATING-CHARTER.md) 作为 SAQO/Pipeline 北极星、数据真值、技能加载、每日/每周优先级和发布边界；以本文件记录的实验窗口作为保护条件。旧状态表格保留为历史背景，不得覆盖本附录。
+
+---
 # 知识与团队进化机制 · 当前状态（2026-12-06 更新）
 
 > **操作入口**：先读 [`PLAYBOOK.md`](PLAYBOOK.md)（每天/每周/每月跑什么）。

@@ -11,19 +11,19 @@ anaricharge.com（深圳安纳瑞能源 / Anari Energy 企业站）的**全部�
 
 原工作区在 `~/Documents/kimi/workspace`，对本会话**只读**（沙箱限制）。所有接管产物都写在本目录。原工作区继续作为「事实来源」，但**不要再往那写**——两边会漂移。
 
-> **接手先读**：`08-execution/SYSTEM-HANDOVER.md` —— 系统交接说明书（11 渠道 / 30 技能 / 22 任务 / 14 KPI 的现状与操作方式）。
+> **当前接手顺序（2026-12-14 起）**：先读 `knowledge/GROWTH-OPERATING-CHARTER.md`（唯一北极星与运行纪律）、`knowledge/PLAYBOOK.md`（日/周/月操作）、`knowledge/STATUS.md`（最新状态附录）和 `knowledge/MECHANISM-LIMITS.md`（证据边界）；再按任务读取 `knowledge/INDEX.md` 与对应 skill。旧 `08-execution/SYSTEM-HANDOVER.md` 只可作为历史本机资料，若本仓库不可见，不能假设它仍是当前入口。
 
 ```
-00-takeover/    接管报告、缺口分析、迁移日志、同步回写方案
-01-inventory/   资产盘点（技能/工作流/套件/记录/站点）
-02-skills/      规范化后的技能库（含 manifest 与合并映射）
-03-workflows/   可执行工作流 SOP（W1..Wn）+ 机器可读排期
-04-suites/      套件（黄金组合，按序编排）
-05-records/     执行记录复盘：时间线/现状/未闭环/决策集 + 原始副本
-06-site/        站点工程镜像（主源 anari-new-site，含 git 历史）
-07-optimization/ 优化方案（技能去重/工作流精简/自动化改造）
-08-execution/   接管后的实际执行产出（真实的运营数据与裁定）
-scripts/        可复跑脚本（拉数/校验/同步）
+00-takeover/    历史接管计划、缺口分析、迁移与验证记录
+01-inventory/   历史资产盘点（工作流/技能/站点等）
+04-suites/      历史运营套件与编排方案
+05-records/     历史执行复盘、时间线、决策和原始记录
+07-optimization/ 历史优化方案
+knowledge/      当前知识库、方法论、技能快照、基线、实验、报告与状态
+ops/            当前运营配置、任务 tier、排期快照、工作流、事实/能力登记
+scripts/        当前可复跑的数据、质量、审计和运营脚本
+
+注意：.agents/skills、.secrets、08-execution、06-site 等可能是本机运行目录或被 Git 忽略的执行数据，不应根据 GitHub tracked tree 缺席就断言本机不存在。执行前检查实际路径、git status 和忽略规则；不要把历史目录图当成当前受版本控制目录结构。
 ```
 
 ---
