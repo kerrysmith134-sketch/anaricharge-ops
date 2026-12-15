@@ -79,6 +79,25 @@ def main():
     else:
         print(f"  ⏳ 技能快照：本月未快照（上次 {last_snap or '无'}）→ python3 scripts/knowledge/snapshot_skills.py")
 
+    # 4c) skill 采用度（2026-12-15 加：升级了 ≠ 用上了）
+    adp = exists("knowledge", "skill-adoption.json")
+    if adp:
+        a = json.load(open(os.path.join(WS, "knowledge/skill-adoption.json"), encoding="utf-8"))
+        print(f"  ✅ skill 采用度：{a.get('cards_cited')}/{a.get('cards_total')} 卡 "
+              f"({a.get('adoption_pct_cards')}%) · 文件 {a.get('files_citing')} · 方法 {a.get('methods_cited')} "
+              f"（since {a.get('since')}）→ 月报第 5 个数字")
+    else:
+        print("  ⏳ skill 采用度：未读 → python3 scripts/knowledge/skill_adoption.py --write")
+    # 4d) skill 升级验证到期
+    try:
+        reg = json.load(open(os.path.join(WS, "knowledge/experiments/registry.json"), encoding="utf-8"))
+        for e in reg.get("experiments") or []:
+            if e.get("kind") == "skill_upgrade" and e.get("status") not in ("judged", "complete"):
+                print(f"  {'✅' if today.isoformat() >= e.get('judge_on','') else '⏳'} skill 升级验证 "
+                      f"{e.get('id')}：到期 {e.get('judge_on')}")
+    except Exception:
+        pass
+
     # 5) 第二批窗口
     print(f"  {'✅' if today >= dt.date(2026, 12, 27) else '⏳'} 第二批队列窗口：2026-12-27 起"
           + ("（已到）" if today >= dt.date(2026, 12, 27) else ""))
