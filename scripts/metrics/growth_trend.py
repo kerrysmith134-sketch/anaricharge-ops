@@ -636,6 +636,7 @@ def render_markdown(payload: dict[str, Any]) -> str:
         "- Missing, unauthenticated, malformed or wrong-window GSC snapshots fail the run; they are never represented as zero traffic.",
         "- Pages in the registered Dec 13–26 title-test window are marked HOLD and excluded from edit recommendations.",
         "- Page-level CTR is a diagnostic signal, not proof of a title problem. Inspect page×query mix before changing snippets.",
+        "- Page-age cohorts use first Git-added date as a proxy, not Google first-crawl or first-index date; unknown ages remain a separate cohort.",
         "- This job is read-only: it does not edit pages, submit URLs, publish content or build backlinks.",
         "",
     ])
