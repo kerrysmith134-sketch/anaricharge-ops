@@ -1,6 +1,6 @@
 {
  "updated_at": "2026-12-15",
- "cycle": "W50 (2026-12-07 → 2026-12-13)",
+ "cycle": "W51 (2026-12-14 → 2026-12-20)",
  "manager": "R1",
  "members": [
   "R1",
@@ -621,5 +621,76 @@
   "task started>=7d 且 expect_metric 无变化": "任务标记 effect_none，换策略（不重复同一动作）",
   "owner 连续 2 天无产出": "换派更小任务（拆分）"
  },
- "refreshed_by": "board_refresh.py"
+ "refreshed_by": "board_refresh.py",
+ "outcome_goals": [
+  {
+   "id": "O1",
+   "metric": "周曝光",
+   "unit": "impressions",
+   "value": 3199,
+   "prev": 3910,
+   "stop_line": 3199,
+   "recovery_line": 3800,
+   "owner": "R1/R2",
+   "status": "holding",
+   "why": "12-05 前水位 3,800（FREEZE.json decision）"
+  },
+  {
+   "id": "O2",
+   "metric": "周点击",
+   "unit": "clicks",
+   "value": 11,
+   "prev": 23,
+   "stop_line": 11,
+   "recovery_line": 23,
+   "owner": "R1/R3",
+   "status": "holding"
+  },
+  {
+   "id": "O3",
+   "metric": "CTR",
+   "unit": "pct",
+   "value": 0.34,
+   "prev": 0.59,
+   "stop_line": 0.34,
+   "recovery_line": 0.59,
+   "owner": "R2/R3",
+   "status": "holding"
+  },
+  {
+   "id": "O4",
+   "metric": "加权位次",
+   "unit": "position",
+   "value": 23.19,
+   "prev": 22.12,
+   "stop_line": 23.19,
+   "recovery_line": 22.12,
+   "owner": "R2",
+   "higher_better": false,
+   "status": "holding"
+  },
+  {
+   "id": "O5",
+   "metric": "冻结合规",
+   "unit": "violations",
+   "value": 0,
+   "prev": 0,
+   "stop_line": 0,
+   "recovery_line": 0,
+   "owner": "R1",
+   "status": "ok",
+   "why": "freeze_check exit 0"
+  }
+ ],
+ "goal_activation": {
+  "activated_at": "2026-12-15",
+  "activated_by": "user directive: 数据全面下滑 → 激活结果目标、迭代团队",
+  "source": "knowledge/reports/2026-12-15-search-decline-diagnosis.md",
+  "data": "ops/goal-activation.json",
+  "review_on": "2026-12-22",
+  "recovery_review_on": "2027-01-05",
+  "rule": "结果目标是主目标（周曝光/周点击/CTR/加权位次 + 冻结合规）；weekly_goals 的活动指标只作辅证",
+  "note": "12-15 时 7 条 weekly_goals 全 on_track 而周点击 −52% → v8 起以 outcome_goals 为准"
+ },
+ "weekly_goals_note": "活动层目标（辅助）；R16 冻结期内 G5 内容上线 已暂停；主目标见 outcome_goals"
 }

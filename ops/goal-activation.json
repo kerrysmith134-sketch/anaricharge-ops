@@ -1,0 +1,77 @@
+{
+ "as_of": "2026-12-15",
+ "dashboard": "08-execution/daily/dashboard-2026-12-15.json",
+ "window": {
+  "current": [
+   "2026-12-07",
+   "2026-12-13"
+  ],
+  "previous": [
+   "2026-11-30",
+   "2026-12-06"
+  ]
+ },
+ "goal_set": "v8 outcome-first (2026-12-15 activated)",
+ "goals": [
+  {
+   "id": "O1",
+   "metric": "周曝光",
+   "unit": "impressions",
+   "value": 3199,
+   "prev": 3910,
+   "stop_line": 3199,
+   "recovery_line": 3800,
+   "owner": "R1/R2",
+   "status": "holding",
+   "why": "12-05 前水位 3,800（FREEZE.json decision）"
+  },
+  {
+   "id": "O2",
+   "metric": "周点击",
+   "unit": "clicks",
+   "value": 11,
+   "prev": 23,
+   "stop_line": 11,
+   "recovery_line": 23,
+   "owner": "R1/R3",
+   "status": "holding"
+  },
+  {
+   "id": "O3",
+   "metric": "CTR",
+   "unit": "pct",
+   "value": 0.34,
+   "prev": 0.59,
+   "stop_line": 0.34,
+   "recovery_line": 0.59,
+   "owner": "R2/R3",
+   "status": "holding"
+  },
+  {
+   "id": "O4",
+   "metric": "加权位次",
+   "unit": "position",
+   "value": 23.19,
+   "prev": 22.12,
+   "stop_line": 23.19,
+   "recovery_line": 22.12,
+   "owner": "R2",
+   "higher_better": false,
+   "status": "holding"
+  },
+  {
+   "id": "O5",
+   "metric": "冻结合规",
+   "unit": "violations",
+   "value": 0,
+   "prev": 0,
+   "stop_line": 0,
+   "recovery_line": 0,
+   "owner": "R1",
+   "status": "ok",
+   "why": "freeze_check exit 0"
+  }
+ ],
+ "breached": [],
+ "note": "结果目标替代活动目标成为主目标；活动指标(收录/发稿/外联)只作辅证"
+}

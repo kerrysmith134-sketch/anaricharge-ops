@@ -32,6 +32,18 @@
   ],
   "decision": "12-22 看是否止跌；01-05 看是否回到 12-05 前水位（周曝光 ≥ 3,800）"
  },
- "baseline_commit": "42c3dd3d",
- "baseline_note": "冻结生效时 HEAD（含 105 页 noindex 清洗 + 生成器识别页面级 noindex）"
+ "baseline_commit": "bc0560d3",
+ "baseline_note": "冻结生效时 HEAD 42c3dd3d；2026-12-15 晚更新为 bc0560d3 —— 窗口内唯一改动 = 合入 PR #56 首页 AC wallbox 事实修正（R16 允许的『修复事实错误』）+ PR #60/#59 的生成器/lead 修复。其余冻结条款不变。",
+ "baseline_history": [
+  {
+   "base": "42c3dd3d",
+   "until": "2026-12-15",
+   "reason": "初始基线（105 页 noindex 清洗后）"
+  },
+  {
+   "base": "bc0560d3",
+   "from": "2026-12-15",
+   "reason": "并入 PR #56 首页事实修正 + PR #60 生成器修复 + PR #59 lead 修复（修复类，R16 允许）"
+  }
+ ]
 }

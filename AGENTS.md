@@ -54,6 +54,8 @@ scripts/        当前可复跑的数据、质量、审计和运营脚本
 
 | R17 | **本地 CI 替代 GitHub Actions（2026-12-15 用户指令）**：Private 站点仓 Actions 因 billing 被拒跑（runner 空、steps=0）；**不充值**。门禁改用 `bash scripts/tools/local_ci.sh`（site: verify-gates 7 道+lint+lead-capture tests；ops: unittest/compile），报告落 `08-execution/tech/local-ci/`。**PR 合并前必须本地 CI 全绿**；GitHub 上 billing 红叉≠测试失败，记“未运行”。详见 `knowledge/LOCAL-CI.md`。 | 用户 2026-12-15 |
 
+| R18 | **结果目标优先 + SEO 质量门（2026-12-15 v8）**：周目标以 `outcome_goals`（周曝光/周点击/CTR/加权位次 + 冻结合规）为主，机器可读 `ops/goal-activation.json`（`scripts/team/goal_activation.py`）；活动指标（收录/发稿/外联）只作辅证。**数据连续两周下滑必须触发复盘，不许用全 on_track 掩盖**。内容质量门（解冻后）：Q1 意图 · Q2 logo-swap · Q3 2-scroll · Q4 front-load · Q5 utility · Q6 冻结，见 `knowledge/SEO-ART-PLAYBOOK.md`；算法监测见 `knowledge/ALGORITHM-WATCH-2026-12.md`（每次更新 48h 内出判断）。 | 用户 2026-12-15 |
+
 ---
 
 ### R10 补充：浏览器「点名制」（2026-12-07 用户指出有人跑完不关标签）

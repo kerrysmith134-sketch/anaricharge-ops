@@ -196,3 +196,14 @@ docs_links 全存在 · date_consistency 52 文件 0 漂移 · 周检 **45 项**
 | **第二批就绪** | 6 页改写草案（title 47–60 / meta 140–146 / 无查重 / 4 页含 h1 或 og 对齐）· 一页操作卡 · 预注册 |
 | **实验登记表** | `registry.json`：4 个实验的状态/窗口/阈值/判定日一屏；周检校验 |
 | **统计尺子** | `experiment_stats.py`：两组比例检验（z + Fisher），p<0.05 才算显著 |
+
+## 2026-12-15 晚 · 团队 v8 重启（数据全面下滑 → 结果目标激活）
+| 项 | 内容 |
+|---|---|
+| **周数据** | 周点击 **23→11（−52%）** · 展示 3910→3199 · CTR 0.59%→0.34% · 位次 22.12→23.19；**12-11 起连续 3 天 0 点击**，位次 25.8→33.1 |
+| **归因** | 11-10~24 November core update（scaled content 靶心）+ 12-8~9 December spam update；暴露面=30 天 250 新 HTML（145 翻译）。**不能证明全因**；12 月 core update 待发 |
+| **最大问题** | 7 条 weekly_goals 全 on_track，但结果 −52% → **目标量了活动没量结果**（绿灯往下掉） |
+| **v8 激活** | `ops/goal-activation.json`：O1 周曝光 ≥3199→3800 · O2 周点击 ≥11→23 · O3 CTR ≥0.34→0.59 · O4 位次 ≤23.19→22.12 · O5 冻结合规=0（`scripts/team/goal_activation.py`） |
+| **文档** | `knowledge/reports/2026-12-15-search-decline-diagnosis.md` · `knowledge/SEO-ART-PLAYBOOK.md`（The Art of SEO 4th ed）· `knowledge/ALGORITHM-WATCH-2026-12.md` |
+| **R18** | 结果目标优先；活动指标只作辅证；数据连续两周下滑必须复盘；解冻后内容必过 Q1–Q5 质量门 |
+| **FREEZE baseline** | 前移至 `bc0560d3`（并入 PR #56 首页事实修正等『修复类』改动）；`freeze_check` exit 0 |
