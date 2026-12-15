@@ -58,12 +58,17 @@ def pt_today() -> dt.date:
 
 
 def week_windows(n: int, as_of: dt.date | None = None) -> list[tuple[dt.date, dt.date]]:
-    """Return n complete Monday-Sunday windows in the GSC property timezone."""
+    """Return complete Monday-Sunday windows ending at least T+2 in the past.
+
+    GSC's most recent 1-2 days can be provisional. The trend monitor therefore
+    uses only weeks whose Sunday is no later than property-date minus two days.
+    """
     if n < 2:
         raise ValueError("--weeks must be at least 2 to calculate a trend")
     day = as_of or pt_today()
-    days_since_sunday = (day.weekday() + 1) % 7 or 7
-    last_sunday = day - dt.timedelta(days=days_since_sunday)
+    eligible_day = day - dt.timedelta(days=2)
+    days_since_sunday = (eligible_day.weekday() + 1) % 7
+    last_sunday = eligible_day - dt.timedelta(days=days_since_sunday)
     windows = []
     for offset in range(n - 1, -1, -1):
         end = last_sunday - dt.timedelta(days=7 * offset)
@@ -106,6 +111,8 @@ def load(path: Path, expected_window: tuple[dt.date, dt.date] | None = None) -> 
     except (OSError, UnicodeError, json.JSONDecodeError) as exc:
         raise DataQualityError(f"Cannot read GSC snapshot {path}: {exc}") from exc
 
+    if not isinstance(data, dict):
+        raise DataQualityError(f"{path.name}: snapshot root must be a JSON object")
     if data.get("auth") != "ok":
         raise DataQualityError(f"{path.name}: GSC authentication is not confirmed")
     if data.get("gsc_error"):
@@ -171,7 +178,10 @@ def page_metrics(data: dict[str, Any]) -> dict[str, dict[str, Any]]:
     result: dict[str, dict[str, Any]] = {}
     for row in data.get("pages") or []:
         path = normalize_path(row["page"])
-        item = result.setdefault(path, {"impressions": 0, "clicks": 0, "position_weight": 0.0})
+        item = result.setdefault(path, {
+            "impressions": 0, "clicks": 0, "position_weight": 0.0,
+            "position_impressions": 0,
+        })
         impressions = int(row.get("impressions") or 0)
         clicks = int(row.get("clicks") or 0)
         item["impressions"] += impressions
@@ -179,11 +189,14 @@ def page_metrics(data: dict[str, Any]) -> dict[str, dict[str, Any]]:
         position = row.get("position")
         if position is not None:
             item["position_weight"] += float(position) * impressions
+            item["position_impressions"] += impressions
     for item in result.values():
         imp = item["impressions"]
+        pos_imp = item["position_impressions"]
         item["ctr_pct"] = round(item["clicks"] / imp * 100, 2) if imp else None
-        item["position"] = round(item["position_weight"] / imp, 1) if imp else None
+        item["position"] = round(item["position_weight"] / pos_imp, 1) if pos_imp else None
         item.pop("position_weight", None)
+        item.pop("position_impressions", None)
     return result
 
 
@@ -220,9 +233,11 @@ def load_cohort_holds(as_of: dt.date) -> set[str]:
                 for page in cohort.get("pages") or []
                 if page.get("patch") and not page.get("excluded")
             }
-    except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError):
+    except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError) as exc:
         # Missing/invalid experiment metadata must not cause us to release a hold.
-        return set()
+        raise DataQualityError(
+            f"Cannot verify the registered title-test hold file {COHORT_FILE}: {exc}"
+        ) from exc
     return set()
 
 
@@ -309,9 +324,10 @@ def page_opportunities(
         if imp < MIN_OPPORTUNITY_IMPRESSIONS:
             continue
         if path in held_urls:
-            issue = "title experiment in observation window; do not edit"
-            priority = 0
-        elif pos is not None and pos <= 15 and (ctr is None or ctr < LOW_CTR_PCT):
+            # Held pages are reported separately; do not let them crowd out
+            # actionable opportunities in the recommendation list.
+            continue
+        if pos is not None and pos <= 15 and (ctr is None or ctr < LOW_CTR_PCT):
             issue = "high-visibility / low-CTR: inspect page×query intent and SERP snippet"
             priority = 1
         elif pos is not None and pos > 20:
@@ -366,6 +382,10 @@ def make_report(weeks: list[dict[str, Any]], held_urls: set[str]) -> tuple[dict[
 
     latest = weeks[-1]
     latest["opportunities"] = page_opportunities(latest["pages"], held_urls)
+    latest["held_pages"] = [
+        {"path": path, **latest["pages"][path]}
+        for path in sorted(held_urls) if path in latest["pages"]
+    ]
     payload = {
         "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "property_timezone": "America/Los_Angeles",
@@ -444,6 +464,15 @@ def render_markdown(payload: dict[str, Any]) -> str:
             f"| {name} | {group['pages']} | {group['impressions']} | "
             f"{group['share_pct']:.1f}% | {group['clicks']} | "
             f"{group['ctr_pct'] if group['ctr_pct'] is not None else 'n/a'}% |"
+        )
+    lines.extend(["", "## Active title-test holds", "",
+                  "| Page | Impressions | Clicks | CTR | Position |",
+                  "|---|---:|---:|---:|---:|"])
+    for item in latest.get("held_pages") or []:
+        lines.append(
+            f"| {item['path']} | {item['impressions']} | {item['clicks']} | "
+            f"{item['ctr_pct'] if item['ctr_pct'] is not None else 'n/a'}% | "
+            f"{item['position'] if item['position'] is not None else 'n/a'} |"
         )
     lines.extend(["", "## Priority page diagnostics (no automatic edits)", "",
                   "| Page | Impressions | Clicks | CTR | Position | Diagnosis |",
