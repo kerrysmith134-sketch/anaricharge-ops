@@ -1,0 +1,99 @@
+{
+ "as_of": "2026-12-15",
+ "facts": {
+  "indexed_pct": 94.4,
+  "outreach_actions": 41,
+  "referring_domains": 6,
+  "inquiries": 2,
+  "cohort_executed": "2026-12-13",
+  "freeze_until": "2027-01-05"
+ },
+ "rows": [
+  {
+   "id": "P1-4",
+   "subject": "外联替代：目录/表单 3 家 + 11-29 引用包跟进",
+   "owner": "R4",
+   "before": "review",
+   "decision": "await_user",
+   "reason": "外联发信/表单属对外动作，需用户逐次授权；本轮不擅自解除"
+  },
+  {
+   "id": "P1-8",
+   "subject": "W49 编排复核（把板排进下周档期）",
+   "owner": "R1",
+   "before": "open",
+   "decision": "close_superseded",
+   "reason": "W49 编排复核已被 12-14 周编排覆盖（weekly/2026-12-14-weekly-orchestration.md）"
+  },
+  {
+   "id": "P2-3",
+   "subject": "旧模板迁移：markets 55 页 v2 spec 试点 5 页",
+   "owner": "R2",
+   "before": "open",
+   "decision": "reactivate",
+   "reason": "postponed_reason=收录 89.8%<90 已解除：现在 94.4%（391/414, 12-15 审计）。但内容改版仍受 R16 冻结 → 只做只读评估，解冻后动手"
+  },
+  {
+   "id": "P2-6",
+   "subject": "A33 广告：≤$100/月验证方案（需授权）",
+   "owner": "A33",
+   "before": "open",
+   "decision": "await_user",
+   "reason": "A33 广告需用户授权（R3：广告需单次确认）"
+  },
+  {
+   "id": "P2-8",
+   "subject": "技术债：hreflang 软门禁升级评估 + deploy token 降级文档",
+   "owner": "R2",
+   "before": "open",
+   "decision": "reactivate",
+   "reason": "postponed_reason=收录 89.8%<90 已解除：94.4%。hreflang 软门禁是工具/文档，不碰内容 → 可立即做"
+  },
+  {
+   "id": "M-20261201-1",
+   "subject": "A37 月度归因结账（11 月：GSC/D1/外联/引用域/GEO 汇总）",
+   "owner": "R1",
+   "before": "open",
+   "decision": "close_superseded",
+   "reason": "11 月归因已产出：08-execution/metrics/monthly/2026-11-attribution.md"
+  },
+  {
+   "id": "D-20261201-1",
+   "subject": "Gmail 预热清理恢复：网页未渲染导致今日 MISSING（dry 0 封），查 Gmail 登录态/重跑",
+   "owner": "R1",
+   "before": "open",
+   "decision": "close_superseded",
+   "reason": "Gmail 预热清理已恢复（12-10~12-15 天天有记录；12-15 因桥断未跑已另记）"
+  },
+  {
+   "id": "D-20261203-1",
+   "subject": "12-04 GEO 停项决定 + 归档（7 次 0/4 证据链、保留项、替代动作）",
+   "owner": "R1",
+   "before": "open",
+   "decision": "await_user",
+   "reason": "GEO 停项需用户确认（blocked_by_authorization）"
+  },
+  {
+   "id": "D-20261203-3",
+   "subject": "NEUTRAL 16 条 unknown 页：输出 keep/fix/remove 清单（只读分析，供 P3 执行）",
+   "owner": "R2",
+   "before": "open",
+   "decision": "reactivate",
+   "reason": "postponed_reason=收录 85.2%<90 已解除：94.4%。NEUTRAL 16 条 unknown 页 → 只读分析可立即做"
+  },
+  {
+   "id": "P2-10",
+   "subject": "pSEO 第二刀：三语同步合并 guide-only 市场页（19×3）+ 301 + 更新 site.test.js 期望",
+   "owner": "P3",
+   "before": "blocked",
+   "decision": "keep_blocked_freeze",
+   "reason": "FREEZE-12-12 已过期，但 R16（2026-12-15~2027-01-05）仍禁 301/合并；队列已执行 12-13。解冻后重评"
+  }
+ ],
+ "counts": {
+  "reactivate": 3,
+  "keep_blocked_freeze": 1,
+  "close_superseded": 3,
+  "await_user": 3
+ }
+}

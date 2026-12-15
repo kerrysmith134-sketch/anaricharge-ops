@@ -207,3 +207,13 @@ docs_links 全存在 · date_consistency 52 文件 0 漂移 · 周检 **45 项**
 | **文档** | `knowledge/reports/2026-12-15-search-decline-diagnosis.md` · `knowledge/SEO-ART-PLAYBOOK.md`（The Art of SEO 4th ed）· `knowledge/ALGORITHM-WATCH-2026-12.md` |
 | **R18** | 结果目标优先；活动指标只作辅证；数据连续两周下滑必须复盘；解冻后内容必过 Q1–Q5 质量门 |
 | **FREEZE baseline** | 前移至 `bc0560d3`（并入 PR #56 首页事实修正等『修复类』改动）；`freeze_check` exit 0 |
+
+## 2026-12-15 深夜 · 受阻目标重新激活（用户：『受阻的目标重新激活』）
+| 决定 | 任务 |
+|---|---|
+| **reactivate（3）** | P2-3 旧模板迁移（收录 94.4% → 旧 blocker 解除，但 R16 冻结 → 只做只读评估）· P2-8 hreflang 软门禁（可立即做）· D-20261203-3 NEUTRAL 16 条 unknown 页只读分析 |
+| keep_blocked_freeze（1） | P2-10 pSEO 301 合并（blocked_by → R16-FREEZE-2027-01-05，resume 2027-01-06） |
+| await_user（3） | P1-4 外联发信 · P2-6 A33 广告 · D-20261203-1 GEO 停项（R6，不擅自解除） |
+| close_superseded（3） | P1-8 W49 编排 · M-20261201-1 11 月归因 · D-20261201-1 Gmail 清理（已有产出覆盖） |
+| 仍未解 | geo-inbound-links-30kw（blocked_by→R16，resume 2027-01-06；队列已 12-13 执行）· 24 条 deferred_by_site_freeze 机会（growth-trend 已重跑：state active, deferred 24） |
+| 脚本 | `scripts/team/goal_reactivation.py` · 机器可读 `ops/goal-reactivation.json` |

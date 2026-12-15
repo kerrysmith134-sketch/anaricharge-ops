@@ -136,7 +136,7 @@
    "subject": "外联替代：目录/表单 3 家 + 11-29 引用包跟进",
    "owner": "R4",
    "due": "2026-11-30",
-   "status": "review",
+   "status": "open",
    "evidence": [],
    "result": "outreach_actions 34→40（+6）；引用域 4→5",
    "started": "2026-11-27",
@@ -215,7 +215,7 @@
    "subject": "W49 编排复核（把板排进下周档期）",
    "owner": "R1",
    "due": "2026-11-30",
-   "status": "open",
+   "status": "done",
    "evidence": [
     "08-execution/weekly/2026-11-30-weekly-orchestration.md"
    ],
@@ -223,7 +223,8 @@
    "started": "2026-11-27",
    "expect_metric": "",
    "priority": "P1",
-   "blocked_by": []
+   "blocked_by": [],
+   "closure_note": "W49 编排复核已被 12-14 周编排覆盖（weekly/2026-12-14-weekly-orchestration.md）"
   },
   {
    "id": "P2-1",
@@ -267,7 +268,9 @@
    "expect_metric": "",
    "priority": "P2",
    "blocked_by": [],
-   "postponed_reason": "收录 89.8% <90%"
+   "reactivated_at": "2026-12-15",
+   "reactivation_reason": "postponed_reason=收录 89.8%<90 已解除：现在 94.4%（391/414, 12-15 审计）。但内容改版仍受 R16 冻结 → 只做只读评估，解冻后动手",
+   "blocked_by_authorization": null
   },
   {
    "id": "P2-4",
@@ -311,7 +314,8 @@
    "started": "2026-11-27",
    "expect_metric": "",
    "priority": "P2",
-   "blocked_by": []
+   "blocked_by": [],
+   "blocked_by_authorization": "A33 广告需用户授权（R3：广告需单次确认）"
   },
   {
    "id": "P2-7",
@@ -340,7 +344,9 @@
    "expect_metric": "",
    "priority": "P2",
    "blocked_by": [],
-   "postponed_reason": "收录 89.8% <90%"
+   "reactivated_at": "2026-12-15",
+   "reactivation_reason": "postponed_reason=收录 89.8%<90 已解除：94.4%。hreflang 软门禁是工具/文档，不碰内容 → 可立即做",
+   "blocked_by_authorization": null
   },
   {
    "id": "D-20261128-3",
@@ -434,13 +440,14 @@
    "subject": "A37 月度归因结账（11 月：GSC/D1/外联/引用域/GEO 汇总）",
    "owner": "R1",
    "due": "2026-12-01",
-   "status": "open",
+   "status": "done",
    "evidence": [],
    "result": "结账文件落盘 / 归档报告",
    "started": "2026-11-30",
    "expect_metric": "",
    "priority": "P1",
-   "boost_reason": "月度到期"
+   "boost_reason": "月度到期",
+   "closure_note": "11 月归因已产出：08-execution/metrics/monthly/2026-11-attribution.md"
   },
   {
    "id": "M-20261201-2",
@@ -460,13 +467,14 @@
    "subject": "Gmail 预热清理恢复：网页未渲染导致今日 MISSING（dry 0 封），查 Gmail 登录态/重跑",
    "owner": "R1",
    "due": "2026-12-02",
-   "status": "open",
+   "status": "done",
    "evidence": [],
    "result": "补齐 12-01 清理结果或确认 Gmail 登录失效并修复",
    "started": "2026-12-01",
    "expect_metric": "",
    "priority": "P1",
-   "boost_reason": "watchdog MISSING"
+   "boost_reason": "watchdog MISSING",
+   "closure_note": "Gmail 预热清理已恢复（12-10~12-15 天天有记录；12-15 因桥断未跑已另记）"
   },
   {
    "id": "P2-9",
@@ -523,7 +531,10 @@
    "expect_metric": "",
    "priority": "P2",
    "boost_reason": "NEUTRAL 待处置",
-   "postponed_reason": "收录 85.2% <90%"
+   "blocked_by": [],
+   "reactivated_at": "2026-12-15",
+   "reactivation_reason": "postponed_reason=收录 85.2%<90 已解除：94.4%。NEUTRAL 16 条 unknown 页 → 只读分析可立即做",
+   "blocked_by_authorization": null
   },
   {
    "id": "D-20261205-1",
@@ -587,7 +598,7 @@
    "why": "55 markets 页 0 展示；EN-only 删除会破坏 hreflang 对称与 hub ItemList 测试（已实测 4 红）",
    "due": "2026-12-13",
    "blocked_by": [
-    "FREEZE-12-12"
+    "R16-FREEZE-2027-01-05"
    ],
    "evidence": [
     "08-execution/tech/2026-12-08-pseo-301-wave-plan.md"
@@ -595,7 +606,8 @@
    "result": "三语 wave 完成、4 门禁全绿、sitemap 与 redirects 一致",
    "subject": "pSEO 第二刀：三语同步合并 guide-only 市场页（19×3）+ 301 + 更新 site.test.js 期望",
    "description": "55 markets 页 0 展示；EN-only 删除会破坏 hreflang 对称与 hub ItemList 测试（已实测 4 红）",
-   "blocked_reason": "12-12 门禁未通过（询盘 0/1、周点击 -29.6%）→ 止损停扩页；pSEO 扩页与 301 需等门禁重开"
+   "blocked_reason": "FREEZE-12-12 已过期，但 R16（2026-12-15~2027-01-05）仍禁 301/合并；队列已执行 12-13。解冻后重评",
+   "resume_on": "2027-01-06"
   },
   {
    "id": "D-20261213-3",

@@ -73,16 +73,19 @@
    "threshold_pass": ">=50% (>=4/8)",
    "threshold_fail": "<=25%",
    "window": {
-    "start": "待定（解冻后）",
+    "start": "解冻后",
     "end": "应用后 14 天"
    },
-   "execute_on": "12-13 之后",
+   "execute_on": "2027-01-06（解冻后；队列已执行）",
    "judge_on": "应用后 +14 天",
    "status": "blocked",
-   "status_note": "补丁已过 apply --check（对 HEAD cec663a2）；等解冻与队列执行完成",
+   "status_note": "队列已于 2026-12-13 执行（cohort 11 页上线）。唯一剩余 blocker = R16 冻结（至 2027-01-05）→ 解冻后（2027-01-06）第一件事再 apply --check + 执行",
    "judge_tool": "scripts/knowledge/experiment_stats.py (+ geo_repeat_sample.py / geo_citation_rates.py)",
    "judge_card": "knowledge/reports/geo-inbound-links-verdict-plan.md",
-   "judge_note": "应用补丁后 +14 天，复采 ≥8 次，与基线 1/8 做两组比例检验"
+   "judge_note": "应用补丁后 +14 天，复采 ≥8 次，与基线 1/8 做两组比例检验",
+   "blocked_by": [
+    "R16-FREEZE-2027-01-05"
+   ]
   },
   {
    "id": "geo-citation-map",
