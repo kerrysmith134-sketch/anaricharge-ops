@@ -130,3 +130,9 @@ git add -A knowledge scripts/knowledge && git commit && git push
 | **并发跑两个浏览器采样任务** | 后启动的报 `session "X" has no tab`（互相抢标签）| **采样必须串行**；脚本层无法互斥，靠纪律 |
 
 **通用原则：报红先分辨「真失败 / 环境缺失 / 依赖被限流」，再动手。**
+
+## 六、找一张卡（采用度的第一步）
+```bash
+python3 scripts/knowledge/card_search.py 关键词 [--domain seo_geo] [--limit 5]
+```
+命中后把 `id` 写进产物 `cards: <id>` 与 run_log `--cards <id>`；采用度看 `scripts/knowledge/skill_adoption.py --write`。

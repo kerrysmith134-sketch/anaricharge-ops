@@ -35,3 +35,4 @@ knowledge/
 - **每次变更后 14 天**：验证与回滚判定
 - **每月报 5 个数字**：周点击 / 周曝光 / 引用域 / 商业词进 ≤15 / 询盘 — 外加 **skill 采用度**（`knowledge/skill-adoption.json`）。升级了 ≠ 用上了：`skill 采用度` 读 12-01 后只有 2/131 卡被引（1.5%）→ 下次升级后 14 天目标 ≥10 张（≥7.6%）。
 - **2026-12-28 21:00（北京）一次性验证档** `schedule-26543053`：到期跑 `verify.py --current-window 2026-11-30~2026-12-26 --confounds …` + `skill_adoption.py` → 判 PASS/FAIL/INCONCLUSIVE_OVERLAP → 更新 attribution_ledger + registry。
+- **找卡（3 秒）**：`python3 scripts/knowledge/card_search.py <关键词>` → 输出 `id / claim / action / skill_target / source`；用卡后写 `cards: <id>` + run_log `--cards <id>`（R19）。
