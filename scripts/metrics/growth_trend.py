@@ -35,6 +35,7 @@ DAILY = WS / "08-execution/daily"
 OUT_MD = WS / "08-execution/tech/trend/growth-trend.md"
 OUT_JSON = WS / "08-execution/tech/trend/growth-trend.json"
 COHORT_FILE = WS / "knowledge/cohorts/2026-12.json"
+AGE_CACHE = WS / "ops/page-age.json"
 PROPERTY_TZ = ZoneInfo("America/Los_Angeles")
 
 # User operating targets: independent targets, not a promise of ranking outcomes.
@@ -200,6 +201,103 @@ def page_metrics(data: dict[str, Any]) -> dict[str, dict[str, Any]]:
     return result
 
 
+
+
+def page_repo_file(path: str) -> str | None:
+    """Resolve a GSC path to the source file in the local website Git mirror."""
+    relative = normalize_path(path).strip("/")
+    base = SITE / "site"
+    candidates = (
+        [base / "index.html"] if not relative else [
+            base / relative / "index.html",
+            base / f"{relative}.html",
+            base / relative,
+        ]
+    )
+    for candidate in candidates:
+        if candidate.is_file():
+            try:
+                return candidate.relative_to(SITE).as_posix()
+            except ValueError:
+                return None
+    return None
+
+
+def first_commit_date(path: str, cache: dict[str, str]) -> dt.date | None:
+    """Read the first-added date for a page; cache it to avoid repeated Git history scans."""
+    relfile = page_repo_file(path)
+    if not relfile:
+        return None
+    if relfile not in cache:
+        try:
+            result = run_checked(
+                ["git", "log", "--diff-filter=A", "--format=%ad", "--date=short",
+                 "--reverse", "--", relfile],
+                SITE,
+            )
+            if result.returncode != 0:
+                cache[relfile] = ""
+            else:
+                cache[relfile] = next(
+                    (line.strip() for line in result.stdout.splitlines() if line.strip()), ""
+                )
+        except (OSError, subprocess.TimeoutExpired):
+            cache[relfile] = ""
+    try:
+        return dt.date.fromisoformat(cache[relfile]) if cache.get(relfile) else None
+    except ValueError:
+        return None
+
+
+def load_age_cache() -> dict[str, str]:
+    try:
+        value = json.loads(AGE_CACHE.read_text(encoding="utf-8"))
+        return value if isinstance(value, dict) else {}
+    except (OSError, UnicodeError, json.JSONDecodeError):
+        return {}
+
+
+def age_cohort_metrics(
+    pages: dict[str, dict[str, Any]],
+    window_end: dt.date,
+    age_cache: dict[str, str],
+) -> dict[str, dict[str, Any]]:
+    """Separate page exposure by age at the end of the measured GSC window."""
+    acc = {
+        "mature_ge14d": {"pages": 0, "impressions": 0, "clicks": 0, "position_weight": 0.0, "position_impressions": 0},
+        "new_lt14d": {"pages": 0, "impressions": 0, "clicks": 0, "position_weight": 0.0, "position_impressions": 0},
+        "unknown_age": {"pages": 0, "impressions": 0, "clicks": 0, "position_weight": 0.0, "position_impressions": 0},
+    }
+    for path, values in pages.items():
+        created = first_commit_date(path, age_cache)
+        age_days = (window_end - created).days if created else None
+        bucket = (
+            "unknown_age" if age_days is None or age_days < 0
+            else "new_lt14d" if age_days < 14
+            else "mature_ge14d"
+        )
+        values["age_days_at_window_end"] = age_days
+        values["age_cohort"] = bucket
+        item = acc[bucket]
+        item["pages"] += 1
+        item["impressions"] += values["impressions"]
+        item["clicks"] += values["clicks"]
+        if values["position"] is not None:
+            item["position_weight"] += values["position"] * values["impressions"]
+            item["position_impressions"] += values["impressions"]
+
+    total_impressions = sum(item["impressions"] for item in acc.values())
+    for item in acc.values():
+        imp = item["impressions"]
+        pos_imp = item["position_impressions"]
+        item["ctr_pct"] = round(item["clicks"] / imp * 100, 2) if imp else None
+        item["position"] = round(item["position_weight"] / pos_imp, 1) if pos_imp else None
+        item["impression_share_pct"] = round(imp / total_impressions * 100, 1) if total_impressions else 0.0
+        item.pop("position_weight", None)
+        item.pop("position_impressions", None)
+    return acc
+
+
 def git_churn(start: dt.date, end: dt.date) -> dict[str, Any]:
     """Page changes are supplementary; an unavailable Git mirror is reported as unavailable."""
     result = run_checked(
@@ -246,6 +344,7 @@ def build_week_record(
     end: dt.date,
     data: dict[str, Any],
     previous: dict[str, dict[str, Any]] | None = None,
+    age_cache: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     totals = data["page_totals"]
     days = (end - start).days + 1
@@ -253,6 +352,7 @@ def build_week_record(
     impressions = totals["impressions"]
     ctr = round(clicks / impressions * 100, 2) if impressions else 0.0
     pages = page_metrics(data)
+    age_cohorts = age_cohort_metrics(pages, end, age_cache if age_cache is not None else {})
 
     group_acc = collections.defaultdict(lambda: {"impressions": 0, "clicks": 0, "pages": 0})
     for path, values in pages.items():
@@ -306,6 +406,7 @@ def build_week_record(
             "clicks_per_day_at_both_targets": TARGET_IMPRESSIONS_PER_DAY * TARGET_CTR_PCT / 100,
         },
         "groups": dict(sorted(groups.items(), key=lambda item: -item[1]["impressions"])),
+        "age_cohorts": age_cohorts,
         "pages": pages,
         "largest_impression_losses": changed_pages[:8],
         "largest_impression_gains": list(reversed(changed_pages[-8:])),
@@ -371,6 +472,29 @@ def make_report(weeks: list[dict[str, Any]], held_urls: set[str]) -> tuple[dict[
                 alerts.append(f"{current['start']}~{current['end']}: clicks/day down {dc*100:.1f}% WoW")
             if dp is not None and dp > TH_POS:
                 alerts.append(f"{current['start']}~{current['end']}: weighted position worsened {dp:+.2f}")
+            before_age = previous.get("age_cohorts") or {}
+            current_age = current.get("age_cohorts") or {}
+            before_mature = before_age.get("mature_ge14d") or {}
+            current_mature = current_age.get("mature_ge14d") or {}
+            before_mature_daily = (before_mature.get("impressions") or 0) / max(previous["days"], 1)
+            current_mature_daily = (current_mature.get("impressions") or 0) / max(current["days"], 1)
+            before_new_share = (before_age.get("new_lt14d") or {}).get("impression_share_pct", 0)
+            current_new_share = (current_age.get("new_lt14d") or {}).get("impression_share_pct", 0)
+            mature_change = (
+                (current_mature_daily - before_mature_daily) / before_mature_daily
+                if before_mature_daily else None
+            )
+            current["age_mix_wow"] = {
+                "mature_impressions_per_day_pct": round(mature_change * 100, 1)
+                if mature_change is not None else None,
+                "new_page_impression_share_delta_pp": round(current_new_share - before_new_share, 1),
+            }
+            if mature_change is not None and mature_change < -0.12 and current_new_share - before_new_share >= 5:
+                alerts.append(
+                    f"{current['start']}~{current['end']}: mature-page impressions/day fell "
+                    f"{mature_change*100:.1f}% while new-page impression share rose "
+                    f"{current_new_share-before_new_share:.1f} pp (mix-shift warning)"
+                )
         churn = current.get("churn") or {}
         if churn.get("available") and (
             churn.get("files_changed", 0) > TH_CHURN_PAGES or churn.get("edits", 0) > TH_CHURN_EDITS
@@ -474,6 +598,16 @@ def render_markdown(payload: dict[str, Any]) -> str:
             f"{item['ctr_pct'] if item['ctr_pct'] is not None else 'n/a'}% | "
             f"{item['position'] if item['position'] is not None else 'n/a'} |"
         )
+    lines.extend(["", "## Page-age exposure mix", "",
+                  "| Cohort | Pages | Impressions | Share | CTR | Weighted position |",
+                  "|---|---:|---:|---:|---:|---:|"])
+    for name, cohort in latest["age_cohorts"].items():
+        position = cohort["position"] if cohort["position"] is not None else "n/a"
+        ctr = cohort["ctr_pct"] if cohort["ctr_pct"] is not None else "n/a"
+        lines.append(
+            f"| {name} | {cohort['pages']} | {cohort['impressions']} | "
+            f"{cohort['impression_share_pct']:.1f}% | {ctr}% | {position} |"
+        )
     lines.extend(["", "## Priority page diagnostics (no automatic edits)", "",
                   "| Page | Impressions | Clicks | CTR | Position | Diagnosis |",
                   "|---|---:|---:|---:|---:|---|"])
@@ -517,13 +651,15 @@ def main(argv: list[str] | None = None) -> int:
         windows = week_windows(args.weeks)
         weeks = []
         previous_pages = None
+        age_cache = load_age_cache()
         for start, end in windows:
             snapshot_path = ensure_pull(start, end)
             data = load(snapshot_path, (start, end))
-            record = build_week_record(start, end, data, previous_pages)
+            record = build_week_record(start, end, data, previous_pages, age_cache)
             record["churn"] = git_churn(start, end)
             weeks.append(record)
             previous_pages = record["pages"]
+        atomic_write(AGE_CACHE, json.dumps(age_cache, ensure_ascii=False, indent=2) + "\n")
         holds = load_cohort_holds(pt_today())
         payload, _alerts = make_report(weeks, holds)
         atomic_write(OUT_JSON, json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
