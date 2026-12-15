@@ -30,6 +30,11 @@
   "state_at_check": "out_of_schedule（周日；排期周一至周五 09:00-18:00 CET）",
   "first_send_expected": "2026-12-14 09:00 CET（周一）",
   "greeting_fix": "inbox 型目标没有联系人姓名，序列里的 Hi {{firstName}} 已改为 Hello,",
-  "shortlist": "08-execution/marketing-outbound/wave4-shortlist-20261213.json（26 条池 → 去重去抑制后 19 条，取前 10）"
+  "shortlist": "08-execution/marketing-outbound/wave4-shortlist-20261213.json（26 条池 → 去重去抑制后 19 条，取前 10）",
+  "sent_so_far": 5,
+  "replies_so_far": 0,
+  "bounces_so_far": 0,
+  "last_check": "2026-12-15T07:52:29+02:00",
+  "note": "12-14 已发 5 封（daily_limit），12-15 因 daily_limit_met 被暂停→已重新 activate，余下 5 封在 12-15 窗口内发"
  }
 }
