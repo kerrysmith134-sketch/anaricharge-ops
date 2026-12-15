@@ -23,7 +23,10 @@
    "recovery_line": 3800,
    "owner": "R1/R2",
    "status": "holding",
-   "why": "12-05 前水位 3,800（FREEZE.json decision）"
+   "why": "12-05 前水位 3,800（FREEZE.json decision）",
+   "first_action": "R2：12-17 前核对 sitemap 310 vs 414 的收录/展示差（0 展示 noindex 之后），只读，不碰内容",
+   "reactivated_at": "2026-12-15",
+   "review_on": "2026-12-22"
   },
   {
    "id": "O2",
@@ -34,7 +37,10 @@
    "stop_line": 11,
    "recovery_line": 23,
    "owner": "R1/R3",
-   "status": "holding"
+   "status": "holding",
+   "first_action": "R3：12-18 前对 49 条商业意图词做查询级复盘（只读），标出位次 10–20 的 5 个机会",
+   "reactivated_at": "2026-12-15",
+   "review_on": "2026-12-22"
   },
   {
    "id": "O3",
@@ -45,7 +51,10 @@
    "stop_line": 0.34,
    "recovery_line": 0.59,
    "owner": "R2/R3",
-   "status": "holding"
+   "status": "holding",
+   "first_action": "R2：12-18 前核 12-13 队列 11 页 / 12-14 批的收录与 CTR 是否变化（只读）",
+   "reactivated_at": "2026-12-15",
+   "review_on": "2026-12-22"
   },
   {
    "id": "O4",
@@ -57,7 +66,10 @@
    "recovery_line": 22.12,
    "owner": "R2",
    "higher_better": false,
-   "status": "holding"
+   "status": "holding",
+   "first_action": "R2：跟踪 12-13 队列页位次（12-20 方向读数，不下结论）",
+   "reactivated_at": "2026-12-15",
+   "review_on": "2026-12-22"
   },
   {
    "id": "O5",

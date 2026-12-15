@@ -73,6 +73,17 @@ def main():
          "status": st_num(cur["avg_position_weighted"], cur["avg_position_weighted"], 22.12, False)},
     ]
 
+    _act = {
+        "O1": "R2：12-17 前核对 sitemap 310 vs 414 的收录/展示差（0 展示 noindex 之后），只读，不碰内容",
+        "O2": "R3：12-18 前对 49 条商业意图词做查询级复盘（只读），标出位次 10–20 的 5 个机会",
+        "O3": "R2：12-18 前核 12-13 队列 11 页 / 12-14 批的收录与 CTR 是否变化（只读）",
+        "O4": "R2：跟踪 12-13 队列页位次（12-20 方向读数，不下结论）",
+    }
+    for _g in goals:
+        _g["first_action"] = _act.get(_g["id"], "R1：每天 freeze_check exit 0")
+        _g["reactivated_at"] = "2026-12-15"
+        _g["review_on"] = "2026-12-22"
+
     # 冻结合规
     try:
         rc = subprocess.run([sys.executable, os.path.join(WS, "scripts/tools/freeze_check.py")],
