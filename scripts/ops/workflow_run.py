@@ -201,7 +201,7 @@ def cmd_run_triggered(wf):
         results = [run_step(step) for step in w.get("steps", [])]
         item = {"id": "%s-%s" % (w["id"], today.isoformat()), "workflow": w["id"], "name": w.get("name"),
                 "created": today.isoformat(), "trigger": tr, "trigger_value": sig.get(tr.split()[0]),
-                "status": "pending_approval" if w.get("approval") == "requires_user" else "auto_done",
+                "status": workflow_status(results, w.get("approval")),
                 "approval": w.get("approval"), "steps": results,
                 "produces": resolve_produces(w.get("produces"), today), "guards": w.get("guards", [])}
         json.dump(item, open(os.path.join(QDIR, item["id"] + ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
