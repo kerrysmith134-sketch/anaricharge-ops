@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-06",
+ "updated_at": "2026-12-15",
  "experiments": [
   {
    "id": "cohort-2026-12-titles",
@@ -94,6 +94,31 @@
    "metric": "citation_rate_by_page",
    "status": "running",
    "status_note": "30kW 1/8 · 40kW 8/8 · 90kW 3/3 · 120kW 1/3（采样中）· 240kW 2/2"
+  },
+  {
+   "id": "skill-upgrade-2026-12-01",
+   "kind": "skill_upgrade",
+   "prereg": "knowledge/baselines/2026-12-01.json",
+   "metric": "clicks_28d",
+   "baseline": {
+    "clicks": 62,
+    "impressions": 8795,
+    "ctr": 0.7,
+    "position": 20.2,
+    "inquiries": 2,
+    "sal": 2,
+    "saqo": 0,
+    "pipeline": 0
+   },
+   "threshold_pass": "clicks ≥ 71.3（+15%）或 SAQO ≥1；位次变差 ≤2 位；submit_failure=0（7d）",
+   "window": {
+    "start": "2026-12-01",
+    "end": "2026-12-28"
+   },
+   "judge_on": "2026-12-28",
+   "status": "running",
+   "judge_tool": "python3 scripts/knowledge/verify.py --baseline knowledge/baselines/2026-12-01.json --current-window 2026-11-30~2026-12-27 --confounds \"...\"",
+   "status_note": "12-01 月度学习循环（131 卡 → 21 skill / 218 绑定）的 KPI 验证；interim 12-15：数字过线但窗口重叠 14 天 → INCONCLUSIVE_OVERLAP"
   }
  ]
 }
