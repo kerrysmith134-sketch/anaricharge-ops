@@ -56,6 +56,8 @@ scripts/        当前可复跑的数据、质量、审计和运营脚本
 
 | R18 | **结果目标优先 + SEO 质量门（2026-12-15 v8）**：周目标以 `outcome_goals`（周曝光/周点击/CTR/加权位次 + 冻结合规）为主，机器可读 `ops/goal-activation.json`（`scripts/team/goal_activation.py`）；活动指标（收录/发稿/外联）只作辅证。**数据连续两周下滑必须触发复盘，不许用全 on_track 掩盖**。内容质量门（解冻后）：Q1 意图 · Q2 logo-swap · Q3 2-scroll · Q4 front-load · Q5 utility · Q6 冻结，见 `knowledge/SEO-ART-PLAYBOOK.md`；算法监测见 `knowledge/ALGORITHM-WATCH-2026-12.md`（每次更新 48h 内出判断）。 | 用户 2026-12-15 |
 
+| R19 | **知识卡引用（2026-12-15 学习机制）**：凡按 `knowledge/cards/2026-12.json` 的原理做事，产物末尾写 `cards: <card_id,...>`，run log 加 `--cards <card_id,...>`（→ `cards_cited`）。月报把 **skill 采用度**（`knowledge/skill-adoption.json`，`scripts/knowledge/skill_adoption.py`）当第 5 个数字：12-01 升级后仅 2/131 卡被引（1.5%）→ 下次升级 14 天内目标 ≥10 张（≥7.6%）。升级了 ≠ 用上了。 | 2026-12-15 |
+
 ---
 
 ### R10 补充：浏览器「点名制」（2026-12-07 用户指出有人跑完不关标签）
