@@ -70,6 +70,9 @@ The current page-level report ranks diagnostic candidates; it intentionally does
 
 Prioritize mature, previously productive pages whose impressions and positions both declined. For each page:
 
+The weekly monitor also splits impressions by page age: **mature (≥14 days since first Git-added date), new (<14 days), and unknown age**. This is an operational proxy for age, not a substitute for Google's first-crawl/first-index date. Use it to distinguish whether established pages are genuinely recovering or new URLs are changing the site-wide impression mix; unknown-age URLs remain visible rather than being forced into either cohort.
+
+
 1. Identify the exact query cluster lost, separating broad commercial terms from narrow long-tail terms.
 2. Compare the page with current SERP intent and the closest internal competing URL.
 3. Add contextual internal links from already indexed, relevant pages using crawlable <a href> links and descriptive anchor text.
