@@ -1,0 +1,20 @@
+{
+ "date": "2026-12-15",
+ "head": "bc0560d3b59d2ebdeeecfd269503a87b32a8e610",
+ "gsc": {
+  "window": "2026-11-16~2026-12-13",
+  "clicks": 79,
+  "impressions": 12539,
+  "ctr": 0.63,
+  "position": 22.15
+ },
+ "inquiries": null,
+ "d1_raw": [
+  "    raise TimeoutExpired(",
+  "subprocess.TimeoutExpired: Command '['/Users/kerrychu/anari-charge-website/.tools/node_modules/.bin/wrangler', 'd1', 'execute', 'anari-leads', '--remote', '--command', 'SELECT COUNT(*) AS total, SUM(consent) AS consent_1, SUM(CASE WHEN consent=0 THEN 1 ELSE 0 END) AS consent_0 FROM submissions', '--json']' timed out after 45 seconds"
+ ],
+ "sal": "2",
+ "saqo": "1",
+ "mql": "2",
+ "pipeline": "80"
+}
