@@ -67,6 +67,8 @@ def main():
     ap.add_argument("--rollback", action="store_true")
     ap.add_argument("--selftest", action="store_true", help="用合成数据验证判定逻辑（不等真实数据）")
     ap.add_argument("--force", action="store_true", help="仅供联调：跳过未到期守卫（结论不得对外当验证结果）")
+    ap.add_argument("--current-window", default="", help="当前窗口 start~end（相邻不重叠）；给了就按它拉 GSC")
+    ap.add_argument("--confounds", default="", help="期间其它变更（混淆项）说明，写进 LEDGER")
     a = ap.parse_args()
 
     if a.selftest:
@@ -134,6 +136,19 @@ def main():
     if not cur:
         print("  ❌ 取当前快照失败"); return 1
 
+    if a.current_window:
+        try:
+            _s, _e = a.current_window.split("~")
+            _out = os.path.join(WS, "08-execution/daily", f"gsc-verify-{_e.strip()}.json")
+            run(["python3", "scripts/gsc_pull.py", "--start", _s.strip(), "--end", _e.strip(), "--out", _out])
+            _t = json.load(open(_out, encoding="utf-8")).get("page_totals") or {}
+            cur["gsc"] = {"window": f"{_s.strip()}~{_e.strip()}", "clicks": _t.get("clicks"),
+                          "impressions": _t.get("impressions"), "ctr": _t.get("ctr"),
+                          "position": _t.get("avg_position_weighted")}
+            print(f"  [--current-window] 用 {a.current_window} 的 GSC 口径")
+        except Exception as _e:
+            print("  ❌ current-window 解析/拉取失败:", _e); return 1
+
     b, c = base.get("gsc") or {}, cur.get("gsc") or {}
     checks = []
     if b.get("clicks"):
@@ -164,6 +179,22 @@ def main():
     gain = [ok for name, _, _, ok in checks if name.startswith("GSC") or name.startswith("SAQO")]
     guard = [ok for name, _, _, ok in checks if not (name.startswith("GSC") or name.startswith("SAQO"))]
     passed = any(gain)
+    # 2026-12-15 加：窗口重叠 → 不可做因果判定（期中验证教训）
+    overlap_days, overlap_verdict = None, False
+    try:
+        def _w(x):
+            a1, a2 = str(x).split("~"); return dt.date.fromisoformat(a1.strip()), dt.date.fromisoformat(a2.strip())
+        if b.get("window") and c.get("window"):
+            b1, b2 = _w(b["window"]); c1, c2 = _w(c["window"])
+            overlap_days = max(0, (min(b2, c2) - max(b1, c1)).days + 1)
+    except Exception:
+        overlap_days = None
+    if overlap_days:
+        print(f"  ⚠️ 基线/当前窗口重叠 {overlap_days} 天 → 不是干净的 before/after，不可做因果判定")
+        if passed:
+            passed = False; overlap_verdict = True
+    if a.confounds:
+        print(f"  ℹ️ 期间其它变更：{a.confounds}")
     if not passed:
         # 区分「技能无效」与「根本没执行」——两者的下一步动作完全不同
         try:
@@ -177,6 +208,8 @@ def main():
         print("  ⚠️ 有改善，但护栏项未全过（位次/失败率）→ 仍判 PASS，但需在报告中注明")
     if passed:
         verdict = "PASS"
+    elif overlap_verdict:
+        verdict = "INCONCLUSIVE_OVERLAP"
     elif no_exec:
         verdict = "NO_EXECUTION_EVIDENCE"
     else:
@@ -199,11 +232,19 @@ def main():
     led = os.path.join(KB, "LEDGER.jsonl")
     rows = [json.loads(l) for l in open(led, encoding="utf-8") if l.strip()] if os.path.exists(led) else []
     if rows:
-        rows[-1]["verification"] = verdict.lower()
-        rows[-1]["verified_at"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
-        rows[-1]["verification_detail"] = [{"check": n, "value": str(v), "delta": d, "ok": ok} for n, v, d, ok in checks]
+        # 2026-12-15 修：原来写 rows[-1] —— 若最后一行是 interim 记录会写错人。
+        # 改为：所有 verification=pending 且 date=基线日 的行。
+        targets = [r for r in rows if r.get("verification") == "pending" and r.get("date") == base.get("date")]
+        if not targets:
+            targets = [rows[-1]]
+        for _r in targets:
+            _r["verification"] = verdict.lower()
+            _r["verified_at"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+            _r["verification_detail"] = [{"check": n, "value": str(v), "delta": d, "ok": ok} for n, v, d, ok in checks]
+            if a.confounds: _r["confounds"] = a.confounds
+            if overlap_days is not None: _r["overlap_days"] = overlap_days
         open(led, "w", encoding="utf-8").write("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
-        print("  ✅ LEDGER 已记验证结果")
+        print("  ✅ LEDGER 已记验证结果（%d 条）" % len(targets))
     return 0 if passed else 2
 
 
