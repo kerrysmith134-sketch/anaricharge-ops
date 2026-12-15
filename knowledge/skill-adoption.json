@@ -1,0 +1,26 @@
+{
+ "as_of": "2026-12-15",
+ "since": "2026-12-01",
+ "runlog_cards_cited": 0,
+ "runlog_card_ids": [],
+ "cards_total": 131,
+ "skills_total": 21,
+ "files_citing": 7,
+ "cards_cited": 2,
+ "methods_cited": 0,
+ "skills_mentioned": 3,
+ "adoption_pct_cards": 1.5,
+ "cards_cited_ids": [
+  "high_position_zero_clicks_serp",
+  "inquiry_consent_zero_blocks_marketing"
+ ],
+ "files_sample": [
+  "08-execution/2026-12-01-KNOWLEDGE-SYSTEM.md",
+  "08-execution/lifecycle/2026-12-03-nurture.md",
+  "08-execution/content/2026-12-02-internal-links.md",
+  "08-execution/social/2026-12-13-dispatch.md",
+  "08-execution/social/2026-12-06-dispatch.md",
+  "08-execution/community/publish-log.json",
+  "08-execution/tech/position-watch/2026-12-05-position.md"
+ ]
+}

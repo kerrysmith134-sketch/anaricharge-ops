@@ -65,6 +65,8 @@ def append(a):
         "review_due": a.review_due or "",
         "note": a.note or "",
         "slot_id": getattr(a, "slot", "") or _auto_slot(a.agent),
+        # 2026-12-15：学习机制采用度 —— 本次工作引用了哪些 knowledge 卡片 id
+        "cards_cited": [x.strip() for x in (getattr(a, "cards", "") or "").split(",") if x.strip()],
     }
     os.makedirs(os.path.dirname(LOG), exist_ok=True)
     with open(LOG, "a", encoding="utf-8") as f:
@@ -140,6 +142,7 @@ def main():
     p.add_argument("--run-id", default="")
     # 2026-12-09：记录排期 id，解决「排期标题 ↔ run log 无映射」导致沉默/健康判定不可靠的问题
     p.add_argument("--slot", default="")
+    p.add_argument("--cards", default="", help="本次用到的 knowledge 卡片 id（逗号分隔）")
     p = sub.add_parser("list"); p.add_argument("--days", type=int, default=7); p.add_argument("--limit", type=int, default=40)
     p = sub.add_parser("summary"); p.add_argument("--days", type=int, default=30)
     a = ap.parse_args()
