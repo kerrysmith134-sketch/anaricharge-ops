@@ -1,36 +1,37 @@
 {
  "active": true,
- "start": "2026-11-29",
- "end": "2026-12-12",
- "days": 14,
+ "start": "2026-12-15",
+ "end": "2027-01-05",
+ "days": 22,
  "approved_by": "user",
- "approved_at": "2026-11-30",
- "reason": "2026-11-29 诊断：单周 336 页改动 / 168 个 title 重写 → 趋势无法归因；先冻结再观察",
+ "approved_at": "2026-12-15",
+ "reason": "2026-12-09 起站点级曝光下滑，周点击 18→14（−21.7%）；Google December 2026 spam update（12-08~12-09 PT）叠加近 30 天新增 250 个 HTML（含 145 个翻译页）。冻结扩页 + 可逆清洗 0 展示页，观察至 2027-01-05。",
  "allow_during_freeze": [
   "修复门禁红（tests/validate/facts/入链/ci-static）",
   "修复部署失败、断链、5xx",
   "修复事实错误（改后必须跑 check-facts）",
-  "外部工作流提交带上来的执行位/资源问题（只修不改内容）"
+  "noindex 清洗（移出 sitemap/llms，不改 title）",
+  "修复本轮生成器/门禁对页面级 noindex 的识别"
  ],
  "blocked_during_freeze": [
+  "新增内容页（含 pSEO 批量页、翻译页）",
   "批量 title/meta 改写（>2 页/天即算批量）",
-  "新增内容页（含 pSEO 批量页）",
   "合并/删除/301 迁移",
   "全站资源哈希或模板级改动（会重写全部页面）",
   "首页任何改动（除紧急 bug）"
  ],
  "measurement": {
-  "window": "2026-11-29 ~ 2026-12-12",
-  "review_on": "2026-12-13",
+  "window": "2026-12-15 ~ 2027-01-05",
+  "review_on": "2027-01-05",
   "watch": [
    "日均曝光",
-   "加权位次",
-   "CTR",
    "日均点击",
-   "分组份额"
+   "周点击",
+   "0 展示页比例",
+   "每周增速"
   ],
-  "decision": "12-14 用 growth_trend.py --weeks 4 对比冻结前后；若曝光/日与位次停止恶化 → 解冻并按 R1 逐周实验；若继续恶化 → 扩大诊断范围（索引覆盖/抓取/外链）"
+  "decision": "12-22 看是否止跌；01-05 看是否回到 12-05 前水位（周曝光 ≥ 3,800）"
  },
- "baseline_commit": "5ae8e5ec",
- "baseline_note": "冻结生效时的 HEAD；freeze_check 从该提交起算，避免把生效前当天的改动算进预算"
+ "baseline_commit": "42c3dd3d",
+ "baseline_note": "冻结生效时 HEAD（含 105 页 noindex 清洗 + 生成器识别页面级 noindex）"
 }
