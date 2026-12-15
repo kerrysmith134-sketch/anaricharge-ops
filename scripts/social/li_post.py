@@ -80,7 +80,9 @@ def cmd_post(args):
         time.sleep(6)
         _title, _url = wb.title() or "", wb.url() or ""
     if "Company Page Admin" not in _title and "admin" not in _url:
-        print(json.dumps({"status": "blocked", "reason": "未进入公司页管理后台（可能登录态失效）",
+        print(json.dumps({"status": "blocked",
+                          "reason": "未进入公司页管理后台 —— WebBridge 的 LinkedIn 会话已失效；"
+                                    "请改用 Edge + cua（见 08-execution/social/EDGE-PLAYBOOK.md §9），不要重登 WebBridge",
                           "url": wb.url()}, ensure_ascii=False))
         return 2
     print("menu:", _open_create_menu(wb))
