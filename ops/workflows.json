@@ -84,6 +84,30 @@
    ]
   },
   {
+   "id": "wf-growth-trend",
+   "name": "自然搜索增长趋势 → CTR/可见度机会与变更预算",
+   "cadence": "wed",
+   "trigger": "",
+   "steps": [
+    {
+     "run": "python3 scripts/metrics/growth_trend.py --weeks 8"
+    }
+   ],
+   "produces": {
+    "type": "organic_growth_report",
+    "file": "08-execution/tech/trend/growth-trend.md"
+   },
+   "approval": "auto_execute_readonly",
+   "guards": [
+    "只读 GSC 页面维度全量完整周；抓取失败必须标记 failed，不得按 0 展示统计",
+    "分别监控日均展示 1000、CTR 5%；同时展示 50 次点击/日的算术结果",
+    "严格读取 ops/FREEZE.json；active 时所有页面优化机会只作诊断，内容改动延期到 freeze.end 次日",
+    "冻结期只允许 FREEZE.json 列明的修门禁、部署、事实和 noindex 清洗；禁止扩页、翻译页、批量 title/meta、重定向和模板级改动",
+    "12-13 至 12-26 的标题实验页面独立标记 HOLD；不能因全局冻结到期而提前释放",
+    "只生成诊断报告，不修改页面、不提交索引、不发布内容、不发送外联"
+   ]
+  },
+  {
    "id": "wf-trigger-outreach",
    "name": "外联动作<40 → 自动起草 1 个目录提交",
    "cadence": "",
