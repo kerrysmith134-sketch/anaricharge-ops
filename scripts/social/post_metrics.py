@@ -139,6 +139,72 @@ def cohorts(rows, snap_date):
     return {k: {"n": len(v), "median": med(v)} for k, v in buckets.items() if v}
 
 
+
+def parse_ax_table(text):
+    """从 Edge 的 accessibility tree 文本里读 Analytics 表（--edge-ax 模式）。
+
+    为什么不走 WebBridge：LinkedIn 的正式登录态在 Edge（WebBridge 的会话 12-14 起已失效）。
+    AX 表结构：AXRow / AXCell / AXStaticText(= \"…\" selection=…)。
+    日期在标题单元格里，格式 MM/DD/YYYY（如 12/15/2026）。
+    """
+    lines = text.splitlines()
+    try:
+        start = next(i for i, ln in enumerate(lines) if "AXTable" in ln)
+    except StopIteration:
+        return []
+    rows, cur, cell = [], None, None
+    for ln in lines[start:]:
+        if "AXRow" in ln:
+            cur, cell = [], None
+            rows.append(cur)
+            continue
+        if cur is None:
+            continue
+        if "AXCell" in ln:
+            cell = []
+            cur.append(cell)
+            continue
+        if cell is None:
+            continue
+        m = re.search(r'\s=\s"(.*)"\sselection=', ln)
+        if m and "AXStaticText" in ln:
+            cell.append(m.group(1))
+        elif "AXLink" in ln and not cell:
+            m2 = re.search(r'AXLink[^"]*"([^"]*)"', ln)
+            if m2:
+                cell.append(m2.group(1))
+    if not rows:
+        return []
+    header = [(" ".join(c)).strip() for c in rows[0]]
+    def col(name, default):
+        for i, h in enumerate(header):
+            if h.lower() == name.lower():
+                return i
+        return default
+    i_title = col("Post title", 0)
+    idx = {"impressions": col("Impressions", 3), "views": col("Views", 4),
+           "clicks": col("Clicks", 5), "ctr": col("CTR", 6),
+           "reactions": col("Reactions", 7), "comments": col("Comments", 8),
+           "reposts": col("Reposts", 9)}
+    out = []
+    for r in rows[1:]:
+        if len(r) < 4:
+            continue
+        tc = r[i_title]
+        title = max(tc, key=len) if tc else ""
+        posted = None
+        for t in tc:
+            if re.search(r"\d{1,2}/\d{1,2}/\d{4}", t):
+                posted = parse_date(t)
+                break
+        row = {"title": title[:160], "posted": posted}
+        for k, i in idx.items():
+            cell = r[i] if i < len(r) else []
+            row[k] = num(cell[0]) if cell else None
+        out.append(row)
+    return out
+
+
 def store(rows):
     os.makedirs(OUT_DIR, exist_ok=True)
     snap = {"date": str(dt.date.today()), "source": URL, "rows": rows}
@@ -165,6 +231,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--show", action="store_true")
     ap.add_argument("--cohorts", action="store_true", help="按发布天数分桶看曝光中位数")
+    ap.add_argument("--edge-ax", metavar="FILE",
+                    help="从 Edge AX 树文本读 Analytics 表（- 读 stdin）并写入台账")
     a = ap.parse_args()
 
     if a.show:
@@ -192,6 +260,20 @@ def main():
         print("快照 %s" % last["date"])
         for k, v in cohorts(last["rows"], last["date"]).items():
             print("  %-8s n=%-3d median impressions=%s" % (k, v["n"], v["median"]))
+        return 0
+
+    if a.edge_ax:
+        text = sys.stdin.read() if a.edge_ax == "-" else open(a.edge_ax, encoding="utf-8").read()
+        rows = parse_ax_table(text)
+        if not rows:
+            print("AX 表解析失败：没找到 AXTable/AXRow（粘贴的是不是 Analytics 页面？）"); return 3
+        snap = {"date": str(dt.date.today()), "source": "edge-ax", "rows": rows}
+        os.makedirs(OUT_DIR, exist_ok=True)
+        with open(LEDGER, "a", encoding="utf-8") as f:
+            f.write(json.dumps(snap, ensure_ascii=False) + "\n")
+        missing = sum(1 for r in rows if not r.get("posted"))
+        print("已写入 %s（%s，%d 帖；posted 缺失 %d）" % (LEDGER, snap["date"], len(rows), missing))
+        show(rows)
         return 0
 
     rows, why = scrape()
