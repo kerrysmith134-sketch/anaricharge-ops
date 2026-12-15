@@ -86,7 +86,7 @@
   {
    "id": "wf-growth-trend",
    "name": "自然搜索增长趋势 → CTR/可见度机会与变更预算",
-   "cadence": "mon",
+   "cadence": "wed",
    "trigger": "",
    "steps": [
     {
