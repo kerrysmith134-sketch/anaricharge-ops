@@ -186,10 +186,11 @@ class LeadPriorityTests(unittest.TestCase):
         self.assertEqual(out["records"], 0)
 
     def test_external_content_path_does_not_collapse_into_first_party_path(self):
+        complete = {key: True for key in P.QUAL_KEYS}
         external = record("external", content_path="https://example.com/solutions/cpo",
-                          status="won", pipeline_value=100000)
+                          status="won", pipeline_value=100000, qualification=complete)
         internal = record("internal", content_path="https://www.anaricharge.com/solutions/cpo",
-                          status="saqo", pipeline_value=50000)
+                          status="saqo", pipeline_value=50000, qualification=complete)
         out = P.build_feedback_report(
             [external, internal], as_of=dt.datetime(2026, 12, 16, tzinfo=dt.timezone.utc)
         )
