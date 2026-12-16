@@ -33,8 +33,8 @@ The lead report is an exported lifecycle-ledger snapshot; this command does not 
 
 ## Join and evidence rules
 
-1. Direct content-path matches against a topic's existing GSC coverage are the strongest association.
-2. Product-category and segment matches use conservative phrase patterns. Their groups can overlap and must not be summed into a unique-lead count.
+1. A P1 commercial proof requires an exact direct content-path match against a topic's existing GSC coverage plus a recorded SAQO/won outcome.
+2. Product-category and segment outcomes are only adjacent commercial signals unless the exact content path also matches. Their groups can overlap and must not be summed into a unique-lead count.
 3. The CTR opportunity selector skips snapshots with authentication failures, GSC API errors, or explicit incomplete-window warnings, and records source-quality metadata.
 4. Search opportunity data is consumed only when the demand and opportunity reports carry exactly matching \`start\` and \`end\` windows. A mismatch or missing window suppresses the opportunity estimate.
 4. A \`FAIL\` demand gate never recommends creating a new URL. Where coverage exists, review consolidation into that page instead.

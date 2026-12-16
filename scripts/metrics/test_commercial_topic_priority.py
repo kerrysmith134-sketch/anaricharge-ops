@@ -76,6 +76,16 @@ class CommercialTopicPriorityTests(unittest.TestCase):
         self.assertEqual(commercial["matched_segments"][0]["records"], 2)
         self.assertTrue(commercial["matched_product_and_segment_records_overlap_possible"])
 
+    def test_aggregate_product_or_segment_outcomes_are_not_topic_attribution(self):
+        leads = dict(self.leads, content_path_feedback=[])
+        out = C.build_report(self.demand, None, leads, self.policy)
+        row = out["topics"][0]
+        evidence = row["commercial_evidence"]
+        self.assertEqual(row["priority"], "P2_COMMERCIAL_SIGNAL")
+        self.assertFalse(evidence["has_commercial_proof"])
+        self.assertTrue(evidence["related_product_segment_outcomes_exist"])
+        self.assertIn("not attributed to this topic", row["recommended_action"])
+
     def test_experiment_page_is_protected_after_freeze(self):
         policy = dict(self.policy, freeze_active=False, freeze_state="inactive")
         out = C.build_report(self.demand, None, None, policy)

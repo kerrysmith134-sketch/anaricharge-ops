@@ -230,10 +230,12 @@ def build_report(demand: dict, opportunity: dict | None, leads: dict | None,
         product_rows = [{"category": k, **by_product[k]} for k in matched_products if k in by_product]
         segment_rows = [{"segment": k, **by_segment[k]} for k in matched_segments if k in by_segment]
         mapped_records = sum(x["records"] for x in product_rows) + sum(x["records"] for x in segment_rows)
-        mapped_proof = any(x["saqo_current"] > 0 or x["won"] > 0 for x in product_rows + segment_rows)
+        mapped_outcome_signal = any(x["saqo_current"] > 0 or x["won"] > 0 for x in product_rows + segment_rows)
         direct_proof = direct_stats["saqo_current"] > 0 or direct_stats["won"] > 0
         commercial_signal = direct_stats["records"] > 0 or mapped_records > 0
-        commercial_proof = direct_proof or mapped_proof
+        # Only exact content_path attribution can prove this topic/page generated outcomes.
+        # Product/segment aggregates are related evidence, not attribution; they can overlap.
+        commercial_proof = direct_proof
 
         opportunity_rows = []
         if use_opportunity:
@@ -259,7 +261,9 @@ def build_report(demand: dict, opportunity: dict | None, leads: dict | None,
             action = ("Do not create a new URL; assess consolidation into the listed existing coverage page(s)."
                       if paths else "Do not create a new URL until independent demand evidence is available.")
         elif commercial_proof:
-            action = "Prioritize human review of the evidence-bearing page/topic; verify the project context with Sales."
+            action = "Prioritize human review of the page with directly attributed SAQO/won outcomes; verify project context with Sales."
+        elif mapped_outcome_signal:
+            action = "Related product/segment cohorts contain SAQO/won outcomes, but they are not attributed to this topic; use only as adjacent evidence and validate page-level demand."
         elif commercial_signal:
             action = "Use the matched product/segment/content evidence to draft a human-reviewed brief; validate buyer need."
         elif opportunity_clicks > 0:
@@ -306,6 +310,7 @@ def build_report(demand: dict, opportunity: dict | None, leads: dict | None,
                 "matched_product_and_segment_records_overlap_possible": True,
                 "has_commercial_signal": commercial_signal,
                 "has_commercial_proof": commercial_proof,
+                "related_product_segment_outcomes_exist": mapped_outcome_signal,
             },
             "priority": priority,
             "recommended_action": action,
