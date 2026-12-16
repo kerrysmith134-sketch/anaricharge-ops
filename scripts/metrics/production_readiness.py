@@ -15,7 +15,11 @@ import subprocess
 import sys
 from pathlib import Path
 
-from scripts.metrics import lead_priority
+try:
+    from scripts.metrics import lead_priority
+except ModuleNotFoundError:  # direct invocation: python3 scripts/metrics/production_readiness.py
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    from scripts.metrics import lead_priority
 
 ROOT = Path(__file__).resolve().parents[2]
 D1_HEALTH_SCRIPT = Path(__file__).with_name("d1_auth_health.py")

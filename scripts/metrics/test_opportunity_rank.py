@@ -191,6 +191,19 @@ class OpportunityRankTests(unittest.TestCase):
         self.assertEqual(O.expected_ctr(8), 0.035)
         self.assertEqual(O.expected_ctr(101), 0.001)
 
+    def test_anchor_variant_pages_aggregate_by_normalized_path(self):
+        # 2026-12-16 real GSC data has /blog/x#a and /blog/x#b rows for the same page.
+        pages = [
+            {"page": "https://www.anaricharge.com/blog/x#a", "impressions": 20, "clicks": 0, "position": 8},
+            {"page": "https://www.anaricharge.com/blog/x#b", "impressions": 10, "clicks": 1, "position": 6},
+            {"page": "https://www.anaricharge.com/blog/y", "impressions": 50, "clicks": 0, "position": 4},
+        ]
+        rows = O.aggregate_page_rows(pages, protected=set(), min_imp=10)
+        self.assertEqual(len(rows), 2)
+        merged = [r for r in rows if r["page"].endswith("/blog/x")][0]
+        self.assertEqual((merged["impressions"], merged["clicks"]), (30, 1))
+        self.assertAlmostEqual(merged["position"], round((8 * 20 + 6 * 10) / 30, 1))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -133,6 +133,52 @@ def _site_path(value):
     return (parsed.path or "/").rstrip("/") or "/"
 
 
+def aggregate_page_rows(pages, protected=(), min_imp=10):
+    """Aggregate GSC page rows by normalized path (anchor/fragment variants collapse).
+
+    2026-12-16 real-data fix: GSC page rows can include #anchor variants of the
+    same page. They share one normalized path; summing them avoids duplicate
+    'pages' in the join with commercial_topic_priority.
+    """
+    grouped = {}
+    for page in pages or []:
+        if not isinstance(page, dict) or not isinstance(page.get("page"), str):
+            continue
+        url = page["page"]
+        path = _site_path(url)
+        if path is None:
+            continue
+        if protected and path in protected:
+            continue
+        impressions = page.get("impressions") or 0
+        g = grouped.setdefault(path, {"page": url.split("#", 1)[0], "impressions": 0,
+                                      "clicks": 0, "position_weighted": 0.0})
+        g["impressions"] += impressions
+        g["clicks"] += page.get("clicks") or 0
+        g["position_weighted"] += (page.get("position") or 100) * impressions
+
+    rows = []
+    for path, g in grouped.items():
+        impressions = g["impressions"]
+        if impressions < min_imp:
+            continue
+        position = g["position_weighted"] / impressions if impressions else 100
+        clicks = g["clicks"]
+        ctr = clicks / impressions if impressions else 0
+        expected = expected_ctr(position)
+        gap = expected - ctr
+        rows.append({
+            "page": g["page"], "impressions": impressions, "clicks": clicks,
+            "position": round(position, 1), "ctr_pct": round(ctr * 100, 2),
+            "expected_ctr_pct": round(expected * 100, 2),
+            "opportunity_clicks": round(impressions * gap, 1),
+            "diagnosis": ("位次太远 → 要外链/内链" if position > 20
+                          else "位次尚可但 CTR 低于期望 → 改 title/meta" if gap > 0.005
+                          else "表现正常"),
+        })
+    return rows
+
+
 def load_site_policy(workspace, today, freeze_path=None):
     """Fail closed unless freeze and experiment-protection configuration are readable."""
     freeze_file = Path(freeze_path) if freeze_path else FREEZE_PATH
@@ -218,33 +264,7 @@ def main():
     if site_policy["freeze_active"]:
         print("  R16 冻结期（至 %s）：当前输出仅供诊断，不授权网站改动" % site_policy["freeze_end"])
 
-    rows = []
-    for page in data.get("pages") or []:
-        if not isinstance(page, dict) or not isinstance(page.get("page"), str):
-            continue
-        url = page["page"]
-        path = _site_path(url)
-        if path is None:
-            continue
-        if protected and path in protected:
-            continue
-        impressions = page.get("impressions") or 0
-        if impressions < args.min_imp:
-            continue
-        position = page.get("position") or 100
-        clicks = page.get("clicks") or 0
-        ctr = clicks / impressions if impressions else 0
-        expected = expected_ctr(position)
-        gap = expected - ctr
-        rows.append({
-            "page": url, "impressions": impressions, "clicks": clicks,
-            "position": round(position, 1), "ctr_pct": round(ctr * 100, 2),
-            "expected_ctr_pct": round(expected * 100, 2),
-            "opportunity_clicks": round(impressions * gap, 1),
-            "diagnosis": ("位次太远 → 要外链/内链" if position > 20
-                          else "位次尚可但 CTR 低于期望 → 改 title/meta" if gap > 0.005
-                          else "表现正常"),
-        })
+    rows = aggregate_page_rows(data.get("pages") or [], protected, args.min_imp)
     rows.sort(key=lambda row: -row["opportunity_clicks"])
     total = sum(max(0, row["opportunity_clicks"]) for row in rows)
     method = data.get("method") or {}

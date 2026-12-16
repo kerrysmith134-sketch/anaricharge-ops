@@ -286,5 +286,32 @@ class LeadPriorityTests(unittest.TestCase):
                 P.load_ledger(path)
 
 
+    def test_content_path_json_array_uses_entry_page(self):
+        # 2026-12-16 real-data shape: track.js writes content_path as chronological JSON array.
+        self.assertEqual(P._path_key('[{"p":"/products/aquila","t":1},{"p":"/inquiry","t":2}]'),
+                         "/products/aquila")
+        self.assertEqual(P._path_key('[{"p":"/inquiry","t":1}]'), "/inquiry")
+
+    def test_content_path_array_with_form_entry_falls_back_to_same_site_referrer(self):
+        row = record("a", status="sal", content_path='[{"p":"/inquiry","t":1}]',
+                     attr_first='{"referrer":"https://www.anaricharge.com/products/aquila"}')
+        out = P.build_feedback_report([row], as_of=dt.datetime(2026, 12, 16, tzinfo=dt.timezone.utc))
+        paths = {r["path"]: r for r in out["content_path_feedback"]}
+        self.assertIn("/products/aquila", paths)
+        self.assertNotIn('[{"p":"/inquiry","t":1}]', paths)
+
+    def test_content_path_external_referrer_is_not_used(self):
+        row = record("a", status="sal", content_path='[{"p":"/inquiry","t":1}]',
+                     attr_first='{"referrer":"https://example.com/products/aquila"}')
+        out = P.build_feedback_report([row], as_of=dt.datetime(2026, 12, 16, tzinfo=dt.timezone.utc))
+        paths = {r["path"] for r in out["content_path_feedback"]}
+        self.assertEqual(paths, {"/inquiry"})
+
+    def test_empty_content_path_without_referrer_remains_unknown(self):
+        row = record("a", status="sal", content_path="", attr_first="")
+        out = P.build_feedback_report([row], as_of=dt.datetime(2026, 12, 16, tzinfo=dt.timezone.utc))
+        paths = {r["path"] for r in out["content_path_feedback"]}
+        self.assertEqual(paths, {"(unknown)"})
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

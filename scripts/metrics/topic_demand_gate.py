@@ -304,12 +304,29 @@ def main():
     win = g.get("window", {})
 
     rows = []
+    seen = set()
+    skipped_no_slug = skipped_dup = 0
     for it in q.get("items", []):
         if it.get("status") in ("done", "merged"):
             continue
+        # 2026-12-16 real-data fix: the merged queue contains non-new-page rows
+        # without slug (title-fix / internal-links) and the same slug twice
+        # (two actions on one page). Demand rows are per-slug, so skip both
+        # rather than emitting blank/duplicate slugs that break the downstream
+        # commercial_topic_priority join ("duplicate demand slug").
+        slug = str(it.get("slug") or "").strip()
+        if not slug:
+            skipped_no_slug += 1
+            continue
+        if slug in seen:
+            skipped_dup += 1
+            continue
+        seen.add(slug)
         r = score_item(it, queries, pages)
         r["queue_status"] = it.get("status")
         rows.append(r)
+    if skipped_no_slug or skipped_dup:
+        print(f"skipped: no-slug {skipped_no_slug} · duplicate-slug {skipped_dup}")
 
     print(f"queue : {os.path.basename(qpath)}")
     print(f"gsc   : {os.path.basename(gpath)}  window {win.get('start')}..{win.get('end')}  "

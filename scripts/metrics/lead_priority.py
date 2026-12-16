@@ -245,11 +245,36 @@ def load_ledger(path):
     return out
 
 
+INQUIRY_PATH_SET = {"/inquiry", "/inquiry.html", "/ru/inquiry", "/es/inquiry", "/pt/inquiry"}
+
+
 def _path_key(value):
-    """Normalize first-party content paths; never collapse external hosts into our site path."""
+    """Normalize first-party content paths; never collapse external hosts into our site path.
+
+    2026-12-16 real-data fix: the ledger's ``content_path`` is a JSON array of
+    session page views (``[{"p": "/inquiry", "t": 1794...}]``, chronological),
+    written by track.js. The original code treated the raw JSON string as one
+    path and emitted a garbage key. For a content-path array we use its entry
+    page (first element), which is the page that brought the visitor in.
+    """
     raw = _txt(value)
     if not raw:
         return "(unknown)"
+    if raw.startswith("["):
+        try:
+            items = json.loads(raw)
+        except (TypeError, ValueError):
+            items = None
+        if isinstance(items, list) and items:
+            first = items[0]
+            if isinstance(first, dict):
+                cand = first.get("p")
+            elif isinstance(first, str):
+                cand = first
+            else:
+                cand = None
+            if isinstance(cand, str) and cand.strip():
+                raw = cand.strip()
     is_absolute_url = "://" in raw or raw.startswith("//")
     if raw.startswith("//"):
         parsed = urlsplit("https:" + raw)
@@ -264,6 +289,41 @@ def _path_key(value):
         if parsed.scheme.lower() not in ("http", "https") or not host:
             return "(invalid_source)"
     return (parsed.path or "/").rstrip("/") or "/"
+
+
+def _same_site_path(value):
+    """First-party path for an absolute URL / relative path; empty for external or invalid."""
+    raw = _txt(value)
+    if not raw:
+        return ""
+    key = _path_key(raw)
+    if not key or key.startswith("(") or key.startswith("//"):
+        return ""
+    return key
+
+
+def _content_key(row):
+    """Content page for feedback: session entry page, else the same-site referrer.
+
+    Why: the 2026-12-16 real ledger has content_path = [{"p":"/inquiry",...}]
+    (the visitor landed on the form) while attr_first.referrer holds the actual
+    content page (/products/aquila). Fall back only to same-site referrers and
+    never to external hosts; the external-host key stays explicit.
+    """
+    row = row or {}
+    key = _path_key(row.get("content_path"))
+    if key in INQUIRY_PATH_SET or key == "(unknown)":
+        first = row.get("attr_first")
+        if isinstance(first, str):
+            try:
+                first = json.loads(first) if first.strip() else {}
+            except (TypeError, ValueError):
+                first = {}
+        if isinstance(first, dict):
+            ref_key = _same_site_path(first.get("referrer"))
+            if ref_key and ref_key not in INQUIRY_PATH_SET:
+                return ref_key
+    return key
 
 
 def _terminal_reason(row):
@@ -339,7 +399,7 @@ def build_feedback_report(records, days=90, as_of=None):
                 g["lost"] += 1
 
     by_project = _group(feedback_eligible, lambda r: "|".join(detect_products(r)) or "unclassified")
-    by_content = _group(feedback_eligible, lambda r: _path_key(r.get("content_path")))
+    by_content = _group(feedback_eligible, lambda r: _content_key(r))
     losses = {}
     for row in feedback_eligible:
         reason = _terminal_reason(row)
