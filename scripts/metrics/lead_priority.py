@@ -87,7 +87,8 @@ def assess_lead(row):
     known = [k for k in QUAL_KEYS if isinstance(q.get(k), bool)]
     missing = [k for k in QUAL_KEYS if not isinstance(q.get(k), bool)]
     coverage = round(100 * len(known) / len(QUAL_KEYS))
-    intake = row.get("intake_review") or "not_required"
+    intake_value = row.get("intake_review")
+    intake = "not_required" if intake_value is None else intake_value
     status = row.get("status") or "new"
     eligible = intake in ("not_required", "approved")
     fit_score, intent_score = sum(fit.values()), sum(intent.values())
