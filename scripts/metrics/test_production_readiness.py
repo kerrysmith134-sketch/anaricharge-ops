@@ -108,6 +108,25 @@ class ProductionReadinessTests(unittest.TestCase):
         self.assertTrue(report["checks"]["lifecycle_ledger"]["ok"])
         self.assertNotIn("external.example", json.dumps(report))
 
+    def test_empty_ledger_is_visible_as_warning_not_a_fake_sales_observation(self):
+        self.ledger.write_text("", encoding="utf-8")
+        report = R.build_report(self.ledger, self.gsc, now=NOW)
+        ledger = report["checks"]["lifecycle_ledger"]
+        self.assertTrue(ledger["ok"])
+        self.assertEqual(ledger["records"], 0)
+        self.assertEqual(len(ledger["warnings"]), 1)
+        self.assertIn("no lead", ledger["warnings"][0])
+
+    def test_malformed_genai_nested_fields_do_not_crash_preflight(self):
+        snap = gsc_snapshot()
+        snap["generative_ai"]["data_quality"] = []
+        snap["generative_ai"]["property_totals"] = []
+        write_json(self.gsc, snap)
+        report = R.build_report(self.ledger, self.gsc, now=NOW)
+        self.assertTrue(report["checks"]["gsc_snapshot"]["ok"])
+        self.assertFalse(report["checks"]["gsc_snapshot"]["genai_kpi_eligible"])
+        self.assertTrue(report["checks"]["gsc_snapshot"]["warnings"])
+
     def test_gsc_auth_failure_and_api_error_are_blockers(self):
         for field, value in (("auth", "failed"), ("gsc_error", "HTTP 429")):
             snap = gsc_snapshot()
@@ -198,6 +217,19 @@ class ProductionReadinessTests(unittest.TestCase):
         self.assertEqual(calls, [])
         self.assertIsNone(live_path)
         self.assertEqual(live_error, "no usable D1 credential found")
+
+    def test_live_d1_probe_rejects_valid_json_with_wrong_top_level_shape(self):
+        checker = self.site / "d1_auth_health.py"
+        checker.write_text("# test executable placeholder", encoding="utf-8")
+        for stdout in ("[]", '"healthy"', "null"):
+            with self.subTest(stdout=stdout):
+                with patch.object(R, "D1_HEALTH_SCRIPT", checker):
+                    with patch.object(R.subprocess, "run", return_value=subprocess.CompletedProcess(
+                        args=[], returncode=0, stdout=stdout, stderr=""
+                    )):
+                        result = R.check_live_d1(self.site)
+                self.assertFalse(result["ok"])
+                self.assertEqual(result["status"], "invalid_response")
 
     def test_health_classifier_does_not_treat_a_present_token_as_a_live_read(self):
         self.assertEqual(d1_auth_health.classify_health("valid", "wrangler", None), ("OK", 0))

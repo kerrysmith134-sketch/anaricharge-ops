@@ -42,3 +42,10 @@ https://doi.org/10.1080/08853134.2026.2633231
 - [ ] Snapshot and run skill_binding_check.py --strict plus relevant regression tests.
 - [ ] Manually audit a small sample before treating score weights as stable.
 - [ ] Keep scoring read-only until sales reviewers validate usefulness.
+
+
+## Additional integrity contract (2026-12-16)
+- The daily feedback report validates every ledger row before time-window filtering; an invalid timestamp is never silently dropped.
+- Unknown lifecycle status values and invalid pipeline amounts fail closed with aggregate counts only.
+- Pipeline values are treated as finite, non-negative whole USD because the report's confirmed-pipeline metric is an integer-USD measure; no negative clipping or silent float truncation.
+- The report discloses total ledger rows, rows outside the selected window, and an explicit `no_records_in_window` state so an empty cohort is not misread as an empty ledger.

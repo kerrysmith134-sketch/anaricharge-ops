@@ -99,9 +99,12 @@ def check_ledger(path: Path, now=None):
     if invalid_timestamps:
         errors.append("invalid or missing created_at values: %d" % invalid_timestamps)
     if invalid_pipeline_values:
-        errors.append("invalid or negative pipeline_value values: %d" % invalid_pipeline_values)
+        errors.append("invalid pipeline_value values; expected finite non-negative whole USD: %d" % invalid_pipeline_values)
     if saqo_anomalies:
         errors.append("SAQO/Won rows failing intake or six-condition integrity: %d" % saqo_anomalies)
+    warnings = []
+    if not records:
+        warnings.append("lifecycle ledger is empty; no lead, SAQO or pipeline outcome sample is available")
     return {
         "status": "ok" if not errors else "integrity_failed",
         "ok": not errors,
@@ -114,6 +117,7 @@ def check_ledger(path: Path, now=None):
         "invalid_pipeline_values": invalid_pipeline_values,
         "unknown_statuses": unknown_statuses,
         "unknown_intake_states": unknown_intake_states,
+        "warnings": warnings,
         "errors": errors,
     }
 
@@ -177,13 +181,16 @@ def check_gsc_snapshot(path: Path, max_age_days=7, now=None, require_genai=False
     ai_eligible = False
     if isinstance(ai, dict):
         ai_status = str(ai.get("status") or "unknown")
-        quality = ai.get("data_quality") or {}
+        quality = ai.get("data_quality")
+        totals = ai.get("property_totals")
+        quality = quality if isinstance(quality, dict) else {}
+        totals = totals if isinstance(totals, dict) else {}
         ai_eligible = (
             ai_status == "ok"
             and ai.get("scope") == "generativeAi"
             and ai.get("type") == "web"
             and quality.get("kpi_eligible") is True
-            and (ai.get("property_totals") or {}).get("row_status") == "rows_returned"
+            and totals.get("row_status") == "rows_returned"
         )
         if ai_status == "ok" and not ai_eligible:
             warnings.append("GenAI Search returned no KPI-eligible observations")
@@ -229,9 +236,12 @@ def check_live_d1(site_workspace: Path, timeout=120):
                 "level": "UNKNOWN", "errors": ["D1 probe failed: %s" % type(exc).__name__]}
     try:
         payload = json.loads(proc.stdout)
-    except json.JSONDecodeError:
+    except (json.JSONDecodeError, TypeError):
         return {"status": "invalid_response", "ok": False, "live_read_ok": False,
                 "level": "UNKNOWN", "errors": ["D1 health checker returned invalid JSON"]}
+    if not isinstance(payload, dict):
+        return {"status": "invalid_response", "ok": False, "live_read_ok": False,
+                "level": "UNKNOWN", "errors": ["D1 health checker response must be a JSON object"]}
     level = payload.get("level")
     live_read_ok = payload.get("live_read_ok") is True
     ok = level == "OK" and live_read_ok and proc.returncode == 0
