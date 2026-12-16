@@ -137,11 +137,6 @@ python3 scripts/knowledge/cohort_batch2_candidates.py --top 12
 | 怀疑知识没生效 | `skill_binding_check.py`（绑定是否真写进技能）|
 | 判断"有效/无效" | **先看 `execution_audit.py`**；没执行就不能判失败 |
 
-## 三条铁律
-1. **空样本 ≠ 0**：无数据时说"未知"，不说"没有"（工具已内置守卫）
-2. **规则落在最近处**：写在文档里的规则=假设没人读；写进输出行/退出码才算数
-3. **改数据前先 grep 谁在读这个路径**（`sources.json` vs `sources_110.json` 的血泪）
-
 
 ## 2026-12-16：D1 询盘优先级与内容反馈
 
@@ -150,3 +145,9 @@ python3 scripts/knowledge/cohort_batch2_candidates.py --top 12
 - 分开看 Lead Fit 与 Lead Intent；文本细分只是候选证据。未知字段不能当负面，营销 consent 不参与评分。
 - SAQO 仍需六条件人工确认。Lead Fit / Intent 不能当 Deal Probability，不能自动晋级或 disqualify。
 - 用 content_path / project type / ICP / lost reason 的 D1 生命周期结果反哺选题；小样本只看 counts，不计算 conversion rate。R16 冻结期只做内部诊断，不改站点。
+
+## 三条铁律
+1. **空样本 ≠ 0**：无数据时说"未知"，不说"没有"（工具已内置守卫）
+2. **规则落在最近处**：写在文档里的规则=假设没人读；写进输出行/退出码才算数
+3. **改数据前先 grep 谁在读这个路径**（`sources.json` vs `sources_110.json` 的血泪）
+
