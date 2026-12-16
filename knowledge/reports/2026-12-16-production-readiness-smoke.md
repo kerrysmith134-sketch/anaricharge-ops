@@ -102,3 +102,20 @@ python3 -m scripts.metrics.production_readiness \
 2. **把 `/products/aquila` 这类产品页纳入分析/队列** 或让 content feedback 能被 topic 使用（现在是「有路径，无 topic」）
 3. **Brevo stage**：销售要把 Sénégal SAQO deal 推到正确 stage；否则 CRM 的 stage 报表看不到 SAQO
 4. **数据量**：2 条 ledger（1 sal + 1 saqo）→ P1  commerc  proof 需要更多带路径的 SAQO/won；当前只能 descriptive。
+
+## 6) 追加：SAQO 记录为什么没有内容路径（D1 原行核查，只读）
+
+`d1_query.py sql` 对两条 submission 的非 PII 字段：
+| 字段 | SAL 3e83d52a | SAQO ad436b61 |
+|---|---|---|
+| created_at | 2026-11-10T17:38:22Z | **2026-11-11T19:12:06Z** |
+| form_type | nurture | nurture |
+| anon_id / session_id | 有 / 有 | **NULL / NULL** |
+| attr_first | 有 | **NULL** |
+| attr_last | 有（referrer /products/aquila）| 有（referrer `/about?utm_source=chatgpt.com`，landing /inquiry，line C-organic）|
+| content_path | `[{"p":"/inquiry","t":…}]` | **NULL** |
+
+→ **缺口在 D1 采集层（不是 ledger sync、不是 _path_key）**：11-11 那条 submission 的 anon_id/session_id/attr_first/content_path 全 NULL，
+只有 attr_last（referrer=/about?utm_source=chatgpt.com）。属 11 月上旬旧版采集的遗留。
+- 可选补救：`_content_key` 再加 attr_last.referrer 兜底 → SAQO 会归到 `/about`（不是需求主题，意义有限）；本轮**未改**
+- 要真正闭环：查 11-11 前后 track.js/worker 版本的 anon/session/content_path 缺失原因；并对「无 attr_first 的旧记录」单独标注
