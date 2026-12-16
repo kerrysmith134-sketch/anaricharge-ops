@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -77,9 +78,9 @@ def _nonnegative_int(row: dict, key: str) -> int:
     value = row.get(key, 0)
     if value is None:
         return 0
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or value < 0:
-        raise ValueError(f"{key} must be a non-negative number")
-    return int(value)
+    if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+        raise ValueError(f"{key} must be a non-negative integer")
+    return value
 
 
 def _stats(row: dict | None) -> dict:
@@ -257,7 +258,10 @@ def _index_opportunities(payload: dict | None, as_of: dt.datetime | None = None)
         value = row.get("opportunity_clicks", 0)
         if isinstance(value, bool) or not isinstance(value, (int, float)):
             raise ValueError("opportunity_clicks must be numeric")
-        out[path] = max(0.0, float(value))
+        numeric_value = float(value)
+        if not math.isfinite(numeric_value):
+            raise ValueError("opportunity_clicks must be finite")
+        out[path] = max(0.0, numeric_value)
     return out, _window(payload.get("window")), freshness
 
 

@@ -116,6 +116,24 @@ class CommercialTopicPriorityTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate normalized"):
             C.build_report(self.demand, None, leads, self.policy)
 
+    def test_commercial_count_fields_reject_fractional_and_non_finite_values(self):
+        for bad in (True, 1.5, -1, float("nan"), float("inf")):
+            with self.subTest(value=bad):
+                demand = dict(self.demand, rows=[dict(self.demand["rows"][0],
+                                                      focused_impressions=bad)])
+                with self.assertRaisesRegex(ValueError, "non-negative integer"):
+                    C.build_report(demand, None, None, self.policy)
+
+    def test_opportunity_click_estimate_rejects_non_finite_values(self):
+        for bad in (float("nan"), float("inf"), float("-inf")):
+            with self.subTest(value=bad):
+                opportunity = dict(self.opportunity, rows=[
+                    {"page": "https://www.anaricharge.com/solutions/cpo",
+                     "opportunity_clicks": bad}
+                ])
+                with self.assertRaisesRegex(ValueError, "must be finite"):
+                    C.build_report(self.demand, opportunity, None, self.policy)
+
     def test_missing_reports_remain_explicit(self):
         out = C.build_report(self.demand, None, None, self.policy)
         row = out["topics"][0]
