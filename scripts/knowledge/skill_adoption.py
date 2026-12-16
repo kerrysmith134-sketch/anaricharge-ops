@@ -21,6 +21,18 @@ KB = os.path.join(WS, "knowledge")
 EXCLUDE = ("08-execution/knowledge/", "knowledge/reports/", "knowledge/proposals/")
 
 
+def declared_skill_names(record):
+    """Read explicit declarations; accept skills_loaded only for legacy JSONL rows."""
+    raw = record.get("skills_declared")
+    if raw is None:
+        raw = record.get("skills_loaded") or []
+    if not isinstance(raw, list):
+        raise ValueError("run-log skill declaration must be a list")
+    if any(not isinstance(name, str) for name in raw):
+        raise ValueError("run-log skill declarations must contain strings")
+    return {name.strip() for name in raw if name.strip()}
+
+
 def main():
     write = "--write" in sys.argv
     since = "2026-12-01"
@@ -71,7 +83,7 @@ def main():
             if str(r.get("at", ""))[:10] >= since:
                 runlog_runs += 1
                 rl_cards |= set(r.get("cards_cited") or [])
-                declared = set(r.get("skills_loaded") or [])
+                declared = declared_skill_names(r)
                 rl_skills |= declared
                 rl_methods |= set(r.get("methods_used") or [])
                 rl_files_present |= set(r.get("skill_files_present") or [])
@@ -84,6 +96,7 @@ def main():
         "as_of": dt.date.today().isoformat(), "since": since,
         "runlog_runs": runlog_runs,
         "runlog_runs_with_skills": runlog_runs_with_skills,
+        "runlog_skill_evidence_level": "declared_not_runtime_load_proof",
         "runlog_skills_declared": len(rl_skills), "runlog_skill_names": sorted(rl_skills),
         "runlog_skill_files_present": len(rl_files_present),
         "runlog_skill_file_names": sorted(rl_files_present),

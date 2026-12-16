@@ -12,8 +12,8 @@
 1. GSC API collector 增加 scope=generativeAi / type=web，分开请求 property aggregate、page、date；保留窗口、属性时区、拉取时间、dataState、first_incomplete_date、API 状态与错误。
 2. GenAI Search 不输出 average position 或单条 query；无 rows 保留为 unknown/null；AI scope 错误不影响标准 Web GSC / GA4。按 date 查询返回的 first_incomplete_date 会把该窗口标记为 incomplete 且 KPI ineligible，保留原始数值但不得用于正式目标判定。
 3. North Star 增加独立 google_search_generative_ai 区域，不与标准 Web 搜索指标相加。
-4. run_log 增加 --skills / --methods 结构化字段，保存声明读取的技能名、磁盘 SKILL.md 是否存在、方法论 ID 和卡片 ID。
-5. skill_adoption 报告同时显示旧文本代理与新的 run-log 字段，区分自报加载、文件存在和产物提及。
+4. run_log 增加 --skills / --methods 结构化字段；技能写入 skills_declared（自我声明），并独立记录磁盘 SKILL.md 是否存在；文件存在不被视为已读取证明。
+5. skill_adoption 报告同时显示旧文本代理与新的 run-log 字段，区分技能声明、运行时文件存在和产物文本提及；历史 skills_loaded 字段仅作兼容读取。
 6. Python 3.12 / 3.13 CI 加入 mock API、缺指标和 run-log 文件存在测试。
 
 ## 外部证据
