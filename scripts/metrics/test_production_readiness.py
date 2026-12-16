@@ -38,9 +38,11 @@ def ledger_record(sid="sid-1", **overrides):
 def gsc_snapshot():
     return {
         "auth": "ok",
+        "property": "sc-domain:anaricharge.com",
         "generated_at": "2026-12-16T10:00:00+00:00",
         "window": {"start": "2026-12-01", "end": "2026-12-14"},
-        "method": {"data_state": "final", "property_tz": "America/Los_Angeles"},
+        "method": {"data_state": "final", "property_tz": "America/Los_Angeles",
+                   "property_today": "2026-12-16"},
         "queries": [{"query": "dc fast charger", "clicks": 1, "impressions": 5}],
         "pages": [{"page": "https://www.anaricharge.com/solutions/dc", "clicks": 1, "impressions": 5}],
         "generative_ai": {
@@ -126,6 +128,18 @@ class ProductionReadinessTests(unittest.TestCase):
         self.assertTrue(report["checks"]["gsc_snapshot"]["ok"])
         self.assertFalse(report["checks"]["gsc_snapshot"]["genai_kpi_eligible"])
         self.assertTrue(report["checks"]["gsc_snapshot"]["warnings"])
+
+    def test_wrong_property_and_stale_or_incomplete_windows_block_production(self):
+        wrong = gsc_snapshot()
+        wrong["property"] = "sc-domain:other.example"
+        stale = gsc_snapshot()
+        stale["window"]["end"] = "2026-12-01"
+        future = gsc_snapshot()
+        future["window"]["end"] = "2026-12-16"
+        for snap in (wrong, stale, future):
+            write_json(self.gsc, snap)
+            report = R.build_report(self.ledger, self.gsc, now=NOW)
+            self.assertFalse(report["checks"]["gsc_snapshot"]["ok"])
 
     def test_gsc_auth_failure_and_api_error_are_blockers(self):
         for field, value in (("auth", "failed"), ("gsc_error", "HTTP 429")):

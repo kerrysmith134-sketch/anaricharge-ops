@@ -147,19 +147,67 @@ def _lead_report_freshness(payload: dict | None, max_age_days: int,
             "max_age_days": max_age_days}
 
 
-def _validate_demand_source(payload: dict) -> dict:
+GSC_PROPERTY = "sc-domain:anaricharge.com"
+MAX_GSC_REPORT_AGE_DAYS = 7
+
+
+def _gsc_artifact_quality(payload: dict, as_of: dt.datetime | None = None) -> dict:
     quality = payload.get("source_quality")
     if not isinstance(quality, dict):
-        raise ValueError("demand.source_quality is required; regenerate topic_demand_gate JSON")
+        return {"status": "unknown", "usable": False}
     if quality.get("auth") != "ok":
-        raise ValueError("demand source authentication is not confirmed")
+        return {"status": "authentication_unconfirmed", "usable": False}
+    if quality.get("property") != GSC_PROPERTY:
+        return {"status": "wrong_property", "usable": False}
     if quality.get("warning") or quality.get("gsc_error"):
-        raise ValueError("demand source reports an incomplete window or GSC API error")
+        return {"status": "incomplete_or_error", "usable": False}
     if quality.get("data_state") not in ("all", "final"):
-        raise ValueError("demand source data_state must be all or final")
-    if _window(payload.get("window")) is None:
-        raise ValueError("demand source must include a valid GSC date window")
-    return quality
+        return {"status": "unknown_data_state", "usable": False}
+    window = _window(payload.get("window"))
+    if window is None:
+        return {"status": "invalid_window", "usable": False}
+    try:
+        start_date = dt.date.fromisoformat(window["start"])
+        end_date = dt.date.fromisoformat(window["end"])
+        property_today = dt.date.fromisoformat(quality.get("property_today", ""))
+    except (TypeError, ValueError):
+        return {"status": "invalid_window_metadata", "usable": False}
+    if start_date > end_date or end_date >= property_today:
+        return {"status": "incomplete_window", "usable": False}
+    window_age = (property_today - end_date).days
+    if window_age > MAX_GSC_REPORT_AGE_DAYS:
+        return {"status": "stale_window", "usable": False, "window_end_age_days": window_age}
+    raw_generated = payload.get("generated_at")
+    if not isinstance(raw_generated, str) or not raw_generated.strip():
+        return {"status": "unknown_timestamp", "usable": False}
+    try:
+        generated = dt.datetime.fromisoformat(raw_generated.strip().replace("Z", "+00:00"))
+    except ValueError:
+        return {"status": "invalid_timestamp", "usable": False}
+    if generated.tzinfo is None:
+        generated = generated.replace(tzinfo=dt.timezone.utc)
+    else:
+        generated = generated.astimezone(dt.timezone.utc)
+    reference = as_of or dt.datetime.now(dt.timezone.utc)
+    if reference.tzinfo is None:
+        reference = reference.replace(tzinfo=dt.timezone.utc)
+    else:
+        reference = reference.astimezone(dt.timezone.utc)
+    age = (reference - generated).total_seconds() / 86400
+    if age < 0:
+        return {"status": "future_timestamp", "usable": False}
+    if age > MAX_GSC_REPORT_AGE_DAYS:
+        return {"status": "stale_snapshot", "usable": False, "snapshot_age_days": round(age, 2)}
+    return {"status": "valid", "usable": True, "property": GSC_PROPERTY,
+            "data_state": quality.get("data_state"), "snapshot_age_days": round(age, 2),
+            "window_end_age_days": window_age}
+
+
+def _validate_demand_source(payload: dict, as_of: dt.datetime | None = None) -> dict:
+    quality = _gsc_artifact_quality(payload, as_of)
+    if not quality.get("usable"):
+        raise ValueError("demand GSC artifact is not usable: %s" % quality.get("status"))
+    return payload["source_quality"]
 
 
 def _index_leads(payload: dict | None) -> tuple[dict, dict, dict]:
@@ -190,18 +238,12 @@ def _index_leads(payload: dict | None) -> tuple[dict, dict, dict]:
     return by_path, by_product, by_segment
 
 
-def _index_opportunities(payload: dict | None) -> tuple[dict, dict | None, dict]:
+def _index_opportunities(payload: dict | None, as_of: dt.datetime | None = None) -> tuple[dict, dict | None, dict]:
     if payload is None:
         return {}, None, {"status": "not_provided", "usable": False}
-    quality = payload.get("source_quality")
-    if not isinstance(quality, dict):
-        return {}, _window(payload.get("window")), {"status": "unknown", "usable": False}
-    if quality.get("auth") != "ok":
-        return {}, _window(payload.get("window")), {"status": "authentication_unconfirmed", "usable": False}
-    if quality.get("warning") or quality.get("gsc_error"):
-        return {}, _window(payload.get("window")), {"status": "incomplete_or_error", "usable": False}
-    if quality.get("data_state") not in ("all", "final"):
-        return {}, _window(payload.get("window")), {"status": "unknown_data_state", "usable": False}
+    freshness = _gsc_artifact_quality(payload, as_of)
+    if not freshness.get("usable"):
+        return {}, _window(payload.get("window")), freshness
     rows = _validate_rows(payload, "rows", "opportunity")
     out = {}
     for row in rows:
@@ -214,8 +256,7 @@ def _index_opportunities(payload: dict | None) -> tuple[dict, dict | None, dict]
         if isinstance(value, bool) or not isinstance(value, (int, float)):
             raise ValueError("opportunity_clicks must be numeric")
         out[path] = max(0.0, float(value))
-    return out, _window(payload.get("window")), {"status": "valid", "usable": True,
-        "auth": quality.get("auth"), "data_state": quality.get("data_state")}
+    return out, _window(payload.get("window")), freshness
 
 
 def _freeze_context(freeze_path: Path, cohort_path: Path, as_of: dt.date) -> dict:
@@ -256,10 +297,10 @@ def build_report(demand: dict, opportunity: dict | None, leads: dict | None,
                  opportunity_source: str | None = None, leads_source: str | None = None,
                  max_lead_report_age_days: int = 7,
                  as_of: dt.datetime | None = None) -> dict:
-    demand_quality = _validate_demand_source(demand)
+    demand_quality = _validate_demand_source(demand, as_of)
     demand_rows = _validate_rows(demand, "rows", "demand")
     demand_window = _window(demand.get("window"))
-    opportunity_map, opportunity_window, opportunity_quality = _index_opportunities(opportunity)
+    opportunity_map, opportunity_window, opportunity_quality = _index_opportunities(opportunity, as_of)
     alignment = "unknown"
     if demand_window and opportunity_window:
         alignment = "aligned" if demand_window == opportunity_window else "mismatch"

@@ -31,3 +31,9 @@ Add \`--require-genai\` only when GenAI Search itself is a mandatory KPI input. 
 - Daily lead-feedback reports apply the same fail-closed timestamp, lifecycle-status and pipeline-amount validation before cohort filtering; old records are counted separately from in-window observations.
 - A malformed D1 health payload or malformed GenAI nested metadata fails/ warns safely instead of crashing the preflight.
 - Offline regression tests use synthetic fixtures; they do not constitute a live production smoke test.
+
+
+## GSC property and reporting-window checks (2026-12-16)
+- Production readiness is pinned to the exact Search Console property `sc-domain:anaricharge.com`.
+- The GSC window must be valid, must not reach property-local today, and its end date must be no more than 7 days behind the property-local date.
+- A snapshot generated recently but containing an old historical window is not current production evidence.

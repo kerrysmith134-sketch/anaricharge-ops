@@ -10,8 +10,11 @@ from scripts.metrics import commercial_topic_priority as C
 
 class CommercialTopicPriorityTests(unittest.TestCase):
     def setUp(self):
-        self.demand = {"window": {"start": "2026-12-01", "end": "2026-12-14"},
-                       "source_quality": {"auth": "ok", "data_state": "final", "warning": None}, "rows": [
+        self.demand = {"generated_at": "2026-12-16T10:00:00+00:00",
+                       "window": {"start": "2026-12-01", "end": "2026-12-14"},
+                       "source_quality": {"auth": "ok", "property": "sc-domain:anaricharge.com",
+                                          "data_state": "final", "property_tz": "America/Los_Angeles",
+                                          "property_today": "2026-12-16", "warning": None}, "rows": [
             {"slug": "cpo-dc-fast-charging", "primary": "CPO DC fast charging network", "features": ["cpo", "fast"],
              "focused_impressions": 18, "broad_impressions": 42, "coverage_impressions": 60,
              "top_queries": [], "coverage": [{"url": "https://www.anaricharge.com/solutions/cpo/", "impressions": 60}], "verdict": "PASS"},
@@ -19,8 +22,11 @@ class CommercialTopicPriorityTests(unittest.TestCase):
              "focused_impressions": 0, "broad_impressions": 2, "coverage_impressions": 0,
              "top_queries": [], "coverage": [], "verdict": "FAIL"},
         ]}
-        self.opportunity = {"window": {"start": "2026-12-01", "end": "2026-12-14"},
-                            "source_quality": {"auth": "ok", "data_state": "final", "warning": None}, "rows": [
+        self.opportunity = {"generated_at": "2026-12-16T10:00:00+00:00",
+                            "window": {"start": "2026-12-01", "end": "2026-12-14"},
+                            "source_quality": {"auth": "ok", "property": "sc-domain:anaricharge.com",
+                                               "data_state": "final", "property_tz": "America/Los_Angeles",
+                                               "property_today": "2026-12-16", "warning": None}, "rows": [
             {"page": "https://www.anaricharge.com/solutions/cpo", "opportunity_clicks": 3.5},
         ]}
         self.leads = {
@@ -174,6 +180,20 @@ class CommercialTopicPriorityTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate demand slug"):
             C.build_report(demand, None, None, self.policy)
 
+    def test_demand_source_rejects_wrong_property_stale_window_and_old_snapshot(self):
+        for quality in [
+            dict(self.demand["source_quality"], property="sc-domain:other.example"),
+            dict(self.demand["source_quality"], property_today="2026-12-16"),
+        ]:
+            demand = dict(self.demand, source_quality=quality)
+            with self.assertRaisesRegex(ValueError, "not usable"):
+                C.build_report(demand, None, None, self.policy,
+                               as_of=dt.datetime(2026, 12, 16, 12, tzinfo=dt.timezone.utc))
+        stale = dict(self.demand, generated_at="2026-12-01T00:00:00+00:00")
+        with self.assertRaisesRegex(ValueError, "not usable"):
+            C.build_report(stale, None, None, self.policy,
+                           as_of=dt.datetime(2026, 12, 16, 12, tzinfo=dt.timezone.utc))
+
     def test_demand_source_without_auth_metadata_is_rejected(self):
         demand = dict(self.demand)
         demand.pop("source_quality")
@@ -192,8 +212,22 @@ class CommercialTopicPriorityTests(unittest.TestCase):
 
     def test_demand_report_requires_a_valid_gsc_window(self):
         demand = dict(self.demand, window=None)
-        with self.assertRaisesRegex(ValueError, "valid GSC date window"):
+        with self.assertRaisesRegex(ValueError, "not usable"):
             C.build_report(demand, None, None, self.policy)
+
+    def test_opportunity_wrong_property_and_stale_window_are_not_used(self):
+        wrong = dict(self.opportunity,
+                     source_quality=dict(self.opportunity["source_quality"], property="sc-domain:other.example"))
+        out = C.build_report(self.demand, wrong, None, self.policy,
+                             as_of=dt.datetime(2026, 12, 16, 12, tzinfo=dt.timezone.utc))
+        self.assertFalse(out["topics"][0]["search_opportunity"]["usable"])
+        self.assertEqual(out["sources"]["opportunity_source_quality"]["status"], "wrong_property")
+
+        stale = dict(self.opportunity, window={"start": "2026-11-01", "end": "2026-11-30"})
+        out = C.build_report(self.demand, stale, None, self.policy,
+                             as_of=dt.datetime(2026, 12, 16, 12, tzinfo=dt.timezone.utc))
+        self.assertFalse(out["topics"][0]["search_opportunity"]["usable"])
+        self.assertEqual(out["sources"]["opportunity_source_quality"]["status"], "stale_window")
 
     def test_unverified_opportunity_report_is_not_used(self):
         unverified = dict(self.opportunity)

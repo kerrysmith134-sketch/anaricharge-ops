@@ -50,3 +50,10 @@ Generate the demand report without \`--write\`; that option on \`topic_demand_ga
 ## Validation boundary
 
 Offline regression tests use synthetic fixture data only. A live GSC pull, current lifecycle ledger export, and a real content-to-lead attribution review are required before treating the prioritization output as operational evidence.
+
+
+## GSC identity and freshness gate (2026-12-16)
+- Demand and opportunity artifacts must identify the exact Search Console property `sc-domain:anaricharge.com`; another property's rows cannot be joined into the Anari topic plan.
+- GSC snapshots and derived reports must be generated within the last 7 days.
+- The declared `window.end` must be earlier than the property-local `property_today` and no more than 7 days behind it. This prevents a newly generated export of an old historical window from masquerading as current demand.
+- `property_today`, `property_tz`, `generated_at`, property identity and date-window metadata travel with derived demand/opportunity reports and are rechecked at the commercial join.
