@@ -133,12 +133,20 @@ def generative_ai_snapshot(gsc_snapshot):
                 "window": report.get("window"), "data_state": report.get("data_state"),
                 "pulled_at_property_tz": report.get("pulled_at_property_tz") or report.get("pulled_at")}
     m = report.get("property_totals") or {}
+    quality = report.get("data_quality") or {
+        "status": "incomplete" if report.get("first_incomplete_date") and str(report.get("data_state", "")).lower() == "all"
+                  else "complete_for_requested_state" if not report.get("first_incomplete_date")
+                  else "inconsistent_metadata",
+        "kpi_eligible": not bool(report.get("first_incomplete_date")),
+        "first_incomplete_date": report.get("first_incomplete_date"),
+    }
     return {"available": m.get("row_status") == "rows_returned", "status": "ok",
             "scope": report.get("scope"), "type": report.get("type"),
             "window": report.get("window"), "data_state": report.get("data_state"),
             "property_tz": report.get("property_tz"),
             "pulled_at_property_tz": report.get("pulled_at_property_tz"),
             "first_incomplete_date": report.get("first_incomplete_date"),
+            "data_quality": quality, "kpi_eligible": quality.get("kpi_eligible", False),
             "clicks": m.get("clicks"), "impressions": m.get("impressions"),
             "ctr_pct": m.get("ctr_pct"), "row_status": m.get("row_status"),
             "pages_returned": (report.get("rows_returned") or {}).get("pages"),

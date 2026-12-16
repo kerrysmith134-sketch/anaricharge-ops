@@ -109,6 +109,22 @@ def generative_ai_totals(rows):
     }
 
 
+def generative_ai_data_quality(data_state, first_incomplete_date):
+    """Return whether GenAI metrics are complete enough for KPI decisions."""
+    state = str(data_state or "").lower()
+    if first_incomplete_date and state == "all":
+        status = "incomplete"
+        eligible = False
+    elif first_incomplete_date:
+        status = "inconsistent_metadata"
+        eligible = False
+    else:
+        status = "complete_for_requested_state"
+        eligible = True
+    return {"status": status, "kpi_eligible": eligible,
+            "first_incomplete_date": first_incomplete_date}
+
+
 def totals(rows):
     c = sum(r.get("clicks", 0) for r in rows)
     i = sum(r.get("impressions", 0) for r in rows)
@@ -212,6 +228,7 @@ def main():
                 "daily": shape(date_rows, ["date"], include_position=False),
                 "daily_totals": generative_ai_totals(date_rows),
                 "first_incomplete_date": date_metadata.get("first_incomplete_date"),
+                "data_quality": generative_ai_data_quality(ds, date_metadata.get("first_incomplete_date")),
                 "response_metadata": date_metadata,
                 "rows_returned": {"property": len(total_rows), "pages": len(page_rows), "dates": len(date_rows)},
                 "page_row_limit": 25000,

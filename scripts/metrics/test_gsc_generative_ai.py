@@ -40,6 +40,17 @@ class GenerativeAISearchConsoleTests(unittest.TestCase):
         self.assertIsNone(out["impressions"])
         self.assertIsNone(out["ctr_pct"])
 
+    def test_incomplete_metadata_blocks_kpi_eligibility(self):
+        out = gsc_pull.generative_ai_data_quality("all", "2026-12-14")
+        self.assertEqual(out["status"], "incomplete")
+        self.assertFalse(out["kpi_eligible"])
+        self.assertEqual(out["first_incomplete_date"], "2026-12-14")
+
+    def test_final_data_state_is_kpi_eligible_without_incomplete_metadata(self):
+        out = gsc_pull.generative_ai_data_quality("final", None)
+        self.assertEqual(out["status"], "complete_for_requested_state")
+        self.assertTrue(out["kpi_eligible"])
+
     def test_ai_totals_have_no_position(self):
         out = gsc_pull.generative_ai_totals([{"clicks": 2, "impressions": 80},
                                              {"clicks": 1, "impressions": 20}])
@@ -54,15 +65,18 @@ class GenerativeAISearchConsoleTests(unittest.TestCase):
     def test_north_star_keeps_scope_window_and_privacy_limits(self):
         out = north_star.generative_ai_snapshot({"generative_ai": {
             "status": "ok", "scope": "generativeAi", "type": "web",
-            "window": {"start": "2026-12-01", "end": "2026-12-13"}, "data_state": "all",
+            "window": {"start": "2026-12-01", "end": "2026-12-15"}, "data_state": "all",
             "property_tz": "America/Los_Angeles", "pulled_at_property_tz": "2026-12-16T01:00:00-08:00",
             "first_incomplete_date": "2026-12-14",
+            "data_quality": {"status": "incomplete", "kpi_eligible": False, "first_incomplete_date": "2026-12-14"},
             "property_totals": {"row_status": "rows_returned", "clicks": 4, "impressions": 120, "ctr_pct": 3.33},
             "rows_returned": {"pages": 3}, "query_privacy_note": "privacy"
         }})
         self.assertTrue(out["available"])
         self.assertEqual((out["clicks"], out["impressions"]), (4, 120))
         self.assertEqual(out["first_incomplete_date"], "2026-12-14")
+        self.assertFalse(out["kpi_eligible"])
+        self.assertEqual(out["data_quality"]["status"], "incomplete")
         self.assertFalse(out["average_position_available"])
         self.assertFalse(out["query_breakdown_available"])
 
