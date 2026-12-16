@@ -32,13 +32,18 @@
 """
 
 import argparse
+import datetime as dt
 import glob
 import json
 import os
 import re
 import sys
+import math
+from urllib.parse import urlsplit
 
 WS = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+GSC_PROPERTY = "sc-domain:anaricharge.com"
+MAX_GSC_SOURCE_AGE_DAYS = 7
 
 STOP = set("""
 ev evs charging charge charger chargers station stations dc fast ac
@@ -65,11 +70,20 @@ def newest(pattern):
 
 
 
-def newest_gsc():
-    """只认 gsc-YYYYMMDD.json，避免 gsc-cannibal-* / gsc-week-* 这类派生文件抢先。"""
-    files = [f for f in glob.glob(os.path.join(WS, "08-execution", "gsc-*.json"))
+def newest_gsc(workspace=WS, now=None):
+    """Choose the latest valid Anari snapshot by data-window end, then generation time."""
+    files = [f for f in glob.glob(os.path.join(workspace, "08-execution", "gsc-*.json"))
              if re.fullmatch(r"gsc-\d{8}\.json", os.path.basename(f))]
-    return sorted(files)[-1] if files else None
+    candidates = []
+    for path in files:
+        try:
+            snapshot, _, _ = load_gsc(path, now=now)
+            generated = _parse_timestamp(snapshot.get("generated_at"))
+            end = dt.date.fromisoformat(snapshot["window"]["end"])
+            candidates.append(((end, generated), path))
+        except (OSError, ValueError, TypeError):
+            continue
+    return max(candidates, key=lambda item: item[0])[1] if candidates else None
 
 
 def tokens(text):
@@ -87,14 +101,110 @@ def tokens(text):
 
 
 def path_of(url):
-    p = re.sub(r"^https?://(?:www\.)?anaricharge\.com", "", url)
-    return (p.rstrip("/") or "/")
+    parsed = urlsplit(str(url or ""))
+    host = (parsed.hostname or "").lower()
+    if parsed.scheme.lower() not in ("http", "https") or not host:
+        return None
+    if host != "anaricharge.com" and not host.endswith(".anaricharge.com"):
+        return None
+    return (parsed.path or "/").rstrip("/") or "/"
 
 
-def load_gsc(path):
-    d = json.load(open(path))
-    queries = d.get("queries") or []
-    pages = d.get("pages") or []
+def _gsc_count(row, key):
+    value = row.get(key)
+    if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+        raise ValueError("GSC row %s must be a non-negative integer" % key)
+    return value
+
+
+def _validate_gsc_row(row, kind):
+    if not isinstance(row, dict):
+        raise ValueError("GSC %s rows must be objects" % kind)
+    key = "query" if kind == "query" else "page"
+    if not isinstance(row.get(key), str) or not row[key].strip():
+        raise ValueError("GSC %s row requires a non-empty %s" % (kind, key))
+    if kind == "page" and path_of(row[key]) is None:
+        raise ValueError("GSC page URL must belong to anaricharge.com or a subdomain")
+    clicks = _gsc_count(row, "clicks")
+    impressions = _gsc_count(row, "impressions")
+    if clicks > impressions:
+        raise ValueError("GSC row clicks cannot exceed impressions")
+    position = row.get("position")
+    if isinstance(position, bool) or not isinstance(position, (int, float)):
+        raise ValueError("GSC row position must be numeric")
+    if not math.isfinite(float(position)) or position < 0:
+        raise ValueError("GSC row position must be finite and non-negative")
+
+
+def _parse_timestamp(value):
+    if not isinstance(value, str) or not value.strip():
+        return None
+    try:
+        stamp = dt.datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+    except (TypeError, ValueError, OverflowError):
+        return None
+    if stamp.tzinfo is None:
+        stamp = stamp.replace(tzinfo=dt.timezone.utc)
+    return stamp.astimezone(dt.timezone.utc)
+
+
+def load_gsc(path, max_age_days=MAX_GSC_SOURCE_AGE_DAYS, now=None):
+    """Load only the Anari property with a fresh snapshot and fresh complete window."""
+    if isinstance(max_age_days, bool) or not isinstance(max_age_days, int) or max_age_days < 0:
+        raise ValueError("max_age_days must be a non-negative integer")
+    with open(path, encoding="utf-8") as f:
+        d = json.load(f)
+    if not isinstance(d, dict):
+        raise ValueError("GSC snapshot must be a JSON object")
+    if d.get("property") != GSC_PROPERTY:
+        raise ValueError("GSC property must be %s; refusing cross-property demand data" % GSC_PROPERTY)
+    if d.get("auth") != "ok":
+        raise ValueError("GSC auth is not confirmed; demand is unknown, not zero")
+    if d.get("gsc_error"):
+        raise ValueError("GSC API error; refusing to interpret missing rows as zero: %s" % d["gsc_error"])
+    method = d.get("method") or {}
+    if not isinstance(method, dict):
+        raise ValueError("GSC method metadata must be an object")
+    if method.get("data_state") not in ("all", "final"):
+        raise ValueError("GSC data_state is missing or unknown")
+    if method.get("warning"):
+        raise ValueError("GSC window is incomplete: %s" % method["warning"])
+    window = d.get("window")
+    if not isinstance(window, dict) or not window.get("start") or not window.get("end"):
+        raise ValueError("GSC snapshot has no valid date window")
+    try:
+        start_date = dt.date.fromisoformat(window["start"])
+        end_date = dt.date.fromisoformat(window["end"])
+        property_today = dt.date.fromisoformat(method.get("property_today", ""))
+    except (TypeError, ValueError):
+        raise ValueError("GSC window and method.property_today must contain ISO dates") from None
+    if start_date > end_date:
+        raise ValueError("GSC window start is after end")
+    if end_date >= property_today:
+        raise ValueError("GSC window reaches property-local today; last days may be incomplete")
+    window_age_days = (property_today - end_date).days
+    if window_age_days > max_age_days:
+        raise ValueError("GSC window end is stale (%d days; maximum %d)" % (window_age_days, max_age_days))
+    generated = _parse_timestamp(d.get("generated_at"))
+    reference = now or dt.datetime.now(dt.timezone.utc)
+    if reference.tzinfo is None:
+        reference = reference.replace(tzinfo=dt.timezone.utc)
+    else:
+        reference = reference.astimezone(dt.timezone.utc)
+    if generated is None:
+        raise ValueError("GSC generated_at is missing or invalid")
+    snapshot_age = (reference - generated).total_seconds() / 86400
+    if snapshot_age < 0:
+        raise ValueError("GSC generated_at is in the future")
+    if snapshot_age > max_age_days:
+        raise ValueError("GSC snapshot is stale (%.2f days; maximum %d)" % (snapshot_age, max_age_days))
+    queries, pages = d.get("queries"), d.get("pages")
+    if not isinstance(queries, list) or not isinstance(pages, list):
+        raise ValueError("GSC snapshot must contain query and page arrays")
+    for q in queries:
+        _validate_gsc_row(q, "query")
+    for p in pages:
+        _validate_gsc_row(p, "page")
     merged = {}
     for p in pages:
         k = path_of(p["page"])
@@ -197,7 +307,6 @@ def main():
     for it in q.get("items", []):
         if it.get("status") in ("done", "merged"):
             continue
-            continue
         r = score_item(it, queries, pages)
         r["queue_status"] = it.get("status")
         rows.append(r)
@@ -240,7 +349,13 @@ def main():
         print(f"wrote demand_check → {os.path.basename(qpath)}")
 
     if a.json:
-        json.dump({"queue": qpath, "gsc": gpath, "rows": rows},
+        json.dump({"schema_version": "topic-demand-gate-v1", "generated_at": g.get("generated_at"), "window": win,
+                    "source_quality": {"auth": g.get("auth"), "property": g.get("property"),
+                                       "data_state": (g.get("method") or {}).get("data_state"),
+                                       "property_tz": (g.get("method") or {}).get("property_tz"),
+                                       "property_today": (g.get("method") or {}).get("property_today"),
+                                       "warning": (g.get("method") or {}).get("warning")},
+                    "query_count": len(queries), "page_count": len(pages), "queue": qpath, "gsc": gpath, "rows": rows},
                   open(a.json, "w"), ensure_ascii=False, indent=1)
         print(f"json → {a.json}")
 

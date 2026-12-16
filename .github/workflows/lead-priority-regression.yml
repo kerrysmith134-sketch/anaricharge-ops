@@ -1,0 +1,66 @@
+name: Lead Priority Regression
+
+on:
+  pull_request:
+    paths:
+      - "scripts/metrics/lead_priority.py"
+      - "scripts/metrics/test_lead_priority.py"
+      - "scripts/metrics/commercial_topic_priority.py"
+      - "scripts/metrics/test_commercial_topic_priority.py"
+      - "scripts/metrics/opportunity_rank.py"
+      - "scripts/metrics/test_opportunity_rank.py"
+      - "scripts/metrics/topic_demand_gate.py"
+      - "scripts/metrics/test_topic_demand_gate.py"
+      - "scripts/metrics/d1_auth_health.py"
+      - "scripts/metrics/d1_query.py"
+      - "scripts/metrics/production_readiness.py"
+      - "scripts/metrics/test_production_readiness.py"
+      - ".github/workflows/lead-priority-regression.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/metrics/lead_priority.py"
+      - "scripts/metrics/test_lead_priority.py"
+      - "scripts/metrics/commercial_topic_priority.py"
+      - "scripts/metrics/test_commercial_topic_priority.py"
+      - "scripts/metrics/opportunity_rank.py"
+      - "scripts/metrics/test_opportunity_rank.py"
+      - "scripts/metrics/topic_demand_gate.py"
+      - "scripts/metrics/test_topic_demand_gate.py"
+      - "scripts/metrics/d1_auth_health.py"
+      - "scripts/metrics/d1_query.py"
+      - "scripts/metrics/production_readiness.py"
+      - "scripts/metrics/test_production_readiness.py"
+      - ".github/workflows/lead-priority-regression.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lead-priority-regression-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  regression:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Compile
+        run: |
+          python -m py_compile \
+            scripts/metrics/lead_priority.py scripts/metrics/test_lead_priority.py \
+            scripts/metrics/commercial_topic_priority.py scripts/metrics/test_commercial_topic_priority.py \
+            scripts/metrics/opportunity_rank.py scripts/metrics/test_opportunity_rank.py \
+            scripts/metrics/topic_demand_gate.py scripts/metrics/test_topic_demand_gate.py \
+            scripts/metrics/d1_auth_health.py scripts/metrics/d1_query.py \
+            scripts/metrics/production_readiness.py scripts/metrics/test_production_readiness.py
+      - name: Run offline regression tests
+        run: python -m unittest -v scripts.metrics.test_lead_priority scripts.metrics.test_commercial_topic_priority scripts.metrics.test_opportunity_rank scripts.metrics.test_topic_demand_gate scripts.metrics.test_production_readiness
