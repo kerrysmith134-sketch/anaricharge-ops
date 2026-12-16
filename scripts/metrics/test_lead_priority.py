@@ -180,10 +180,44 @@ class LeadPriorityTests(unittest.TestCase):
             self.assertEqual(report["sales_eligible_records"], 0, value)
             self.assertEqual(report["current_saqo"], 0, value)
 
-    def test_report_omits_old_records_outside_cohort(self):
+    def test_report_omits_old_records_outside_cohort_but_discloses_them(self):
         old = record(created_at="2026-01-01T00:00:00+00:00")
         out = P.build_feedback_report([old], days=30, as_of=dt.datetime(2026, 12, 16, tzinfo=dt.timezone.utc))
         self.assertEqual(out["records"], 0)
+        self.assertEqual(out["ledger_records_total"], 1)
+        self.assertEqual(out["records_outside_window"], 1)
+        self.assertEqual(out["cohort_status"], "no_records_in_window")
+
+    def test_report_fails_closed_on_invalid_timestamps_instead_of_dropping_rows(self):
+        for created_at in ("", None, "not-a-date"):
+            with self.subTest(created_at=created_at):
+                with self.assertRaisesRegex(ValueError, "invalid_created_at=1"):
+                    P.build_feedback_report(
+                        [record(created_at=created_at)],
+                        as_of=dt.datetime(2026, 12, 16, tzinfo=dt.timezone.utc),
+                    )
+
+    def test_report_fails_closed_on_invalid_pipeline_amounts_and_statuses(self):
+        for amount in (True, -1, 10.5, "10.25", "not-a-number", float("nan"), float("inf")):
+            with self.subTest(amount=amount):
+                with self.assertRaisesRegex(ValueError, "invalid_pipeline_value=1"):
+                    P.build_feedback_report(
+                        [record(pipeline_value=amount)],
+                        as_of=dt.datetime(2026, 12, 16, tzinfo=dt.timezone.utc),
+                    )
+        with self.assertRaisesRegex(ValueError, "unknown_status=1"):
+            P.build_feedback_report(
+                [record(status="mql-ish")],
+                as_of=dt.datetime(2026, 12, 16, tzinfo=dt.timezone.utc),
+            )
+
+    def test_report_accepts_exact_whole_usd_numeric_strings_without_float_truncation(self):
+        complete = {key: True for key in P.QUAL_KEYS}
+        row = record(status="won", pipeline_value="25000.00", qualification=complete)
+        out = P.build_feedback_report(
+            [row], as_of=dt.datetime(2026, 12, 16, tzinfo=dt.timezone.utc)
+        )
+        self.assertEqual(out["confirmed_pipeline_usd"], 25000)
 
     def test_external_content_path_does_not_collapse_into_first_party_path(self):
         complete = {key: True for key in P.QUAL_KEYS}

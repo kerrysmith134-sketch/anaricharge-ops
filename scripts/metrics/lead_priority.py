@@ -11,12 +11,14 @@ import json
 import os
 import re
 import sys
+from decimal import Decimal, InvalidOperation
 from urllib.parse import urlsplit
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WS = os.path.dirname(os.path.dirname(HERE))
 DEFAULT_LEDGER = os.path.join(WS, "08-execution", "inquiry", "lifecycle.jsonl")
 QUAL_KEYS = ("real_contact", "icp", "market", "need", "trigger", "accepted")
+VALID_LIFECYCLE_STATUSES = {"new", "mql", "sal", "saqo", "won", "lost", "disqualified"}
 CLOSED = {"won", "lost", "disqualified"}
 
 SEGMENTS = {
@@ -43,6 +45,63 @@ def _txt(v):
     if isinstance(v, (dict, list)):
         return json.dumps(v, ensure_ascii=False, sort_keys=True)
     return str(v).strip()
+
+
+def parse_lifecycle_timestamp(value):
+    """Parse lifecycle timestamps consistently; naive values are interpreted as UTC."""
+    raw = _txt(value)
+    if not raw:
+        return None
+    try:
+        stamp = dt.datetime.fromisoformat(raw.replace("Z", "+00:00"))
+    except (TypeError, ValueError, OverflowError):
+        return None
+    if stamp.tzinfo is None:
+        stamp = stamp.replace(tzinfo=dt.timezone.utc)
+    return stamp.astimezone(dt.timezone.utc)
+
+
+def pipeline_value_usd(value):
+    """Return an exact non-negative whole-USD amount or reject the record."""
+    if value is None or value == "":
+        value = 0
+    if isinstance(value, bool):
+        raise ValueError("pipeline_value must be a non-negative whole-USD amount")
+    try:
+        amount = Decimal(str(value).strip())
+    except (InvalidOperation, TypeError, ValueError):
+        raise ValueError("pipeline_value must be a non-negative whole-USD amount") from None
+    if not amount.is_finite() or amount < 0 or amount != amount.to_integral_value():
+        raise ValueError("pipeline_value must be a non-negative whole-USD amount")
+    return int(amount)
+
+
+def validate_feedback_records(records):
+    """Reject malformed ledger rows before cohort filtering or commercial aggregation."""
+    invalid_rows = 0
+    invalid_timestamps = 0
+    invalid_pipeline_values = 0
+    unknown_statuses = 0
+    for row in records:
+        if not isinstance(row, dict):
+            invalid_rows += 1
+            continue
+        if parse_lifecycle_timestamp(row.get("created_at")) is None:
+            invalid_timestamps += 1
+        status = str(row.get("status") or "new")
+        if status not in VALID_LIFECYCLE_STATUSES:
+            unknown_statuses += 1
+        try:
+            pipeline_value_usd(row.get("pipeline_value", 0))
+        except ValueError:
+            invalid_pipeline_values += 1
+    if invalid_rows or invalid_timestamps or invalid_pipeline_values or unknown_statuses:
+        raise ValueError(
+            "lifecycle integrity failure (counts only): "
+            "invalid_rows=%d; invalid_created_at=%d; "
+            "invalid_pipeline_value=%d; unknown_status=%d"
+            % (invalid_rows, invalid_timestamps, invalid_pipeline_values, unknown_statuses)
+        )
 
 
 def _all_text(row, fields):
@@ -217,7 +276,7 @@ def _group(rows, key_fn):
         g["status_counts"][status] = g["status_counts"].get(status, 0) + 1
         if status in ("saqo", "won"):
             g["saqo_current"] += 1
-            g["pipeline_usd_confirmed"] += max(0, int(row.get("pipeline_value") or 0))
+            g["pipeline_usd_confirmed"] += pipeline_value_usd(row.get("pipeline_value", 0))
         if status == "won":
             g["won"] += 1
         if status in ("lost", "disqualified"):
@@ -227,18 +286,23 @@ def _group(rows, key_fn):
 
 def build_feedback_report(records, days=90, as_of=None):
     """Aggregate lifecycle and content-source evidence; intentionally computes no rates."""
+    if isinstance(days, bool) or not isinstance(days, int) or days < 1:
+        raise ValueError("days must be a positive integer")
+    rows = list(records)
+    validate_feedback_records(rows)
     as_of = as_of or dt.datetime.now(dt.timezone.utc)
     if isinstance(as_of, dt.date) and not isinstance(as_of, dt.datetime):
         as_of = dt.datetime.combine(as_of, dt.time.min, tzinfo=dt.timezone.utc)
+    if not isinstance(as_of, dt.datetime):
+        raise ValueError("as_of must be a date or datetime")
+    if as_of.tzinfo is None:
+        as_of = as_of.replace(tzinfo=dt.timezone.utc)
+    else:
+        as_of = as_of.astimezone(dt.timezone.utc)
     cutoff = as_of - dt.timedelta(days=days)
     recent = []
-    for row in records:
-        try:
-            stamp = dt.datetime.fromisoformat(_txt(row.get("created_at")).replace("Z", "+00:00"))
-            if stamp.tzinfo is None:
-                stamp = stamp.replace(tzinfo=dt.timezone.utc)
-        except ValueError:
-            continue
+    for row in rows:
+        stamp = parse_lifecycle_timestamp(row.get("created_at"))
         if stamp >= cutoff:
             recent.append(row)
 
@@ -259,7 +323,7 @@ def build_feedback_report(records, days=90, as_of=None):
             status = row.get("status")
             if status in ("saqo", "won"):
                 g["saqo_current"] += 1
-                g["pipeline_usd_confirmed"] += max(0, int(row.get("pipeline_value") or 0))
+                g["pipeline_usd_confirmed"] += pipeline_value_usd(row.get("pipeline_value", 0))
             if status == "won":
                 g["won"] += 1
             if status in ("lost", "disqualified"):
@@ -300,6 +364,9 @@ def build_feedback_report(records, days=90, as_of=None):
     return {
         "generated_at": as_of.isoformat(timespec="seconds"),
         "window_days": days, "cohort_since": cutoff.isoformat(timespec="seconds"),
+        "ledger_records_total": len(rows),
+        "records_outside_window": len(rows) - len(recent),
+        "cohort_status": "no_records_in_window" if not recent else "observations_present",
         "records": len(recent), "sales_eligible_records": len(eligible),
         "held_for_intake_review": len(held),
         "held_for_qualification_integrity": len(qualification_held),
@@ -309,7 +376,7 @@ def build_feedback_report(records, days=90, as_of=None):
                                       for s in sorted({r.get("status") or "unknown" for r in recent})},
         "current_saqo": sum(1 for r in feedback_eligible if r.get("status") in ("saqo", "won")),
         "won": sum(1 for r in feedback_eligible if r.get("status") == "won"),
-        "confirmed_pipeline_usd": sum(max(0, int(r.get("pipeline_value") or 0))
+        "confirmed_pipeline_usd": sum(pipeline_value_usd(r.get("pipeline_value", 0))
                                       for r in feedback_eligible if r.get("status") in ("saqo", "won")),
         "qualification_unknown_counts": gaps,
         "segment_feedback": dict(sorted(segments.items(), key=lambda item: (-item[1]["saqo_current"], -item[1]["records"], item[0]))),

@@ -92,11 +92,12 @@ class ProductionReadinessTests(unittest.TestCase):
         rows = [
             ledger_record("bad-date", created_at="not-a-date"),
             ledger_record("bad-amount", pipeline_value=-100),
+            ledger_record("fractional-amount", pipeline_value=10.5),
         ]
         self.ledger.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
         report = R.build_report(self.ledger, self.gsc, now=NOW)
         self.assertEqual(report["checks"]["lifecycle_ledger"]["invalid_created_at"], 1)
-        self.assertEqual(report["checks"]["lifecycle_ledger"]["invalid_pipeline_values"], 1)
+        self.assertEqual(report["checks"]["lifecycle_ledger"]["invalid_pipeline_values"], 2)
         self.assertFalse(report["checks"]["lifecycle_ledger"]["ok"])
 
     def test_external_source_paths_do_not_expose_or_merge_customer_data(self):
@@ -157,6 +158,46 @@ class ProductionReadinessTests(unittest.TestCase):
         self.assertTrue(ok["ok"])
         self.assertFalse(degraded["ok"])
         self.assertEqual(degraded["status"], "degraded")
+
+    def test_live_probe_uses_api_fallback_only_after_wrangler_fails(self):
+        calls = []
+        def query(path):
+            calls.append(path)
+            return "wrangler unavailable" if path == "wrangler" else None
+
+        live_path, live_error = d1_auth_health.run_live_probe("valid", "present", query)
+        self.assertEqual(calls, ["wrangler", "api"])
+        self.assertEqual((live_path, live_error), ("api", None))
+        self.assertEqual(d1_auth_health.classify_health("valid", live_path, live_error), ("DEGRADED", 1))
+
+    def test_live_probe_does_not_call_api_after_successful_oauth(self):
+        calls = []
+        def query(path):
+            calls.append(path)
+            return None
+
+        live_path, live_error = d1_auth_health.run_live_probe("valid", "present", query)
+        self.assertEqual(calls, ["wrangler"])
+        self.assertEqual((live_path, live_error), ("wrangler", None))
+        self.assertEqual(d1_auth_health.classify_health("valid", live_path, live_error), ("OK", 0))
+
+    def test_live_probe_uses_api_only_when_oauth_is_not_usable_and_never_invents_success(self):
+        calls = []
+        def failed_api(path):
+            calls.append(path)
+            return "api unavailable"
+
+        live_path, live_error = d1_auth_health.run_live_probe("expired", "present", failed_api)
+        self.assertEqual(calls, ["api"])
+        self.assertIsNone(live_path)
+        self.assertEqual(live_error, "api unavailable")
+        self.assertEqual(d1_auth_health.classify_health("expired", live_path, live_error), ("DOWN", 2))
+
+        calls.clear()
+        live_path, live_error = d1_auth_health.run_live_probe("missing", "missing", failed_api)
+        self.assertEqual(calls, [])
+        self.assertIsNone(live_path)
+        self.assertEqual(live_error, "no usable D1 credential found")
 
     def test_health_classifier_does_not_treat_a_present_token_as_a_live_read(self):
         self.assertEqual(d1_auth_health.classify_health("valid", "wrangler", None), ("OK", 0))

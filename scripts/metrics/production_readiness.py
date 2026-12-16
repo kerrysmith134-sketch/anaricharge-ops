@@ -10,7 +10,6 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
-import math
 import os
 import subprocess
 import sys
@@ -89,16 +88,10 @@ def check_ledger(path: Path, now=None):
             intake not in INTAKE_ALLOWED or not all(q.get(key) is True for key in lead_priority.QUAL_KEYS)
         ):
             saqo_anomalies += 1
-        value = record.get("pipeline_value", 0)
-        if isinstance(value, bool):
+        try:
+            lead_priority.pipeline_value_usd(record.get("pipeline_value", 0))
+        except ValueError:
             invalid_pipeline_values += 1
-        else:
-            try:
-                number = float(value or 0)
-                if not math.isfinite(number) or number < 0:
-                    invalid_pipeline_values += 1
-            except (TypeError, ValueError):
-                invalid_pipeline_values += 1
     if unknown_statuses:
         errors.append("unknown lifecycle statuses: %d" % unknown_statuses)
     if unknown_intake_states:

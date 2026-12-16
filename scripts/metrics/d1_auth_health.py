@@ -95,6 +95,26 @@ def can_query(via):
         return "%s" % type(exc).__name__
 
 
+def run_live_probe(oauth, token_status, query_fn=None):
+    """Probe OAuth first, then explicitly fall back to API token; return only path and error."""
+    query_fn = query_fn or can_query
+    live_path = None
+    live_error = None
+    if oauth == "valid":
+        live_error = query_fn("wrangler")
+        if live_error is None:
+            live_path = "wrangler"
+    if live_path is None and token_status == "present":
+        api_error = query_fn("api")
+        if api_error is None:
+            live_path, live_error = "api", None
+        else:
+            live_error = api_error
+    if live_path is None and live_error is None:
+        live_error = "no usable D1 credential found"
+    return live_path, live_error
+
+
 def classify_health(oauth, live_path, live_error):
     if live_error is None and live_path == "wrangler" and oauth == "valid":
         return "OK", 0
@@ -115,20 +135,7 @@ def main(argv=None):
     oauth, expiration, minutes_left = oauth_state()
     token_status, token_path, token_length = token_state()
 
-    live_path = None
-    live_error = None
-    if oauth == "valid":
-        live_error = can_query("wrangler")
-        if live_error is None:
-            live_path = "wrangler"
-    if live_path is None and token_status == "present":
-        api_error = can_query("api")
-        if api_error is None:
-            live_path, live_error = "api", None
-        else:
-            live_error = api_error
-    if live_path is None and live_error is None:
-        live_error = "no usable D1 credential found"
+    live_path, live_error = run_live_probe(oauth, token_status)
 
     level, code = classify_health(oauth, live_path, live_error)
     if args.json:
