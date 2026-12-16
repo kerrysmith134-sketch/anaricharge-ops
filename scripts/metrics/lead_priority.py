@@ -168,6 +168,7 @@ def _path_key(value):
     raw = _txt(value)
     if not raw:
         return "(unknown)"
+    is_absolute_url = "://" in raw or raw.startswith("//")
     if raw.startswith("//"):
         parsed = urlsplit("https:" + raw)
     elif "://" in raw:
@@ -175,9 +176,9 @@ def _path_key(value):
     else:
         parsed = urlsplit("https://placeholder.invalid/" + raw.lstrip("/"))
     host = (parsed.hostname or "").lower()
-    if host and host != "anaricharge.com" and not host.endswith(".anaricharge.com"):
-        return "(external:%s)" % host
-    if "://" in raw or raw.startswith("//"):
+    if is_absolute_url:
+        if host and host != "anaricharge.com" and not host.endswith(".anaricharge.com"):
+            return "(external:%s)" % host
         if parsed.scheme.lower() not in ("http", "https") or not host:
             return "(invalid_source)"
     return (parsed.path or "/").rstrip("/") or "/"
