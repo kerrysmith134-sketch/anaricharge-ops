@@ -69,6 +69,16 @@ def intake_review_eligible(row):
     return intake_review_state(row) in ("not_required", "approved")
 
 
+def qualification_integrity_issues(row):
+    """SAQO/Won statuses require all six qualification flags to be explicit True."""
+    if row.get("status") not in ("saqo", "won"):
+        return []
+    qualification = row.get("qualification")
+    if not isinstance(qualification, dict):
+        qualification = {}
+    return [key for key in QUAL_KEYS if qualification.get(key) is not True]
+
+
 def assess_lead(row):
     """Score explicit fit and intent separately; unknown fields remain unknown."""
     q = row.get("qualification") or {}
@@ -101,9 +111,12 @@ def assess_lead(row):
     status = row.get("status") or "new"
     eligible = intake_review_eligible(row)
     fit_score, intent_score = sum(fit.values()), sum(intent.values())
+    integrity_issues = qualification_integrity_issues(row)
 
     if not eligible:
         priority, action = "HOLD_INTAKE_REVIEW", "先完成人工 intake 复核；不得进入销售处理或 CRM 同步。"
+    elif integrity_issues:
+        priority, action = "HOLD_QUALIFICATION_INTEGRITY", "SAQO/Won 记录缺少六条件完整证据；先修复账本并保留审计记录，不得进入商业反馈统计。"
     elif status in CLOSED:
         priority, action = "CLOSED_NO_AUTO_ACTION", "已结案；仅将核实过的丢失/成交原因用于反馈，不自动重开。"
     elif fit_score >= 60 and intent_score >= 60:
@@ -133,7 +146,8 @@ def assess_lead(row):
             "timeline_signal": timeline.group(0) if timeline else None,
             "negative_context_present": negative_context,
         },
-        "negative_signals": negative, "priority": priority,
+        "negative_signals": negative, "qualification_integrity_issues": integrity_issues,
+        "priority": priority,
         "recommended_next_action": action,
         "sales_acceptance_confirmed": q.get("accepted") is True,
         "saqo_gate_passed": all(q.get(k) is True for k in QUAL_KEYS) and eligible,
@@ -230,13 +244,15 @@ def build_feedback_report(records, days=90, as_of=None):
 
     eligible = [r for r in recent if intake_review_eligible(r)]
     held = [r for r in recent if not intake_review_eligible(r)]
+    qualification_held = [r for r in eligible if qualification_integrity_issues(r)]
+    feedback_eligible = [r for r in eligible if not qualification_integrity_issues(r)]
     intake_hold_reasons = {}
     for row in held:
         raw_state = row.get("intake_review")
         reason = "empty_explicit_value" if raw_state == "" else str(raw_state or "unknown_explicit_value")
         intake_hold_reasons[reason] = intake_hold_reasons.get(reason, 0) + 1
     segments = {}
-    for row in eligible:
+    for row in feedback_eligible:
         for name in detect_segments(row):
             g = segments.setdefault(name, {"records": 0, "saqo_current": 0, "won": 0, "lost": 0, "pipeline_usd_confirmed": 0})
             g["records"] += 1
@@ -249,10 +265,10 @@ def build_feedback_report(records, days=90, as_of=None):
             if status in ("lost", "disqualified"):
                 g["lost"] += 1
 
-    by_project = _group(eligible, lambda r: "|".join(detect_products(r)) or "unclassified")
-    by_content = _group(eligible, lambda r: _path_key(r.get("content_path")))
+    by_project = _group(feedback_eligible, lambda r: "|".join(detect_products(r)) or "unclassified")
+    by_content = _group(feedback_eligible, lambda r: _path_key(r.get("content_path")))
     losses = {}
-    for row in eligible:
+    for row in feedback_eligible:
         reason = _terminal_reason(row)
         if reason:
             losses[reason] = losses.get(reason, 0) + 1
@@ -276,7 +292,9 @@ def build_feedback_report(records, days=90, as_of=None):
         for key, value in by_project.items()
     ]
     scored = [assess_lead(r) for r in recent]
-    queue = [a for a in scored if a["priority"] not in ("HOLD_INTAKE_REVIEW", "CLOSED_NO_AUTO_ACTION")]
+    queue = [a for a in scored if a["priority"] not in (
+        "HOLD_INTAKE_REVIEW", "HOLD_QUALIFICATION_INTEGRITY", "CLOSED_NO_AUTO_ACTION"
+    )]
     queue.sort(key=lambda a: (-a["lead_fit_score"], -a["lead_intent_score"], a["submission_id"]))
 
     return {
@@ -284,12 +302,15 @@ def build_feedback_report(records, days=90, as_of=None):
         "window_days": days, "cohort_since": cutoff.isoformat(timespec="seconds"),
         "records": len(recent), "sales_eligible_records": len(eligible),
         "held_for_intake_review": len(held),
+        "held_for_qualification_integrity": len(qualification_held),
+        "feedback_eligible_records": len(feedback_eligible),
         "intake_review_hold_reasons": dict(sorted(intake_hold_reasons.items())),
         "status_counts_all_records": {s: sum(1 for r in recent if r.get("status") == s)
                                       for s in sorted({r.get("status") or "unknown" for r in recent})},
-        "current_saqo": sum(1 for r in eligible if r.get("status") in ("saqo", "won")),
-        "won": sum(1 for r in eligible if r.get("status") == "won"),
-        "confirmed_pipeline_usd": sum(max(0, int(r.get("pipeline_value") or 0)) for r in eligible if r.get("status") in ("saqo", "won")),
+        "current_saqo": sum(1 for r in feedback_eligible if r.get("status") in ("saqo", "won")),
+        "won": sum(1 for r in feedback_eligible if r.get("status") == "won"),
+        "confirmed_pipeline_usd": sum(max(0, int(r.get("pipeline_value") or 0))
+                                      for r in feedback_eligible if r.get("status") in ("saqo", "won")),
         "qualification_unknown_counts": gaps,
         "segment_feedback": dict(sorted(segments.items(), key=lambda item: (-item[1]["saqo_current"], -item[1]["records"], item[0]))),
         "segment_counts_may_overlap": True,
@@ -298,7 +319,8 @@ def build_feedback_report(records, days=90, as_of=None):
         "lost_reasons": dict(sorted(losses.items(), key=lambda item: (-item[1], item[0]))),
         "priority_review_queue": queue[:20],
         "sample_policy": {"minimum_n_for_rate": 5, "conversion_rates": "not_computed",
-                          "reason": "Low or immature cohorts are descriptive; use counts and lifecycle outcomes first."},
+                          "reason": "Low or immature cohorts are descriptive; use counts and lifecycle outcomes first.",
+                           "qualification_integrity": "SAQO/Won records missing any of six explicit True flags are held out of all commercial feedback."},
         "interpretation": "Lead Fit and Intent are triage scores, not Deal Probability or SAQO. Text-matched segments are candidates, not verified classifications. D1 intake and human lifecycle decisions remain authoritative."
     }
 

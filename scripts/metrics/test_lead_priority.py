@@ -118,6 +118,36 @@ class LeadPriorityTests(unittest.TestCase):
         self.assertEqual((out["records"], out["sales_eligible_records"], out["held_for_intake_review"]), (1, 0, 1))
         self.assertEqual((out["current_saqo"], out["confirmed_pipeline_usd"]), (0, 0))
 
+    def test_saqo_and_won_with_incomplete_qualification_are_held_out_of_feedback(self):
+        complete = {k: True for k in P.QUAL_KEYS}
+        invalid_saqo = dict(complete, accepted=False)
+        rows = [
+            record("invalid-saqo", status="saqo", qualification=invalid_saqo,
+                   content_path="/solutions/cpo", pipeline_value=50000),
+            record("valid-won", status="won", qualification=complete,
+                   content_path="/solutions/cpo", pipeline_value=25000),
+            record("invalid-won", status="won", qualification={k: True for k in P.QUAL_KEYS if k != "trigger"},
+                   content_path="/solutions/bess", pipeline_value=90000),
+        ]
+        out = P.build_feedback_report(rows, as_of=dt.datetime(2026, 12, 16, tzinfo=dt.timezone.utc))
+        self.assertEqual(out["sales_eligible_records"], 3)
+        self.assertEqual(out["feedback_eligible_records"], 1)
+        self.assertEqual(out["held_for_qualification_integrity"], 2)
+        self.assertEqual((out["current_saqo"], out["won"], out["confirmed_pipeline_usd"]), (1, 1, 25000))
+        paths = {row["path"]: row for row in out["content_path_feedback"]}
+        self.assertEqual(set(paths), {"/solutions/cpo"})
+        self.assertEqual(paths["/solutions/cpo"]["won"], 1)
+        by_id = {row["submission_id"]: row for row in out["priority_review_queue"]}
+        self.assertNotIn("invalid-saqo", by_id)
+        self.assertNotIn("invalid-won", by_id)
+
+    def test_assessment_holds_saqo_status_when_six_condition_evidence_is_incomplete(self):
+        row = record(status="saqo", qualification={"real_contact": True, "icp": True})
+        out = P.assess_lead(row)
+        self.assertEqual(out["priority"], "HOLD_QUALIFICATION_INTEGRITY")
+        self.assertEqual(out["qualification_integrity_issues"],
+                         ["market", "need", "trigger", "accepted"])
+
     def test_blank_and_unknown_intake_states_are_held_consistently(self):
         complete = {k: True for k in P.QUAL_KEYS}
         rows = [
