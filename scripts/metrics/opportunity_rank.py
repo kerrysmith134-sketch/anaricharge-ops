@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Rank page-level CTR opportunities from the latest complete GSC snapshots."""
 import argparse
+import datetime as dt
 import glob
 import json
 import os
 from pathlib import Path
 
 DEFAULT_WORKSPACE = os.environ.get("ANARICHARGE_SITE_WORKSPACE", "/Users/kerrychu/anari-charge-website")
+GSC_PROPERTY = "sc-domain:anaricharge.com"
+MAX_GSC_SOURCE_AGE_DAYS = 7
 
 # Position-band expected CTR assumptions are intentionally conservative heuristics.
 BANDS = [
@@ -24,8 +27,27 @@ def expected_ctr(pos):
     return 0.001
 
 
-def latest_gsc(workspace):
-    """Select by the latest declared data-window end, not filename ordering."""
+def _parse_timestamp(value):
+    if not isinstance(value, str) or not value.strip():
+        return None
+    try:
+        stamp = dt.datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+    except (TypeError, ValueError, OverflowError):
+        return None
+    if stamp.tzinfo is None:
+        stamp = stamp.replace(tzinfo=dt.timezone.utc)
+    return stamp.astimezone(dt.timezone.utc)
+
+
+def latest_gsc(workspace, max_age_days=MAX_GSC_SOURCE_AGE_DAYS, now=None):
+    """Select only fresh, complete snapshots from the exact Anari Search Console property."""
+    if isinstance(max_age_days, bool) or not isinstance(max_age_days, int) or max_age_days < 0:
+        raise ValueError("max_age_days must be a non-negative integer")
+    reference = now or dt.datetime.now(dt.timezone.utc)
+    if reference.tzinfo is None:
+        reference = reference.replace(tzinfo=dt.timezone.utc)
+    else:
+        reference = reference.astimezone(dt.timezone.utc)
     root = Path(workspace)
     files = glob.glob(str(root / "08-execution" / "gsc-*.json")) + \
             glob.glob(str(root / "08-execution" / "daily" / "gsc-*.json"))
@@ -37,9 +59,13 @@ def latest_gsc(workspace):
             if not isinstance(data, dict):
                 continue
             window = data.get("window") or {}
-            if not isinstance(window, dict):
+            if not isinstance(window, dict) or data.get("property") != GSC_PROPERTY:
                 continue
-            if not isinstance(window.get("end"), str) or not isinstance(data.get("pages"), list):
+            if not isinstance(window.get("start"), str) or not isinstance(window.get("end"), str):
+                continue
+            start_date = dt.date.fromisoformat(window["start"])
+            end_date = dt.date.fromisoformat(window["end"])
+            if start_date > end_date or not isinstance(data.get("pages"), list):
                 continue
             method = data.get("method") or {}
             if not isinstance(method, dict):
@@ -48,6 +74,15 @@ def latest_gsc(workspace):
             if data.get("auth") != "ok" or method.get("data_state") not in ("all", "final"):
                 continue
             if data.get("gsc_error") or method.get("warning"):
+                continue
+            property_today = dt.date.fromisoformat(method.get("property_today", ""))
+            if end_date >= property_today or (property_today - end_date).days > max_age_days:
+                continue
+            generated = _parse_timestamp(data.get("generated_at"))
+            if generated is None:
+                continue
+            snapshot_age = (reference - generated).total_seconds() / 86400
+            if snapshot_age < 0 or snapshot_age > max_age_days:
                 continue
             candidates.append(((window["end"], os.path.getmtime(file_path)), data, file_path))
         except (OSError, ValueError, TypeError):
@@ -117,10 +152,13 @@ def main():
     rows.sort(key=lambda row: -row["opportunity_clicks"])
     total = sum(max(0, row["opportunity_clicks"]) for row in rows)
     method = data.get("method") or {}
-    report = {"source": source, "window": window,
+    report = {"source": source, "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+              "window": window,
               "source_quality": {"auth": data.get("auth") or "legacy_unknown",
+                                 "property": data.get("property"),
                                  "data_state": method.get("data_state", "unknown"),
                                  "property_tz": method.get("property_tz"),
+                                 "property_today": method.get("property_today"),
                                  "warning": method.get("warning")},
               "pages_considered": len(rows),
               "total_opportunity_clicks": round(total, 1), "rows": rows}

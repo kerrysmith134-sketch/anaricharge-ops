@@ -140,6 +140,8 @@ def check_gsc_snapshot(path: Path, max_age_days=7, now=None, require_genai=False
                 "errors": ["GSC snapshot must be an object"]}
     errors = []
     warnings = []
+    if snapshot.get("property") != "sc-domain:anaricharge.com":
+        errors.append("GSC property is not sc-domain:anaricharge.com")
     if snapshot.get("auth") != "ok":
         errors.append("GSC authentication is not confirmed")
     if snapshot.get("gsc_error"):
@@ -153,16 +155,24 @@ def check_gsc_snapshot(path: Path, max_age_days=7, now=None, require_genai=False
     if method.get("warning"):
         errors.append("GSC date window is incomplete")
     window = snapshot.get("window")
+    window_age_days = None
     if not isinstance(window, dict):
         errors.append("GSC date window missing")
     else:
         try:
             start = dt.date.fromisoformat(window.get("start", ""))
             end = dt.date.fromisoformat(window.get("end", ""))
+            property_today = dt.date.fromisoformat(method.get("property_today", ""))
             if start > end:
                 errors.append("GSC date window start is after end")
+            if end >= property_today:
+                errors.append("GSC window reaches property-local today or a future date")
+            else:
+                window_age_days = (property_today - end).days
+                if window_age_days > 7:
+                    errors.append("GSC window end is stale (%d days; maximum 7)" % window_age_days)
         except (TypeError, ValueError):
-            errors.append("GSC date window is invalid")
+            errors.append("GSC date window or method.property_today is invalid")
     if not isinstance(snapshot.get("queries"), list) or not isinstance(snapshot.get("pages"), list):
         errors.append("GSC query/page arrays missing")
     generated = parse_timestamp(snapshot.get("generated_at"))
@@ -208,6 +218,8 @@ def check_gsc_snapshot(path: Path, max_age_days=7, now=None, require_genai=False
         "window": window if isinstance(window, dict) else None,
         "data_state": method.get("data_state"),
         "generated_age_days": age_days,
+        "window_end_age_days": window_age_days,
+        "property": snapshot.get("property"),
         "query_rows": len(snapshot["queries"]) if isinstance(snapshot.get("queries"), list) else None,
         "page_rows": len(snapshot["pages"]) if isinstance(snapshot.get("pages"), list) else None,
         "genai_status": ai_status,

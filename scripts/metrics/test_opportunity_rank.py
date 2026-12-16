@@ -1,3 +1,4 @@
+import datetime as dt
 import json
 import tempfile
 import unittest
@@ -12,7 +13,10 @@ class OpportunityRankTests(unittest.TestCase):
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(json.dumps({
             "auth": "ok",
-            "method": {"data_state": "final", "property_tz": "America/Los_Angeles"},
+            "property": "sc-domain:anaricharge.com",
+            "generated_at": "2026-12-16T10:00:00+00:00",
+            "method": {"data_state": "final", "property_tz": "America/Los_Angeles",
+                       "property_today": "2026-12-16"},
             "window": {"start": "2026-12-01", "end": end},
             "pages": [{"page": "https://www.anaricharge.com/a", "impressions": impressions,
                        "clicks": 0, "position": 8}]
@@ -87,6 +91,22 @@ class OpportunityRankTests(unittest.TestCase):
             target.write_text("[]", encoding="utf-8")
             with self.assertRaises(SystemExit):
                 O.latest_gsc(root)
+
+    def test_wrong_property_and_stale_data_are_never_selected(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            wrong = self._snapshot(root, "08-execution/gsc-20261216.json", "2026-12-14", 99)
+            data = json.loads(wrong.read_text(encoding="utf-8"))
+            data["property"] = "sc-domain:other.example"
+            wrong.write_text(json.dumps(data), encoding="utf-8")
+            with self.assertRaises(SystemExit):
+                O.latest_gsc(root, now=dt.datetime(2026, 12, 16, tzinfo=dt.timezone.utc))
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            old = self._snapshot(root, "08-execution/gsc-20261201.json", "2026-12-01", 99)
+            with self.assertRaises(SystemExit):
+                O.latest_gsc(root, now=dt.datetime(2026, 12, 16, tzinfo=dt.timezone.utc))
 
     def test_expected_ctr_uses_position_band(self):
         self.assertEqual(O.expected_ctr(8), 0.035)

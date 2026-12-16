@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import datetime as dt
 import json
 import tempfile
 import unittest
@@ -18,8 +19,11 @@ class TopicDemandGateSourceQualityTests(unittest.TestCase):
     def valid(self):
         return {
             "auth": "ok",
+            "property": "sc-domain:anaricharge.com",
+            "generated_at": "2026-12-16T10:00:00+00:00",
             "window": {"start": "2026-12-01", "end": "2026-12-14"},
-            "method": {"data_state": "final", "property_tz": "America/Los_Angeles"},
+            "method": {"data_state": "final", "property_tz": "America/Los_Angeles",
+                       "property_today": "2026-12-16"},
             "queries": [{"query": "cpo fast charging", "impressions": 10, "clicks": 1, "position": 8}],
             "pages": [{"page": "https://www.anaricharge.com/solutions/cpo",
                        "impressions": 10, "clicks": 1, "position": 8}],
@@ -29,6 +33,31 @@ class TopicDemandGateSourceQualityTests(unittest.TestCase):
         _, queries, pages = G.load_gsc(self._write(self.valid()))
         self.assertEqual(len(queries), 1)
         self.assertEqual(pages["/solutions/cpo"]["imp"], 10)
+
+    def test_wrong_search_console_property_is_rejected(self):
+        data = self.valid()
+        data["property"] = "sc-domain:another-site.example"
+        with self.assertRaisesRegex(ValueError, "cross-property"):
+            G.load_gsc(self._write(data))
+
+    def test_stale_or_future_gsc_windows_are_rejected(self):
+        data = self.valid()
+        data["window"]["end"] = "2026-12-01"
+        with self.assertRaisesRegex(ValueError, "window end is stale"):
+            G.load_gsc(self._write(data), now=dt.datetime(2026, 12, 16, tzinfo=dt.timezone.utc))
+        data = self.valid()
+        data["window"]["end"] = "2026-12-16"
+        with self.assertRaisesRegex(ValueError, "reaches property-local today"):
+            G.load_gsc(self._write(data), now=dt.datetime(2026, 12, 16, tzinfo=dt.timezone.utc))
+
+    def test_stale_or_future_generated_snapshot_is_rejected(self):
+        data = self.valid()
+        data["generated_at"] = "2026-12-01T00:00:00+00:00"
+        with self.assertRaisesRegex(ValueError, "snapshot is stale"):
+            G.load_gsc(self._write(data), now=dt.datetime(2026, 12, 16, tzinfo=dt.timezone.utc))
+        data["generated_at"] = "2026-12-17T00:00:00+00:00"
+        with self.assertRaisesRegex(ValueError, "in the future"):
+            G.load_gsc(self._write(data), now=dt.datetime(2026, 12, 16, tzinfo=dt.timezone.utc))
 
     def test_auth_failure_is_unknown_not_zero_demand(self):
         data = self.valid()
