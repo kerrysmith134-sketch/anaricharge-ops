@@ -142,7 +142,9 @@ class ProductionReadinessTests(unittest.TestCase):
         self.assertFalse(required["checks"]["gsc_snapshot"]["ok"])
 
     def test_d1_probe_requires_live_ok_level(self):
-        with patch.object(R, "D1_HEALTH_SCRIPT", Path("/fake/d1_auth_health.py")):
+        checker = self.site / "d1_auth_health.py"
+        checker.write_text("# test executable placeholder", encoding="utf-8")
+        with patch.object(R, "D1_HEALTH_SCRIPT", checker):
             with patch.object(R.subprocess, "run", return_value=subprocess.CompletedProcess(
                 args=[], returncode=0, stdout=json.dumps({"level": "OK", "live_read_ok": True}), stderr=""
             )):
@@ -156,9 +158,10 @@ class ProductionReadinessTests(unittest.TestCase):
         self.assertEqual(degraded["status"], "degraded")
 
     def test_health_classifier_does_not_treat_a_present_token_as_a_live_read(self):
-        self.assertEqual(d1_auth_health.classify_health("valid", None), ("OK", 0))
-        self.assertEqual(d1_auth_health.classify_health("expired", None), ("DEGRADED", 1))
-        self.assertEqual(d1_auth_health.classify_health("expired", "API query failed"), ("DOWN", 2))
+        self.assertEqual(d1_auth_health.classify_health("valid", "wrangler", None), ("OK", 0))
+        self.assertEqual(d1_auth_health.classify_health("expired", "api", None), ("DEGRADED", 1))
+        self.assertEqual(d1_auth_health.classify_health("expired", None, "API query failed"), ("DOWN", 2))
+        self.assertEqual(d1_auth_health.classify_health("valid", None, "wrangler query failed"), ("DOWN", 2))
 
 
 if __name__ == "__main__":

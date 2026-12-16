@@ -69,7 +69,7 @@ def token_state():
 
 
 def can_query(via):
-    """Run an actual read-only SELECT 1 through the sibling d1_query module."""
+    """Run a read-only SELECT 1 on exactly the requested auth path; no silent fallback."""
     script_dir = os.path.dirname(os.path.abspath(__file__))
     if script_dir not in sys.path:
         sys.path.insert(0, script_dir)
@@ -78,18 +78,25 @@ def can_query(via):
     except Exception as exc:  # noqa: BLE001
         return "d1_query unavailable: %s" % type(exc).__name__
     try:
-        rows = d1q.query("SELECT 1 AS ok", via=via)
-        return None if rows and rows[0].get("ok") == 1 else "SELECT 1 returned no confirmed row"
+        if via == "wrangler":
+            rows = d1q.query_via_wrangler("SELECT 1 AS ok")
+        elif via == "api":
+            rows = d1q._query_via_api("SELECT 1 AS ok")
+        else:
+            return "unknown D1 auth path"
+        return None if rows and str(rows[0].get("ok")) == "1" else "SELECT 1 returned no confirmed row"
     except SystemExit:
         return "D1 query exited non-zero"
     except Exception as exc:  # noqa: BLE001
         return "%s" % type(exc).__name__
 
 
-def classify_health(oauth, live_error):
-    if live_error is None and oauth == "valid":
+def classify_health(oauth, live_path, live_error):
+    if live_error is None and live_path == "wrangler" and oauth == "valid":
         return "OK", 0
-    if live_error is None:
+    if live_error is None and live_path == "api":
+        return "DEGRADED", 1
+    if live_error is None and live_path == "wrangler":
         return "DEGRADED", 1
     return "DOWN", 2
 
@@ -104,14 +111,22 @@ def main(argv=None):
     oauth, expiration, minutes_left = oauth_state()
     token_status, token_path, token_length = token_state()
 
+    live_path = None
+    live_error = None
     if oauth == "valid":
         live_error = can_query("wrangler")
-    elif token_status == "present":
-        live_error = can_query("api")
-    else:
+        if live_error is None:
+            live_path = "wrangler"
+    if live_path is None and token_status == "present":
+        api_error = can_query("api")
+        if api_error is None:
+            live_path, live_error = "api", None
+        else:
+            live_error = api_error
+    if live_path is None and live_error is None:
         live_error = "no usable D1 credential found"
 
-    level, code = classify_health(oauth, live_error)
+    level, code = classify_health(oauth, live_path, live_error)
     if args.json:
         print(json.dumps({
             "level": level,
@@ -121,12 +136,14 @@ def main(argv=None):
             "token": token_status,
             "token_path": os.path.basename(token_path) if token_path else None,
             "token_length": token_length,
+            "live_path": live_path,
             "live_read_ok": live_error is None,
             "live_error_type": live_error,
         }, ensure_ascii=False, indent=2))
     else:
-        print("d1-auth: %s · oauth=%s · d1-token=%s · live-read=%s" %
-              (level, oauth, token_status, "ok" if live_error is None else "failed"))
+        print("d1-auth: %s · oauth=%s · d1-token=%s · live-read=%s (%s)" %
+              (level, oauth, token_status, "ok" if live_error is None else "failed",
+               live_path or "none"))
     return code
 
 

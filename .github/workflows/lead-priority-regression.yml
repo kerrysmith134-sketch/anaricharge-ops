@@ -27,6 +27,10 @@ on:
       - "scripts/metrics/test_opportunity_rank.py"
       - "scripts/metrics/topic_demand_gate.py"
       - "scripts/metrics/test_topic_demand_gate.py"
+      - "scripts/metrics/d1_auth_health.py"
+      - "scripts/metrics/d1_query.py"
+      - "scripts/metrics/production_readiness.py"
+      - "scripts/metrics/test_production_readiness.py"
       - ".github/workflows/lead-priority-regression.yml"
 
 permissions:
