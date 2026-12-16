@@ -197,7 +197,6 @@ def main():
     for it in q.get("items", []):
         if it.get("status") in ("done", "merged"):
             continue
-            continue
         r = score_item(it, queries, pages)
         r["queue_status"] = it.get("status")
         rows.append(r)
@@ -240,7 +239,7 @@ def main():
         print(f"wrote demand_check → {os.path.basename(qpath)}")
 
     if a.json:
-        json.dump({"queue": qpath, "gsc": gpath, "rows": rows},
+        json.dump({"schema_version": "topic-demand-gate-v1", "generated_at": g.get("generated_at"), "window": win, "query_count": len(queries), "page_count": len(pages), "queue": qpath, "gsc": gpath, "rows": rows},
                   open(a.json, "w"), ensure_ascii=False, indent=1)
         print(f"json → {a.json}")
 

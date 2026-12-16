@@ -1,0 +1,47 @@
+# Commercial topic prioritization (read-only)
+
+## Purpose
+
+\`commercial_topic_priority.py\` joins three existing machine-readable outputs:
+
+- \`topic_demand_gate.py --json\`: query/page demand and existing coverage evidence.
+- \`opportunity_rank.py --out\`: estimated click opportunity on covered pages.
+- \`lead_priority.py report --json\`: explainable lead lifecycle outcomes by content path, product category, and segment.
+
+It produces evidence classes and an action recommendation. It does **not** produce Deal Probability, conversion rates, a blended synthetic score, or automatic SAQO decisions.
+
+## Run
+
+Run from the repository root after generating the three inputs:
+
+\`\`\`bash
+python3 scripts/metrics/topic_demand_gate.py --json /tmp/topic-demand.json
+python3 scripts/metrics/opportunity_rank.py --out /tmp/opportunity-rank.json
+python3 scripts/metrics/lead_priority.py report --days 90 --json /tmp/lead-feedback.json
+python3 scripts/metrics/commercial_topic_priority.py \\
+  --demand /tmp/topic-demand.json \\
+  --opportunity /tmp/opportunity-rank.json \\
+  --leads /tmp/lead-feedback.json \\
+  --out /tmp/commercial-topic-priority.json
+\`\`\`
+
+The lead report is an exported lifecycle-ledger snapshot; this command does not query D1 or Brevo. Omitting \`--leads\` or \`--opportunity\` is allowed and remains explicit in the report's source metadata.
+
+## Join and evidence rules
+
+1. Direct content-path matches against a topic's existing GSC coverage are the strongest association.
+2. Product-category and segment matches use conservative phrase patterns. Their groups can overlap and must not be summed into a unique-lead count.
+3. Search opportunity data is consumed only when the demand and opportunity reports carry exactly matching \`start\` and \`end\` windows. A mismatch or missing window suppresses the opportunity estimate.
+4. A \`FAIL\` demand gate never recommends creating a new URL. Where coverage exists, review consolidation into that page instead.
+5. Low-sample lead cohorts remain count-only. No conversion rates are calculated.
+6. The output sorts evidence classes, not a synthetic numeric score. A commercial proof tier requires recorded SAQO/won evidence; a text match alone is only a candidate association.
+
+## Change-control safeguards
+
+The script reads \`ops/FREEZE.json\` and \`knowledge/cohorts/2026-12.json\` when present. It marks execution as deferred during the site freeze or for pages in the active cohort. Regardless of policy state, \`publication_authorized\` is always \`false\`; the tool is read-only and does not mutate queue, lead ledger, CRM, source reports, or website files.
+
+Generate the demand report without \`--write\`; that option on \`topic_demand_gate.py\` updates the source queue and is not needed by this integration.
+
+## Validation boundary
+
+Offline regression tests use synthetic fixture data only. A live GSC pull, current lifecycle ledger export, and a real content-to-lead attribution review are required before treating the prioritization output as operational evidence.
