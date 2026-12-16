@@ -41,6 +41,12 @@ def latest_gsc(workspace):
                 continue
             if not isinstance(window.get("end"), str) or not isinstance(data.get("pages"), list):
                 continue
+            method = data.get("method") or {}
+            if not isinstance(method, dict):
+                continue
+            # Failed API calls and incomplete property-local dates must not look like zero-demand data.
+            if data.get("auth") not in (None, "ok") or data.get("gsc_error") or method.get("warning"):
+                continue
             candidates.append(((window["end"], os.path.getmtime(file_path)), data, file_path))
         except (OSError, ValueError, TypeError):
             continue
@@ -108,7 +114,13 @@ def main():
         })
     rows.sort(key=lambda row: -row["opportunity_clicks"])
     total = sum(max(0, row["opportunity_clicks"]) for row in rows)
-    report = {"source": source, "window": window, "pages_considered": len(rows),
+    method = data.get("method") or {}
+    report = {"source": source, "window": window,
+              "source_quality": {"auth": data.get("auth") or "legacy_unknown",
+                                 "data_state": method.get("data_state", "unknown"),
+                                 "property_tz": method.get("property_tz"),
+                                 "warning": method.get("warning")},
+              "pages_considered": len(rows),
               "total_opportunity_clicks": round(total, 1), "rows": rows}
     output = args.out or os.path.join(workspace, "08-execution/dashboard/opportunity-rank.json")
     os.makedirs(os.path.dirname(os.path.abspath(output)), exist_ok=True)

@@ -10,9 +10,13 @@ class OpportunityRankTests(unittest.TestCase):
     def _snapshot(self, root, path, end, impressions):
         target = root / path
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(json.dumps({"window": {"start": "2026-12-01", "end": end},
-                                      "pages": [{"page": "https://www.anaricharge.com/a", "impressions": impressions,
-                                                 "clicks": 0, "position": 8}]}), encoding="utf-8")
+        target.write_text(json.dumps({
+            "auth": "ok",
+            "method": {"data_state": "final", "property_tz": "America/Los_Angeles"},
+            "window": {"start": "2026-12-01", "end": end},
+            "pages": [{"page": "https://www.anaricharge.com/a", "impressions": impressions,
+                       "clicks": 0, "position": 8}]
+        }), encoding="utf-8")
         return target
 
     def test_latest_snapshot_uses_window_end_across_root_and_daily(self):
@@ -30,6 +34,38 @@ class OpportunityRankTests(unittest.TestCase):
             bad = root / "08-execution/gsc-20261220.json"
             bad.parent.mkdir(parents=True)
             bad.write_text("{bad", encoding="utf-8")
+            with self.assertRaises(SystemExit):
+                O.latest_gsc(root)
+
+    def test_failed_or_incomplete_newer_snapshot_is_not_selected(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            valid = self._snapshot(root, "08-execution/gsc-20261216.json", "2026-12-14", 10)
+            newer = self._snapshot(root, "08-execution/daily/gsc-20261220.json", "2026-12-19", 50)
+            payload = json.loads(newer.read_text(encoding="utf-8"))
+            payload["method"]["warning"] = "last 2 days incomplete"
+            newer.write_text(json.dumps(payload), encoding="utf-8")
+            selected, source = O.latest_gsc(root)
+            self.assertEqual(selected["pages"][0]["impressions"], 10)
+            self.assertEqual(source, str(valid))
+
+    def test_auth_failure_is_rejected(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            target = self._snapshot(root, "08-execution/gsc-20261220.json", "2026-12-19", 20)
+            payload = json.loads(target.read_text(encoding="utf-8"))
+            payload["auth"] = "failed: expired token"
+            target.write_text(json.dumps(payload), encoding="utf-8")
+            with self.assertRaises(SystemExit):
+                O.latest_gsc(root)
+
+    def test_gsc_api_error_is_rejected(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            target = self._snapshot(root, "08-execution/gsc-20261220.json", "2026-12-19", 20)
+            payload = json.loads(target.read_text(encoding="utf-8"))
+            payload["gsc_error"] = "HTTP 429: quota exceeded"
+            target.write_text(json.dumps(payload), encoding="utf-8")
             with self.assertRaises(SystemExit):
                 O.latest_gsc(root)
 

@@ -27,13 +27,16 @@ python3 scripts/metrics/commercial_topic_priority.py \\
 
 For `opportunity_rank.py`, `--workspace` points to the site workspace containing `08-execution/` and `knowledge/cohorts/`; the previous macOS path remains the fallback, and `ANARICHARGE_SITE_WORKSPACE` can set the default.
 
+For `opportunity_rank.py`, `--workspace` points to the site workspace containing `08-execution/` and `knowledge/cohorts/`; the previous macOS path remains the fallback, and `ANARICHARGE_SITE_WORKSPACE` can set the default.
+
 The lead report is an exported lifecycle-ledger snapshot; this command does not query D1 or Brevo. Omitting \`--leads\` or \`--opportunity\` is allowed and remains explicit in the report's source metadata.
 
 ## Join and evidence rules
 
 1. Direct content-path matches against a topic's existing GSC coverage are the strongest association.
 2. Product-category and segment matches use conservative phrase patterns. Their groups can overlap and must not be summed into a unique-lead count.
-3. Search opportunity data is consumed only when the demand and opportunity reports carry exactly matching \`start\` and \`end\` windows. A mismatch or missing window suppresses the opportunity estimate.
+3. The CTR opportunity selector skips snapshots with authentication failures, GSC API errors, or explicit incomplete-window warnings, and records source-quality metadata.
+4. Search opportunity data is consumed only when the demand and opportunity reports carry exactly matching \`start\` and \`end\` windows. A mismatch or missing window suppresses the opportunity estimate.
 4. A \`FAIL\` demand gate never recommends creating a new URL. Where coverage exists, review consolidation into that page instead.
 5. Low-sample lead cohorts remain count-only. No conversion rates are calculated.
 6. The output sorts evidence classes, not a synthetic numeric score. A commercial proof tier requires recorded SAQO/won evidence; a text match alone is only a candidate association.
