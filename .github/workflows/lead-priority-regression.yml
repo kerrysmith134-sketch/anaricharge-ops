@@ -11,6 +11,10 @@ on:
       - "scripts/metrics/test_opportunity_rank.py"
       - "scripts/metrics/topic_demand_gate.py"
       - "scripts/metrics/test_topic_demand_gate.py"
+      - "scripts/metrics/d1_auth_health.py"
+      - "scripts/metrics/d1_query.py"
+      - "scripts/metrics/production_readiness.py"
+      - "scripts/metrics/test_production_readiness.py"
       - ".github/workflows/lead-priority-regression.yml"
   push:
     branches: [main]
@@ -51,6 +55,8 @@ jobs:
             scripts/metrics/lead_priority.py scripts/metrics/test_lead_priority.py \
             scripts/metrics/commercial_topic_priority.py scripts/metrics/test_commercial_topic_priority.py \
             scripts/metrics/opportunity_rank.py scripts/metrics/test_opportunity_rank.py \
-            scripts/metrics/topic_demand_gate.py scripts/metrics/test_topic_demand_gate.py
+            scripts/metrics/topic_demand_gate.py scripts/metrics/test_topic_demand_gate.py \
+            scripts/metrics/d1_auth_health.py scripts/metrics/d1_query.py \
+            scripts/metrics/production_readiness.py scripts/metrics/test_production_readiness.py
       - name: Run offline regression tests
-        run: python -m unittest -v scripts.metrics.test_lead_priority scripts.metrics.test_commercial_topic_priority scripts.metrics.test_opportunity_rank scripts.metrics.test_topic_demand_gate
+        run: python -m unittest -v scripts.metrics.test_lead_priority scripts.metrics.test_commercial_topic_priority scripts.metrics.test_opportunity_rank scripts.metrics.test_topic_demand_gate scripts.metrics.test_production_readiness

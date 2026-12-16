@@ -24,7 +24,8 @@ import sys
 import urllib.error
 import urllib.request
 
-WS = "/Users/kerrychu/anari-charge-website"
+# Set ANARICHARGE_SITE_WORKSPACE to the website checkout when running from another workspace.
+WS = os.path.abspath(os.environ.get("ANARICHARGE_SITE_WORKSPACE", "/Users/kerrychu/anari-charge-website"))
 DEFAULT_ACC = "db81cefbae3613ca45f2211620ba6477"
 DEFAULT_DB = "8af713d2-a27b-45f7-b5ba-75467600d427"
 TOKEN_PATHS = [
