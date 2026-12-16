@@ -43,12 +43,17 @@ def access_token(d=None):
         return json.load(r)["access_token"]
 
 
-def gsc(dimensions, start, end, row_limit=1000, at=None, filters=None, data_state="all"):
+def gsc_response(dimensions, start, end, row_limit=1000, at=None, filters=None,
+                 data_state="all", scope=None, search_type=None):
+    """Return the complete Search Analytics API response, including metadata."""
     at = at or access_token()
-    body = {"startDate": start, "endDate": end,
-            "dimensions": dimensions, "rowLimit": row_limit}
+    body = {"startDate": start, "endDate": end, "dimensions": dimensions, "rowLimit": row_limit}
     if data_state:
         body["dataState"] = data_state
+    if scope:
+        body["scope"] = scope
+    if search_type:
+        body["type"] = search_type
     if filters:
         body["dimensionFilterGroups"] = [{"filters": filters}]
     req = urllib.request.Request(
@@ -56,7 +61,14 @@ def gsc(dimensions, start, end, row_limit=1000, at=None, filters=None, data_stat
         data=json.dumps(body).encode(),
         headers={"Authorization": "Bearer " + at, "Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=90) as r:
-        return json.load(r).get("rows") or []
+        return json.load(r)
+
+
+def gsc(dimensions, start, end, row_limit=1000, at=None, filters=None,
+        data_state="all", scope=None, search_type=None):
+    """Backward-compatible rows-only wrapper used by existing callers."""
+    return (gsc_response(dimensions, start, end, row_limit, at, filters,
+                         data_state, scope, search_type).get("rows") or [])
 
 
 def ga4(body, at=None):
@@ -69,16 +81,32 @@ def ga4(body, at=None):
         return json.load(r)
 
 
-def shape(rows, dims):
+def shape(rows, dims, include_position=True):
+    """Shape rows without inventing metrics unavailable for the selected scope."""
     out = []
     for r in rows:
         item = {d: r["keys"][i] for i, d in enumerate(dims)}
-        item.update(clicks=r.get("clicks", 0),
-                    impressions=r.get("impressions", 0),
-                    ctr=round(r.get("ctr", 0) * 100, 2),
-                    position=round(r.get("position", 0), 1))
+        item.update(clicks=r.get("clicks", 0), impressions=r.get("impressions", 0),
+                    ctr=round(r.get("ctr", 0) * 100, 2))
+        if include_position and "position" in r:
+            item["position"] = round(r["position"], 1)
         out.append(item)
     return out
+
+
+def generative_ai_totals(rows):
+    """Aggregate AI-scope metrics; an empty API response remains unknown, not zero."""
+    if not rows:
+        return {"row_status": "no_rows_returned", "clicks": None,
+                "impressions": None, "ctr_pct": None}
+    clicks = sum(float(r.get("clicks") or 0) for r in rows)
+    impressions = sum(float(r.get("impressions") or 0) for r in rows)
+    return {
+        "row_status": "rows_returned",
+        "clicks": int(clicks) if clicks.is_integer() else round(clicks, 2),
+        "impressions": int(impressions) if impressions.is_integer() else round(impressions, 2),
+        "ctr_pct": round(clicks / impressions * 100, 2) if impressions else None,
+    }
 
 
 def totals(rows):
@@ -102,6 +130,8 @@ def main():
                     help="all=含未定稿 fresh（与 GSC 网页一致，默认）；final=只取定稿")
     ap.add_argument("--tz", default=PROPERTY_TZ,
                     help="GSC 属性时区（默认 America/Los_Angeles，日期边界以此为准）")
+    ap.add_argument("--skip-generative-ai", action="store_true",
+                    help="仅在排查时跳过 Search generative AI scope；默认同时拉取")
     a = ap.parse_args()
 
     result = {"generated_at": dt.datetime.now().astimezone().isoformat(),
@@ -154,6 +184,57 @@ def main():
     except Exception as e:  # noqa: BLE001
         result["gsc_error"] = "%s: %s" % (type(e).__name__, e)
 
+    # Google Search generative AI scope is isolated so its failure does not block standard GSC/GA4.
+    # API scope=generativeAi + type=web returns clicks/impressions/CTR only; no position or individual query.
+    if a.skip_generative_ai:
+        result["generative_ai"] = {"status": "skipped", "reason": "--skip-generative-ai"}
+    else:
+        try:
+            from zoneinfo import ZoneInfo
+            pulled_ai = dt.datetime.now(ZoneInfo(a.tz)).isoformat(timespec="seconds")
+            ai_total = gsc_response([], a.start, a.end, 1000, at, data_state=ds,
+                                    scope="generativeAi", search_type="web")
+            ai_pages = gsc_response(["page"], a.start, a.end, 25000, at, data_state=ds,
+                                    scope="generativeAi", search_type="web")
+            ai_dates = gsc_response(["date"], a.start, a.end, 1000, at, data_state=ds,
+                                    scope="generativeAi", search_type="web")
+            total_rows = ai_total.get("rows") or []
+            page_rows = ai_pages.get("rows") or []
+            date_rows = ai_dates.get("rows") or []
+            date_metadata = ai_dates.get("metadata") or {}
+            result["generative_ai"] = {
+                "status": "ok", "scope": "generativeAi", "type": "web",
+                "window": {"start": a.start, "end": a.end}, "data_state": ds,
+                "property_tz": a.tz, "pulled_at_property_tz": pulled_ai,
+                "property_totals": generative_ai_totals(total_rows),
+                "pages": shape(page_rows, ["page"], include_position=False),
+                "page_totals": generative_ai_totals(page_rows),
+                "daily": shape(date_rows, ["date"], include_position=False),
+                "daily_totals": generative_ai_totals(date_rows),
+                "first_incomplete_date": date_metadata.get("first_incomplete_date"),
+                "response_metadata": date_metadata,
+                "rows_returned": {"property": len(total_rows), "pages": len(page_rows), "dates": len(date_rows)},
+                "page_row_limit": 25000,
+                "row_coverage_note": "Search Analytics may return top rows, not all rows; use ungrouped property_totals for property totals.",
+                "average_position_available": False, "query_breakdown_available": False,
+                "query_privacy_note": "Individual AI queries are not returned by this API. Use Search Console Insights query groups only after UI access is confirmed; missing queries are not zero."
+            }
+        except urllib.error.HTTPError as e:
+            result["generative_ai"] = {
+                "status": "error",
+                "error": "HTTP %s: %s" % (e.code, e.read()[:300].decode("utf-8", "replace")),
+                "scope": "generativeAi", "type": "web",
+                "window": {"start": a.start, "end": a.end}, "data_state": ds,
+                "pulled_at": dt.datetime.now().astimezone().isoformat()
+            }
+        except Exception as e:  # noqa: BLE001
+            result["generative_ai"] = {
+                "status": "error", "error": "%s: %s" % (type(e).__name__, str(e)[:240]),
+                "scope": "generativeAi", "type": "web",
+                "window": {"start": a.start, "end": a.end}, "data_state": ds,
+                "pulled_at": dt.datetime.now().astimezone().isoformat()
+            }
+
     # GA4（走系统代理；失败不致命）
     # 2026-11-09：按 (eventName, sessionSource) 拆分后在本地聚合，把
     # **Tag Assistant / GTM 预览会话**（sessionSource 含 tagassistant）从业务口径里剔除。
@@ -190,6 +271,8 @@ def main():
     print("page_totals:", json.dumps(result.get("page_totals"), ensure_ascii=False))
     print("pages_with_impressions:", result.get("pages_with_impressions"))
     print("ga4:", "ok" if "ga4_events" in result else result.get("ga4_error"))
+    ai = result.get("generative_ai") or {}
+    print("generative_ai:", ai.get("status"), json.dumps(ai.get("property_totals"), ensure_ascii=False))
     return 0
 
 
