@@ -254,6 +254,24 @@ class LeadPriorityTests(unittest.TestCase):
         self.assertEqual(P._path_key("//example.com/solutions/cpo"), "(external:example.com)")
         self.assertEqual(P._path_key("https://www.anaricharge.com/solutions/cpo/"), "/solutions/cpo")
 
+    def test_ledger_parser_missing_file_is_not_misreported_as_zero_leads(self):
+        with tempfile.TemporaryDirectory() as td:
+            path = os.path.join(td, "missing-ledger.jsonl")
+            with self.assertRaises(FileNotFoundError):
+                P.load_ledger(path)
+
+    def test_existing_empty_ledger_is_explicitly_identified(self):
+        with tempfile.TemporaryDirectory() as td:
+            path = os.path.join(td, "empty-ledger.jsonl")
+            open(path, "w", encoding="utf-8").close()
+            out = P.build_feedback_report(
+                P.load_ledger(path).values(),
+                as_of=dt.datetime(2026, 12, 16, tzinfo=dt.timezone.utc),
+            )
+            self.assertEqual(out["ledger_records_total"], 0)
+            self.assertEqual(out["ledger_status"], "empty")
+            self.assertEqual(out["cohort_status"], "no_records_in_window")
+
     def test_ledger_parser_fails_closed(self):
         with tempfile.TemporaryDirectory() as td:
             path = os.path.join(td, "ledger.jsonl")

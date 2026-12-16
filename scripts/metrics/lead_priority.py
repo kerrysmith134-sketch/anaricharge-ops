@@ -226,8 +226,8 @@ def assess_lead(row):
 def load_ledger(path):
     """Fail closed on malformed/duplicate records; never silently return a partial ledger."""
     out = {}
-    if not os.path.exists(path):
-        return out
+    if not os.path.isfile(path):
+        raise FileNotFoundError("lifecycle ledger file does not exist or is not a regular file")
     with open(path, encoding="utf-8") as f:
         for line_no, line in enumerate(f, 1):
             if not line.strip():
@@ -374,6 +374,7 @@ def build_feedback_report(records, days=90, as_of=None):
         "generated_at": as_of.isoformat(timespec="seconds"),
         "window_days": days, "cohort_since": cutoff.isoformat(timespec="seconds"),
         "ledger_records_total": len(rows),
+        "ledger_status": "empty" if not rows else "populated",
         "records_outside_window": len(rows) - len(recent),
         "cohort_status": "no_records_in_window" if not recent else "observations_present",
         "records": len(recent), "sales_eligible_records": len(eligible),
