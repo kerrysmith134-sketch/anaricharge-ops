@@ -28,12 +28,14 @@ import urllib.request
 WS = os.path.abspath(os.environ.get("ANARICHARGE_SITE_WORKSPACE", "/Users/kerrychu/anari-charge-website"))
 DEFAULT_ACC = "db81cefbae3613ca45f2211620ba6477"
 DEFAULT_DB = "8af713d2-a27b-45f7-b5ba-75467600d427"
+FALLBACK_TOKEN_PATH = os.path.expanduser(os.environ.get(
+    "ANARICHARGE_FALLBACK_CF_TOKEN", "~/Documents/kimi/workspace/.cf_token"
+))
 TOKEN_PATHS = [
-    # 2026-11-27：D1 专用 token 单独一个文件，避免与 deploy-site.sh 用的 cf_token 混用
-    # （只给 D1 Read 的 token 会让 wrangler deploy 失败；两个用途分开最省心）。
+    # Keep the D1-only token separate from the deployment token.
     os.path.join(WS, ".secrets", "cf_d1_token"),
     os.path.join(WS, ".secrets", "cf_token"),
-    "/Users/kerrychu/Documents/kimi/workspace/.cf_token",
+    FALLBACK_TOKEN_PATH,
 ]
 
 

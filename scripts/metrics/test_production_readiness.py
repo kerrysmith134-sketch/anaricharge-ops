@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 import subprocess
+import os
 
 from scripts.metrics import production_readiness as R
 from scripts.metrics import d1_auth_health
@@ -162,6 +163,15 @@ class ProductionReadinessTests(unittest.TestCase):
         self.assertEqual(d1_auth_health.classify_health("expired", "api", None), ("DEGRADED", 1))
         self.assertEqual(d1_auth_health.classify_health("expired", None, "API query failed"), ("DOWN", 2))
         self.assertEqual(d1_auth_health.classify_health("valid", None, "wrangler query failed"), ("DOWN", 2))
+
+    def test_d1_workspace_and_fallback_token_paths_are_configurable(self):
+        with tempfile.TemporaryDirectory() as td:
+            d1_auth_health.configure_workspace(td)
+            self.assertTrue(d1_auth_health.OAUTH_CFG.startswith(td))
+            self.assertTrue(d1_auth_health.TOKEN_FILES[0].startswith(td))
+            self.assertIn(d1_auth_health.FALLBACK_TOKEN_PATH, d1_auth_health.TOKEN_FILES)
+            self.assertEqual(os.environ["ANARICHARGE_SITE_WORKSPACE"], td)
+        d1_auth_health.configure_workspace(d1_auth_health.DEFAULT_WS)
 
 
 if __name__ == "__main__":

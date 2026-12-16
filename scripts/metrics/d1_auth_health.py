@@ -14,6 +14,9 @@ import sys
 DEFAULT_WS = os.path.abspath(os.environ.get("ANARICHARGE_SITE_WORKSPACE", "/Users/kerrychu/anari-charge-website"))
 WS = DEFAULT_WS
 OAUTH_CFG = ""
+FALLBACK_TOKEN_PATH = os.path.expanduser(os.environ.get(
+    "ANARICHARGE_FALLBACK_CF_TOKEN", "~/Documents/kimi/workspace/.cf_token"
+))
 TOKEN_FILES = []
 
 
@@ -26,6 +29,7 @@ def configure_workspace(path):
     TOKEN_FILES = [
         os.path.join(WS, ".secrets", "cf_d1_token"),
         os.path.join(WS, ".secrets", "cf_token"),
+        FALLBACK_TOKEN_PATH,
     ]
 
 
