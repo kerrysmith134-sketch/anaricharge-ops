@@ -27,3 +27,28 @@
 - 0 展示页数（是否又长回来）
 - 新增 HTML 数（应 = 0，冻结）
 - `freeze_check.py` exit code
+
+
+---
+
+## 2026-12-16 官方时间线校正与因果边界
+
+本附录优先于上文较早的“待发”表述；旧表保留作历史记录，不再作为当前状态。
+
+| 事件 | 官方时间 | 截至 2026-12-16 的状态 | 运营解释 |
+|---|---|---|---|
+| November 2026 Core Update | 2026-11-10 至 2026-11-24 | 已结束 | 与站点下滑重叠，但不能单独归因 |
+| December 2026 Core Update | 2026-11-24 07:02 PST 开始 | 12-16 02:00 PST 官方状态页仍标 Active | 不是“12 月待发”；继续记录窗口 |
+| December 2026 Spam Update | 2026-12-08 00:29 至 2026-12-09 04:45 PST | 已完成 | 不等于本站受到人工处罚，也不能仅凭日期吻合确定因果 |
+
+官方状态：
+- https://status.search.google.com/
+- https://status.search.google.com/incidents/heo3hA3QQ3rnMjqxFW5z
+
+### 需要纠正的旧表述
+- “Panda-style”没有找到 Google 官方依据，不应继续使用。
+- “December 2026 Core Update 待发”已经过期；官方状态页显示它在 11 月 24 日启动。
+- “Core / Spam update 导致本站下滑”不能写成确定结论；目前只能写时间相关性与待验证假说。
+
+### 诊断纪律
+区分成熟旧页损失、新页组合变化、品牌/非品牌需求、页面×查询意图、SERP 零点击、AI 引用活动、索引/canonical/抓取和 CWV、以及 D1/SAL/SAQO/Pipeline。不要用单日点击或全站平均排名作算法因果证据。Google AI Search 使用核心 Search ranking 与索引检索，可能 query fan-out；无需 AI 专用 Schema。R16 冻结期只做诊断和允许的修复。
