@@ -48,7 +48,8 @@ class CommercialTopicPriorityTests(unittest.TestCase):
         self.assertFalse(out["site_policy"]["publication_authorized"])
 
     def test_fail_demand_never_recommends_new_url_even_with_no_other_evidence(self):
-        demand = {"window": self.demand["window"], "source_quality": self.demand["source_quality"],
+        demand = {"generated_at": self.demand["generated_at"],
+                  "window": self.demand["window"], "source_quality": self.demand["source_quality"],
                   "rows": [self.demand["rows"][1]]}
         out = C.build_report(demand, None, None, self.policy)
         row = out["topics"][0]

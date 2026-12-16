@@ -204,6 +204,8 @@ def _gsc_artifact_quality(payload: dict, as_of: dt.datetime | None = None) -> di
 
 
 def _validate_demand_source(payload: dict, as_of: dt.datetime | None = None) -> dict:
+    if not isinstance(payload.get("source_quality"), dict):
+        raise ValueError("demand.source_quality is required; regenerate topic_demand_gate JSON")
     quality = _gsc_artifact_quality(payload, as_of)
     if not quality.get("usable"):
         raise ValueError("demand GSC artifact is not usable: %s" % quality.get("status"))
