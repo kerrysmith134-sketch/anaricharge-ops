@@ -22,6 +22,7 @@ on:
       - "scripts/metrics/opportunity_rank.py"
       - "scripts/metrics/test_opportunity_rank.py"
       - "scripts/metrics/topic_demand_gate.py"
+      - "scripts/metrics/test_topic_demand_gate.py"
       - ".github/workflows/lead-priority-regression.yml"
 
 permissions:
@@ -45,6 +46,11 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - name: Compile
-        run: python -m py_compile scripts/metrics/lead_priority.py scripts/metrics/test_lead_priority.py scripts/metrics/commercial_topic_priority.py scripts/metrics/test_commercial_topic_priority.py scripts/metrics/opportunity_rank.py "scripts/metrics/test_opportunity_rank.py scripts/metrics/topic_demand_gate.py scripts/metrics/test_topic_demand_gate.py"
+        run: |
+          python -m py_compile \
+            scripts/metrics/lead_priority.py scripts/metrics/test_lead_priority.py \
+            scripts/metrics/commercial_topic_priority.py scripts/metrics/test_commercial_topic_priority.py \
+            scripts/metrics/opportunity_rank.py scripts/metrics/test_opportunity_rank.py \
+            scripts/metrics/topic_demand_gate.py scripts/metrics/test_topic_demand_gate.py
       - name: Run offline regression tests
         run: python -m unittest -v scripts.metrics.test_lead_priority scripts.metrics.test_commercial_topic_priority scripts.metrics.test_opportunity_rank scripts.metrics.test_topic_demand_gate

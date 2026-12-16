@@ -49,7 +49,8 @@ class CommercialTopicPriorityTests(unittest.TestCase):
 
     def test_fail_demand_with_commercial_proof_stays_existing_page_only(self):
         row = dict(self.demand["rows"][0], verdict="FAIL")
-        out = C.build_report({"rows": [row]}, None, self.leads, self.policy)
+        demand = dict(self.demand, rows=[row])
+        out = C.build_report(demand, None, self.leads, self.policy)
         result = out["topics"][0]
         self.assertEqual(result["priority"], "P1_COMMERCIAL_PROOF")
         self.assertIn("Do not create a new URL", result["recommended_action"])
@@ -62,9 +63,9 @@ class CommercialTopicPriorityTests(unittest.TestCase):
         self.assertFalse(row["search_opportunity"]["usable"])
         self.assertIsNone(row["search_opportunity"]["opportunity_clicks_estimate"])
 
-    def test_missing_window_does_not_claim_alignment_or_use_opportunity(self):
-        demand = {"source_quality": self.demand["source_quality"], "rows": [self.demand["rows"][0]]}
-        out = C.build_report(demand, self.opportunity, None, self.policy)
+    def test_missing_opportunity_window_does_not_claim_alignment_or_use_opportunity(self):
+        opportunity = dict(self.opportunity, window=None)
+        out = C.build_report(self.demand, opportunity, None, self.policy)
         row = out["topics"][0]
         self.assertEqual(row["search_opportunity"]["window_alignment"], "unknown")
         self.assertFalse(row["search_opportunity"]["usable"])
@@ -167,8 +168,9 @@ class CommercialTopicPriorityTests(unittest.TestCase):
             self.assertIn("/solutions/cpo", policy["protected_paths"])
 
     def test_duplicate_demand_slug_fails_closed(self):
+        demand = dict(self.demand, rows=[self.demand["rows"][0], self.demand["rows"][0]])
         with self.assertRaisesRegex(ValueError, "duplicate demand slug"):
-            C.build_report({"rows": [self.demand["rows"][0], self.demand["rows"][0]]}, None, None, self.policy)
+            C.build_report(demand, None, None, self.policy)
 
     def test_demand_source_without_auth_metadata_is_rejected(self):
         demand = dict(self.demand)
@@ -185,6 +187,11 @@ class CommercialTopicPriorityTests(unittest.TestCase):
             demand = dict(self.demand, source_quality=quality)
             with self.assertRaises(ValueError):
                 C.build_report(demand, None, None, self.policy)
+
+    def test_demand_report_requires_a_valid_gsc_window(self):
+        demand = dict(self.demand, window=None)
+        with self.assertRaisesRegex(ValueError, "valid GSC date window"):
+            C.build_report(demand, None, None, self.policy)
 
     def test_unverified_opportunity_report_is_not_used(self):
         unverified = dict(self.opportunity)

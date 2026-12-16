@@ -157,6 +157,8 @@ def _validate_demand_source(payload: dict) -> dict:
         raise ValueError("demand source reports an incomplete window or GSC API error")
     if quality.get("data_state") not in ("all", "final"):
         raise ValueError("demand source data_state must be all or final")
+    if _window(payload.get("window")) is None:
+        raise ValueError("demand source must include a valid GSC date window")
     return quality
 
 
