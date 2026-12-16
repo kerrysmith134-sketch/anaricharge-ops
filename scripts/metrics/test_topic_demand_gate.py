@@ -29,6 +29,39 @@ class TopicDemandGateSourceQualityTests(unittest.TestCase):
                        "impressions": 10, "clicks": 1, "position": 8}],
         }
 
+    def test_newest_gsc_uses_latest_valid_data_window_not_filename_order(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td) / "08-execution"
+            root.mkdir(parents=True)
+            older_window = self.valid()
+            older_window["window"]["end"] = "2026-12-13"
+            newer_window = self.valid()
+            newer_window["window"]["end"] = "2026-12-15"
+            older_path = root / "gsc-20261216.json"
+            newer_path = root / "gsc-20261214.json"
+            older_path.write_text(json.dumps(older_window), encoding="utf-8")
+            newer_path.write_text(json.dumps(newer_window), encoding="utf-8")
+            selected = G.newest_gsc(
+                Path(td), now=dt.datetime(2026, 12, 16, 12, tzinfo=dt.timezone.utc)
+            )
+            self.assertEqual(selected, str(newer_path))
+
+    def test_newest_gsc_skips_invalid_property_and_stale_candidates(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td) / "08-execution"
+            root.mkdir(parents=True)
+            valid = self.valid()
+            valid["window"]["end"] = "2026-12-14"
+            valid_path = root / "gsc-20261214.json"
+            valid_path.write_text(json.dumps(valid), encoding="utf-8")
+            invalid = self.valid()
+            invalid["property"] = "sc-domain:other.example"
+            (root / "gsc-20261216.json").write_text(json.dumps(invalid), encoding="utf-8")
+            selected = G.newest_gsc(
+                Path(td), now=dt.datetime(2026, 12, 16, 12, tzinfo=dt.timezone.utc)
+            )
+            self.assertEqual(selected, str(valid_path))
+
     def test_authenticated_complete_snapshot_loads(self):
         _, queries, pages = G.load_gsc(self._write(self.valid()))
         self.assertEqual(len(queries), 1)

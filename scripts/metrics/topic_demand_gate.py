@@ -70,11 +70,20 @@ def newest(pattern):
 
 
 
-def newest_gsc():
-    """只认 gsc-YYYYMMDD.json，避免 gsc-cannibal-* / gsc-week-* 这类派生文件抢先。"""
-    files = [f for f in glob.glob(os.path.join(WS, "08-execution", "gsc-*.json"))
+def newest_gsc(workspace=WS, now=None):
+    """Choose the latest valid Anari snapshot by data-window end, then generation time."""
+    files = [f for f in glob.glob(os.path.join(workspace, "08-execution", "gsc-*.json"))
              if re.fullmatch(r"gsc-\d{8}\.json", os.path.basename(f))]
-    return sorted(files)[-1] if files else None
+    candidates = []
+    for path in files:
+        try:
+            snapshot, _, _ = load_gsc(path, now=now)
+            generated = _parse_timestamp(snapshot.get("generated_at"))
+            end = dt.date.fromisoformat(snapshot["window"]["end"])
+            candidates.append(((end, generated), path))
+        except (OSError, ValueError, TypeError):
+            continue
+    return max(candidates, key=lambda item: item[0])[1] if candidates else None
 
 
 def tokens(text):
