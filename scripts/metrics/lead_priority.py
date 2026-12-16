@@ -164,10 +164,22 @@ def load_ledger(path):
 
 
 def _path_key(value):
+    """Normalize first-party content paths; never collapse external hosts into our site path."""
     raw = _txt(value)
     if not raw:
         return "(unknown)"
-    parsed = urlsplit(raw if "://" in raw else "https://placeholder.invalid/" + raw.lstrip("/"))
+    if raw.startswith("//"):
+        parsed = urlsplit("https:" + raw)
+    elif "://" in raw:
+        parsed = urlsplit(raw)
+    else:
+        parsed = urlsplit("https://placeholder.invalid/" + raw.lstrip("/"))
+    host = (parsed.hostname or "").lower()
+    if host and host != "anaricharge.com" and not host.endswith(".anaricharge.com"):
+        return "(external:%s)" % host
+    if "://" in raw or raw.startswith("//"):
+        if parsed.scheme.lower() not in ("http", "https") or not host:
+            return "(invalid_source)"
     return (parsed.path or "/").rstrip("/") or "/"
 
 

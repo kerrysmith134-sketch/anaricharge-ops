@@ -155,6 +155,25 @@ class LeadPriorityTests(unittest.TestCase):
         out = P.build_feedback_report([old], days=30, as_of=dt.datetime(2026, 12, 16, tzinfo=dt.timezone.utc))
         self.assertEqual(out["records"], 0)
 
+    def test_external_content_path_does_not_collapse_into_first_party_path(self):
+        external = record("external", content_path="https://example.com/solutions/cpo",
+                          status="won", pipeline_value=100000)
+        internal = record("internal", content_path="https://www.anaricharge.com/solutions/cpo",
+                          status="saqo", pipeline_value=50000)
+        out = P.build_feedback_report(
+            [external, internal], as_of=dt.datetime(2026, 12, 16, tzinfo=dt.timezone.utc)
+        )
+        by_path = {row["path"]: row for row in out["content_path_feedback"]}
+        self.assertIn("(external:example.com)", by_path)
+        self.assertIn("/solutions/cpo", by_path)
+        self.assertEqual(by_path["(external:example.com)"]["won"], 1)
+        self.assertEqual(by_path["/solutions/cpo"]["saqo_current"], 1)
+        self.assertEqual(by_path["/solutions/cpo"]["won"], 0)
+
+    def test_protocol_relative_external_content_path_is_not_first_party(self):
+        self.assertEqual(P._path_key("//example.com/solutions/cpo"), "(external:example.com)")
+        self.assertEqual(P._path_key("https://www.anaricharge.com/solutions/cpo/"), "/solutions/cpo")
+
     def test_ledger_parser_fails_closed(self):
         with tempfile.TemporaryDirectory() as td:
             path = os.path.join(td, "ledger.jsonl")
