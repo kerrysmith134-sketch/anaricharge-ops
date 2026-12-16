@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from scripts.metrics import topic_demand_gate as G
+
+
+class TopicDemandGateSourceQualityTests(unittest.TestCase):
+    def _write(self, payload):
+        td = tempfile.TemporaryDirectory()
+        self.addCleanup(td.cleanup)
+        path = Path(td.name) / "gsc.json"
+        path.write_text(json.dumps(payload), encoding="utf-8")
+        return str(path)
+
+    def valid(self):
+        return {
+            "auth": "ok",
+            "window": {"start": "2026-12-01", "end": "2026-12-14"},
+            "method": {"data_state": "final", "property_tz": "America/Los_Angeles"},
+            "queries": [{"query": "cpo fast charging", "impressions": 10, "clicks": 1, "position": 8}],
+            "pages": [{"page": "https://www.anaricharge.com/solutions/cpo",
+                       "impressions": 10, "clicks": 1, "position": 8}],
+        }
+
+    def test_authenticated_complete_snapshot_loads(self):
+        _, queries, pages = G.load_gsc(self._write(self.valid()))
+        self.assertEqual(len(queries), 1)
+        self.assertEqual(pages["/solutions/cpo"]["imp"], 10)
+
+    def test_auth_failure_is_unknown_not_zero_demand(self):
+        data = self.valid()
+        data["auth"] = "failed: token expired"
+        with self.assertRaisesRegex(ValueError, "auth is not confirmed"):
+            G.load_gsc(self._write(data))
+
+    def test_api_error_is_not_interpreted_as_empty_queries(self):
+        data = self.valid()
+        data["gsc_error"] = "HTTP 429: quota exceeded"
+        with self.assertRaisesRegex(ValueError, "GSC API error"):
+            G.load_gsc(self._write(data))
+
+    def test_incomplete_window_is_not_interpreted_as_zero_demand(self):
+        data = self.valid()
+        data["method"]["warning"] = "last days incomplete"
+        with self.assertRaisesRegex(ValueError, "window is incomplete"):
+            G.load_gsc(self._write(data))
+
+    def test_missing_query_or_page_arrays_fail_closed(self):
+        data = self.valid()
+        data.pop("pages")
+        with self.assertRaisesRegex(ValueError, "query and page arrays"):
+            G.load_gsc(self._write(data))
+
+    def test_empty_but_authenticated_arrays_are_valid_observation(self):
+        data = self.valid()
+        data["queries"] = []
+        data["pages"] = []
+        _, queries, pages = G.load_gsc(self._write(data))
+        self.assertEqual(queries, [])
+        self.assertEqual(pages, {})
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

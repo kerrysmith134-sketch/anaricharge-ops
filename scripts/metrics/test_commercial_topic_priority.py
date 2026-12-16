@@ -10,7 +10,8 @@ from scripts.metrics import commercial_topic_priority as C
 
 class CommercialTopicPriorityTests(unittest.TestCase):
     def setUp(self):
-        self.demand = {"window": {"start": "2026-12-01", "end": "2026-12-14"}, "rows": [
+        self.demand = {"window": {"start": "2026-12-01", "end": "2026-12-14"},
+                       "source_quality": {"auth": "ok", "data_state": "final", "warning": None}, "rows": [
             {"slug": "cpo-dc-fast-charging", "primary": "CPO DC fast charging network", "features": ["cpo", "fast"],
              "focused_impressions": 18, "broad_impressions": 42, "coverage_impressions": 60,
              "top_queries": [], "coverage": [{"url": "https://www.anaricharge.com/solutions/cpo/", "impressions": 60}], "verdict": "PASS"},
@@ -18,7 +19,8 @@ class CommercialTopicPriorityTests(unittest.TestCase):
              "focused_impressions": 0, "broad_impressions": 2, "coverage_impressions": 0,
              "top_queries": [], "coverage": [], "verdict": "FAIL"},
         ]}
-        self.opportunity = {"window": {"start": "2026-12-01", "end": "2026-12-14"}, "rows": [
+        self.opportunity = {"window": {"start": "2026-12-01", "end": "2026-12-14"},
+                            "source_quality": {"auth": "ok", "data_state": "final", "warning": None}, "rows": [
             {"page": "https://www.anaricharge.com/solutions/cpo", "opportunity_clicks": 3.5},
         ]}
         self.leads = {
@@ -40,7 +42,7 @@ class CommercialTopicPriorityTests(unittest.TestCase):
         self.assertFalse(out["site_policy"]["publication_authorized"])
 
     def test_fail_demand_never_recommends_new_url_even_with_no_other_evidence(self):
-        out = C.build_report({"rows": [self.demand["rows"][1]]}, None, None, self.policy)
+        out = C.build_report({"source_quality": self.demand["source_quality"], "rows": [self.demand["rows"][1]]}, None, None, self.policy)
         row = out["topics"][0]
         self.assertEqual(row["priority"], "HOLD_INSUFFICIENT_EVIDENCE")
         self.assertIn("Do not create a new URL", row["recommended_action"])
@@ -61,7 +63,7 @@ class CommercialTopicPriorityTests(unittest.TestCase):
         self.assertIsNone(row["search_opportunity"]["opportunity_clicks_estimate"])
 
     def test_missing_window_does_not_claim_alignment_or_use_opportunity(self):
-        demand = {"rows": [self.demand["rows"][0]]}
+        demand = {"source_quality": self.demand["source_quality"], "rows": [self.demand["rows"][0]]}
         out = C.build_report(demand, self.opportunity, None, self.policy)
         row = out["topics"][0]
         self.assertEqual(row["search_opportunity"]["window_alignment"], "unknown")
@@ -167,6 +169,31 @@ class CommercialTopicPriorityTests(unittest.TestCase):
     def test_duplicate_demand_slug_fails_closed(self):
         with self.assertRaisesRegex(ValueError, "duplicate demand slug"):
             C.build_report({"rows": [self.demand["rows"][0], self.demand["rows"][0]]}, None, None, self.policy)
+
+    def test_demand_source_without_auth_metadata_is_rejected(self):
+        demand = dict(self.demand)
+        demand.pop("source_quality")
+        with self.assertRaisesRegex(ValueError, "source_quality is required"):
+            C.build_report(demand, None, None, self.policy)
+
+    def test_demand_auth_failure_or_incomplete_window_is_rejected(self):
+        for quality in [
+            {"auth": "failed", "data_state": "final"},
+            {"auth": "ok", "data_state": "all", "warning": "incomplete"},
+            {"auth": "ok", "data_state": "unknown"},
+        ]:
+            demand = dict(self.demand, source_quality=quality)
+            with self.assertRaises(ValueError):
+                C.build_report(demand, None, None, self.policy)
+
+    def test_unverified_opportunity_report_is_not_used(self):
+        unverified = dict(self.opportunity)
+        unverified.pop("source_quality")
+        out = C.build_report(self.demand, unverified, None, self.policy)
+        row = out["topics"][0]
+        self.assertEqual(row["search_opportunity"]["window_alignment"], "aligned")
+        self.assertFalse(row["search_opportunity"]["usable"])
+        self.assertEqual(out["sources"]["opportunity_source_quality"]["status"], "unknown")
 
 
 if __name__ == "__main__":

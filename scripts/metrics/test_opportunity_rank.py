@@ -59,6 +59,16 @@ class OpportunityRankTests(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 O.latest_gsc(root)
 
+    def test_missing_auth_or_data_state_is_rejected(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            target = self._snapshot(root, "08-execution/gsc-20261220.json", "2026-12-19", 20)
+            payload = json.loads(target.read_text(encoding="utf-8"))
+            payload.pop("auth")
+            target.write_text(json.dumps(payload), encoding="utf-8")
+            with self.assertRaises(SystemExit):
+                O.latest_gsc(root)
+
     def test_gsc_api_error_is_rejected(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)

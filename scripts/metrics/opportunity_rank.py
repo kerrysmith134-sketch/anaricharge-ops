@@ -45,7 +45,9 @@ def latest_gsc(workspace):
             if not isinstance(method, dict):
                 continue
             # Failed API calls and incomplete property-local dates must not look like zero-demand data.
-            if data.get("auth") not in (None, "ok") or data.get("gsc_error") or method.get("warning"):
+            if data.get("auth") != "ok" or method.get("data_state") not in ("all", "final"):
+                continue
+            if data.get("gsc_error") or method.get("warning"):
                 continue
             candidates.append(((window["end"], os.path.getmtime(file_path)), data, file_path))
         except (OSError, ValueError, TypeError):

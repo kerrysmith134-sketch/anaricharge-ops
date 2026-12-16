@@ -92,9 +92,30 @@ def path_of(url):
 
 
 def load_gsc(path):
-    d = json.load(open(path))
-    queries = d.get("queries") or []
-    pages = d.get("pages") or []
+    """Load only an authenticated, error-free, complete-window GSC snapshot."""
+    with open(path, encoding="utf-8") as f:
+        d = json.load(f)
+    if not isinstance(d, dict):
+        raise ValueError("GSC snapshot must be a JSON object")
+    if d.get("auth") != "ok":
+        raise ValueError("GSC auth is not confirmed; demand is unknown, not zero")
+    if d.get("gsc_error"):
+        raise ValueError("GSC API error; refusing to interpret missing rows as zero: %s" % d["gsc_error"])
+    method = d.get("method") or {}
+    if not isinstance(method, dict):
+        raise ValueError("GSC method metadata must be an object")
+    if method.get("warning"):
+        raise ValueError("GSC window is incomplete: %s" % method["warning"])
+    window = d.get("window")
+    if not isinstance(window, dict) or not window.get("start") or not window.get("end"):
+        raise ValueError("GSC snapshot has no valid date window")
+    queries, pages = d.get("queries"), d.get("pages")
+    if not isinstance(queries, list) or not isinstance(pages, list):
+        raise ValueError("GSC snapshot must contain query and page arrays")
+    if any(not isinstance(q, dict) for q in queries):
+        raise ValueError("GSC query rows must be objects")
+    if any(not isinstance(p, dict) or not isinstance(p.get("page"), str) for p in pages):
+        raise ValueError("GSC page rows must contain a page URL")
     merged = {}
     for p in pages:
         k = path_of(p["page"])
@@ -239,7 +260,11 @@ def main():
         print(f"wrote demand_check → {os.path.basename(qpath)}")
 
     if a.json:
-        json.dump({"schema_version": "topic-demand-gate-v1", "generated_at": g.get("generated_at"), "window": win, "query_count": len(queries), "page_count": len(pages), "queue": qpath, "gsc": gpath, "rows": rows},
+        json.dump({"schema_version": "topic-demand-gate-v1", "generated_at": g.get("generated_at"), "window": win,
+                    "source_quality": {"auth": g.get("auth"), "data_state": (g.get("method") or {}).get("data_state"),
+                                       "property_tz": (g.get("method") or {}).get("property_tz"),
+                                       "warning": (g.get("method") or {}).get("warning")},
+                    "query_count": len(queries), "page_count": len(pages), "queue": qpath, "gsc": gpath, "rows": rows},
                   open(a.json, "w"), ensure_ascii=False, indent=1)
         print(f"json → {a.json}")
 

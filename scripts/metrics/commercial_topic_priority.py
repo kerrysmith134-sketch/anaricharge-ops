@@ -147,6 +147,19 @@ def _lead_report_freshness(payload: dict | None, max_age_days: int,
             "max_age_days": max_age_days}
 
 
+def _validate_demand_source(payload: dict) -> dict:
+    quality = payload.get("source_quality")
+    if not isinstance(quality, dict):
+        raise ValueError("demand.source_quality is required; regenerate topic_demand_gate JSON")
+    if quality.get("auth") != "ok":
+        raise ValueError("demand source authentication is not confirmed")
+    if quality.get("warning") or quality.get("gsc_error"):
+        raise ValueError("demand source reports an incomplete window or GSC API error")
+    if quality.get("data_state") not in ("all", "final"):
+        raise ValueError("demand source data_state must be all or final")
+    return quality
+
+
 def _index_leads(payload: dict | None) -> tuple[dict, dict, dict]:
     by_path, by_product, by_segment = {}, {}, {}
     if payload is None:
@@ -175,9 +188,18 @@ def _index_leads(payload: dict | None) -> tuple[dict, dict, dict]:
     return by_path, by_product, by_segment
 
 
-def _index_opportunities(payload: dict | None) -> tuple[dict, dict | None]:
+def _index_opportunities(payload: dict | None) -> tuple[dict, dict | None, dict]:
     if payload is None:
-        return {}, None
+        return {}, None, {"status": "not_provided", "usable": False}
+    quality = payload.get("source_quality")
+    if not isinstance(quality, dict):
+        return {}, _window(payload.get("window")), {"status": "unknown", "usable": False}
+    if quality.get("auth") != "ok":
+        return {}, _window(payload.get("window")), {"status": "authentication_unconfirmed", "usable": False}
+    if quality.get("warning") or quality.get("gsc_error"):
+        return {}, _window(payload.get("window")), {"status": "incomplete_or_error", "usable": False}
+    if quality.get("data_state") not in ("all", "final"):
+        return {}, _window(payload.get("window")), {"status": "unknown_data_state", "usable": False}
     rows = _validate_rows(payload, "rows", "opportunity")
     out = {}
     for row in rows:
@@ -190,7 +212,8 @@ def _index_opportunities(payload: dict | None) -> tuple[dict, dict | None]:
         if isinstance(value, bool) or not isinstance(value, (int, float)):
             raise ValueError("opportunity_clicks must be numeric")
         out[path] = max(0.0, float(value))
-    return out, _window(payload.get("window"))
+    return out, _window(payload.get("window")), {"status": "valid", "usable": True,
+        "auth": quality.get("auth"), "data_state": quality.get("data_state")}
 
 
 def _freeze_context(freeze_path: Path, cohort_path: Path, as_of: dt.date) -> dict:
@@ -231,13 +254,14 @@ def build_report(demand: dict, opportunity: dict | None, leads: dict | None,
                  opportunity_source: str | None = None, leads_source: str | None = None,
                  max_lead_report_age_days: int = 7,
                  as_of: dt.datetime | None = None) -> dict:
+    demand_quality = _validate_demand_source(demand)
     demand_rows = _validate_rows(demand, "rows", "demand")
     demand_window = _window(demand.get("window"))
-    opportunity_map, opportunity_window = _index_opportunities(opportunity)
+    opportunity_map, opportunity_window, opportunity_quality = _index_opportunities(opportunity)
     alignment = "unknown"
     if demand_window and opportunity_window:
         alignment = "aligned" if demand_window == opportunity_window else "mismatch"
-    use_opportunity = opportunity is not None and alignment == "aligned"
+    use_opportunity = opportunity is not None and alignment == "aligned" and opportunity_quality.get("usable") is True
     lead_freshness = _lead_report_freshness(leads, max_lead_report_age_days, as_of)
     usable_leads = leads if lead_freshness["usable"] else None
     by_path, by_product, by_segment = _index_leads(usable_leads)
@@ -374,7 +398,9 @@ def build_report(demand: dict, opportunity: dict | None, leads: dict | None,
             "opportunity_report": opportunity_source,
             "opportunity_window": opportunity_window,
             "opportunity_window_alignment": alignment,
+            "opportunity_source_quality": opportunity_quality,
             "opportunity_data_used": use_opportunity,
+            "demand_source_quality": demand_quality,
             "lead_feedback_report": leads_source,
             "lead_report_generated_at": leads.get("generated_at") if leads else None,
             "lead_report_window_days": leads.get("window_days") if leads else None,
