@@ -6,10 +6,14 @@ import glob
 import json
 import os
 from pathlib import Path
+from urllib.parse import urlsplit
 
 DEFAULT_WORKSPACE = os.environ.get("ANARICHARGE_SITE_WORKSPACE", "/Users/kerrychu/anari-charge-website")
 GSC_PROPERTY = "sc-domain:anaricharge.com"
 MAX_GSC_SOURCE_AGE_DAYS = 7
+REPO_ROOT = Path(__file__).resolve().parents[2]
+FREEZE_PATH = REPO_ROOT / "ops" / "FREEZE.json"
+COHORT_RELATIVE_PATH = Path("knowledge/cohorts/2026-12.json")
 
 # Position-band expected CTR assumptions are intentionally conservative heuristics.
 BANDS = [
@@ -93,6 +97,78 @@ def latest_gsc(workspace, max_age_days=MAX_GSC_SOURCE_AGE_DAYS, now=None):
     return data, source
 
 
+def _site_path(value):
+    raw = str(value or "").strip()
+    if not raw:
+        return None
+    if "://" in raw or raw.startswith("//"):
+        parsed = urlsplit(raw if "://" in raw else "https:" + raw)
+        host = (parsed.hostname or "").lower()
+        if host and host != "anaricharge.com" and not host.endswith(".anaricharge.com"):
+            return None
+        if parsed.scheme.lower() not in ("http", "https"):
+            return None
+    else:
+        parsed = urlsplit(raw)
+    return (parsed.path or "/").rstrip("/") or "/"
+
+
+def load_site_policy(workspace, today, freeze_path=None):
+    """Fail closed unless freeze and experiment-protection configuration are readable."""
+    freeze_file = Path(freeze_path) if freeze_path else FREEZE_PATH
+    cohort_file = Path(workspace) / COHORT_RELATIVE_PATH
+    try:
+        freeze = json.loads(freeze_file.read_text(encoding="utf-8"))
+        cohort = json.loads(cohort_file.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ValueError("freeze/cohort protection configuration is missing or invalid: %s" % type(exc).__name__) from None
+    if not isinstance(freeze, dict) or not isinstance(cohort, dict):
+        raise ValueError("freeze/cohort configuration must be JSON objects")
+    freeze_active = freeze.get("active")
+    if not isinstance(freeze_active, bool):
+        raise ValueError("freeze.active must be an explicit boolean")
+    try:
+        freeze_start = dt.date.fromisoformat(freeze.get("start", ""))
+        freeze_end = dt.date.fromisoformat(freeze.get("end", ""))
+        cohort_window = cohort.get("window")
+        if not isinstance(cohort_window, dict):
+            raise ValueError
+        cohort_start = dt.date.fromisoformat(cohort_window.get("starts_at", ""))
+        cohort_end = dt.date.fromisoformat(cohort_window.get("window_end", ""))
+    except (TypeError, ValueError):
+        raise ValueError("freeze/cohort date windows are invalid") from None
+    if freeze_start > freeze_end or cohort_start > cohort_end:
+        raise ValueError("freeze/cohort date window start is after end")
+    pages = cohort.get("pages")
+    if not isinstance(pages, list):
+        raise ValueError("cohort.pages must be an array")
+    normalized_pages = set()
+    for item in pages:
+        if not isinstance(item, dict):
+            raise ValueError("cohort page entries must be objects")
+        if item.get("excluded") is True or not item.get("patch"):
+            continue
+        path = _site_path(item.get("url"))
+        if path is None:
+            raise ValueError("active cohort page has an invalid or external URL")
+        normalized_pages.add(path)
+    cohort_active = cohort_start <= today <= cohort_end
+    if cohort_active and not normalized_pages:
+        raise ValueError("active cohort has no valid protected pages")
+    freeze_is_active = freeze_active and freeze_start <= today <= freeze_end
+    return {
+        "freeze_active": freeze_is_active,
+        "freeze_start": freeze_start.isoformat(),
+        "freeze_end": freeze_end.isoformat(),
+        "cohort_active": cohort_active,
+        "cohort_start": cohort_start.isoformat(),
+        "cohort_end": cohort_end.isoformat(),
+        "protected_paths": normalized_pages if cohort_active else set(),
+        "protection_config_valid": True,
+        "publication_authorized": False,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--top", type=int, default=25)
@@ -107,29 +183,29 @@ def main():
     workspace = os.path.abspath(args.workspace)
     data, source = latest_gsc(workspace)
     window = data.get("window") or {}
-    # Preserve the registered 11-page experiment cohort from CTR edit recommendations.
-    protected = set()
     try:
-        cohort_path = os.path.join(workspace, "knowledge/cohorts/2026-12.json")
-        with open(cohort_path, encoding="utf-8") as f:
-            cohort = json.load(f)
-        cohort_window = cohort.get("window") or {}
-        start, end = cohort_window.get("starts_at"), cohort_window.get("window_end")
-        import datetime as dt
-        today = dt.date.today().isoformat()
-        if start and end and start <= today <= end:
-            protected = {x["url"] for x in cohort.get("pages", [])
-                         if isinstance(x, dict) and x.get("patch") and not x.get("excluded") and x.get("url")}
-            print(f"  A/B 观察期（{start}~{end}）：{len(protected)} 个队列页已从建议中剔除")
-    except (OSError, ValueError, TypeError, KeyError):
-        pass
+        property_today = dt.date.fromisoformat((data.get("method") or {}).get("property_today", ""))
+    except (TypeError, ValueError):
+        raise SystemExit("GSC property_today is missing; site change-control cannot be evaluated")
+    try:
+        site_policy = load_site_policy(workspace, property_today)
+    except ValueError as exc:
+        raise SystemExit("SITE POLICY BLOCKED: %s" % exc)
+    protected = site_policy["protected_paths"]
+    if site_policy["cohort_active"]:
+        print("  A/B 观察期（%s~%s）：%d 个队列页已从建议中剔除" %
+              (site_policy["cohort_start"], site_policy["cohort_end"], len(protected)))
+    if site_policy["freeze_active"]:
+        print("  R16 冻结期（至 %s）：当前输出仅供诊断，不授权网站改动" % site_policy["freeze_end"])
 
     rows = []
     for page in data.get("pages") or []:
         if not isinstance(page, dict) or not isinstance(page.get("page"), str):
             continue
         url = page["page"]
-        path = url.replace("https://www.anaricharge.com", "")
+        path = _site_path(url)
+        if path is None:
+            continue
         if protected and path in protected:
             continue
         impressions = page.get("impressions") or 0
@@ -154,6 +230,20 @@ def main():
     method = data.get("method") or {}
     report = {"source": source, "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
               "window": window,
+              "site_policy": {
+                  "freeze_active": site_policy["freeze_active"],
+                  "freeze_start": site_policy["freeze_start"],
+                  "freeze_end": site_policy["freeze_end"],
+                  "cohort_active": site_policy["cohort_active"],
+                  "cohort_start": site_policy["cohort_start"],
+                  "cohort_end": site_policy["cohort_end"],
+                  "protected_experiment_pages": len(protected),
+                  "protection_config_valid": site_policy["protection_config_valid"],
+                  "publication_authorized": False,
+                  "execution_status": "deferred_by_site_freeze" if site_policy["freeze_active"]
+                                      else "deferred_by_active_experiment" if site_policy["cohort_active"]
+                                      else "recommendation_only_no_publish",
+              },
               "source_quality": {"auth": data.get("auth") or "legacy_unknown",
                                  "property": data.get("property"),
                                  "data_state": method.get("data_state", "unknown"),
@@ -169,6 +259,7 @@ def main():
         f.write("\n")
 
     print(f"窗口 {window.get('start')} ~ {window.get('end')} | 考量 {len(rows)} 页 | 总机会 ≈ {total:.1f} 点击")
+    print("站点策略：%s（publication_authorized=false）" % report["site_policy"]["execution_status"])
     print(f"{'#':>2} {'展示':>5} {'点击':>4} {'位次':>5} {'CTR%':>5} {'期望%':>5} {'机会':>5}  诊断 / 页面")
     for index, row in enumerate(rows[:args.top], 1):
         path = row["page"].replace("https://www.anaricharge.com", "")

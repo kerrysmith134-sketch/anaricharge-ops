@@ -108,6 +108,59 @@ class OpportunityRankTests(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 O.latest_gsc(root, now=dt.datetime(2026, 12, 16, tzinfo=dt.timezone.utc))
 
+    def test_site_policy_requires_valid_freeze_and_active_experiment_config(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            site = root / "site"
+            cohort_path = site / "knowledge/cohorts/2026-12.json"
+            cohort_path.parent.mkdir(parents=True)
+            cohort_path.write_text(json.dumps({
+                "window": {"starts_at": "2026-12-13", "window_end": "2026-12-26"},
+                "pages": [
+                    {"url": "/solutions/cpo", "patch": {"new_title": "test"}},
+                    {"url": "/about", "patch": {"new_title": "ignored"}, "excluded": True},
+                ],
+            }), encoding="utf-8")
+            freeze_path = root / "FREEZE.json"
+            freeze_path.write_text(json.dumps({
+                "active": True, "start": "2026-12-15", "end": "2027-01-05",
+            }), encoding="utf-8")
+            policy = O.load_site_policy(site, dt.date(2026, 12, 16), freeze_path=freeze_path)
+            self.assertTrue(policy["freeze_active"])
+            self.assertTrue(policy["cohort_active"])
+            self.assertEqual(policy["protected_paths"], {"/solutions/cpo"})
+            self.assertFalse(policy["publication_authorized"])
+
+    def test_site_policy_missing_or_invalid_file_fails_closed(self):
+        with tempfile.TemporaryDirectory() as td:
+            site = Path(td) / "site"
+            site.mkdir()
+            freeze_path = Path(td) / "missing-freeze.json"
+            with self.assertRaisesRegex(ValueError, "missing or invalid"):
+                O.load_site_policy(site, dt.date(2026, 12, 16), freeze_path=freeze_path)
+
+    def test_external_cohort_page_invalidates_protection_config(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            site = root / "site"
+            cohort_path = site / "knowledge/cohorts/2026-12.json"
+            cohort_path.parent.mkdir(parents=True)
+            cohort_path.write_text(json.dumps({
+                "window": {"starts_at": "2026-12-13", "window_end": "2026-12-26"},
+                "pages": [{"url": "https://evil.example/page", "patch": {"new_title": "x"}}],
+            }), encoding="utf-8")
+            freeze_path = root / "FREEZE.json"
+            freeze_path.write_text(json.dumps({
+                "active": True, "start": "2026-12-15", "end": "2027-01-05",
+            }), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "external URL"):
+                O.load_site_policy(site, dt.date(2026, 12, 16), freeze_path=freeze_path)
+
+    def test_path_normalization_protects_absolute_and_relative_urls(self):
+        self.assertEqual(O._site_path("https://www.anaricharge.com/solutions/cpo/"), "/solutions/cpo")
+        self.assertEqual(O._site_path("/solutions/cpo"), "/solutions/cpo")
+        self.assertIsNone(O._site_path("https://evil.example/solutions/cpo"))
+
     def test_expected_ctr_uses_position_band(self):
         self.assertEqual(O.expected_ctr(8), 0.035)
         self.assertEqual(O.expected_ctr(101), 0.001)
