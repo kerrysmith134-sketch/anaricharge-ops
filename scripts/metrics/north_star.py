@@ -133,14 +133,16 @@ def generative_ai_snapshot(gsc_snapshot):
                 "window": report.get("window"), "data_state": report.get("data_state"),
                 "pulled_at_property_tz": report.get("pulled_at_property_tz") or report.get("pulled_at")}
     m = report.get("property_totals") or {}
+    rows_available = m.get("row_status") == "rows_returned"
     quality = report.get("data_quality") or {
-        "status": "incomplete" if report.get("first_incomplete_date") and str(report.get("data_state", "")).lower() == "all"
+        "status": "no_observations" if not rows_available
+                  else "incomplete" if report.get("first_incomplete_date") and str(report.get("data_state", "")).lower() == "all"
                   else "inconsistent_metadata" if report.get("first_incomplete_date")
                   else "complete_for_requested_state",
-        "kpi_eligible": m.get("row_status") == "rows_returned" and not bool(report.get("first_incomplete_date")),
+        "kpi_eligible": rows_available and not bool(report.get("first_incomplete_date")),
         "first_incomplete_date": report.get("first_incomplete_date"),
+        "row_status": m.get("row_status"),
     }
-    rows_available = m.get("row_status") == "rows_returned"
     return {"available": rows_available, "status": "ok",
             "scope": report.get("scope"), "type": report.get("type"),
             "window": report.get("window"), "data_state": report.get("data_state"),
