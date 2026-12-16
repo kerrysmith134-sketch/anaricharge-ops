@@ -76,18 +76,27 @@ def pipeline_value_usd(value):
     return int(amount)
 
 
-def validate_feedback_records(records):
-    """Reject malformed ledger rows before cohort filtering or commercial aggregation."""
+def validate_feedback_records(records, reference=None):
+    """Reject malformed/future ledger rows before cohort filtering or commercial aggregation."""
+    reference = reference or dt.datetime.now(dt.timezone.utc)
+    if reference.tzinfo is None:
+        reference = reference.replace(tzinfo=dt.timezone.utc)
+    else:
+        reference = reference.astimezone(dt.timezone.utc)
     invalid_rows = 0
     invalid_timestamps = 0
+    future_timestamps = 0
     invalid_pipeline_values = 0
     unknown_statuses = 0
     for row in records:
         if not isinstance(row, dict):
             invalid_rows += 1
             continue
-        if parse_lifecycle_timestamp(row.get("created_at")) is None:
+        stamp = parse_lifecycle_timestamp(row.get("created_at"))
+        if stamp is None:
             invalid_timestamps += 1
+        elif stamp > reference + dt.timedelta(minutes=5):
+            future_timestamps += 1
         status = str(row.get("status") or "new")
         if status not in VALID_LIFECYCLE_STATUSES:
             unknown_statuses += 1
@@ -95,12 +104,12 @@ def validate_feedback_records(records):
             pipeline_value_usd(row.get("pipeline_value", 0))
         except ValueError:
             invalid_pipeline_values += 1
-    if invalid_rows or invalid_timestamps or invalid_pipeline_values or unknown_statuses:
+    if invalid_rows or invalid_timestamps or future_timestamps or invalid_pipeline_values or unknown_statuses:
         raise ValueError(
             "lifecycle integrity failure (counts only): "
-            "invalid_rows=%d; invalid_created_at=%d; "
+            "invalid_rows=%d; invalid_created_at=%d; future_created_at=%d; "
             "invalid_pipeline_value=%d; unknown_status=%d"
-            % (invalid_rows, invalid_timestamps, invalid_pipeline_values, unknown_statuses)
+            % (invalid_rows, invalid_timestamps, future_timestamps, invalid_pipeline_values, unknown_statuses)
         )
 
 
@@ -289,7 +298,6 @@ def build_feedback_report(records, days=90, as_of=None):
     if isinstance(days, bool) or not isinstance(days, int) or days < 1:
         raise ValueError("days must be a positive integer")
     rows = list(records)
-    validate_feedback_records(rows)
     as_of = as_of or dt.datetime.now(dt.timezone.utc)
     if isinstance(as_of, dt.date) and not isinstance(as_of, dt.datetime):
         as_of = dt.datetime.combine(as_of, dt.time.min, tzinfo=dt.timezone.utc)
@@ -299,6 +307,7 @@ def build_feedback_report(records, days=90, as_of=None):
         as_of = as_of.replace(tzinfo=dt.timezone.utc)
     else:
         as_of = as_of.astimezone(dt.timezone.utc)
+    validate_feedback_records(rows, reference=as_of)
     cutoff = as_of - dt.timedelta(days=days)
     recent = []
     for row in rows:

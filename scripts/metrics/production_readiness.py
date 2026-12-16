@@ -65,6 +65,7 @@ def check_ledger(path: Path, now=None):
     errors = []
     saqo_anomalies = 0
     invalid_timestamps = 0
+    future_timestamps = 0
     invalid_pipeline_values = 0
     unknown_statuses = 0
     unknown_intake_states = 0
@@ -79,8 +80,12 @@ def check_ledger(path: Path, now=None):
         intake_counts[intake_label] = intake_counts.get(intake_label, 0) + 1
         if intake not in INTAKE_KNOWN:
             unknown_intake_states += 1
-        if parse_timestamp(record.get("created_at")) is None:
+        created = parse_timestamp(record.get("created_at"))
+        reference = now or dt.datetime.now(dt.timezone.utc)
+        if created is None:
             invalid_timestamps += 1
+        elif created > reference + dt.timedelta(minutes=5):
+            future_timestamps += 1
         q = record.get("qualification")
         if not isinstance(q, dict):
             q = {}
@@ -98,6 +103,8 @@ def check_ledger(path: Path, now=None):
         errors.append("unknown intake_review states: %d" % unknown_intake_states)
     if invalid_timestamps:
         errors.append("invalid or missing created_at values: %d" % invalid_timestamps)
+    if future_timestamps:
+        errors.append("future created_at values beyond 5-minute clock skew: %d" % future_timestamps)
     if invalid_pipeline_values:
         errors.append("invalid pipeline_value values; expected finite non-negative whole USD: %d" % invalid_pipeline_values)
     if saqo_anomalies:
@@ -114,6 +121,7 @@ def check_ledger(path: Path, now=None):
         "intake_counts": dict(sorted(intake_counts.items())),
         "saqo_integrity_anomalies": saqo_anomalies,
         "invalid_created_at": invalid_timestamps,
+        "future_created_at": future_timestamps,
         "invalid_pipeline_values": invalid_pipeline_values,
         "unknown_statuses": unknown_statuses,
         "unknown_intake_states": unknown_intake_states,

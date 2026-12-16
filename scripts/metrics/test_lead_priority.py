@@ -197,6 +197,21 @@ class LeadPriorityTests(unittest.TestCase):
                         as_of=dt.datetime(2026, 12, 16, tzinfo=dt.timezone.utc),
                     )
 
+    def test_report_fails_closed_on_future_created_at_instead_of_counting_it_as_recent(self):
+        future = record(status="won", created_at="2026-12-16T12:10:01+00:00",
+                        qualification={key: True for key in P.QUAL_KEYS}, pipeline_value=100000)
+        with self.assertRaisesRegex(ValueError, "future_created_at=1"):
+            P.build_feedback_report(
+                [future], as_of=dt.datetime(2026, 12, 16, 12, tzinfo=dt.timezone.utc)
+            )
+
+    def test_report_allows_small_future_clock_skew(self):
+        row = record(created_at="2026-12-16T12:04:59+00:00")
+        out = P.build_feedback_report(
+            [row], as_of=dt.datetime(2026, 12, 16, 12, tzinfo=dt.timezone.utc)
+        )
+        self.assertEqual(out["records"], 1)
+
     def test_report_fails_closed_on_invalid_pipeline_amounts_and_statuses(self):
         for amount in (True, -1, 10.5, "10.25", "not-a-number", float("nan"), float("inf")):
             with self.subTest(amount=amount):

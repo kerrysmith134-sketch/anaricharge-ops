@@ -90,6 +90,14 @@ class ProductionReadinessTests(unittest.TestCase):
             report = R.build_report(self.ledger, self.gsc, now=NOW)
             self.assertEqual(report["checks"]["lifecycle_ledger"]["saqo_integrity_anomalies"], 1, state)
 
+    def test_future_created_at_blocks_ledger_readiness(self):
+        row = ledger_record("future", created_at="2026-12-16T12:10:01+00:00")
+        self.ledger.write_text(json.dumps(row) + "\n", encoding="utf-8")
+        report = R.build_report(self.ledger, self.gsc, now=NOW)
+        ledger = report["checks"]["lifecycle_ledger"]
+        self.assertEqual(ledger["future_created_at"], 1)
+        self.assertFalse(ledger["ok"])
+
     def test_bad_timestamp_and_pipeline_amount_fail_closed(self):
         rows = [
             ledger_record("bad-date", created_at="not-a-date"),
