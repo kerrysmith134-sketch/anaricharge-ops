@@ -16,7 +16,7 @@ Run from the repository root after generating the three inputs:
 
 \`\`\`bash
 python3 scripts/metrics/topic_demand_gate.py --json /tmp/topic-demand.json
-python3 scripts/metrics/opportunity_rank.py --out /tmp/opportunity-rank.json
+python3 scripts/metrics/opportunity_rank.py --workspace /path/to/site-workspace --out /tmp/opportunity-rank.json
 python3 scripts/metrics/lead_priority.py report --days 90 --json /tmp/lead-feedback.json
 python3 scripts/metrics/commercial_topic_priority.py \\
   --demand /tmp/topic-demand.json \\
@@ -24,6 +24,8 @@ python3 scripts/metrics/commercial_topic_priority.py \\
   --leads /tmp/lead-feedback.json \\
   --out /tmp/commercial-topic-priority.json
 \`\`\`
+
+For `opportunity_rank.py`, `--workspace` points to the site workspace containing `08-execution/` and `knowledge/cohorts/`; the previous macOS path remains the fallback, and `ANARICHARGE_SITE_WORKSPACE` can set the default.
 
 The lead report is an exported lifecycle-ledger snapshot; this command does not query D1 or Brevo. Omitting \`--leads\` or \`--opportunity\` is allowed and remains explicit in the report's source metadata.
 

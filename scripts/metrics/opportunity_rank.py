@@ -1,24 +1,14 @@
 #!/usr/bin/env python3
-"""opportunity_rank.py — 用「期望 CTR vs 实际 CTR」排序真实机会。
-
-为什么需要它：连续两次我的"快赢"判断都被数据推翻（词级位次当页面级、以为 title 没优化其实已优化）。
-直觉不可靠，必须用位置带（position band）的期望 CTR 来算机会值。
-
-机会值 = 展示 × (该位置带的期望 CTR − 实际 CTR)，再按缺口排序。
-期望 CTR 用业界公开的位置带均值（B2B 场景取偏保守值）。
-
-用法：
-  python3 scripts/metrics/opportunity_rank.py            # 默认 28 天窗口
-  python3 scripts/metrics/opportunity_rank.py --top 20
-"""
+"""Rank page-level CTR opportunities from the latest complete GSC snapshots."""
 import argparse
 import glob
 import json
 import os
+from pathlib import Path
 
-WS = "/Users/kerrychu/anari-charge-website"
+DEFAULT_WORKSPACE = os.environ.get("ANARICHARGE_SITE_WORKSPACE", "/Users/kerrychu/anari-charge-website")
 
-# 位置带 → 期望 CTR（保守值，B2B 工业品；来源为业界公开 CTR-by-position 曲线的下沿）
+# Position-band expected CTR assumptions are intentionally conservative heuristics.
 BANDS = [
     (1, 1, 0.28), (2, 2, 0.15), (3, 3, 0.11), (4, 4, 0.08), (5, 5, 0.06),
     (6, 10, 0.035), (11, 15, 0.018), (16, 20, 0.011), (21, 30, 0.007),
@@ -28,103 +18,112 @@ BANDS = [
 
 def expected_ctr(pos):
     p = pos or 100
-    for lo, hi, c in BANDS:
+    for lo, hi, ctr in BANDS:
         if lo <= p <= hi:
-            return c
+            return ctr
     return 0.001
 
 
-def latest_gsc():
-    """取「数据窗口最晚」的 GSC 文件（不是按文件名排序）。
-
-    2026-11-21 修：日更档把文件写到 08-execution/daily/gsc-*.json，
-    而旧文件留在 08-execution/gsc-*.json；原来只 glob 根目录、按文件名排序，
-    结果一直读到 2026-11-10 的旧窗口，机会榜连续一周没变化。
-    """
-    fs = glob.glob(os.path.join(WS, "08-execution", "gsc-*.json")) + \
-         glob.glob(os.path.join(WS, "08-execution", "daily", "gsc-*.json"))
-    if not fs:
-        raise SystemExit("没有 GSC 文件，先跑 python3 scripts/gsc_pull.py")
-    best, best_key = None, None
-    for f in fs:
+def latest_gsc(workspace):
+    """Select by the latest declared data-window end, not filename ordering."""
+    root = Path(workspace)
+    files = glob.glob(str(root / "08-execution" / "gsc-*.json")) + \
+            glob.glob(str(root / "08-execution" / "daily" / "gsc-*.json"))
+    candidates = []
+    for file_path in files:
         try:
-            d = json.load(open(f, encoding="utf-8"))
-        except Exception:
+            with open(file_path, encoding="utf-8") as f:
+                data = json.load(f)
+            if not isinstance(data, dict):
+                continue
+            window = data.get("window") or {}
+            if not isinstance(window, dict):
+                continue
+            if not isinstance(window.get("end"), str) or not isinstance(data.get("pages"), list):
+                continue
+            candidates.append(((window["end"], os.path.getmtime(file_path)), data, file_path))
+        except (OSError, ValueError, TypeError):
             continue
-        w = d.get("window") or {}
-        key = (w.get("end") or "", os.path.getmtime(f))
-        if best_key is None or key > best_key:
-            best, best_key = (d, f), key
-    if not best:
-        raise SystemExit("GSC 文件都无法解析")
-    return best[0], best[1]
+    if not candidates:
+        raise SystemExit("没有可用 GSC 快照（需包含 window.end 和 pages）；先运行 scripts/gsc_pull.py")
+    _, data, source = max(candidates, key=lambda item: item[0])
+    return data, source
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--top", type=int, default=25)
-    ap.add_argument("--min-imp", type=int, default=10)
-    ap.add_argument("--out", default=os.path.join(WS, "08-execution", "dashboard", "opportunity-rank.json"))
-    a = ap.parse_args()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--top", type=int, default=25)
+    parser.add_argument("--min-imp", type=int, default=10)
+    parser.add_argument("--workspace", default=DEFAULT_WORKSPACE,
+                        help="站点工作区根目录；也可设置 ANARICHARGE_SITE_WORKSPACE")
+    parser.add_argument("--out", default=None)
+    args = parser.parse_args()
+    if args.top < 1 or args.min_imp < 0:
+        parser.error("--top must be >= 1 and --min-imp must be >= 0")
 
-    d, src = latest_gsc()
-    win = d.get("window") or {}
-    # 2026-12-04：实验保护——A/B 观察期内，把队列页从"可改 title"候选里剔除。
-    # 起因：Pod A 的每周五「存量刷新」档位会按本脚本输出改 ≤3 页 title，
-    # 而 12-13~12-26 观察期横跨两个周五（12-18、12-25），一旦改到队列页，
-    # 12-28 的判定就作废。此处按 cohort JSON 动态判断，窗口结束后自动恢复。
+    workspace = os.path.abspath(args.workspace)
+    data, source = latest_gsc(workspace)
+    window = data.get("window") or {}
+    # Preserve the registered 11-page experiment cohort from CTR edit recommendations.
     protected = set()
     try:
-        _c = json.load(open(os.path.join(WS, "knowledge/cohorts/2026-12.json"), encoding="utf-8"))
-        _w = _c.get("window") or {}
-        _s, _e = _w.get("starts_at"), _w.get("window_end")
-        import datetime as _dt
-        _today = _dt.date.today().isoformat()
-        if _s and _e and _s <= _today <= _e:
-            protected = {x["url"] for x in _c.get("pages", []) if x.get("patch") and not x.get("excluded")}
-            print(f"  🚫 A/B 观察期（{_s}~{_e}）：{len(protected)} 个队列页已从建议中剔除")
-    except Exception as _e:
+        cohort_path = os.path.join(workspace, "knowledge/cohorts/2026-12.json")
+        with open(cohort_path, encoding="utf-8") as f:
+            cohort = json.load(f)
+        cohort_window = cohort.get("window") or {}
+        start, end = cohort_window.get("starts_at"), cohort_window.get("window_end")
+        import datetime as dt
+        today = dt.date.today().isoformat()
+        if start and end and start <= today <= end:
+            protected = {x["url"] for x in cohort.get("pages", [])
+                         if isinstance(x, dict) and x.get("patch") and not x.get("excluded") and x.get("url")}
+            print(f"  A/B 观察期（{start}~{end}）：{len(protected)} 个队列页已从建议中剔除")
+    except (OSError, ValueError, TypeError, KeyError):
         pass
 
     rows = []
-    for p in d.get("pages") or []:
-        _u = (p.get("page") or "").replace("https://www.anaricharge.com", "")
-        if protected and _u in protected:
+    for page in data.get("pages") or []:
+        if not isinstance(page, dict) or not isinstance(page.get("page"), str):
             continue
-        imp = p.get("impressions") or 0
-        if imp < a.min_imp:
+        url = page["page"]
+        path = url.replace("https://www.anaricharge.com", "")
+        if protected and path in protected:
             continue
-        pos = p.get("position") or 100
-        ctr = (p.get("clicks") or 0) / imp if imp else 0
-        exp = expected_ctr(pos)
-        gap = exp - ctr
+        impressions = page.get("impressions") or 0
+        if impressions < args.min_imp:
+            continue
+        position = page.get("position") or 100
+        clicks = page.get("clicks") or 0
+        ctr = clicks / impressions if impressions else 0
+        expected = expected_ctr(position)
+        gap = expected - ctr
         rows.append({
-            "page": p.get("page"),
-            "impressions": imp,
-            "clicks": p.get("clicks") or 0,
-            "position": round(pos, 1),
-            "ctr_pct": round(ctr * 100, 2),
-            "expected_ctr_pct": round(exp * 100, 2),
-            "opportunity_clicks": round(imp * gap, 1),
-            "diagnosis": ("位次太远 → 要外链/内链" if pos > 20
+            "page": url, "impressions": impressions, "clicks": clicks,
+            "position": round(position, 1), "ctr_pct": round(ctr * 100, 2),
+            "expected_ctr_pct": round(expected * 100, 2),
+            "opportunity_clicks": round(impressions * gap, 1),
+            "diagnosis": ("位次太远 → 要外链/内链" if position > 20
                           else "位次尚可但 CTR 低于期望 → 改 title/meta" if gap > 0.005
                           else "表现正常"),
         })
-    rows.sort(key=lambda r: -r["opportunity_clicks"])
+    rows.sort(key=lambda row: -row["opportunity_clicks"])
+    total = sum(max(0, row["opportunity_clicks"]) for row in rows)
+    report = {"source": source, "window": window, "pages_considered": len(rows),
+              "total_opportunity_clicks": round(total, 1), "rows": rows}
+    output = args.out or os.path.join(workspace, "08-execution/dashboard/opportunity-rank.json")
+    os.makedirs(os.path.dirname(os.path.abspath(output)), exist_ok=True)
+    with open(output, "w", encoding="utf-8") as f:
+        json.dump(report, f, ensure_ascii=False, indent=1)
+        f.write("\n")
 
-    total_opp = sum(max(0, r["opportunity_clicks"]) for r in rows)
-    out = {"source": src, "window": win, "pages_considered": len(rows),
-           "total_opportunity_clicks": round(total_opp, 1), "rows": rows}
-    os.makedirs(os.path.dirname(a.out), exist_ok=True)
-    json.dump(out, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-
-    print(f"窗口 {win.get('start')} ~ {win.get('end')} | 考量 {len(rows)} 页 | 总机会 ≈ {total_opp:.1f} 点击")
+    print(f"窗口 {window.get('start')} ~ {window.get('end')} | 考量 {len(rows)} 页 | 总机会 ≈ {total:.1f} 点击")
     print(f"{'#':>2} {'展示':>5} {'点击':>4} {'位次':>5} {'CTR%':>5} {'期望%':>5} {'机会':>5}  诊断 / 页面")
-    for i, r in enumerate(rows[:a.top], 1):
-        print(f"{i:>2} {r['impressions']:>5} {r['clicks']:>4} {r['position']:>5.1f} "
-              f"{r['ctr_pct']:>5.2f} {r['expected_ctr_pct']:>5.2f} {r['opportunity_clicks']:>5.1f}  "
-              f"{r['diagnosis'][:22]:24s} {r['page'].replace('https://www.anaricharge.com','')}")
-    print(f"\n→ {a.out}")
+    for index, row in enumerate(rows[:args.top], 1):
+        path = row["page"].replace("https://www.anaricharge.com", "")
+        print(f"{index:>2} {row['impressions']:>5} {row['clicks']:>4} {row['position']:>5.1f} "
+              f"{row['ctr_pct']:>5.2f} {row['expected_ctr_pct']:>5.2f} {row['opportunity_clicks']:>5.1f}  "
+              f"{row['diagnosis'][:22]:24s} {path}")
+    print(f"\n→ {output}")
     return 0
 
 
