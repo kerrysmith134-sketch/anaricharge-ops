@@ -622,6 +622,26 @@
    "expect_metric": "",
    "priority": "P1",
    "boost_reason": "数据反馈新增"
+  },
+  {
+   "id": "D-20261216-1",
+   "subject": "12-22 止跌复核：对比 12-16 清洗后周曝光/周点击；决定内链泄漏(1,346条)是否清理或恢复 PT 索引",
+   "description": "裁决日 12-22：O1 周曝光 <2,500 止损；≥3,800 恢复。依据 08-execution/growth/2026-12-16-recovery-execution.md",
+   "owner": "R6",
+   "priority": "P1",
+   "due": "2026-12-22",
+   "status": "open",
+   "result": "一份周三数对比 + 两条路径结论（维持 noindex/恢复）"
+  },
+  {
+   "id": "D-20261216-2",
+   "subject": "内链泄漏清理候选：1,346 条内链指 noindex（170页，PT簇）——等 12-22 复核后执行",
+   "description": "见 08-execution/growth-pulse/2026-12-16-pulse.md；冻结期不擅自改",
+   "owner": "P3",
+   "priority": "P2",
+   "due": "2026-12-22",
+   "status": "open",
+   "result": "按 12-22 裁决执行或作废"
   }
  ],
  "feedback_rules": {
