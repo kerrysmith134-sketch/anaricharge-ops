@@ -109,20 +109,21 @@ def generative_ai_totals(rows):
     }
 
 
-def generative_ai_data_quality(data_state, first_incomplete_date):
-    """Return whether GenAI metrics are complete enough for KPI decisions."""
-    state = str(data_state or "").lower()
-    if first_incomplete_date and state == "all":
-        status = "incomplete"
-        eligible = False
-    elif first_incomplete_date:
-        status = "inconsistent_metadata"
-        eligible = False
+def generative_ai_data_quality(data_state, first_incomplete_date, row_status):
+    """Require complete-window metadata and actual observations before KPI use."""
+    if row_status != "rows_returned":
+        status, eligible = "no_observations", False
     else:
-        status = "complete_for_requested_state"
-        eligible = True
+        state = str(data_state or "").lower()
+        if first_incomplete_date and state == "all":
+            status, eligible = "incomplete", False
+        elif first_incomplete_date:
+            status, eligible = "inconsistent_metadata", False
+        else:
+            status, eligible = "complete_for_requested_state", True
     return {"status": status, "kpi_eligible": eligible,
-            "first_incomplete_date": first_incomplete_date}
+            "first_incomplete_date": first_incomplete_date,
+            "row_status": row_status}
 
 
 def totals(rows):
@@ -228,7 +229,8 @@ def main():
                 "daily": shape(date_rows, ["date"], include_position=False),
                 "daily_totals": generative_ai_totals(date_rows),
                 "first_incomplete_date": date_metadata.get("first_incomplete_date"),
-                "data_quality": generative_ai_data_quality(ds, date_metadata.get("first_incomplete_date")),
+                "data_quality": generative_ai_data_quality(ds, date_metadata.get("first_incomplete_date"),
+                                                             ai_total.get("row_status") or ("rows_returned" if total_rows else "no_rows_returned")),
                 "response_metadata": date_metadata,
                 "rows_returned": {"property": len(total_rows), "pages": len(page_rows), "dates": len(date_rows)},
                 "page_row_limit": 25000,

@@ -41,15 +41,20 @@ class GenerativeAISearchConsoleTests(unittest.TestCase):
         self.assertIsNone(out["ctr_pct"])
 
     def test_incomplete_metadata_blocks_kpi_eligibility(self):
-        out = gsc_pull.generative_ai_data_quality("all", "2026-12-14")
+        out = gsc_pull.generative_ai_data_quality("all", "2026-12-14", "rows_returned")
         self.assertEqual(out["status"], "incomplete")
         self.assertFalse(out["kpi_eligible"])
         self.assertEqual(out["first_incomplete_date"], "2026-12-14")
 
-    def test_final_data_state_is_kpi_eligible_without_incomplete_metadata(self):
-        out = gsc_pull.generative_ai_data_quality("final", None)
+    def test_final_data_state_is_kpi_eligible_with_observed_rows(self):
+        out = gsc_pull.generative_ai_data_quality("final", None, "rows_returned")
         self.assertEqual(out["status"], "complete_for_requested_state")
         self.assertTrue(out["kpi_eligible"])
+
+    def test_empty_property_rows_are_unknown_and_kpi_ineligible(self):
+        out = gsc_pull.generative_ai_data_quality("final", None, "no_rows_returned")
+        self.assertEqual(out["status"], "no_observations")
+        self.assertFalse(out["kpi_eligible"])
 
     def test_ai_totals_have_no_position(self):
         out = gsc_pull.generative_ai_totals([{"clicks": 2, "impressions": 80},
@@ -61,6 +66,15 @@ class GenerativeAISearchConsoleTests(unittest.TestCase):
         self.assertFalse(north_star.generative_ai_snapshot({"auth": "ok"})["available"])
         failed = north_star.generative_ai_snapshot({"generative_ai": {"status": "error", "error": "403"}})
         self.assertEqual((failed["available"], failed["status"], failed["error"]), (False, "error", "403"))
+
+    def test_north_star_empty_rows_are_not_kpi_eligible(self):
+        out = north_star.generative_ai_snapshot({"generative_ai": {
+            "status": "ok", "scope": "generativeAi", "type": "web", "data_state": "final",
+            "property_totals": {"row_status": "no_rows_returned", "clicks": None, "impressions": None, "ctr_pct": None},
+        }})
+        self.assertFalse(out["available"])
+        self.assertFalse(out["kpi_eligible"])
+        self.assertEqual(out["data_quality"]["status"], "no_observations")
 
     def test_north_star_keeps_scope_window_and_privacy_limits(self):
         out = north_star.generative_ai_snapshot({"generative_ai": {
