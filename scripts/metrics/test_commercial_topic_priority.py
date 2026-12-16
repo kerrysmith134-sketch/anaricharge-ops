@@ -183,7 +183,7 @@ class CommercialTopicPriorityTests(unittest.TestCase):
     def test_demand_source_rejects_wrong_property_stale_window_and_old_snapshot(self):
         for quality in [
             dict(self.demand["source_quality"], property="sc-domain:other.example"),
-            dict(self.demand["source_quality"], property_today="2026-12-16"),
+            dict(self.demand["source_quality"], property_today="2026-12-30"),
         ]:
             demand = dict(self.demand, source_quality=quality)
             with self.assertRaisesRegex(ValueError, "not usable"):

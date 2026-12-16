@@ -26,8 +26,8 @@ class OpportunityRankTests(unittest.TestCase):
     def test_latest_snapshot_uses_window_end_across_root_and_daily(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            self._snapshot(root, "08-execution/gsc-20261220.json", "2026-12-18", 10)
-            new = self._snapshot(root, "08-execution/daily/gsc-20261219.json", "2026-12-19", 20)
+            self._snapshot(root, "08-execution/gsc-20261220.json", "2026-12-14", 10)
+            new = self._snapshot(root, "08-execution/daily/gsc-20261219.json", "2026-12-15", 20)
             data, source = O.latest_gsc(root)
             self.assertEqual(data["pages"][0]["impressions"], 20)
             self.assertEqual(source, str(new))
@@ -45,7 +45,7 @@ class OpportunityRankTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             valid = self._snapshot(root, "08-execution/gsc-20261216.json", "2026-12-14", 10)
-            newer = self._snapshot(root, "08-execution/daily/gsc-20261220.json", "2026-12-19", 50)
+            newer = self._snapshot(root, "08-execution/daily/gsc-20261220.json", "2026-12-15", 50)
             payload = json.loads(newer.read_text(encoding="utf-8"))
             payload["method"]["warning"] = "last 2 days incomplete"
             newer.write_text(json.dumps(payload), encoding="utf-8")
