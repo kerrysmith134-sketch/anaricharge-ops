@@ -83,6 +83,26 @@ class TopicDemandGateSourceQualityTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "query and page arrays"):
             G.load_gsc(self._write(data))
 
+    def test_invalid_query_and_page_metrics_fail_closed(self):
+        cases = [
+            ("queries", "impressions", -1),
+            ("queries", "clicks", 1.5),
+            ("queries", "position", float("nan")),
+            ("pages", "clicks", 11),
+        ]
+        for collection, field, value in cases:
+            with self.subTest(collection=collection, field=field, value=value):
+                data = self.valid()
+                data[collection][0][field] = value
+                with self.assertRaises(ValueError):
+                    G.load_gsc(self._write(data))
+
+    def test_external_page_url_cannot_enter_demand_coverage(self):
+        data = self.valid()
+        data["pages"][0]["page"] = "https://evil.example/solutions/cpo"
+        with self.assertRaisesRegex(ValueError, "must belong"):
+            G.load_gsc(self._write(data))
+
     def test_empty_but_authenticated_arrays_are_valid_observation(self):
         data = self.valid()
         data["queries"] = []

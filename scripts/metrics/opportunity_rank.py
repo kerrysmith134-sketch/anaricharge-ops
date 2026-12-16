@@ -4,6 +4,7 @@ import argparse
 import datetime as dt
 import glob
 import json
+import math
 import os
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -29,6 +30,25 @@ def expected_ctr(pos):
         if lo <= p <= hi:
             return ctr
     return 0.001
+
+
+def _valid_page_rows(rows):
+    if not isinstance(rows, list):
+        return False
+    for row in rows:
+        if not isinstance(row, dict) or not isinstance(row.get("page"), str):
+            return False
+        if _site_path(row["page"]) is None:
+            return False
+        clicks, impressions, position = row.get("clicks"), row.get("impressions"), row.get("position")
+        if (isinstance(clicks, bool) or not isinstance(clicks, int) or clicks < 0
+                or isinstance(impressions, bool) or not isinstance(impressions, int) or impressions < 0
+                or clicks > impressions):
+            return False
+        if (isinstance(position, bool) or not isinstance(position, (int, float))
+                or not math.isfinite(float(position)) or position < 0):
+            return False
+    return True
 
 
 def _parse_timestamp(value):
@@ -69,7 +89,7 @@ def latest_gsc(workspace, max_age_days=MAX_GSC_SOURCE_AGE_DAYS, now=None):
                 continue
             start_date = dt.date.fromisoformat(window["start"])
             end_date = dt.date.fromisoformat(window["end"])
-            if start_date > end_date or not isinstance(data.get("pages"), list):
+            if start_date > end_date or not _valid_page_rows(data.get("pages")):
                 continue
             method = data.get("method") or {}
             if not isinstance(method, dict):

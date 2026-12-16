@@ -38,6 +38,8 @@ import json
 import os
 import re
 import sys
+import math
+from urllib.parse import urlsplit
 
 WS = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 GSC_PROPERTY = "sc-domain:anaricharge.com"
@@ -90,8 +92,39 @@ def tokens(text):
 
 
 def path_of(url):
-    p = re.sub(r"^https?://(?:www\.)?anaricharge\.com", "", url)
-    return (p.rstrip("/") or "/")
+    parsed = urlsplit(str(url or ""))
+    host = (parsed.hostname or "").lower()
+    if parsed.scheme.lower() not in ("http", "https") or not host:
+        return None
+    if host != "anaricharge.com" and not host.endswith(".anaricharge.com"):
+        return None
+    return (parsed.path or "/").rstrip("/") or "/"
+
+
+def _gsc_count(row, key):
+    value = row.get(key)
+    if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+        raise ValueError("GSC row %s must be a non-negative integer" % key)
+    return value
+
+
+def _validate_gsc_row(row, kind):
+    if not isinstance(row, dict):
+        raise ValueError("GSC %s rows must be objects" % kind)
+    key = "query" if kind == "query" else "page"
+    if not isinstance(row.get(key), str) or not row[key].strip():
+        raise ValueError("GSC %s row requires a non-empty %s" % (kind, key))
+    if kind == "page" and path_of(row[key]) is None:
+        raise ValueError("GSC page URL must belong to anaricharge.com or a subdomain")
+    clicks = _gsc_count(row, "clicks")
+    impressions = _gsc_count(row, "impressions")
+    if clicks > impressions:
+        raise ValueError("GSC row clicks cannot exceed impressions")
+    position = row.get("position")
+    if isinstance(position, bool) or not isinstance(position, (int, float)):
+        raise ValueError("GSC row position must be numeric")
+    if not math.isfinite(float(position)) or position < 0:
+        raise ValueError("GSC row position must be finite and non-negative")
 
 
 def _parse_timestamp(value):
@@ -159,10 +192,10 @@ def load_gsc(path, max_age_days=MAX_GSC_SOURCE_AGE_DAYS, now=None):
     queries, pages = d.get("queries"), d.get("pages")
     if not isinstance(queries, list) or not isinstance(pages, list):
         raise ValueError("GSC snapshot must contain query and page arrays")
-    if any(not isinstance(q, dict) for q in queries):
-        raise ValueError("GSC query rows must be objects")
-    if any(not isinstance(p, dict) or not isinstance(p.get("page"), str) for p in pages):
-        raise ValueError("GSC page rows must contain a page URL")
+    for q in queries:
+        _validate_gsc_row(q, "query")
+    for p in pages:
+        _validate_gsc_row(p, "page")
     merged = {}
     for p in pages:
         k = path_of(p["page"])

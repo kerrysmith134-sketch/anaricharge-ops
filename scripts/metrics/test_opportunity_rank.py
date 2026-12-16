@@ -161,6 +161,32 @@ class OpportunityRankTests(unittest.TestCase):
         self.assertEqual(O._site_path("/solutions/cpo"), "/solutions/cpo")
         self.assertIsNone(O._site_path("https://evil.example/solutions/cpo"))
 
+    def test_invalid_page_metrics_and_external_urls_are_not_selected(self):
+        cases = [
+            ("impressions", -1),
+            ("clicks", 2.5),
+            ("position", float("inf")),
+        ]
+        for key, value in cases:
+            with self.subTest(key=key, value=value):
+                with tempfile.TemporaryDirectory() as td:
+                    root = Path(td)
+                    target = self._snapshot(root, "08-execution/gsc-20261216.json", "2026-12-14", 10)
+                    payload = json.loads(target.read_text(encoding="utf-8"))
+                    payload["pages"][0][key] = value
+                    target.write_text(json.dumps(payload), encoding="utf-8")
+                    with self.assertRaises(SystemExit):
+                        O.latest_gsc(root, now=dt.datetime(2026, 12, 16, tzinfo=dt.timezone.utc))
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            target = self._snapshot(root, "08-execution/gsc-20261216.json", "2026-12-14", 10)
+            payload = json.loads(target.read_text(encoding="utf-8"))
+            payload["pages"][0]["page"] = "https://evil.example/page"
+            target.write_text(json.dumps(payload), encoding="utf-8")
+            with self.assertRaises(SystemExit):
+                O.latest_gsc(root, now=dt.datetime(2026, 12, 16, tzinfo=dt.timezone.utc))
+
     def test_expected_ctr_uses_position_band(self):
         self.assertEqual(O.expected_ctr(8), 0.035)
         self.assertEqual(O.expected_ctr(101), 0.001)
