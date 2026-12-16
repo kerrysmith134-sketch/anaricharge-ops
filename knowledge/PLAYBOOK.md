@@ -141,3 +141,16 @@ python3 scripts/knowledge/cohort_batch2_candidates.py --top 12
 1. **空样本 ≠ 0**：无数据时说"未知"，不说"没有"（工具已内置守卫）
 2. **规则落在最近处**：写在文档里的规则=假设没人读；写进输出行/退出码才算数
 3. **改数据前先 grep 谁在读这个路径**（`sources.json` vs `sources_110.json` 的血泪）
+
+
+## 2026-12-16：Google Search AI 测量和技能采用度
+
+- scripts/gsc_pull.py 默认追加 scope=generativeAi, type=web，分别保存无维度 property 总量、page 和 date 维度；记录属性时区、pull time、dataState 和 first_incomplete_date。
+- scripts/metrics/north_star.py 在 sections.google_search_generative_ai 独立呈现 clicks / impressions / CTR，不与普通 Web 总量混加。
+- 该 API 不返回 AI 平均排名和单条 query；no rows 记为 unknown，不当作零。Search Analytics 有 top-row 限制，property totals 使用无维度响应。
+- Search Console Insights AI query groups 是独立 UI；只有 anaricharge.com 属性实际可见时才记录 query-group、impressions 和 impression-share range。
+- Bing Webmaster Tools AI Performance 记录导出日期、引用 URL、grounding query phrases 和 citation totals；它是引用活动样本，不是排名或完整答案日志。预览版 Intents/Topics/Citation Share/Compare 应标为 preview。
+- Claude / ChatGPT / Perplexity / Gemini 是不同搜索体验；官方文档不公开统一 GEO ranking factor。记录平台和样本，不拼成虚构总分。
+- run_log.py append 新增 --skills / --methods；逐次记录声明读取的技能名、SKILL.md 文件存在情况、方法论 ID 与 --cards。该字段是自报采用度，不等于质量证据。
+- skill_adoption.py 分别报告文本提及代理和 run-log 结构化记录，不能混为实际使用率。
+- runtime .agents/skills 更新、snapshot 和 skill_binding_check --strict 仍须在真实运行目录完成，方案见 knowledge/proposals/2026-12-16-generative-ai-measurement-skill-delta.md。

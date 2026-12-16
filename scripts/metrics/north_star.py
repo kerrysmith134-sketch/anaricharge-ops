@@ -120,6 +120,44 @@ def stage_target(day):
     return hit[-1] if hit else STAGES[0]
 
 
+def generative_ai_snapshot(gsc_snapshot):
+    """Normalize the separate Google Search generative AI report for North Star."""
+    if not isinstance(gsc_snapshot, dict):
+        return {"available": False, "status": "no_gsc_snapshot"}
+    report = gsc_snapshot.get("generative_ai")
+    if not isinstance(report, dict):
+        return {"available": False, "status": "not_in_snapshot_or_not_pulled"}
+    if report.get("status") != "ok":
+        return {"available": False, "status": report.get("status") or "unknown",
+                "error": report.get("error"), "scope": report.get("scope", "generativeAi"),
+                "window": report.get("window"), "data_state": report.get("data_state"),
+                "pulled_at_property_tz": report.get("pulled_at_property_tz") or report.get("pulled_at")}
+    m = report.get("property_totals") or {}
+    rows_available = m.get("row_status") == "rows_returned"
+    quality = report.get("data_quality") or {
+        "status": "no_observations" if not rows_available
+                  else "incomplete" if report.get("first_incomplete_date") and str(report.get("data_state", "")).lower() == "all"
+                  else "inconsistent_metadata" if report.get("first_incomplete_date")
+                  else "complete_for_requested_state",
+        "kpi_eligible": rows_available and not bool(report.get("first_incomplete_date")),
+        "first_incomplete_date": report.get("first_incomplete_date"),
+        "row_status": m.get("row_status"),
+    }
+    return {"available": rows_available, "status": "ok",
+            "scope": report.get("scope"), "type": report.get("type"),
+            "window": report.get("window"), "data_state": report.get("data_state"),
+            "property_tz": report.get("property_tz"),
+            "pulled_at_property_tz": report.get("pulled_at_property_tz"),
+            "first_incomplete_date": report.get("first_incomplete_date"),
+            "data_quality": quality, "kpi_eligible": bool(quality.get("kpi_eligible", False) and rows_available),
+            "clicks": m.get("clicks"), "impressions": m.get("impressions"),
+            "ctr_pct": m.get("ctr_pct"), "row_status": m.get("row_status"),
+            "pages_returned": (report.get("rows_returned") or {}).get("pages"),
+            "average_position_available": False, "query_breakdown_available": False,
+            "query_privacy_note": report.get("query_privacy_note"),
+            "row_coverage_note": report.get("row_coverage_note")}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=int, default=28)
@@ -136,6 +174,7 @@ def main():
         "sections": {},
         "errors": [],
     }
+    ns["sections"]["google_search_generative_ai"] = generative_ai_snapshot(gsc)
 
     # 1) 自然搜索 —— 2026-11-30 起以看板为唯一口径（看板数字已逐项对齐 GSC 网页）
     dash_path = os.path.join(WS, "08-execution", "daily", "dashboard-%s.json" % day)

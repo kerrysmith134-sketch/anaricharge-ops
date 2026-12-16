@@ -104,3 +104,16 @@
 | **测试开关绕过生产约束** | 2026-12-04：`FREEZE_TODAY=12-13 --apply` 把 11 页补丁写进生产（已 checkout 还原，未提交未部署）| 冻结校验强制拒绝 `FREEZE_TODAY + --apply`；演练只能用 worktree 或 dry-run |
 | **GEO 检索缺失无法归因到域权重** | 2026-12-05 排除索引（319/328 已索引，含目标页）与形态（50kw 页 50 个价格点仍未被检索）后，剩「域权重/外链」与「检索工具偏好平台站」两个候选，**但两者都无法用现有工具测量**（无 Ahrefs API、GSC Links 不在 API）| 结论只能写「未归因」，不能写「外链是原因」|
 | **三道「假闸」同时存在** | 2026-12-05 实测发现判定链三道闸形同虚设：执行证据闸把卡片引用算成证据（0/11 也报有执行）、主判<5 闸数的是队列定义页数（数据缺页不变）、位次恶化闸只在注释里从未实现。**共同点：正常路径永不触发，只在异常时走到，而平时没人测异常** | 已修 + 加反向自测 `cohort_gate_selftest.py`（6 条反例，6/6）；教训：**任何「只在异常时生效」的闸，必须同时写它的反例测试** |
+
+
+## 2026-12-16 补充：Google Search generative AI 数据可通过官方 API 获取
+
+此前“Google AI 报告只能从 UI 手工查看”的边界已过时。Google Search Analytics API 于 2026-12-09 更新后，支持 scope=generativeAi（type=web），可读取 AI 功能 clicks / impressions / CTR，数据自 2026-05-18 起可用。
+
+但必须保留以下限制：
+- API 不返回 generative AI average position，也不提供单条 AI query。
+- Search Console Insights 的 query groups / impression share 是独立 UI 功能，全球逐步开放；是否对 anaricharge.com 可见尚待账号 UI 核验。
+- dataState=all 且按 date 分组时，保留 response metadata.first_incomplete_date；同时记录属性时区、拉取时间、窗口和 dataState。
+- Search Analytics 有 top-row 限制；属性总量使用无维度请求，页面维度结果不应被当作完整 property 总量。
+- Bing AI Performance、ChatGPT、Claude、Gemini、Perplexity 是独立诊断面；没有被公开证实的统一跨模型 GEO 排名算法。
+- 本轮尚未使用真实 OAuth 完成 API smoke test；代码与离线测试不等于该属性的真实授权/数据已验收。

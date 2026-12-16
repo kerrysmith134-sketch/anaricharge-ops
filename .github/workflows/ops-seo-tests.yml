@@ -2,21 +2,10 @@ name: Ops SEO regression tests
 
 on:
   pull_request:
-    paths:
-      - "scripts/metrics/growth_trend.py"
-      - "scripts/metrics/test_growth_trend.py"
-      - "scripts/ops/workflow_run.py"
-      - "scripts/ops/test_workflow_run.py"
-      - ".github/workflows/ops-seo-tests.yml"
+    paths: ["scripts/gsc_pull.py", "scripts/metrics/north_star.py", "scripts/metrics/run_log.py", "scripts/metrics/test_gsc_generative_ai.py", "scripts/metrics/test_run_log.py", "scripts/metrics/growth_trend.py", "scripts/metrics/test_growth_trend.py", "scripts/knowledge/skill_adoption.py", "scripts/ops/workflow_run.py", "scripts/ops/test_workflow_run.py", ".github/workflows/ops-seo-tests.yml"]
   push:
-    branches:
-      - main
-    paths:
-      - "scripts/metrics/growth_trend.py"
-      - "scripts/metrics/test_growth_trend.py"
-      - "scripts/ops/workflow_run.py"
-      - "scripts/ops/test_workflow_run.py"
-      - ".github/workflows/ops-seo-tests.yml"
+    branches: [main]
+    paths: ["scripts/gsc_pull.py", "scripts/metrics/north_star.py", "scripts/metrics/run_log.py", "scripts/metrics/test_gsc_generative_ai.py", "scripts/metrics/test_run_log.py", "scripts/metrics/growth_trend.py", "scripts/metrics/test_growth_trend.py", "scripts/knowledge/skill_adoption.py", "scripts/ops/workflow_run.py", "scripts/ops/test_workflow_run.py", ".github/workflows/ops-seo-tests.yml"]
 
 permissions:
   contents: read
@@ -27,26 +16,24 @@ concurrency:
 
 jobs:
   regression:
-    name: Python ${{ matrix.python-version }} — growth + workflow regressions
+    name: Python ${{ matrix.python-version }} — growth + measurement + workflow regressions
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         python-version: ["3.12", "3.13"]
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
       - name: Compile touched modules
         run: |
           python -m compileall -q \
-            scripts/metrics/growth_trend.py \
-            scripts/ops/workflow_run.py
+            scripts/gsc_pull.py scripts/metrics/north_star.py scripts/metrics/run_log.py \
+            scripts/metrics/growth_trend.py scripts/knowledge/skill_adoption.py scripts/ops/workflow_run.py
       - name: Run regression tests
         run: |
           python -m unittest -v \
-            scripts.metrics.test_growth_trend \
-            scripts.ops.test_workflow_run
+            scripts.metrics.test_gsc_generative_ai scripts.metrics.test_run_log \
+            scripts.metrics.test_growth_trend scripts.ops.test_workflow_run

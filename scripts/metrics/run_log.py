@@ -22,6 +22,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import re
 import uuid
 
 WS = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -49,6 +50,19 @@ def _auto_slot(agent):
         return ""
 
 
+def _csv_values(value):
+    return [x.strip() for x in (value or "").split(",") if x.strip()]
+
+
+def runtime_skill_files_present(skills, workspace=None):
+    """Return declared skill slugs whose runtime SKILL.md file exists (not proof it was read)."""
+    root = workspace or WS
+    base = os.path.join(root, ".agents", "skills")
+    safe = (name for name in skills
+            if isinstance(name, str) and re.fullmatch(r"[a-z0-9][a-z0-9_-]{0,79}", name))
+    return [name for name in safe if os.path.isfile(os.path.join(base, name, "SKILL.md"))]
+
+
 def append(a):
     rec = {
         "run_id": a.run_id or uuid.uuid4().hex[:12],
@@ -66,7 +80,10 @@ def append(a):
         "note": a.note or "",
         "slot_id": getattr(a, "slot", "") or _auto_slot(a.agent),
         # 2026-12-15：学习机制采用度 —— 本次工作引用了哪些 knowledge 卡片 id
-        "cards_cited": [x.strip() for x in (getattr(a, "cards", "") or "").split(",") if x.strip()],
+        "cards_cited": _csv_values(getattr(a, "cards", "")),
+        "skills_declared": _csv_values(getattr(a, "skills", "")),
+        "skill_files_present": runtime_skill_files_present(_csv_values(getattr(a, "skills", ""))),
+        "methods_used": _csv_values(getattr(a, "methods", "")),
     }
     os.makedirs(os.path.dirname(LOG), exist_ok=True)
     with open(LOG, "a", encoding="utf-8") as f:
@@ -143,6 +160,8 @@ def main():
     # 2026-12-09：记录排期 id，解决「排期标题 ↔ run log 无映射」导致沉默/健康判定不可靠的问题
     p.add_argument("--slot", default="")
     p.add_argument("--cards", default="", help="本次用到的 knowledge 卡片 id（逗号分隔）")
+    p.add_argument("--skills", default="", help="本次声明使用的 .agents/skills 技能名（逗号分隔；不是实际读取证明）")
+    p.add_argument("--methods", default="", help="本次实际使用的方法论文件名/ID（逗号分隔）")
     p = sub.add_parser("list"); p.add_argument("--days", type=int, default=7); p.add_argument("--limit", type=int, default=40)
     p = sub.add_parser("summary"); p.add_argument("--days", type=int, default=30)
     a = ap.parse_args()

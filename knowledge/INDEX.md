@@ -99,3 +99,10 @@
 - 验证状态 **pending**，到期 **2026-12-15**
 - 最近一轮：`knowledge/reports/2026-12-cycle-3.md`
 
+
+
+## 2026-12-16：Google Search AI 指标与团队采用度
+- Skill 修订提案：knowledge/proposals/2026-12-16-generative-ai-measurement-skill-delta.md（marketing-measurement / geo-ai-visibility，append-only；runtime 应用前必须快照）。
+- 团队升级报告：knowledge/reports/2026-12-16-team-upgrade.md。
+- 官方 Search AI 指标：scripts/gsc_pull.py 的 generative_ai 字段；North Star 独立 section：google_search_generative_ai。
+- 结构化采用度：run_log.py append --skills ... --methods ... --cards ...；自报读取、技能文件存在、方法论和卡片引用分别统计。
