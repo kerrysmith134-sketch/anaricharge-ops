@@ -27,7 +27,6 @@ python3 scripts/metrics/commercial_topic_priority.py \\
 
 For `opportunity_rank.py`, `--workspace` points to the site workspace containing `08-execution/` and `knowledge/cohorts/`; the previous macOS path remains the fallback, and `ANARICHARGE_SITE_WORKSPACE` can set the default.
 
-For `opportunity_rank.py`, `--workspace` points to the site workspace containing `08-execution/` and `knowledge/cohorts/`; the previous macOS path remains the fallback, and `ANARICHARGE_SITE_WORKSPACE` can set the default.
 
 The lead report is an exported lifecycle-ledger snapshot; this command does not query D1 or Brevo. Omitting \`--leads\` or \`--opportunity\` is allowed and remains explicit in the report's source metadata.
 
@@ -38,8 +37,8 @@ The lead report is an exported lifecycle-ledger snapshot; this command does not 
 3. The CTR opportunity selector skips snapshots with authentication failures, GSC API errors, or explicit incomplete-window warnings, and records source-quality metadata.
 4. Search opportunity data is consumed only when the demand and opportunity reports carry exactly matching \`start\` and \`end\` windows. A mismatch or missing window suppresses the opportunity estimate.
 4. A \`FAIL\` demand gate never recommends creating a new URL. Where coverage exists, review consolidation into that page instead.
-5. Low-sample lead cohorts remain count-only. No conversion rates are calculated.
-6. The output sorts evidence classes, not a synthetic numeric score. A commercial proof tier requires recorded SAQO/won evidence; a text match alone is only a candidate association.
+6. Low-sample lead cohorts remain count-only. No conversion rates are calculated.
+7. The output sorts evidence classes, not a synthetic numeric score. A commercial proof tier requires recorded SAQO/won evidence; a text match alone is only a candidate association.
 
 ## Change-control safeguards
 
@@ -57,3 +56,10 @@ Offline regression tests use synthetic fixture data only. A live GSC pull, curre
 - GSC snapshots and derived reports must be generated within the last 7 days.
 - The declared `window.end` must be earlier than the property-local `property_today` and no more than 7 days behind it. This prevents a newly generated export of an old historical window from masquerading as current demand.
 - `property_today`, `property_tz`, `generated_at`, property identity and date-window metadata travel with derived demand/opportunity reports and are rechecked at the commercial join.
+
+
+## Raw GSC row integrity
+- Query and page rows require non-negative integer clicks and impressions, with clicks no greater than impressions.
+- Average position must be finite and non-negative.
+- Page URLs must resolve to `anaricharge.com` or one of its subdomains; external page rows are rejected.
+- When selecting a default snapshot, the demand gate validates every candidate and chooses by the latest data-window end, then generation time—not filename order.
