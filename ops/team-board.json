@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-15",
+ "updated_at": "2026-12-16",
  "cycle": "W51 (2026-12-14 → 2026-12-20)",
  "manager": "R1",
  "members": [
@@ -20,7 +20,7 @@
    "id": "G1",
    "metric": "收录率",
    "target": "≥90%",
-   "current": "94.4% (414/414, index-coverage-full-20261215.json)",
+   "current": "100.0% (310/310, index-coverage-full-20261216.json)",
    "owner": "R2",
    "status": "on_track"
   },
@@ -54,7 +54,7 @@
    "id": "G5",
    "metric": "内容上线",
    "target": "≥5 篇/周",
-   "current": "本周 57 篇",
+   "current": "本周 58 篇",
    "owner": "R3",
    "status": "on_track"
   },
@@ -62,7 +62,7 @@
    "id": "G6",
    "metric": "GA4 数据链路",
    "target": "page_view + 4 漏斗事件可用",
-   "current": "昨日 page_view 5 / form_start 4",
+   "current": "昨日 page_view 1 / form_start None",
    "owner": "R6",
    "status": "on_track"
   },
@@ -70,9 +70,9 @@
    "id": "G7",
    "metric": "社媒发布",
    "target": "≥3 条/周且 0 失败",
-   "current": "本周 2 条",
+   "current": "本周 4 条",
    "owner": "R5",
-   "status": "at_risk"
+   "status": "on_track"
   }
  ],
  "tasks": [
@@ -150,7 +150,8 @@
     "D-20261129-3"
    ],
    "blocked_by_authorization": "同上：需用户一句\"发跟进/可提交表单\"",
-   "effect_none": "outreach_actions 未见改善（36）"
+   "effect_none": "outreach_actions 未见改善（36）",
+   "baseline": 41
   },
   {
    "id": "P1-5",
@@ -529,7 +530,7 @@
    "result": "16 条逐页判定 + 依据（展示/意图/是否有替代页）",
    "started": "2026-12-03",
    "expect_metric": "",
-   "priority": "P2",
+   "priority": "P1",
    "boost_reason": "NEUTRAL 待处置",
    "blocked_by": [],
    "reactivated_at": "2026-12-15",
@@ -621,6 +622,26 @@
    "expect_metric": "",
    "priority": "P1",
    "boost_reason": "数据反馈新增"
+  },
+  {
+   "id": "D-20261216-1",
+   "subject": "12-22 止跌复核：对比 12-16 清洗后周曝光/周点击；决定内链泄漏(1,346条)是否清理或恢复 PT 索引",
+   "description": "裁决日 12-22：O1 周曝光 <2,500 止损；≥3,800 恢复。依据 08-execution/growth/2026-12-16-recovery-execution.md",
+   "owner": "R6",
+   "priority": "P1",
+   "due": "2026-12-22",
+   "status": "open",
+   "result": "一份周三数对比 + 两条路径结论（维持 noindex/恢复）"
+  },
+  {
+   "id": "D-20261216-2",
+   "subject": "内链泄漏清理候选：1,346 条内链指 noindex（170页，PT簇）——等 12-22 复核后执行",
+   "description": "见 08-execution/growth-pulse/2026-12-16-pulse.md；冻结期不擅自改",
+   "owner": "P3",
+   "priority": "P2",
+   "due": "2026-12-22",
+   "status": "open",
+   "result": "按 12-22 裁决执行或作废"
   }
  ],
  "feedback_rules": {
