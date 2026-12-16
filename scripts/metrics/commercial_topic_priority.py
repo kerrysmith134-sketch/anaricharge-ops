@@ -110,6 +110,43 @@ def _validate_rows(payload: dict, key: str, source: str) -> list[dict]:
     return rows
 
 
+def _lead_report_freshness(payload: dict | None, max_age_days: int,
+                           as_of: dt.datetime | None = None) -> dict:
+    if isinstance(max_age_days, bool) or not isinstance(max_age_days, int) or max_age_days < 0:
+        raise ValueError("max_lead_report_age_days must be a non-negative integer")
+    if payload is None:
+        return {"status": "not_provided", "usable": False, "age_days": None,
+                "generated_at": None, "max_age_days": max_age_days}
+    raw = payload.get("generated_at")
+    if not isinstance(raw, str) or not raw.strip():
+        return {"status": "unknown_timestamp", "usable": False, "age_days": None,
+                "generated_at": raw, "max_age_days": max_age_days}
+    try:
+        generated = dt.datetime.fromisoformat(raw.strip().replace("Z", "+00:00"))
+    except ValueError:
+        return {"status": "invalid_timestamp", "usable": False, "age_days": None,
+                "generated_at": raw, "max_age_days": max_age_days}
+    if generated.tzinfo is None:
+        generated = generated.replace(tzinfo=dt.timezone.utc)
+    else:
+        generated = generated.astimezone(dt.timezone.utc)
+    reference = as_of or dt.datetime.now(dt.timezone.utc)
+    if reference.tzinfo is None:
+        reference = reference.replace(tzinfo=dt.timezone.utc)
+    else:
+        reference = reference.astimezone(dt.timezone.utc)
+    age_seconds = (reference - generated).total_seconds()
+    if age_seconds < 0:
+        status, usable, age_days = "future_timestamp", False, None
+    else:
+        age_days = round(age_seconds / 86400, 2)
+        usable = age_seconds <= max_age_days * 86400
+        status = "fresh" if usable else "stale"
+    return {"status": status, "usable": usable, "age_days": age_days,
+            "generated_at": generated.isoformat(timespec="seconds"),
+            "max_age_days": max_age_days}
+
+
 def _index_leads(payload: dict | None) -> tuple[dict, dict, dict]:
     by_path, by_product, by_segment = {}, {}, {}
     if payload is None:
@@ -191,7 +228,9 @@ def _freeze_context(freeze_path: Path, cohort_path: Path, as_of: dt.date) -> dic
 
 def build_report(demand: dict, opportunity: dict | None, leads: dict | None,
                  policy: dict, demand_source: str = "(memory)",
-                 opportunity_source: str | None = None, leads_source: str | None = None) -> dict:
+                 opportunity_source: str | None = None, leads_source: str | None = None,
+                 max_lead_report_age_days: int = 7,
+                 as_of: dt.datetime | None = None) -> dict:
     demand_rows = _validate_rows(demand, "rows", "demand")
     demand_window = _window(demand.get("window"))
     opportunity_map, opportunity_window = _index_opportunities(opportunity)
@@ -199,7 +238,9 @@ def build_report(demand: dict, opportunity: dict | None, leads: dict | None,
     if demand_window and opportunity_window:
         alignment = "aligned" if demand_window == opportunity_window else "mismatch"
     use_opportunity = opportunity is not None and alignment == "aligned"
-    by_path, by_product, by_segment = _index_leads(leads)
+    lead_freshness = _lead_report_freshness(leads, max_lead_report_age_days, as_of)
+    usable_leads = leads if lead_freshness["usable"] else None
+    by_path, by_product, by_segment = _index_leads(usable_leads)
     results = []
     seen_slugs = set()
 
@@ -339,6 +380,8 @@ def build_report(demand: dict, opportunity: dict | None, leads: dict | None,
             "lead_report_window_days": leads.get("window_days") if leads else None,
             "lead_records_in_report": leads.get("records") if leads else None,
             "lead_sales_eligible_records": leads.get("sales_eligible_records") if leads else None,
+            "lead_feedback_freshness": lead_freshness,
+            "lead_feedback_usable": lead_freshness["usable"],
         },
         "site_policy": {
             "freeze_state": policy["freeze_state"],
@@ -355,6 +398,7 @@ def build_report(demand: dict, opportunity: dict | None, leads: dict | None,
             "Priorities are evidence classes, not a synthetic probability or conversion rate.",
             "Direct content-path outcomes are stronger than text-matched product/segment aggregates.",
             "Product and segment groups can overlap; do not sum them into a unique-lead count.",
+            "Lead feedback is excluded when its timestamp is missing, invalid, future-dated, or older than the configured freshness limit.",
             "Search opportunity values are unusable when demand and opportunity windows differ.",
             "No D1/CRM query, outreach, publication, or website mutation is performed.",
         ],
@@ -369,6 +413,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--freeze", default=str(ROOT / "ops/FREEZE.json"))
     parser.add_argument("--cohort", default=str(ROOT / "knowledge/cohorts/2026-12.json"))
     parser.add_argument("--as-of", help="Override policy date (YYYY-MM-DD), mainly for reproducible tests")
+    parser.add_argument("--max-lead-report-age-days", type=int, default=7,
+                        help="Do not join lead feedback older than this many days (default: 7)")
     parser.add_argument("--out", help="Write report JSON to this path; inputs remain read-only")
     args = parser.parse_args(argv)
     try:
@@ -377,8 +423,16 @@ def main(argv: list[str] | None = None) -> int:
         opportunity = load_json(args.opportunity) if args.opportunity else None
         leads = load_json(args.leads) if args.leads else None
         policy = _freeze_context(Path(args.freeze), Path(args.cohort), as_of)
+        if args.max_lead_report_age_days < 0:
+            raise ValueError("--max-lead-report-age-days must be >= 0")
+        freshness_as_of = None
+        if args.as_of:
+            freshness_as_of = dt.datetime.combine(
+                as_of, dt.time.max, tzinfo=dt.timezone.utc
+            )
         report = build_report(demand, opportunity, leads, policy,
-                              str(args.demand), args.opportunity, args.leads)
+                              str(args.demand), args.opportunity, args.leads,
+                              args.max_lead_report_age_days, freshness_as_of)
     except (ValueError, OSError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2

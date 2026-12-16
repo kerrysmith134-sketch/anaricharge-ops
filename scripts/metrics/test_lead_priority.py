@@ -118,6 +118,38 @@ class LeadPriorityTests(unittest.TestCase):
         self.assertEqual((out["records"], out["sales_eligible_records"], out["held_for_intake_review"]), (1, 0, 1))
         self.assertEqual((out["current_saqo"], out["confirmed_pipeline_usd"]), (0, 0))
 
+    def test_blank_and_unknown_intake_states_are_held_consistently(self):
+        complete = {k: True for k in P.QUAL_KEYS}
+        rows = [
+            record("blank", status="saqo", intake_review="", qualification=complete, pipeline_value=50000),
+            record("unknown", status="won", intake_review="mystery", qualification=complete, pipeline_value=90000),
+            record("legacy", status="saqo", qualification=complete, pipeline_value=70000),
+            record("approved", status="won", intake_review="approved", qualification=complete, pipeline_value=30000),
+        ]
+        out = P.build_feedback_report(rows, as_of=dt.datetime(2026, 12, 16, tzinfo=dt.timezone.utc))
+        self.assertEqual(out["sales_eligible_records"], 2)
+        self.assertEqual(out["held_for_intake_review"], 2)
+        self.assertEqual(out["current_saqo"], 2)
+        self.assertEqual(out["won"], 1)
+        self.assertEqual(out["confirmed_pipeline_usd"], 100000)
+        self.assertEqual(out["intake_review_hold_reasons"],
+                         {"empty_explicit_value": 1, "mystery": 1})
+        by_id = {r["submission_id"]: r for r in out["priority_review_queue"]}
+        self.assertNotIn("blank", by_id)
+        self.assertNotIn("unknown", by_id)
+
+    def test_assessment_and_report_share_intake_eligibility(self):
+        for value in ("", "unknown", "pending", "rejected"):
+            row = record(status="saqo", intake_review=value,
+                         qualification={k: True for k in P.QUAL_KEYS})
+            assessment = P.assess_lead(row)
+            report = P.build_feedback_report(
+                [row], as_of=dt.datetime(2026, 12, 16, tzinfo=dt.timezone.utc)
+            )
+            self.assertFalse(assessment["intake_eligible"], value)
+            self.assertEqual(report["sales_eligible_records"], 0, value)
+            self.assertEqual(report["current_saqo"], 0, value)
+
     def test_report_omits_old_records_outside_cohort(self):
         old = record(created_at="2026-01-01T00:00:00+00:00")
         out = P.build_feedback_report([old], days=30, as_of=dt.datetime(2026, 12, 16, tzinfo=dt.timezone.utc))

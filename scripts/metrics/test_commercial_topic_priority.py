@@ -111,6 +111,47 @@ class CommercialTopicPriorityTests(unittest.TestCase):
         self.assertIsNone(row["search_opportunity"]["opportunity_clicks_estimate"])
         self.assertIsNone(out["sources"]["lead_report_generated_at"])
 
+    def test_stale_lead_feedback_is_not_joined_into_topic_priority(self):
+        stale = dict(self.leads, generated_at="2026-12-01T10:00:00+00:00")
+        out = C.build_report(
+            self.demand, None, stale, self.policy,
+            max_lead_report_age_days=7,
+            as_of=dt.datetime(2026, 12, 16, 12, tzinfo=dt.timezone.utc),
+        )
+        row = out["topics"][0]
+        self.assertEqual(out["sources"]["lead_feedback_freshness"]["status"], "stale")
+        self.assertFalse(out["sources"]["lead_feedback_usable"])
+        self.assertEqual(row["priority"], "P3_DEMAND_VALIDATED")
+        self.assertEqual(row["commercial_evidence"]["direct_content_totals"]["records"], 0)
+
+    def test_fresh_lead_feedback_is_joined(self):
+        out = C.build_report(
+            self.demand, None, self.leads, self.policy,
+            as_of=dt.datetime(2026, 12, 16, 12, tzinfo=dt.timezone.utc),
+        )
+        self.assertEqual(out["sources"]["lead_feedback_freshness"]["status"], "fresh")
+        self.assertTrue(out["sources"]["lead_feedback_usable"])
+        self.assertEqual(out["topics"][0]["priority"], "P1_COMMERCIAL_PROOF")
+
+    def test_missing_invalid_and_future_lead_timestamps_fail_closed(self):
+        for timestamp, expected in [
+            (None, "unknown_timestamp"),
+            ("not-a-date", "invalid_timestamp"),
+            ("2026-12-17T00:00:00+00:00", "future_timestamp"),
+        ]:
+            payload = dict(self.leads, generated_at=timestamp)
+            out = C.build_report(
+                self.demand, None, payload, self.policy,
+                as_of=dt.datetime(2026, 12, 16, 12, tzinfo=dt.timezone.utc),
+            )
+            self.assertEqual(out["sources"]["lead_feedback_freshness"]["status"], expected)
+            self.assertFalse(out["sources"]["lead_feedback_usable"])
+            self.assertFalse(out["topics"][0]["commercial_evidence"]["has_commercial_proof"])
+
+    def test_invalid_freshness_limit_fails_closed(self):
+        with self.assertRaisesRegex(ValueError, "non-negative integer"):
+            C.build_report(self.demand, None, self.leads, self.policy, max_lead_report_age_days=-1)
+
     def test_freeze_and_cohort_policy_are_loaded_from_config(self):
         with tempfile.TemporaryDirectory() as td:
             freeze = Path(td) / "FREEZE.json"

@@ -59,6 +59,16 @@ def detect_products(row):
     return sorted(k for k, pat in PRODUCTS.items() if pat.search(text))
 
 
+def intake_review_state(row):
+    """Missing field is legacy-compatible; an explicit blank/unknown value is not."""
+    value = row.get("intake_review")
+    return "not_required" if value is None else value
+
+
+def intake_review_eligible(row):
+    return intake_review_state(row) in ("not_required", "approved")
+
+
 def assess_lead(row):
     """Score explicit fit and intent separately; unknown fields remain unknown."""
     q = row.get("qualification") or {}
@@ -87,10 +97,9 @@ def assess_lead(row):
     known = [k for k in QUAL_KEYS if isinstance(q.get(k), bool)]
     missing = [k for k in QUAL_KEYS if not isinstance(q.get(k), bool)]
     coverage = round(100 * len(known) / len(QUAL_KEYS))
-    intake_value = row.get("intake_review")
-    intake = "not_required" if intake_value is None else intake_value
+    intake = intake_review_state(row)
     status = row.get("status") or "new"
-    eligible = intake in ("not_required", "approved")
+    eligible = intake_review_eligible(row)
     fit_score, intent_score = sum(fit.values()), sum(intent.values())
 
     if not eligible:
@@ -206,8 +215,13 @@ def build_feedback_report(records, days=90, as_of=None):
         if stamp >= cutoff:
             recent.append(row)
 
-    eligible = [r for r in recent if (r.get("intake_review") or "not_required") in ("not_required", "approved")]
-    held = [r for r in recent if r not in eligible]
+    eligible = [r for r in recent if intake_review_eligible(r)]
+    held = [r for r in recent if not intake_review_eligible(r)]
+    intake_hold_reasons = {}
+    for row in held:
+        raw_state = row.get("intake_review")
+        reason = "empty_explicit_value" if raw_state == "" else str(raw_state or "unknown_explicit_value")
+        intake_hold_reasons[reason] = intake_hold_reasons.get(reason, 0) + 1
     segments = {}
     for row in eligible:
         for name in detect_segments(row):
@@ -232,6 +246,8 @@ def build_feedback_report(records, days=90, as_of=None):
     gaps = {k: 0 for k in QUAL_KEYS}
     for row in eligible:
         q = row.get("qualification") or {}
+        if not isinstance(q, dict):
+            q = {}
         for k in QUAL_KEYS:
             if not isinstance(q.get(k), bool):
                 gaps[k] += 1
@@ -255,6 +271,7 @@ def build_feedback_report(records, days=90, as_of=None):
         "window_days": days, "cohort_since": cutoff.isoformat(timespec="seconds"),
         "records": len(recent), "sales_eligible_records": len(eligible),
         "held_for_intake_review": len(held),
+        "intake_review_hold_reasons": dict(sorted(intake_hold_reasons.items())),
         "status_counts_all_records": {s: sum(1 for r in recent if r.get("status") == s)
                                       for s in sorted({r.get("status") or "unknown" for r in recent})},
         "current_saqo": sum(1 for r in eligible if r.get("status") in ("saqo", "won")),
