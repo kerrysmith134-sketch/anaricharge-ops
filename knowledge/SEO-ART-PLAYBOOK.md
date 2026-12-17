@@ -21,7 +21,7 @@
   奖励 **front-loaded 答案**、**真从业者**（YMYL）、**工具/utility**、**干净 UX**、**核心服务页**。
   （Marie Haynes 30+ 站点复盘；SEJ 同题）
 - **2026-12-08~09 Spam Update**（~28h）：针对违反 spam policy 的规模化内容。
-- **2026-12 核心更新（已预告）**：更长/更复杂问题 + 个性化 → "Do intent"（QRG 2026-12 更新）。
+- **December 2026 Core Update**：Google Search Status Dashboard 记录 12-02 开始、rollout 最长约 3 周（预计约 12-23）；观察窗口与 rollout 重叠，是混杂因素而非唯一因果。
 - **Gemini 4 Hydrogen**（11-12 全球）：多段问题、query fan-out、实时对比 →
   **"是什么"类内容更容易被 AI 摘要截流** → 靠工具/数据/案例/判断活。
 - 书里强调 "EEAT"；2026 的现实是 **"unfakeable real-world experience + information gain + verifiable specialist authority"**。
@@ -38,8 +38,7 @@
 | Q6 | **不扩页（冻结期）**：禁止新增 pSEO / 翻译 / 批量 title | `freeze_check.py` 必须 exit 0；实验页另看 hold |
 
 ## 4. 技术侧（书 + 2026 现状）
-- **索引管理**：0 展示页 noindex + 从 sitemap/llms/feed 移出（12-15 已做 105 页）；
-  守：`build-llms-full.js`/`build-markdown-mirrors.js`/`build-llms-index.js` 的过滤（PR #60）
+- **索引管理（规则修订 2026-12-17）**：近 28 天 0 展示只触发人工诊断，不是 noindex 充分条件。任何 noindex/移出 sitemap 前必须逐页核对 28/90 日 GSC、业务角色/ICP、D1/SAL/SAQO/Pipeline、入链、hreflang、索引历史和内容独特性，并取得人工批准。12-15 的 105 页批次包含商业页，不能把该批次当成功范例。PR #60 修复了共享 parser/生成器识别 noindex 页的实现缺陷，但没有验证原始页面选择策略正确；详见 `reports/2026-12-17-root-cause-growth-recovery.md`。
 - **canonical / hreflang / 结构化数据**：现有门禁已覆盖（validate / hreflang-audit / consolidation）
 - **CWV**：未测（本次未做 → 不吹）
 - **标题**：别再把"页面级 0 点击"当改标题依据；**必须看主查询级位次**（12-11 裁定已写）
@@ -55,7 +54,7 @@
 |---|---|---|
 | 结果目标管理 | ❌ 只有活动目标 | 周目标必须有 4 个结果数（曝光/点击/CTR/位次）+ 红线 |
 | 质量门 | ❌ 只有格式门（validate） | 解冻后：Q2/Q3 质量门 100% 抽检 |
-| 内容减法 | ❌ 只有加法 | 每两个月做一次 0 展示清理（可逆 noindex）|
+| 内容减法 | ❌ 只有加法 | 每两个月做商业价值审查；0 展示只触发调查，不自动 noindex |
 | 算法监测 | ⚠️ 有但没行动 | 每次 Google 更新 48h 内出"是否影响我们"的一页判断 |
 | 数据自愈 | ⚠️ 有的（今天修过） | 周环比脚本要能给出"红灯"而不是"on_track" |
 
@@ -65,3 +64,7 @@
 - SEJ, *November Core Update Hit Scaled And Commodity Content*：https://www.searchenginejournal.com/november-core-update-hit-scaled-and-commodity-content-patterns-from-30-sites/600622/
 - Google Search Status Dashboard：https://status.search.google.com/
 - SEJ SEO Pulse（Dec 2026 spam update）：https://www.searchenginejournal.com/seo-pulse-googles-year-in-search-a-fast-spam-update-ai-slop-signals/601109/
+
+
+### 2026-12-17 修订声明
+本方法论早期将“零展示 noindex”列为技术优化步骤。12-15 批次审计证明该规则会把商业产品、合作、价格、工具和案例页与普通文章混为一类；旧规则已被逐页商业价值审查取代。若旧知识卡或快照仍出现“零展示自动 noindex”，均视为过期内容，不得执行。
