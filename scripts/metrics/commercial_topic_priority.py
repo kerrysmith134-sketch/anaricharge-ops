@@ -322,16 +322,36 @@ def _classify_page_family(path: str, registry: dict) -> str | None:
 
 
 def _build_commercial_page_feedback(by_path: dict, topic_paths: dict,
-                                    registry: dict | None) -> dict:
-    if registry is None:
+                                    registry: dict | None,
+                                    lead_status: str) -> dict:
+    if lead_status != "valid":
         return {
-            "status": "registry_not_provided",
+            "status": "lead_report_unusable",
+            "lead_feedback_status": lead_status,
             "indexability_inferred": False,
             "topic_mapping_inferred": False,
             "path_count": None,
             "paths": None,
             "family_counts": None,
             "unclassified_paths": None,
+        }
+    if registry is None:
+        return {
+            "status": "registry_not_provided",
+            "lead_feedback_status": "valid",
+            "indexability_inferred": False,
+            "topic_mapping_inferred": False,
+            "path_count": len(by_path),
+            "paths": [{
+                "path": path,
+                "page_family": None,
+                "page_family_status": "registry_not_provided",
+                "topic_mapping_status": "mapped_to_topic_coverage" if topic_paths.get(path) else "unmapped_to_topic_coverage",
+                "topic_slugs": sorted(topic_paths.get(path, [])),
+                **stats,
+            } for path, stats in sorted(by_path.items())],
+            "family_counts": {},
+            "unclassified_paths": sorted(by_path),
         }
     entries = []
     family_counts: dict[str, dict] = {}
@@ -358,10 +378,12 @@ def _build_commercial_page_feedback(by_path: dict, topic_paths: dict,
         bucket["paths"] += 1
         for key in ("records", "saqo_current", "won", "pipeline_usd_confirmed"):
             bucket[key] += stats[key]
+    source = registry or {}
     return {
         "status": "valid",
-        "source_repository": registry["source_repository"],
-        "source_commit": registry["source_commit"],
+        "lead_feedback_status": "valid",
+        "source_repository": source.get("source_repository"),
+        "source_commit": source.get("source_commit"),
         "indexability_inferred": False,
         "topic_mapping_inferred": False,
         "path_count": len(entries),
@@ -575,7 +597,10 @@ def build_report(demand: dict, opportunity: dict | None, leads: dict | None,
                                -r["search_opportunity"]["opportunity_clicks_estimate"] if r["search_opportunity"]["opportunity_clicks_estimate"] is not None else 0,
                                -r["demand_evidence"]["focused_impressions"], r["slug"]))
     counts = {key: sum(1 for row in results if row["priority"] == key) for key in PRIORITY_ORDER}
-    commercial_page_feedback = _build_commercial_page_feedback(by_path, topic_slugs_by_path, registry_quality)
+    commercial_page_feedback = _build_commercial_page_feedback(
+        by_path, topic_slugs_by_path, registry_quality,
+        "valid" if usable_leads is not None else str(lead_freshness.get("status") or "unknown"),
+    )
     if usable_leads is None:
         attribution_coverage = {
             "status": "lead_report_unusable",
