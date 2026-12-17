@@ -217,3 +217,9 @@ docs_links 全存在 · date_consistency 52 文件 0 漂移 · 周检 **45 项**
 | close_superseded（3） | P1-8 W49 编排 · M-20261201-1 11 月归因 · D-20261201-1 Gmail 清理（已有产出覆盖） |
 | 仍未解 | geo-inbound-links-30kw（blocked_by→R16，resume 2027-01-06；队列已 12-13 执行）· 24 条 deferred_by_site_freeze 机会（growth-trend 已重跑：state active, deferred 24） |
 | 脚本 | `scripts/team/goal_reactivation.py` · 机器可读 `ops/goal-reactivation.json` |
+
+## 2026-12-17 · 数据仍在跌 → 官方确认 December core update 12-02 起 rollout（最长 3 周）
+- 7d vs 7d：点击 21→**8**（−62%）· 曝光 4,008→**2,887**（−28%）· 位次 21.06→26.07；/blog −756 占 63%
+- **Google Status Dashboard 12-16 08:35 PST**：December 2026 core update **12-02 开始**，rollout up to 3 weeks（→约 12-23）；12-22 裁决点在 rollout 中间 → 建议顺延到 12-24~26
+- 不新改站（R16）；准备「质量冲刺包」：7d 跌幅 Top10 页 + Q1–Q6；内链泄漏 1,346 条待 12-22 后
+- 报告 `knowledge/reports/2026-12-17-decline-core-update-response.md`；watch 更新 `knowledge/ALGORITHM-WATCH-2026-12.md`

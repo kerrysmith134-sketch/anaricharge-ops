@@ -27,3 +27,10 @@
 - 0 展示页数（是否又长回来）
 - 新增 HTML 数（应 = 0，冻结）
 - `freeze_check.py` exit code
+
+## 2026-12-16 08:35 PST 官方补发：December 2026 core update **12-02 开始，rollout 最长 3 周**
+Google Search Status Dashboard（incident `AXrqxXXdtSjj3672ux7X`）在 12-16 才承认：
+**"Released the December 2026 core update on December 2, 2026 … The rollout may take up to 3 weeks to complete."**
+→ 预计持续到 **约 12-23**。我们 12-02 之后的下跌（含 12-09~12-15 的 7 天 −28% 曝光）发生在这次 core update 的 rollout 内。
+→ **12-22 的"止跌裁决"在 rollout 中间 → 不能作为定论**。改为 12-24~12-26 观察 + 01-05 复看（周曝光 ≥3,800）。
+→ 行动：rollout 结束前**不改站**（避免边治边伤 / 混淆读数）。
