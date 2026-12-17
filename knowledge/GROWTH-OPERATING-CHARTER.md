@@ -128,3 +128,8 @@ GEO 以可检索、可核验、易引用的原创资料为基础；按不同引�
 - 每个 noindex 候选必须先看 28/90 日 GSC、业务角色/ICP、D1/SAL/SAQO/Pipeline、内部链接、hreflang、索引历史与内容独特性，并有人工批准。R16 冻结期间不做站点调整。
 - 105 页批次发生在 12-02～15 初始下滑之后，不应说成初始下滑原因；它是后来发现的索引覆盖风险。详细数据边界和证据见 `reports/2026-12-17-root-cause-growth-recovery.md`。
 - Consent-gated analytics IDs/path 为空标记 unknown，不可为了归因绕过 consent。D1 是询盘真值；低样本只报 counts。
+
+## 2026-12-17 增补：发布门禁执行证据
+- Site Gates / Browser Audit 必须有真实 runner、执行步骤、可核验日志及 success；`runner_id=0`、`steps=[]`、skipped/cancelled 或仅 Cloudflare Build success 均不能视为通过。
+- PR #60 merge 后 Site Gates 未真正运行；12-17 main commit 的 Site Gates 仍显示同类 runner blocker。Branch protection / bypass 权限未能通过 connector 核验，必须由管理员在 GitHub Settings 人工确认。
+- 在门禁修复前，网站 PR 不得仅凭 build 成功放行；没有真实测试结果时必须标记 BLOCKED / NOT_RUN。
