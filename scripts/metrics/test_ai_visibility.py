@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+from scripts.metrics import ai_visibility as A
+
+
+class GscGenerativeAiVisibilityTests(unittest.TestCase):
+    def _snapshot(self, directory, payload):
+        path = Path(directory) / "gsc-snapshot.json"
+        path.write_text(json.dumps(payload), encoding="utf-8")
+        return str(path)
+
+    def test_missing_snapshot_is_not_collected_not_zero(self):
+        result = A.gsc_generative_ai_status(None)
+        self.assertFalse(result["available"])
+        self.assertEqual(result["status"], "no_snapshot")
+        self.assertIn("No GSC raw snapshot", result["reason"])
+
+    def test_older_snapshot_without_generative_ai_key_is_not_collected(self):
+        with tempfile.TemporaryDirectory() as td:
+            path = self._snapshot(td, {
+                "generated_at": "2026-12-01T00:00:00Z",
+                "window": {"start": "2026-11-01", "end": "2026-11-28"},
+                "queries": [], "pages": [],
+            })
+            result = A.gsc_generative_ai_status(path)
+        self.assertFalse(result["available"])
+        self.assertEqual(result["status"], "not_collected")
+        self.assertEqual(result["snapshot_generated_at"], "2026-12-01T00:00:00Z")
+
+    def test_valid_snapshot_exposes_surface_totals_and_never_position_or_queries(self):
+        payload = {
+            "generated_at": "2026-12-17T08:00:00+00:00",
+            "property": "sc-domain:anaricharge.com",
+            "window": {"start": "2026-11-01", "end": "2026-11-30"},
+            "generative_ai": {
+                "available": True, "status": "available", "scope": "generativeAi",
+                "property": "sc-domain:anaricharge.com",
+                "window": {"start": "2026-11-01", "end": "2026-11-30"},
+                "data_state": "all",
+                "surfaces": {
+                    "web": {
+                        "available": True, "status": "rows_returned", "type": "web",
+                        "scope": "generativeAi", "position_available": False,
+                        "query_level_available": False,
+                        "page_totals": {"clicks": 2, "impressions": 20, "ctr_pct": 10,
+                                        "position": None},
+                        "dimensions": {
+                            "page": {"rows": [
+                                {"page": "https://www.anaricharge.com/products/aquila",
+                                 "clicks": 2, "impressions": 20, "ctr_pct": 10}
+                            ]},
+                            "date": {"rows": [
+                                {"date": "2026-11-30", "clicks": 2, "impressions": 20,
+                                 "ctr_pct": 10}
+                            ], "metadata": {"first_incomplete_date": "2026-11-30"}},
+                        },
+                        "errors": {},
+                    },
+                    "discover": {
+                        "available": True, "status": "no_rows_returned", "type": "discover",
+                        "scope": "generativeAi", "position_available": False,
+                        "query_level_available": False, "dimensions": {
+                            "page": {"rows": []}, "date": {"rows": []}
+                        }, "page_totals": {"clicks": 0, "impressions": 0,
+                                           "ctr_pct": None, "position": None},
+                        "errors": {},
+                    },
+                },
+            },
+        }
+        with tempfile.TemporaryDirectory() as td:
+            path = self._snapshot(td, payload)
+            result = A.gsc_generative_ai_status(path)
+        self.assertTrue(result["available"])
+        self.assertEqual(result["status"], "available")
+        self.assertEqual(result["surfaces"]["web"]["page_totals"]["clicks"], 2)
+        self.assertEqual(result["surfaces"]["web"]["top_pages"][0]["path"] if "path" in
+                         result["surfaces"]["web"]["top_pages"][0] else
+                         result["surfaces"]["web"]["top_pages"][0]["page"],
+                         "https://www.anaricharge.com/products/aquila")
+        self.assertEqual(result["surfaces"]["web"]["date_metadata"]["first_incomplete_date"],
+                         "2026-11-30")
+        self.assertEqual(result["surfaces"]["discover"]["status"], "no_rows_returned")
+        self.assertFalse(result["position_available"])
+        self.assertFalse(result["query_level_available"])
+        self.assertNotIn("queries", result["surfaces"]["web"])
+
+    def test_api_failure_is_not_translated_into_empty_result(self):
+        payload = {
+            "generated_at": "2026-12-17T08:00:00+00:00",
+            "generative_ai": {
+                "available": False, "status": "unavailable",
+                "error": "HTTPError: 403 permission denied",
+                "surfaces": {
+                    "web": {
+                        "available": False, "status": "unavailable",
+                        "errors": {"page": "HTTPError: 403 permission denied"},
+                        "dimensions": {}, "page_totals": None,
+                    }
+                },
+            },
+        }
+        with tempfile.TemporaryDirectory() as td:
+            path = self._snapshot(td, payload)
+            result = A.gsc_generative_ai_status(path)
+        self.assertFalse(result["available"])
+        self.assertEqual(result["status"], "unavailable")
+        self.assertIn("403", result["error"])
+        self.assertIsNone(result["surfaces"]["web"]["page_totals"])
+
+    def test_collect_keeps_google_ai_metrics_separate_from_external_geo_and_ga4(self):
+        with tempfile.TemporaryDirectory() as td:
+            path = self._snapshot(td, {
+                "generated_at": "2026-12-17T08:00:00+00:00",
+                "generative_ai": {
+                    "available": True, "status": "available", "surfaces": {}
+                },
+            })
+            with mock.patch.object(A, "ga4_ai_referrals", return_value={
+                "available": True, "sessions": 4, "users": 3, "rows": []
+            }), mock.patch.object(A, "geo_citations", return_value={
+                "available": True, "checked": 5, "cited": 2,
+                "citation_rate_pct": 40.0, "engine": "Perplexity"
+            }):
+                result = A.collect(
+                    start=__import__("datetime").date(2026, 11, 1),
+                    end=__import__("datetime").date(2026, 11, 28),
+                    gsc_snapshot_path=path,
+                )
+        self.assertEqual(result["ga4_ai_referrals"]["sessions"], 4)
+        self.assertEqual(result["geo_citations"]["citation_rate_pct"], 40.0)
+        self.assertEqual(result["gsc_generative_ai"]["status"], "available")
+        self.assertEqual(result["headline"]["gsc_generative_ai"], "available")
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
