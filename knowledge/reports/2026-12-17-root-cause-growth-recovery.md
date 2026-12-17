@@ -166,6 +166,9 @@ SAQO 当前 Brevo Deal stage 未推进的历史问题应由销售人工更新；
 5. 解冻后先处理高价值页面的内部入口和 hreflang 关联，先做小批量、预注册测量，不把修复页数当 KPI。
 6. 下次真实数据访问时分开核验 D1 新记录、consent 选择、submission_id、page/form/language 和分析轨迹；只对获 consent 的会话评估分析归因完整性。
 
+## 7.1 已登记执行项
+- Website Runner / required checks 管理员修复：GitHub Issue [#61](https://github.com/kerrysmith134-sketch/anaricharge-website/issues/61)。
+- Ops 商业页面到 D1/SAL/SAQO 直接归因映射：GitHub Issue [#8](https://github.com/kerrysmith134-sketch/anaricharge-ops/issues/8)。
 ## 8. 本轮运行审计元数据
 
 - 操作类型：GitHub API 只读读取 + Ops 文档分支写入。
