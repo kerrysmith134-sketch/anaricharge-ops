@@ -104,3 +104,21 @@
 | **测试开关绕过生产约束** | 2026-12-04：`FREEZE_TODAY=12-13 --apply` 把 11 页补丁写进生产（已 checkout 还原，未提交未部署）| 冻结校验强制拒绝 `FREEZE_TODAY + --apply`；演练只能用 worktree 或 dry-run |
 | **GEO 检索缺失无法归因到域权重** | 2026-12-05 排除索引（319/328 已索引，含目标页）与形态（50kw 页 50 个价格点仍未被检索）后，剩「域权重/外链」与「检索工具偏好平台站」两个候选，**但两者都无法用现有工具测量**（无 Ahrefs API、GSC Links 不在 API）| 结论只能写「未归因」，不能写「外链是原因」|
 | **三道「假闸」同时存在** | 2026-12-05 实测发现判定链三道闸形同虚设：执行证据闸把卡片引用算成证据（0/11 也报有执行）、主判<5 闸数的是队列定义页数（数据缺页不变）、位次恶化闸只在注释里从未实现。**共同点：正常路径永不触发，只在异常时走到，而平时没人测异常** | 已修 + 加反向自测 `cohort_gate_selftest.py`（6 条反例，6/6）；教训：**任何「只在异常时生效」的闸，必须同时写它的反例测试** |
+
+
+## 2026-12-17：增长系统的三类放大性失效
+
+### 1. 页面选择策略可以犯错，即使 noindex parser 正确
+12-15 批次把 105 个近 28 天零展示 HTML 页面设为 noindex，批次里含多语言产品、成本/批发、合作、解决方案、案例、工具和询盘入口。PR #60 修复共享 parser/生成器识别 noindex 页的缺陷，但没有证明“上游选中的页面不应索引”。零展示是数据事实，不是商业价值判断。必须将页面角色/ICP/D1/内链/hreflang/独特证据加入逐页审批。
+
+### 2. 搜索机会到商业反馈的回路不闭合
+12-16 real-data smoke：15 topics 的 P1_COMMERCIAL_PROOF=0；唯一 SAL 的来源为 /products/aquila，但它不在当前 topic coverage；SAQO 的 path unknown。9 条 product/segment signal 属于邻近证据，不能当直接页面归因。Ops PR #9 已加入 `attribution_coverage` 诊断，Python 3.12/3.13 各 105 项测试通过；它只展示 unmatched/unknown path，不自动归因。生产 GSC/D1 原始数据回放仍未完成。
+
+### 3. 发布状态不能替代发布证据
+Website PR #60 合并后 Site Gates job 显示 `runner_id=0`、`steps=[]`；12-17 Website main commit 也出现相同记录。Cloudflare Build success 不代表测试执行。Ops PR #9 有真实 Runner 和双版本 success，但 Ops main 本身仍 `protected=false`、rulesets 空，故 required-check policy 尚未强制。Ops Issue #10 和 Website Issue #61 跟踪管理员修复。
+
+### 证据与因果边界
+GSC 已提交报告显示 12-02～08 至 12-09～15 点击 21→8、展示 4,008→2,887、CTR 0.52%→0.28%、加权位次 21.06→26.07；December Core Update 于 12-02 开始 rollout，故两者时间重叠。105 页 noindex 批次发生在该初始下降窗口之后，不是始发原因，只是后续覆盖风险。历史报告未保存完整 pull timestamp/dataState/raw JSON，本轮没有重新拉 GSC API，不能标成 fresh T+2。
+
+### 当前边界
+PR #7 原分支从旧 Ops main 创建且与当前 main 分叉；已基于当前 main 重建干净文档分支。R16 网站冻结仍有效；没有改 Website、D1、Brevo、CRM、排期或实验数据。
