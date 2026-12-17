@@ -122,7 +122,9 @@ def _ai_surface_summary(surface):
         "status": surface.get("status", "unknown"),
         "type": surface.get("type"),
         "scope": surface.get("scope"),
-        "page_totals": surface.get("page_totals"),
+        "page_dimension_returned_totals": surface.get("page_dimension_returned_totals"),
+        "page_dimension_row_count": surface.get("page_dimension_row_count"),
+        "page_dimension_totals_basis": surface.get("page_dimension_totals_basis"),
         "top_pages": top_pages,
         "daily": daily_rows,
         "countries": (country or {}).get("rows") if isinstance(country, dict) else None,
@@ -174,6 +176,7 @@ def gsc_generative_ai_status(snapshot_path=None):
         "query_level_available": False,
         "position_available": False,
         "note": payload.get("note"),
+        "row_completeness": payload.get("row_completeness"),
         "error": payload.get("error"),
     }
 
