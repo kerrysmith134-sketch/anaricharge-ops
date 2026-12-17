@@ -1,3 +1,23 @@
+# 2026-12-17 最新状态附录（覆盖 12-14 及更早状态）
+
+> 本附录以 2026-12-17 GitHub main 实际提交和当前实验登记表为准。下方 12-14 / 12-06 内容保留为历史记录；若与本附录矛盾，不得照旧执行。
+
+## 2026-12-17 当前核实状态
+- **Ops main HEAD**：`1526638ccc3fde1cb8b66c791ea8c56e468f586d`（本次创建文档分支时的基线）。
+- **Website main HEAD**：`35711f59a31729d77ccf404ec8db832fbf2caa4f`。
+- **Website PR #56**：已于 2026-12-15 合并，不是 Draft；旧段落“未合并/部署失败”只作为历史状态，不再代表 main。PR #59（D1-first Lead Chat）及 PR #60（noindex generator guard）同样已合并。
+- **R16 网站冻结**：`ops/FREEZE.json` 当前 active，2026-12-15 至 2027-01-05；除规定的红门禁、5xx、事实错误和 noindex generator/清理紧急修复外，不做扩页、批量 title/meta、合并/301、模板或首页改动。
+- **第一批 11 页实验**：registry 仍为 running，观察期 2026-12-13～12-26；12-20 仅 directional，12-28 才正式判定。观察窗内不得触碰实验页。第二批仍 planned，前置条件未完成不得执行。
+- **搜索表现（旧报告数据，非本轮新拉取）**：GSC 页面维度 12-02～08 点击 21 / 展示 4,008，对比 12-09～15 点击 8 / 展示 2,887；CTR 0.52%→0.28%，加权位次 21.06→26.07。旧报告未保留本轮所需 pull timestamp/dataState/raw JSON path，本轮未重新调用 GSC API，因此不得标记 fresh T+2。
+- **December Core Update**：Ops 已保存 Google Status Dashboard 记录，更新于 12-02 开始、公告最长三周 rollout。它与搜索下滑时间重叠，是混杂因素，不是已证实的唯一原因。12-24～26 观察 rollout 后趋势，12-28 保留实验判定。
+- **105 页 noindex 清理风险**：12-15 批次按过去 28 天零展示选出 105 个 HTML 页面，涵盖多语言产品、成本、合作、解决方案、车队和案例等商业页面。之后恢复了 /ru/inquiry、/ru/tools、/pt/tools；抽样仍发现多个 /pt、/ru 产品/合作/解决方案及成本/案例页维持 noindex。该批次发生在初始搜索下滑之后，不是始发原因，但构成后续覆盖风险。详见 `reports/2026-12-17-root-cause-growth-recovery.md`。
+- **询盘**：当前已提交记录样本 2 条（SAL 1、SAQO 1、Pipeline $80,000、Won 0）。样本不足，禁止计算转化率。获 consent 才有的访客/会话/跨页轨迹字段为空时必须写 attribution unknown，不得绕过 consent 或猜测回填。
+- **系统文档漂移**：Website `ops/system-capabilities.json` 仍是 2026-10-22 的旧 Web3Forms/HubSpot 口径，而实际当前架构为 D1-first + Brevo + Outbox；`site/AGENTS.md` 也需与当前语言覆盖核对。冻结期只登记，不借机改 Website。
+- **本轮技能与测量能力**：运行时 `.agents/skills` 目标路径不可读，状态为 skill_unavailable/not_verified；`run_log.py` 当前主分支尚无 `--skills/--methods`。未声称技能已加载、未重新拉 GSC/D1、未本地跑测试。
+- **最新根因报告**：`reports/2026-12-17-root-cause-growth-recovery.md`。索引策略规则同步见 `PLAYBOOK.md` 的 2026-12-17 增补。
+
+---
+
 # 2026-12-14 最新状态附录（覆盖旧状态叙述）
 
 > 本文件主体最初更新于 2026-12-06。以下附录按 2026-12-14 当前仓库证据追加；与下方旧计划/旧状态矛盾时，以本附录和具体实验登记表为准。
