@@ -151,3 +151,35 @@ python3 scripts/knowledge/cohort_batch2_candidates.py --top 12
 2. **规则落在最近处**：写在文档里的规则=假设没人读；写进输出行/退出码才算数
 3. **改数据前先 grep 谁在读这个路径**（`sources.json` vs `sources_110.json` 的血泪）
 
+
+
+
+## 2026-12-17：搜索下滑根因复核与索引商业价值保护（强制）
+
+**核心决策规则：GSC 近 28 天 0 impressions 是诊断触发条件，不是 noindex 的充分条件。** 不得仅凭 0 展示、低展示、排名深或单次索引审计结果把页面改为 noindex、从 sitemap/LLM 索引删除或做 301。
+
+### 页面 noindex / 移除索引前必须完成的逐页检查
+1. GSC 页面维度 28 天与 90 天两个窗口；记录 property timezone、window、pull timestamp、dataState、API status、T+2 完整性与原始 JSON 路径。最近 1–2 天 provisional 数据不用于决策；查询维度受隐私截断，缺失 query 不等于没有需求。
+2. 页面业务角色：产品、解决方案、国家/市场、成本/报价、经销合作、案例、计算器/工具、询盘或支持页面；识别它是否是用户任务入口、内部链接枢纽、销售资料或语言市场覆盖的一部分。
+3. 商业证据：ICP/采购意图、客户/销售实际使用、D1 submissions、SAL、SAQO、已验证 Pipeline、页面 CTA/表单路线。样本少只报原始数量；没有 attribution 时标 unknown，不补造来源。
+4. 搜索/站点结构：索引历史、canonical、hreflang、入链数与来源、站内链接目标、重复/蚕食意图、内容独特性和第一手证据。
+5. 最终分类为 keep-indexed / improve-after-freeze / merge-candidate / noindex-candidate / unknown；写明可证伪理由、风险、回滚方式。**noindex-candidate 必须经人工批准**，而不是脚本自行执行。
+
+### 下滑页的诊断分类
+- **需求/季节性收缩**：impressions 下滑而固定队列位置稳定或改善；先验证需求，不急着改页面。
+- **可见度/排名问题**：固定成熟页队列位置恶化；检查 core/spam rollout、页面质量、技术抓取、内链与竞争 SERP。
+- **CTR 问题**：在位置约 4–20 且有足够页面展示时，再以 query/page 交叉证据判断标题摘要与 SERP 意图；不得用页面总 CTR 推断单条查询。
+- **页面蚕食**：相近 query 在多个 URL 间分流，先识别唯一主承接页和真实搜索意图，不批量删页。
+- **商业页风险**：产品/案例/经销/成本/工具/询盘页必须单独列商业角色，不与普通文章使用相同的“零展示清理”规则。
+
+### 当前冻结与实验边界
+- R16 网站冻结至 2027-01-05：本节是未来决策护栏，不授权现在修改站点。
+- 第一批 11 页实验 2026-12-13～12-26：12-20 仅 directional，12-28 按 registry 判定；观察窗内不得触碰实验页。
+- 12-24～26 对 core rollout 结束后的趋势做复核；不把 rollout 中的数据当单因因果结论。
+- 解冻后 2027-01-06 起，先逐页审核 105 页批次，先出证据表再审批，小批量验证；禁止批量恢复/删除。
+
+### 询盘归因与隐私边界
+获客服务数据（submission_id、form_type、提交页/语言、提交时间、需求内容、D1 状态）与 consent-based analytics data（anon/session IDs、跨页路径、UTM/click IDs、first/last touch）必须分开。未同意分析时，分析 ID/轨迹为空属于 unknown，不得绕过 consent，不得把缺失字段判为无效线索或事后猜测回填。D1 才是询盘真值；SAL/SAQO/Pipeline 由人工销售核实。
+
+### 本轮基线与报告
+详见 [2026-12-17 根因审计与恢复护栏](reports/2026-12-17-root-cause-growth-recovery.md)。最新已提交 GSC 报告显示 12-02～08 到 12-09～15：点击 21→8、展示 4,008→2,887、CTR 0.52%→0.28%、加权位次 21.06→26.07；但该文件缺 pull timestamp/dataState/raw JSON path，本轮未重新拉取，不能视为本轮 fresh T+2 数据。
