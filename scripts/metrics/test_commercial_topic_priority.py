@@ -408,6 +408,9 @@ class CommercialTopicPriorityTests(unittest.TestCase):
         self.assertIsNone(coverage["attributed_feedback_path_count"])
         self.assertIsNone(coverage["unmapped_direct_content_paths"])
         self.assertIsNone(coverage["unknown_path_feedback"])
+        self.assertEqual(out["commercial_page_feedback"]["status"], "lead_report_unusable")
+        self.assertIsNone(out["commercial_page_feedback"]["path_count"])
+        self.assertIsNone(out["commercial_page_feedback"]["paths"])
 
     def test_mapped_page_feedback_does_not_appear_as_unmapped(self):
         out = C.build_report(
