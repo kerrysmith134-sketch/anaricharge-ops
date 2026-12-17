@@ -38,6 +38,7 @@ class CommercialTopicPriorityTests(unittest.TestCase):
         }
         self.policy = {"freeze_active": True, "freeze_state": "active", "freeze_end": "2027-01-05",
                        "cohort_active": True, "cohort_state": "active", "protected_paths": {"/solutions/cpo"}}
+        self.page_registry = C.load_json(C.ROOT / "knowledge/attribution/commercial-page-family-registry.json")
 
     def test_direct_content_path_proof_is_top_priority_and_freeze_defers_execution(self):
         out = C.build_report(self.demand, self.opportunity, self.leads, self.policy)
@@ -257,6 +258,86 @@ class CommercialTopicPriorityTests(unittest.TestCase):
         self.assertFalse(row["search_opportunity"]["usable"])
         self.assertEqual(out["sources"]["opportunity_source_quality"]["status"], "unknown")
 
+
+    def test_product_path_is_classified_without_becoming_topic_attribution(self):
+        leads = dict(
+            self.leads,
+            content_path_feedback=[{
+                "path": "/products/aquila", "records": 1, "saqo_current": 1,
+                "won": 0, "lost": 0, "pipeline_usd_confirmed": 80000,
+            }],
+            project_feedback=[],
+            segment_feedback={},
+        )
+        out = C.build_report(
+            self.demand, None, leads, self.policy,
+            as_of=dt.datetime(2026, 12, 16, 12, tzinfo=dt.timezone.utc),
+            page_registry=self.page_registry,
+        )
+        feedback = out["commercial_page_feedback"]
+        self.assertEqual(feedback["status"], "valid")
+        self.assertEqual(feedback["path_count"], 1)
+        self.assertEqual(feedback["paths"][0]["path"], "/products/aquila")
+        self.assertEqual(feedback["paths"][0]["page_family"], "product")
+        self.assertEqual(feedback["paths"][0]["topic_mapping_status"], "unmapped_to_topic_coverage")
+        self.assertEqual(feedback["paths"][0]["topic_slugs"], [])
+        # Classification must not silently upgrade an unrelated topic to P1.
+        self.assertNotEqual(out["topics"][0]["priority"], "P1_COMMERCIAL_PROOF")
+        self.assertFalse(feedback["indexability_inferred"])
+        self.assertFalse(feedback["topic_mapping_inferred"])
+
+    def test_localized_product_tools_and_partner_inquiry_routes_are_classified(self):
+        cases = {
+            "/pt/products/aquila": "product",
+            "/ru/tools/": "tool",
+            "/es/partners": "partner",
+            "/ru/inquiry": "inquiry",
+            "/depot": "depot",
+            "/es/cost/cargador-20-40-kw": "cost",
+            "/ru/markets/armenia": "market",
+            "/cases/bus-depot-czechia": "case",
+            "/regulations/ethiopia": "regulation",
+        }
+        validated = C._validate_page_family_registry(self.page_registry)
+        for raw, expected in cases.items():
+            with self.subTest(path=raw):
+                normalized = C.normalize_site_path(raw)
+                self.assertEqual(C._classify_page_family(normalized, validated), expected)
+
+    def test_page_family_registry_rejects_duplicate_path_assignment(self):
+        invalid = {
+            "schema_version": "commercial-page-family-registry-v1",
+            "families": [
+                {"family": "a", "exact_paths": ["/products"], "path_prefixes": []},
+                {"family": "b", "exact_paths": ["/products/"], "path_prefixes": []},
+            ],
+        }
+        with self.assertRaisesRegex(ValueError, "assigned more than once"):
+            C._validate_page_family_registry(invalid)
+
+    def test_unclassified_path_does_not_get_guessed_from_product_category(self):
+        leads = dict(
+            self.leads,
+            content_path_feedback=[{
+                "path": "/about", "records": 1, "saqo_current": 1,
+                "won": 0, "lost": 0, "pipeline_usd_confirmed": 80000,
+            }],
+            project_feedback=[{
+                "product_category": "dc_ev_charging", "records": 1,
+                "saqo_current": 1, "won": 0, "lost": 0,
+                "pipeline_usd_confirmed": 80000,
+            }],
+            segment_feedback={},
+        )
+        out = C.build_report(
+            self.demand, None, leads, self.policy,
+            as_of=dt.datetime(2026, 12, 16, 12, tzinfo=dt.timezone.utc),
+            page_registry=self.page_registry,
+        )
+        feedback = out["commercial_page_feedback"]
+        self.assertEqual(feedback["paths"][0]["page_family"], None)
+        self.assertEqual(feedback["unclassified_paths"], ["/about"])
+        self.assertFalse(feedback["indexability_inferred"])
 
     def test_unmapped_first_party_feedback_is_visible_but_not_assigned_to_a_topic(self):
         leads = dict(
