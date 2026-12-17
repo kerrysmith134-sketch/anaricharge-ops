@@ -179,6 +179,23 @@ class GscGenerativeAiTests(unittest.TestCase):
         self.assertIn("page", result["surfaces"]["web"]["errors"])
         self.assertIsNone(result["surfaces"]["web"]["page_dimension_returned_totals"])
 
+    def test_collect_generative_ai_uses_requested_property_timezone(self):
+        def fake_paged(*args, **kwargs):
+            return {
+                "rows": [], "metadata": {}, "response_aggregation_type": None,
+                "request_count": 1,
+            }
+
+        with mock.patch.object(G, "gsc_paged", side_effect=fake_paged):
+            result = G.collect_generative_ai(
+                "2026-11-01", "2026-11-30", "token",
+                search_types=("web",), dimensions=("page",),
+                property_tz="Africa/Johannesburg",
+            )
+
+        self.assertEqual(result["property_tz"], "Africa/Johannesburg")
+        self.assertTrue(result["pulled_at_property_tz"].endswith("+02:00"))
+
     def test_missing_access_token_is_not_reported_as_zero(self):
         result = G.collect_generative_ai("2026-11-01", "2026-11-30", None)
         self.assertFalse(result["available"])
