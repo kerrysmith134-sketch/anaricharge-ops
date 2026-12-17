@@ -42,6 +42,9 @@ class GscGenerativeAiVisibilityTests(unittest.TestCase):
                 "property": "sc-domain:anaricharge.com",
                 "window": {"start": "2026-11-01", "end": "2026-11-30"},
                 "data_state": "all",
+                "pulled_at_property_tz": "2026-12-17T01:00:00-08:00",
+                "property_today": "2026-12-17",
+                "property_tz": "America/Los_Angeles",
                 "surfaces": {
                     "web": {
                         "available": True, "status": "rows_returned", "type": "web",
@@ -82,6 +85,9 @@ class GscGenerativeAiVisibilityTests(unittest.TestCase):
             result = A.gsc_generative_ai_status(path)
         self.assertTrue(result["available"])
         self.assertEqual(result["status"], "available")
+        self.assertEqual(result["pulled_at_property_tz"], "2026-12-17T01:00:00-08:00")
+        self.assertEqual(result["property_today"], "2026-12-17")
+        self.assertEqual(result["property_tz"], "America/Los_Angeles")
         self.assertEqual(result["surfaces"]["web"]["page_dimension_returned_totals"]["clicks"], 2)
         self.assertEqual(result["surfaces"]["web"]["top_pages"][0]["page"],
                          "https://www.anaricharge.com/products/aquila")
