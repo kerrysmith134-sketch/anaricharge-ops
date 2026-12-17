@@ -47,8 +47,10 @@ class GscGenerativeAiVisibilityTests(unittest.TestCase):
                         "available": True, "status": "rows_returned", "type": "web",
                         "scope": "generativeAi", "position_available": False,
                         "query_level_available": False,
-                        "page_totals": {"clicks": 2, "impressions": 20, "ctr_pct": 10,
-                                        "position": None},
+                        "page_dimension_returned_totals": {"clicks": 2, "impressions": 20, "ctr_pct": 10,
+                                                          "position": None},
+                        "page_dimension_row_count": 1,
+                        "page_dimension_totals_basis": "sum_of_returned_page_rows_not_authoritative_property_total",
                         "dimensions": {
                             "page": {"rows": [
                                 {"page": "https://www.anaricharge.com/products/aquila",
@@ -66,8 +68,10 @@ class GscGenerativeAiVisibilityTests(unittest.TestCase):
                         "scope": "generativeAi", "position_available": False,
                         "query_level_available": False, "dimensions": {
                             "page": {"rows": []}, "date": {"rows": []}
-                        }, "page_totals": {"clicks": 0, "impressions": 0,
-                                           "ctr_pct": None, "position": None},
+                        }, "page_dimension_returned_totals": {"clicks": 0, "impressions": 0,
+                                                           "ctr_pct": None, "position": None},
+                        "page_dimension_row_count": 0,
+                        "page_dimension_totals_basis": "sum_of_returned_page_rows_not_authoritative_property_total",
                         "errors": {},
                     },
                 },
@@ -78,10 +82,8 @@ class GscGenerativeAiVisibilityTests(unittest.TestCase):
             result = A.gsc_generative_ai_status(path)
         self.assertTrue(result["available"])
         self.assertEqual(result["status"], "available")
-        self.assertEqual(result["surfaces"]["web"]["page_totals"]["clicks"], 2)
-        self.assertEqual(result["surfaces"]["web"]["top_pages"][0]["path"] if "path" in
-                         result["surfaces"]["web"]["top_pages"][0] else
-                         result["surfaces"]["web"]["top_pages"][0]["page"],
+        self.assertEqual(result["surfaces"]["web"]["page_dimension_returned_totals"]["clicks"], 2)
+        self.assertEqual(result["surfaces"]["web"]["top_pages"][0]["page"],
                          "https://www.anaricharge.com/products/aquila")
         self.assertEqual(result["surfaces"]["web"]["date_metadata"]["first_incomplete_date"],
                          "2026-11-30")
@@ -100,7 +102,7 @@ class GscGenerativeAiVisibilityTests(unittest.TestCase):
                     "web": {
                         "available": False, "status": "unavailable",
                         "errors": {"page": "HTTPError: 403 permission denied"},
-                        "dimensions": {}, "page_totals": None,
+                        "dimensions": {}, "page_dimension_returned_totals": None, "page_dimension_row_count": None,
                     }
                 },
             },
@@ -111,7 +113,7 @@ class GscGenerativeAiVisibilityTests(unittest.TestCase):
         self.assertFalse(result["available"])
         self.assertEqual(result["status"], "unavailable")
         self.assertIn("403", result["error"])
-        self.assertIsNone(result["surfaces"]["web"]["page_totals"])
+        self.assertIsNone(result["surfaces"]["web"]["page_dimension_returned_totals"])
 
     def test_collect_keeps_google_ai_metrics_separate_from_external_geo_and_ga4(self):
         with tempfile.TemporaryDirectory() as td:
