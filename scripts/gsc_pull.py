@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """GSC / GA4 只读数据拉取器（接管后执行用）。
 
+标准 Web Search Analytics 与 Generative AI scope 分开存储；AI scope 不含 query/position。
 凭证只读引用源目录的 .secrets/gsc-oauth.json，不复制、不回写、不打印密钥。
 用法:
   python3 scripts/gsc_pull.py --start 2026-10-10 --end 2026-11-06 --out 08-execution/gsc-20261107.json
@@ -159,6 +160,7 @@ def generative_ai_totals(rows):
         "clicks": round(clicks, 3),
         "impressions": round(impressions, 3),
         "ctr_pct": round(clicks / impressions * 100, 3) if impressions else None,
+        "returned_page_rows_only": True,
         "position": None,
         "position_status": "not_available_for_generative_ai_scope",
     }
@@ -219,7 +221,9 @@ def collect_generative_ai(start, end, at, data_state="all",
             "position_available": False,
             "query_level_available": False,
             "dimensions": dim_results,
-            "page_totals": totals_by_page,
+            "page_dimension_returned_totals": totals_by_page,
+            "page_dimension_row_count": len(page_rows) if page_rows is not None else None,
+            "page_dimension_totals_basis": "sum_of_returned_page_rows_not_authoritative_property_total",
             "errors": errors,
         }
         any_available = any_available or successful_dimensions > 0
@@ -233,7 +237,9 @@ def collect_generative_ai(start, end, at, data_state="all",
         "property": "sc-domain:anaricharge.com",
         "window": {"start": start, "end": end},
         "collected_at": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
+        "property_tz": PROPERTY_TZ,
         "data_state": data_state,
+        "row_completeness": "Search Analytics API returns top rows and does not guarantee all data rows; page totals sum returned rows only.",
         "surfaces": surfaces,
         "query_level_available": False,
         "position_available": False,
@@ -298,6 +304,10 @@ def main():
         result["auth"] = "ok"
     except Exception as e:  # noqa: BLE001
         result["auth"] = "failed: %s" % e
+        result["generative_ai"] = {
+            "available": False, "status": "auth_unavailable", "scope": "generativeAi",
+            "surfaces": {}, "query_level_available": False, "position_available": False,
+        }
         json.dump(result, open(a.out, "w"), ensure_ascii=False, indent=2)
         print("AUTH FAILED", e)
         return 1
