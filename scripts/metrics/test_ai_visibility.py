@@ -69,7 +69,9 @@ class GscGenerativeAiVisibilityTests(unittest.TestCase):
                     "discover": {
                         "available": True, "status": "no_rows_returned", "type": "discover",
                         "scope": "generativeAi", "position_available": False,
-                        "query_level_available": False, "dimensions": {
+                        "query_level_available": False,
+                        "requested_dimensions": ["page", "date", "country"],
+                        "unsupported_dimensions": ["device"], "dimensions": {
                             "page": {"rows": []}, "date": {"rows": []}
                         }, "page_dimension_returned_totals": {"clicks": 0, "impressions": 0,
                                                            "ctr_pct": None, "position": None},
@@ -94,6 +96,9 @@ class GscGenerativeAiVisibilityTests(unittest.TestCase):
         self.assertEqual(result["surfaces"]["web"]["date_metadata"]["first_incomplete_date"],
                          "2026-11-30")
         self.assertEqual(result["surfaces"]["discover"]["status"], "no_rows_returned")
+        self.assertEqual(result["surfaces"]["discover"]["requested_dimensions"],
+                         ["page", "date", "country"])
+        self.assertEqual(result["surfaces"]["discover"]["unsupported_dimensions"], ["device"])
         self.assertFalse(result["position_available"])
         self.assertFalse(result["query_level_available"])
         self.assertNotIn("queries", result["surfaces"]["web"])
