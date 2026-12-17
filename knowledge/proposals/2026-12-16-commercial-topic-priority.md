@@ -91,3 +91,5 @@ Output: `commercial_page_feedback`:
 **Important boundaries:** this is a first-party route-family classification, not Google indexability, live deployment, page quality or topic attribution. A path family match cannot create P1 proof. Exact page-to-topic mapping still requires the path in topic coverage. Unknown source path remains unknown. If the lead report is missing/stale/invalid/future-dated, page coverage path counts and rows are null, not zero.
 
 The registry stores its source Website commit and uses `indexability_inferred=false` and `topic_mapping_inferred=false` in report output. Updating the registry itself is included in the Lead Priority Regression workflow triggers.
+
+The registry also classifies `/turnkey/` as an integrated project-delivery family and `/who-we-serve/` (including ES/PT/RU hubs) as buyer-role coverage. These routes were verified in the Website main directory tree; no localization route is invented for a language where the directory is absent.
