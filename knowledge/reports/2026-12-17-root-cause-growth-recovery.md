@@ -66,6 +66,20 @@ PR #60（合并提交 `8a608189ed11ffe7928b56d607981171e630dec4`）修复的是*
 
 **核心根因（决策机制层）：** “过去 28 天 0 impressions”被用作 noindex 充分条件，没有显式要求先评估页面的商业角色、ICP、产品/合作/询盘任务、历史 90 天需求、D1/SAL/SAQO、内链枢纽、hreflang 语言覆盖、内容独特性与索引历史。这把“目前缺少搜索需求证据”错误转换为“页面没有商业价值”。
 
+## 3.1 发布门禁的执行证据缺失（新增已核实风险）
+
+Website PR #60 的 GitHub API 记录：
+- PR #60 于 2026-12-15T07:56:02Z 合并，merge commit `8a608189ed11ffe7928b56d607981171e630dec4`。
+- PR 正文明确要求 Site Gates、Browser Audit 实际执行成功后才能合并；正文仍保留不得在未通过检查前合并的发布条件。
+- 合并提交上的 Site Gates run `49492489236` 在 07:56:05Z 开始、07:56:09Z 结束，结果 failure；job `152362310453` 为 `runner_id=0`、空 runner name、`steps=[]`。这证明测试步骤没有执行，不是测试断言通过。
+- 同一 SHA 的 Cloudflare Workers Build check 为 success；它是构建/部署证据，不能替代 Site Gates 或 Browser Audit。
+- 2026-12-17 网站 commit `1b551640ad758c25acf3b0ac96773558b0c62090` 的 Site Gates run `49956423608` 仍 failure，job 同样 `runner_id=0`、`steps=[]`；同一提交 Cloudflare Workers Build 为 success。
+
+**判断：** 这不是已经证明的代码测试失败，而是持续的 Runner allocation/execution blocker。更严重的是，PR 正文的不得合并条件与最终 merge 状态矛盾，说明发布控制没有强制保证测试实际执行且成功这一前置条件。
+
+**边界：** GitHub connector 无权读取 main branch protection 配置（API 403），所以不能断言 Branch Protection 当前具体设置为何；应由仓库管理员在 GitHub Settings 核实 required status checks / bypass permissions。当前不得将 `runner_id=0` 或 `steps=[]` 当作 pass，也不能通过手动标绿、只看 Cloudflare Build 或 PR 已合并来替代测试证据。
+
+**恢复动作：** 由仓库管理员修复/确认 GitHub-hosted runner allocation 或执行配额/组织策略问题；将 Site Gates 与 Browser Audit 的真实成功结果设为 merge 必需条件；任何 runner 未分配、job 无 steps、workflow skipped/cancelled、无执行日志都必须 fail closed。若平台 runner 暂时不可用，需要在有依赖和 secret 的可信本地/独立 runner 上执行同一套命令，附原始输出与 commit SHA，再由独立 reviewer 验证。这个动作需要 GitHub Settings 管理权限，本轮没有改仓库设置。
 ## 4. 内链与信息架构的次级风险
 
 已有报告记录：1,346 条站内链接、来自 170 个页面，指向 noindex 页面（需在完整站点快照上重跑，现为已提交审计数字，非本轮重算）。这会造成内部导航/爬行路径流向不可索引 URL。不能简单把所有链接机械替换或批量删除；需先区分：
