@@ -62,9 +62,12 @@ def load_json(path: str | Path) -> dict:
     return value
 
 
+UNKNOWN_PATH_VALUES = frozenset({"", "unknown", "(unknown)", "not set", "(not set)", "n/a", "na", "null"})
+
+
 def normalize_site_path(value: object) -> str | None:
     raw = str(value or "").strip()
-    if not raw:
+    if raw.casefold() in UNKNOWN_PATH_VALUES:
         return None
     parsed = urlsplit(raw if "://" in raw else "https://anaricharge.com/" + raw.lstrip("/"))
     host = (parsed.hostname or "").lower()
@@ -241,6 +244,21 @@ def _index_leads(payload: dict | None) -> tuple[dict, dict, dict]:
     return by_path, by_product, by_segment
 
 
+def _unknown_content_path_totals(payload: dict | None) -> dict:
+    """Aggregate explicitly unknown path rows without treating them as a URL."""
+    totals = _stats(None)
+    if payload is None:
+        return totals
+    for row in _validate_rows(payload, "content_path_feedback", "leads"):
+        raw_path = str(row.get("path") or "").strip().casefold()
+        if raw_path not in UNKNOWN_PATH_VALUES:
+            continue
+        stats = _stats(row)
+        for key in totals:
+            totals[key] += stats[key]
+    return totals
+
+
 def _index_opportunities(payload: dict | None, as_of: dt.datetime | None = None) -> tuple[dict, dict | None, dict]:
     if payload is None:
         return {}, None, {"status": "not_provided", "usable": False}
@@ -315,6 +333,7 @@ def build_report(demand: dict, opportunity: dict | None, leads: dict | None,
     usable_leads = leads if lead_freshness["usable"] else None
     by_path, by_product, by_segment = _index_leads(usable_leads)
     results = []
+    covered_paths = set()
     seen_slugs = set()
 
     for row in demand_rows:
@@ -339,6 +358,7 @@ def build_report(demand: dict, opportunity: dict | None, leads: dict | None,
             path = normalize_site_path(item.get("url"))
             if path and path not in paths:
                 paths.append(path)
+        covered_paths.update(paths)
         direct = [(p, by_path[p]) for p in paths if p in by_path]
         direct_stats = {k: sum(v[k] for _, v in direct) for k in _stats(None)}
         product_rows = [{"category": k, **by_product[k]} for k in matched_products if k in by_product]
@@ -438,6 +458,37 @@ def build_report(demand: dict, opportunity: dict | None, leads: dict | None,
                                -r["search_opportunity"]["opportunity_clicks_estimate"] if r["search_opportunity"]["opportunity_clicks_estimate"] is not None else 0,
                                -r["demand_evidence"]["focused_impressions"], r["slug"]))
     counts = {key: sum(1 for row in results if row["priority"] == key) for key in PRIORITY_ORDER}
+    if usable_leads is None:
+        attribution_coverage = {
+            "status": "lead_report_unusable",
+            "topic_covered_path_count": len(covered_paths),
+            "attributed_feedback_path_count": None,
+            "mapped_feedback_path_count": None,
+            "unmapped_direct_content_paths": None,
+            "unknown_path_feedback": None,
+        }
+    else:
+        matched_feedback_paths = set(by_path) & covered_paths
+        unmapped_paths = sorted(set(by_path) - covered_paths)
+        unknown_path_stats = _unknown_content_path_totals(usable_leads)
+        if unmapped_paths:
+            coverage_status = "unmapped_paths"
+        elif unknown_path_stats["records"] > 0:
+            coverage_status = "unknown_path_attribution"
+        elif by_path:
+            coverage_status = "all_known_paths_mapped"
+        else:
+            coverage_status = "no_known_attributed_paths"
+        attribution_coverage = {
+            "status": coverage_status,
+            "topic_covered_path_count": len(covered_paths),
+            "attributed_feedback_path_count": len(by_path),
+            "mapped_feedback_path_count": len(matched_feedback_paths),
+            "unmapped_direct_content_paths": [
+                {"path": path, **by_path[path]} for path in unmapped_paths
+            ],
+            "unknown_path_feedback": unknown_path_stats,
+        }
     return {
         "schema_version": "commercial-topic-priority-v1",
         "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
@@ -468,6 +519,7 @@ def build_report(demand: dict, opportunity: dict | None, leads: dict | None,
             "source_files_mutated": False,
         },
         "priority_counts": counts,
+        "attribution_coverage": attribution_coverage,
         "topics": results,
         "interpretation": [
             "Priorities are evidence classes, not a synthetic probability or conversion rate.",
@@ -475,6 +527,8 @@ def build_report(demand: dict, opportunity: dict | None, leads: dict | None,
             "Product and segment groups can overlap; do not sum them into a unique-lead count.",
             "Lead feedback is excluded when its timestamp is missing, invalid, future-dated, or older than the configured freshness limit.",
             "Search opportunity values are unusable when demand and opportunity windows differ.",
+            "Unmapped first-party content paths are surfaced separately and are never auto-assigned to a topic.",
+            "Unknown path sentinels remain unattributed and are never normalized into synthetic URLs.",
             "No D1/CRM query, outreach, publication, or website mutation is performed.",
         ],
     }
