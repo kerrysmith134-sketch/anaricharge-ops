@@ -93,3 +93,5 @@ Output: `commercial_page_feedback`:
 The registry stores its source Website commit and uses `indexability_inferred=false` and `topic_mapping_inferred=false` in report output. Updating the registry itself is included in the Lead Priority Regression workflow triggers.
 
 The registry also classifies `/turnkey/` as an integrated project-delivery family and `/who-we-serve/` (including ES/PT/RU hubs) as buyer-role coverage. These routes were verified in the Website main directory tree; no localization route is invented for a language where the directory is absent.
+
+Maintenance and technical data pages are classified separately as service/operations and engineering-evidence assets. This avoids folding them into product or editorial page families.
