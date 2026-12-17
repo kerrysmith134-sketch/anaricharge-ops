@@ -138,8 +138,8 @@ class GscGenerativeAiTests(unittest.TestCase):
             {"web", "webMultimodal", "discover"},
         )
         web = result["surfaces"]["web"]
-        self.assertEqual(web["page_totals"]["impressions"], 20)
-        self.assertIsNone(web["page_totals"]["position"])
+        self.assertEqual(web["page_dimension_returned_totals"]["impressions"], 20)
+        self.assertIsNone(web["page_dimension_returned_totals"]["position"])
         self.assertFalse(web["query_level_available"])
         self.assertEqual(
             web["dimensions"]["date"]["metadata"]["first_incomplete_date"],
@@ -177,7 +177,7 @@ class GscGenerativeAiTests(unittest.TestCase):
         self.assertEqual(result["status"], "unavailable")
         self.assertEqual(result["surfaces"]["web"]["status"], "unavailable")
         self.assertIn("page", result["surfaces"]["web"]["errors"])
-        self.assertIsNone(result["surfaces"]["web"]["page_totals"])
+        self.assertIsNone(result["surfaces"]["web"]["page_dimension_returned_totals"])
 
     def test_missing_access_token_is_not_reported_as_zero(self):
         result = G.collect_generative_ai("2026-11-01", "2026-11-30", None)
