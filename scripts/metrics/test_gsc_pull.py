@@ -131,13 +131,15 @@ class GscGenerativeAiTests(unittest.TestCase):
 
         self.assertTrue(result["available"])
         self.assertEqual(result["status"], "available")
-        self.assertEqual(len(calls), 12)
+        self.assertEqual(len(calls), 11)
         self.assertTrue(all(scope == "generativeAi" for _, _, scope in calls))
         self.assertEqual(
             set(search_type for search_type, _, _ in calls),
             {"web", "webMultimodal", "discover"},
         )
         web = result["surfaces"]["web"]
+        self.assertEqual(web["requested_dimensions"], ["page", "date", "country", "device"])
+        self.assertEqual(web["unsupported_dimensions"], [])
         self.assertEqual(web["page_dimension_returned_totals"]["impressions"], 20)
         self.assertIsNone(web["page_dimension_returned_totals"]["position"])
         self.assertFalse(web["query_level_available"])
@@ -145,6 +147,11 @@ class GscGenerativeAiTests(unittest.TestCase):
             web["dimensions"]["date"]["metadata"]["first_incomplete_date"],
             "2026-11-30",
         )
+        discover = result["surfaces"]["discover"]
+        self.assertEqual(discover["requested_dimensions"], ["page", "date", "country"])
+        self.assertEqual(discover["unsupported_dimensions"], ["device"])
+        self.assertEqual(discover["status"], "rows_returned")
+        self.assertFalse(any(call[0] == "discover" and call[1] == "device" for call in calls))
 
     def test_empty_api_rows_are_no_rows_not_an_api_failure(self):
         def fake_paged(dimensions, start, end, **kwargs):
