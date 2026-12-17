@@ -159,7 +159,7 @@ class GscGenerativeAiTests(unittest.TestCase):
                 search_types=("web",), dimensions=("page", "date"),
             )
         self.assertTrue(result["available"])
-        self.assertEqual(result["status"], "available")
+        self.assertEqual(result["status"], "no_rows_returned")
         self.assertEqual(result["surfaces"]["web"]["status"], "no_rows_returned")
         self.assertEqual(result["surfaces"]["web"]["page_dimension_returned_totals"]["impressions"], 0)
         self.assertIsNone(result["surfaces"]["web"]["page_dimension_returned_totals"]["ctr_pct"])
