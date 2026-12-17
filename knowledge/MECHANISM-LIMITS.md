@@ -123,3 +123,9 @@
 D1 生命周期的已提交样本仍为 2 条（SAL 1、SAQO 1、Pipeline $80,000、Won 0）。SAQO 行缺失的 analytics IDs/path 与 consent-gated 的 `track.js` 设计一致，但单靠空值不能证明具体用户 consent 状态；应标 unknown，不推断数据丢失，不绕过同意，不计算转化率。
 
 本轮运行环境未能访问 `.agents/skills/<skill>/SKILL.md`、未运行本地脚本、未重新拉 GSC/D1、未执行 Website tests/build/production smoke；以上能力效果未验证。**不能将文档更新、代码已有能力或历史测试描述成 KPI 改善证据。**
+
+## 2026-12-17：发布门禁执行缺口
+
+Website PR #60 虽在 2026-12-15 合并，但其 PR 描述明确要求 Site Gates 和 Browser Audit 真正执行成功后才合并。merge commit 上的 Site Gates 随后 failure，job 记录 `runner_id=0`、空 runner name、`steps=[]`；Cloudflare Build success 不能替代测试。2026-12-17 main 的 Site Gates 仍相同（runner_id=0、steps=[]），说明 Runner 执行阻塞仍在。
+
+边界：这证明测试没有运行，不证明测试 assertion 失败，也不能单凭该记录确认 GitHub 账户的 Runner 配额/权限/平台根因。Branch protection API 读取返回 403，因此 required status checks / bypass 设置为 not_verified。PR 已合并不等于验证完成；CI 显示 failure 不能降格为 pass。需由仓库管理员核实 Settings 与 runner allocation，修复后以新的 commit SHA 重新执行真实测试。
