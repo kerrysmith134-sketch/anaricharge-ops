@@ -1,27 +1,15 @@
 #!/usr/bin/env python3
-"""ai_visibility.py — AI 可见度统计（三层，能测的都测，不能测的写清楚为什么）。
+"""ai_visibility.py — AI 可见度分层统计。
 
-背景（2026-12-05）：Google 在 2026-06 上线了 Search Console 的「Generative AI」表现报告，
-2026-12 又给它加了 clicks/CTR 与 property group 视图。但**Search Analytics API 至今没有
-AI 类型**：实测 `type=aiOverview` / `type=generativeAI` 一律 HTTP 400
-（SearchType 枚举只有 web / webMultimodal / image / video / news / discover / googleNews），
-而且该属性（sc-domain:anaricharge.com）的 Performance 页里也没有 Generative AI 报告入口。
-→ GSC 侧目前**无法自动取数**，只能人工在 UI 导出，或等 API 支持。
+三类数据必须独立呈现，不能合并成一个 GEO 分数：
+  1. ga4_ai_referrals：GA4 中来自 ChatGPT、Perplexity、Gemini、Copilot、Claude 等 AI 助手的会话。
+  2. geo_citations：工作区固定查询集对外部 AI 引擎的引用抽样；样本量小，只作趋势。
+  3. gsc_generative_ai：Google Search Console 原生生成式 AI 性能（点击、曝光、CTR），从 gsc_pull 原始快照读取。
 
-所以本脚本统计三层「可自动取数」的 AI 可见度，并把缺口如实标注：
-
-  1. ga4_ai_referrals   —— AI 助手带来的会话（chatgpt.com / perplexity.ai / gemini / copilot / claude …）
-                           GA4 Data API，真实、可复现。
-  2. geo_citations      —— 工作区 GEO 抽样的引用率（Perplexity 等引擎，按 query 抽查）
-                           读 08-execution/geo/geo-citations-ai.json + history.jsonl，**样本小，只作趋势**。
-  3. gsc_generative_ai  —— 状态：unavailable（附原因与人工导出路径）。**不拿别的数冒充。**
-
-用法：
-  python3 scripts/metrics/ai_visibility.py [--start YYYY-MM-DD] [--end YYYY-MM-DD] [--out PATH]
-  python3 scripts/metrics/ai_visibility.py --json        # 只打印，不落盘
-默认窗口：结束 = 属性时区（America/Los_Angeles）今天 − 2 天，往前 28 天。
-退出码：0 = 已产出（含 unavailable 标注）；1 = GA4 授权失败（其余层仍会写）。
+Google Search Analytics API 的 Generative AI scope 不提供单条 query 或 average position。
+该指标不代表 ChatGPT、Claude 或 Perplexity 的引用率。
 """
+
 import argparse
 import datetime as dt
 import json
@@ -115,22 +103,81 @@ def geo_citations():
     return out
 
 
-def gsc_generative_ai_status():
-    """GSC Generative AI 报告：API 未开放，UI 无入口。如实标注 + 人工路径。"""
+def _ai_surface_summary(surface):
+    if not isinstance(surface, dict):
+        return {"status": "malformed", "available": False}
+    dimensions = surface.get("dimensions") or {}
+    page = dimensions.get("page") if isinstance(dimensions, dict) else None
+    daily = dimensions.get("date") if isinstance(dimensions, dict) else None
+    country = dimensions.get("country") if isinstance(dimensions, dict) else None
+    device = dimensions.get("device") if isinstance(dimensions, dict) else None
+    page_rows = (page or {}).get("rows") if isinstance(page, dict) else None
+    daily_rows = (daily or {}).get("rows") if isinstance(daily, dict) else None
+    top_pages = sorted(
+        page_rows or [], key=lambda row: (row.get("impressions") or 0, row.get("clicks") or 0),
+        reverse=True,
+    )[:20]
     return {
-        "available": False,
-        "reason": ("Search Analytics API 的 SearchType 枚举没有 AI 值："
-                   "实测 type=aiOverview / type=generativeAI 均返回 HTTP 400（2026-12-05 复测）；"
-                   "该属性的 Performance 页也没有 Generative AI 报告入口"),
-        "what_google_ships": ("2026-06 上线 Search Console 生成式 AI 表现报告，2026-12 加 clicks/CTR "
-                              "与 property group 视图，但仍是 UI + 手工导出，无 API/BigQuery"),
-        "manual_fallback": ("GSC → Performance → 导出 CSV（若该属性已放开 Generative AI 视图）；"
-                            "或等 API 支持 type=aiOverview 后再接入"),
-        "reference": "https://developers.google.com/search/blog/2026/12/search-generative-ai-insights",
+        "available": bool(surface.get("available")),
+        "status": surface.get("status", "unknown"),
+        "type": surface.get("type"),
+        "scope": surface.get("scope"),
+        "page_totals": surface.get("page_totals"),
+        "top_pages": top_pages,
+        "daily": daily_rows,
+        "countries": (country or {}).get("rows") if isinstance(country, dict) else None,
+        "devices": (device or {}).get("rows") if isinstance(device, dict) else None,
+        "date_metadata": (daily or {}).get("metadata") if isinstance(daily, dict) else None,
+        "errors": surface.get("errors") or {},
+        "position_available": False,
+        "query_level_available": False,
     }
 
 
-def collect(start=None, end=None):
+def gsc_generative_ai_status(snapshot_path=None):
+    """Read native GSC Generative AI metrics from a gsc_pull snapshot."""
+    if not snapshot_path or not os.path.isfile(snapshot_path):
+        return {
+            "available": False, "status": "no_snapshot",
+            "reason": "No GSC raw snapshot was supplied to the AI visibility collector.",
+            "manual_fallback": "Run scripts/gsc_pull.py to create a snapshot containing generative_ai.",
+        }
+    try:
+        with open(snapshot_path, encoding="utf-8") as handle:
+            snapshot = json.load(handle)
+    except Exception as exc:  # noqa: BLE001
+        return {"available": False, "status": "snapshot_unreadable",
+                "error": "%s: %s" % (type(exc).__name__, str(exc)[:200])}
+    if not isinstance(snapshot, dict):
+        return {"available": False, "status": "snapshot_malformed",
+                "error": "GSC snapshot must be a JSON object."}
+    payload = snapshot.get("generative_ai")
+    if not isinstance(payload, dict):
+        return {
+            "available": False, "status": "not_collected",
+            "reason": "This GSC snapshot predates native Search Console Generative AI collection or collection was skipped.",
+            "snapshot_generated_at": snapshot.get("generated_at"),
+        }
+    surfaces = payload.get("surfaces") if isinstance(payload.get("surfaces"), dict) else {}
+    summaries = {name: _ai_surface_summary(value) for name, value in surfaces.items()}
+    available = bool(payload.get("available"))
+    return {
+        "available": available,
+        "status": str(payload.get("status") or "unknown"),
+        "scope": payload.get("scope", "generativeAi"),
+        "property": payload.get("property", snapshot.get("property")),
+        "window": payload.get("window", snapshot.get("window")),
+        "snapshot_generated_at": snapshot.get("generated_at"),
+        "collected_at": payload.get("collected_at"),
+        "data_state": payload.get("data_state", (snapshot.get("method") or {}).get("data_state")),
+        "surfaces": summaries,
+        "query_level_available": False,
+        "position_available": False,
+        "note": payload.get("note"),
+        "error": payload.get("error"),
+    }
+
+def collect(start=None, end=None, gsc_snapshot_path=None):
     today = _pt_today()
     end = end or (today - dt.timedelta(days=2))
     start = start or (end - dt.timedelta(days=27))
@@ -138,10 +185,10 @@ def collect(start=None, end=None):
         "generated_at": dt.datetime.now(ZoneInfo(PROPERTY_TZ)).isoformat(timespec="seconds"),
         "window": {"start": start.isoformat(), "end": end.isoformat(), "days": 28},
         "method": {"property_tz": PROPERTY_TZ, "ga4": "G-MT63H5Q8EV",
-                   "note": "AI 可见度三层：GA4 引荐会话（实测）/ GEO 抽样（小样本）/ GSC 生成式 AI（不可自动取数）"},
+                   "note": "AI 可见度分层：GA4 AI 引荐会话、外部 GEO 引用抽样、Google 原生 Search Generative AI API。"},
         "ga4_ai_referrals": ga4_ai_referrals(start, end),
         "geo_citations": geo_citations(),
-        "gsc_generative_ai": gsc_generative_ai_status(),
+        "gsc_generative_ai": gsc_generative_ai_status(gsc_snapshot_path),
     }
     # 一句话结论用的 headline：优先 AI 引荐会话数
     g = data["ga4_ai_referrals"]
@@ -149,7 +196,7 @@ def collect(start=None, end=None):
         "ai_referral_sessions": g.get("sessions") if g.get("available") else None,
         "geo_citation_rate_pct": (data["geo_citations"].get("citation_rate_pct")
                                   if data["geo_citations"].get("available") else None),
-        "gsc_generative_ai": "unavailable",
+        "gsc_generative_ai": data["gsc_generative_ai"].get("status", "unknown"),
     }
     return data
 
@@ -159,11 +206,12 @@ def main():
     ap.add_argument("--start")
     ap.add_argument("--end")
     ap.add_argument("--out")
+    ap.add_argument("--gsc-snapshot", help="Raw JSON produced by scripts/gsc_pull.py")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
     start = dt.date.fromisoformat(a.start) if a.start else None
     end = dt.date.fromisoformat(a.end) if a.end else None
-    data = collect(start, end)
+    data = collect(start, end, a.gsc_snapshot)
     if not a.json:
         out = a.out or os.path.join(WS, "08-execution", "daily",
                                     "ai-visibility-%s.json" % _pt_today().strftime("%Y%m%d"))
@@ -175,7 +223,9 @@ def main():
     print("GEO 抽样：", json.dumps({k: data["geo_citations"].get(k) for k in
                                      ("engine", "checked_at", "checked", "cited", "citation_rate_pct")},
                                     ensure_ascii=False))
-    print("GSC 生成式 AI：unavailable —", data["gsc_generative_ai"]["reason"][:120])
+    gsc_ai = data["gsc_generative_ai"]
+    print("GSC 生成式 AI：", gsc_ai.get("status"), "—",
+          json.dumps(gsc_ai.get("surfaces") or {}, ensure_ascii=False)[:320])
     return 0 if data["ga4_ai_referrals"].get("available") else 1
 
 
