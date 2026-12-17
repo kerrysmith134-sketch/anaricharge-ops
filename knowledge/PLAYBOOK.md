@@ -157,7 +157,7 @@ python3 scripts/knowledge/cohort_batch2_candidates.py --top 12
 
 每日 GSC 原始数据由 `scripts/gsc_pull.py` 拉取时，会额外尝试 Search Analytics API 的 `scope=generativeAi`：
 - Surface 分开记录：`type=web`、`webMultimodal`、`discover`。
-- 维度分开记录：page/date/country/device；不请求 query，不生成 position。
+- 维度按 surface 分开记录：web/webMultimodal = page/date/country/device；discover = page/date/country。Discover 的 device 记录在 `unsupported_dimensions`，不作为 API error。所有 surface 均不请求 query，不生成 position。
 - 使用同一数据窗口与 `dataState`，date 维度的 `first_incomplete_date` 原样保留。
 - 数据写入 raw snapshot 的 `generative_ai` 节点；daily dashboard 将它并入 AI visibility 报告。
 - 若要临时跳过新接口，可使用 `--skip-generative-ai`；标准 Web Search 查询应继续正常执行。
@@ -183,7 +183,7 @@ python3 scripts/knowledge/cohort_batch2_candidates.py --top 12
    ```bash
    python3 scripts/gsc_pull.py --start <START_YYYY-MM-DD> --end <END_YYYY-MM-DD> --out 08-execution/daily/gsc-<PULL_DATE>.json
    ```
-3. 检查输出 raw JSON 的 `generative_ai.status` 与三个 surface 的状态；保存 `generated_at`、`pulled_at_property_tz`、`property_today`、`property_tz`、`data_state`、请求窗口和 raw JSON。
+3. 检查输出 raw JSON 的 `generative_ai.status` 与三个 surface 的状态；保存 `generated_at`、`pulled_at_property_tz`、`property_today`、`property_tz`、`data_state`、请求窗口和 raw JSON。确认 web/webMultimodal 有 page/date/country/device；Discover 有 page/date/country，并将 device 列入 `unsupported_dimensions`，而不是报错。
 4. `available` 表示至少有一个 surface 成功且有行；`no_rows_returned` 表示 API 成功但该窗口没有返回 GenAI rows；`partial` 要查逐 surface / dimension errors；`unavailable` 或 `auth_unavailable` 是未知/权限问题，绝不转成 0。
 5. `page_dimension_returned_totals` 只是 API 实际返回页面行的合计，不是权威 property total；不要用于与 Search Console UI 的总量直接作等值断言。
 6. 复核每日 dashboard 的 `ai_visibility.gsc_generative_ai` 和 `ai_visibility.headline.gsc_generative_ai`。同时保留 GA4 AI referral sessions 与外部 GEO query citation sampling 三个独立分项。
