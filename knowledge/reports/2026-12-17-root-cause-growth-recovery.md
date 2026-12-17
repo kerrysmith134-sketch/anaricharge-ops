@@ -38,7 +38,7 @@ Canonical facts checked: 22 countries and 100+ customers. No new public facts or
 
 **数据质量限制：** 上述报告没有保留足以审计本轮抽取的确切 GSC pull timestamp、`dataState`、API 状态和原始 JSON 输出路径；所以这不是本轮重新拉取的 T+2 数据，不能标为 fresh/fully verified。本轮未访问 GSC API，以上数字只作为最新已提交报告中的观察值。GSC 查询维度受隐私截断（机制文档估计可见查询覆盖约 40% 曝光），缺失查询不视为 0。
 
-## 2.1 真实 T+2 快照与主题反馈断点（引用 12-16 smoke）
+## 2.1 已提交 GSC 快照与主题反馈断点（引用 12-16 smoke）
 
 12-16 的 `production-readiness-smoke` 报告引用了 `08-execution/gsc-20261216.json`：窗口 2026-11-17～12-14、`data_state=all`、837 个可见 query、332 个 page、快照在 smoke 时 age=1.02h；同一报告称 D1 live read OK，lifecycle ledger 2 records。该报告没有列出精确 `generated_at`、property timezone 与 raw JSON 路径，本轮 GitHub main 也无法读取该原始 JSON（404），因此只引用报告中记录的字段，不补造缺失元数据。
 
