@@ -99,3 +99,10 @@
 - 验证状态 **pending**，到期 **2026-12-15**
 - 最近一轮：`knowledge/reports/2026-12-cycle-3.md`
 
+
+
+ 
+## 2026-12-17 当前搜索下滑审计
+- **根因审计 / 恢复护栏**：[`reports/2026-12-17-root-cause-growth-recovery.md`](reports/2026-12-17-root-cause-growth-recovery.md)
+- **强制运行规则**：`PLAYBOOK.md` 的“2026-12-17：搜索下滑根因复核与索引商业价值保护”。
+- **本轮证据边界**：只使用已提交 GSC/D1 报告及 GitHub main 代码；未重新拉取官方 API，缺失 pull timestamp/dataState/raw path 的旧数值不能标成 fresh T+2。
