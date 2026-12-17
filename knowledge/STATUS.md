@@ -2,6 +2,11 @@
 
 > 本附录以 2026-12-17 GitHub main 实际提交和当前实验登记表为准。下方 12-14 / 12-06 内容保留为历史记录；若与本附录矛盾，不得照旧执行。
 
+## 2026-12-17 商业反馈闭环状态
+- 12-16 smoke：topic_demand_gate PASS 5 / REVIEW 8 / FAIL 2；opportunity_rank 152 页、96.0 估算 clicks，全部受 R16 defer；commercial_topic_priority 15 topics，P1_COMMERCIAL_PROOF 0。
+- D1 feedback：SAL 1 的路径为 /products/aquila，SAQO 1 的路径 unknown；当前内容主题队列未覆盖该产品页，导致没有 topic 有 direct_content_paths。9 个 product/segment signal 是邻近证据，不可冒充直接归因。
+- Brevo 两条 Deal 与 D1 ledger 的联系人/金额一致，但 stage 仍是同一个默认 stage；销售需要人工核实推进，不能猜 stage ID。
+- 12-15 周目标 7 条全部 on_track 时，点击 23→11、展示 3,910→3,199、CTR 0.59%→0.34%、位次 22.12→23.19；结果 KPI 必须优先于活动灯号。
 ## 2026-12-17 发布门禁核查
 - Website PR #60 于 12-15 07:56:02 UTC 合并，但 merge commit 上 Site Gates run 49492489236 在 runner setup 阶段失败：job runner_id=0、steps=[]；Cloudflare Build success 不能代替测试。
 - 12-17 网站 main commit 1b551640 的 Site Gates run 49956423608 仍 runner_id=0、steps=[]，Cloudflare Build success。状态为 BLOCKED/NOT_RUN，不是测试通过。
