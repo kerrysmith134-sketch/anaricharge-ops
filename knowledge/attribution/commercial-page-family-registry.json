@@ -1,0 +1,167 @@
+{
+  "schema_version": "commercial-page-family-registry-v1",
+  "source": {
+    "repository": "kerrysmith134-sketch/anaricharge-website",
+    "ref": "main",
+    "commit": "35711f59a31729d77ccf404ec8db832fbf2caa4f",
+    "verified_on": "2026-12-17",
+    "basis": "GitHub site directory inventory; route-family presence only, not Google indexability or live deployment proof"
+  },
+  "policy": {
+    "purpose": "Classify known first-party lead content paths by the commercial page family they belong to.",
+    "match_order": [
+      "exact_paths",
+      "longest_path_prefix"
+    ],
+    "unknown_behavior": "Keep unmatched paths unknown; do not infer from query text, product category, or segment.",
+    "indexability": "not_inferred",
+    "topic_mapping": "not_inferred",
+    "note": "A family match is an asset classification only. It does not prove the page is indexable, indexed, useful, or the source of a SAL/SAQO unless the exact path appears in consent-compliant lifecycle evidence."
+  },
+  "families": [
+    {
+      "family": "product",
+      "role": "Product catalogue and product detail pages",
+      "path_prefixes": [
+        "/products/",
+        "/es/products/",
+        "/pt/products/",
+        "/ru/products/"
+      ],
+      "exact_paths": [
+        "/products",
+        "/es/products",
+        "/pt/products",
+        "/ru/products"
+      ]
+    },
+    {
+      "family": "solution",
+      "role": "Charging, fleet and integrated solar-storage-charging solution pages",
+      "path_prefixes": [
+        "/solutions/",
+        "/es/solutions/",
+        "/pt/solutions/",
+        "/ru/solutions/"
+      ],
+      "exact_paths": [
+        "/solutions",
+        "/es/solutions",
+        "/pt/solutions",
+        "/ru/solutions"
+      ]
+    },
+    {
+      "family": "cost",
+      "role": "Equipment cost, pricing and wholesale/distributor pricing pages",
+      "path_prefixes": [
+        "/cost/",
+        "/es/cost/",
+        "/pt/cost/",
+        "/ru/cost/"
+      ],
+      "exact_paths": [
+        "/cost",
+        "/es/cost",
+        "/pt/cost",
+        "/ru/cost"
+      ]
+    },
+    {
+      "family": "depot",
+      "role": "Fleet, bus depot, highway corridor and destination charging pages",
+      "path_prefixes": [
+        "/depot/",
+        "/es/depot/",
+        "/pt/depot/",
+        "/ru/depot/"
+      ],
+      "exact_paths": [
+        "/depot",
+        "/es/depot",
+        "/pt/depot",
+        "/ru/depot"
+      ]
+    },
+    {
+      "family": "case",
+      "role": "Customer, deployment and engineering case-study pages",
+      "path_prefixes": [
+        "/cases/",
+        "/es/cases/",
+        "/pt/cases/",
+        "/ru/cases/"
+      ],
+      "exact_paths": [
+        "/cases",
+        "/es/cases",
+        "/pt/cases",
+        "/ru/cases"
+      ]
+    },
+    {
+      "family": "tool",
+      "role": "ROI, TCO, charger selection and BESS calculators/tools",
+      "path_prefixes": [
+        "/tools/",
+        "/es/tools/",
+        "/pt/tools/",
+        "/ru/tools/"
+      ],
+      "exact_paths": [
+        "/tools",
+        "/es/tools",
+        "/pt/tools",
+        "/ru/tools"
+      ]
+    },
+    {
+      "family": "market",
+      "role": "Country and regional market-entry pages",
+      "path_prefixes": [
+        "/markets/",
+        "/es/markets/",
+        "/pt/markets/",
+        "/ru/markets/"
+      ],
+      "exact_paths": [
+        "/markets",
+        "/es/markets",
+        "/pt/markets",
+        "/ru/markets"
+      ]
+    },
+    {
+      "family": "regulation",
+      "role": "Country-specific charging regulation and compliance pages",
+      "path_prefixes": [
+        "/regulations/"
+      ],
+      "exact_paths": [
+        "/regulations"
+      ]
+    },
+    {
+      "family": "partner",
+      "role": "Distributor, reseller and channel-partner conversion pages",
+      "path_prefixes": [],
+      "exact_paths": [
+        "/partners",
+        "/es/partners",
+        "/pt/partners",
+        "/ru/partners"
+      ]
+    },
+    {
+      "family": "inquiry",
+      "role": "Project inquiry and sales-contact conversion pages",
+      "path_prefixes": [],
+      "exact_paths": [
+        "/inquiry",
+        "/es/inquiry",
+        "/pt/inquiry",
+        "/ru/inquiry"
+      ]
+    }
+  ]
+}
