@@ -228,8 +228,10 @@ def collect_generative_ai(start, end, at, data_state="all",
         }
         any_available = any_available or successful_dimensions > 0
         any_error = any_error or bool(errors)
+    has_rows = any(surface.get("status") == "rows_returned" for surface in surfaces.values())
     status = ("unavailable" if not any_available else
-              "partial" if any_error else "available")
+              "partial" if any_error else
+              "available" if has_rows else "no_rows_returned")
     return {
         "available": any_available,
         "status": status,
