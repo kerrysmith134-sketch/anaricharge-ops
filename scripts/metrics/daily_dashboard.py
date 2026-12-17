@@ -821,10 +821,10 @@ def build(day, days, raw_path, lag_days=2, end_override=None):
                 "Brevo 与 D1 分列，不合并。",
     }
 
-    # --- AI 可见度（2026-12-05 新增）：GA4 AI 引荐 + GEO 抽样；GSC 生成式 AI 报告 API 未开放 ---
+    # --- AI 可见度：GA4 AI 引荐 + 外部 GEO 抽样 + Google 原生 GSC Generative AI API ---
     try:
         import ai_visibility as aiv
-        av = aiv.collect(start, end)
+        av = aiv.collect(start, end, gsc_snapshot_path=raw_path)
         out["ai_visibility"] = av
         try:
             os.makedirs(DAILY, exist_ok=True)
@@ -915,8 +915,7 @@ def main():
         h = av.get("headline") or {}
         print("AI 可见度: GA4 AI 引荐 %s sessions | GEO 引用率 %s%% | GSC 生成式 AI %s"
               % (h.get("ai_referral_sessions"), h.get("geo_citation_rate_pct"),
-                 "unavailable(API 无该类型)" if h.get("gsc_generative_ai") == "unavailable"
-                 else h.get("gsc_generative_ai")))
+                 h.get("gsc_generative_ai")))
 
     print("inquiries:", json.dumps(dash.get("inquiries"), ensure_ascii=False))
     return 0
