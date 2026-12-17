@@ -84,7 +84,7 @@ def gsc(dimensions, start, end, row_limit=1000, at=None, filters=None,
 def gsc_paged(dimensions, start, end, at=None, data_state="all",
               search_type=None, scope=None, row_limit=25000, filters=None,
               max_pages=1000):
-    """Fetch a complete dimension result with explicit startRow pagination."""
+    """Fetch successive API pages; lower-priority rows may still be omitted by Search Analytics."""
     if isinstance(max_pages, bool) or not isinstance(max_pages, int) or max_pages < 1:
         raise ValueError("max_pages must be a positive integer")
     rows = []
@@ -169,7 +169,7 @@ def generative_ai_totals(rows):
 def collect_generative_ai(start, end, at, data_state="all",
                           search_types=("web", "webMultimodal", "discover"),
                           dimensions=("page", "date", "country", "device"),
-                          row_limit=25000):
+                          row_limit=25000, property_tz=PROPERTY_TZ):
     """Collect native Search Console Generative AI performance, by surface.
 
     This endpoint reports clicks/impressions/CTR, but not position or
@@ -233,7 +233,7 @@ def collect_generative_ai(start, end, at, data_state="all",
               "partial" if any_error else
               "available" if has_rows else "no_rows_returned")
     from zoneinfo import ZoneInfo
-    now_property = dt.datetime.now(ZoneInfo(PROPERTY_TZ))
+    now_property = dt.datetime.now(ZoneInfo(property_tz))
     return {
         "available": any_available,
         "status": status,
@@ -243,7 +243,7 @@ def collect_generative_ai(start, end, at, data_state="all",
         "collected_at": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
         "pulled_at_property_tz": now_property.isoformat(timespec="seconds"),
         "property_today": now_property.date().isoformat(),
-        "property_tz": PROPERTY_TZ,
+        "property_tz": property_tz,
         "data_state": data_state,
         "row_completeness": "Search Analytics API returns top rows and does not guarantee all data rows; page totals sum returned rows only.",
         "surfaces": surfaces,
@@ -366,7 +366,7 @@ def main():
         }
     elif "at" in locals():
         result["generative_ai"] = collect_generative_ai(
-            a.start, a.end, at, data_state=a.data_state
+            a.start, a.end, at, data_state=a.data_state, property_tz=a.tz
         )
     else:
         result["generative_ai"] = {
