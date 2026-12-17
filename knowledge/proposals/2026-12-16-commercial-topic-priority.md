@@ -63,3 +63,15 @@ Offline regression tests use synthetic fixture data only. A live GSC pull, curre
 - Average position must be finite and non-negative.
 - Page URLs must resolve to `anaricharge.com` or one of its subdomains; external page rows are rejected.
 - When selecting a default snapshot, the demand gate validates every candidate and chooses by the latest data-window end, then generation time—not filename order.
+
+
+## Page-feedback coverage diagnostics (2026-12-17)
+
+The report now exposes a top-level `attribution_coverage` block in addition to per-topic evidence:
+- `unmapped_direct_content_paths`: first-party feedback paths that have direct D1 lifecycle attribution but are absent from every topic's explicit GSC `coverage`. They are surfaced for human mapping review and are **not** assigned to a topic automatically.
+- `unknown_path_feedback`: aggregate counts for blank/unknown path sentinels. Sentinels such as `(unknown)`, `unknown`, `(not set)` and `n/a` are not normalized into synthetic first-party URLs.
+- When lead feedback is missing, stale, invalid or future-dated, coverage counts are `null` (not zero) and status is `lead_report_unusable`.
+- Exact path coverage remains the only direct-page join. Product-category/segment aggregates stay adjacent-only and cannot turn an unmapped URL into P1 proof.
+- This is a read-only diagnostic. It does not mutate demand queues, map pages to topics, query D1/Brevo, or authorize any website action.
+
+Regression coverage added for the Aquila-style unmatched product page, unknown SAQO path, stale lead report, and a fully matched page path. These tests are authored but have not yet been executed in this environment; PR CI is the required verification.
