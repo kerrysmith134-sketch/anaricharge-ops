@@ -232,6 +232,8 @@ def collect_generative_ai(start, end, at, data_state="all",
     status = ("unavailable" if not any_available else
               "partial" if any_error else
               "available" if has_rows else "no_rows_returned")
+    from zoneinfo import ZoneInfo
+    now_property = dt.datetime.now(ZoneInfo(PROPERTY_TZ))
     return {
         "available": any_available,
         "status": status,
@@ -239,6 +241,8 @@ def collect_generative_ai(start, end, at, data_state="all",
         "property": "sc-domain:anaricharge.com",
         "window": {"start": start, "end": end},
         "collected_at": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
+        "pulled_at_property_tz": now_property.isoformat(timespec="seconds"),
+        "property_today": now_property.date().isoformat(),
         "property_tz": PROPERTY_TZ,
         "data_state": data_state,
         "row_completeness": "Search Analytics API returns top rows and does not guarantee all data rows; page totals sum returned rows only.",
