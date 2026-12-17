@@ -38,6 +38,22 @@ Canonical facts checked: 22 countries and 100+ customers. No new public facts or
 
 **数据质量限制：** 上述报告没有保留足以审计本轮抽取的确切 GSC pull timestamp、`dataState`、API 状态和原始 JSON 输出路径；所以这不是本轮重新拉取的 T+2 数据，不能标为 fresh/fully verified。本轮未访问 GSC API，以上数字只作为最新已提交报告中的观察值。GSC 查询维度受隐私截断（机制文档估计可见查询覆盖约 40% 曝光），缺失查询不视为 0。
 
+## 2.1 真实 T+2 快照与主题反馈断点（引用 12-16 smoke）
+
+12-16 的 `production-readiness-smoke` 报告引用了 `08-execution/gsc-20261216.json`：窗口 2026-11-17～12-14、`data_state=all`、837 个可见 query、332 个 page、快照在 smoke 时 age=1.02h；同一报告称 D1 live read OK，lifecycle ledger 2 records。该报告没有列出精确 `generated_at`、property timezone 与 raw JSON 路径，本轮 GitHub main 也无法读取该原始 JSON（404），因此只引用报告中记录的字段，不补造缺失元数据。
+
+同一轮 dashboard/lead-feedback 报告提供 28 日指标：77 clicks / 11,894 impressions / CTR 0.65% / weighted position 22.57（日期口径以相应报告为准）。不得与 12-02～15 的 7d vs 7d 页面维度比较直接拼成同一个窗口。
+
+需求证据到销售反馈的链路已在 12-16 smoke 中真实运行：
+- `topic_demand_gate`：PASS 5、REVIEW 8、FAIL 2；9 条 no-slug、3 条 duplicate-slug 被跳过。
+- `opportunity_rank`：152 页、模型 opportunity_clicks 合计 96.0；所有项目因 R16 记为 deferred_by_site_freeze。96.0 是机会估算，不是实际新增 clicks。
+- `commercial_topic_priority`：15 个 topics，P1_COMMERCIAL_PROOF = 0；P2_COMMERCIAL_SIGNAL = 9；P2_SEARCH_OPPORTUNITY = 3；P3_WEAK_DEMAND_REVIEW = 1；HOLD_INSUFFICIENT_EVIDENCE = 2。
+- Lead feedback：2 条 D1 records（SAL 1、SAQO 1）；SAL 的归因路径为 `/products/aquila`，SAQO 为 `(unknown)`。产品页路径未进入当前内容主题队列，SAQO 也没有可验证的内容路径，因此 15 个主题均没有 direct_content_paths，商业证明仍为 0。
+
+**系统级根因：** 需求队列主要围绕博客/主题簇，未把真实成交相关的产品页、产品型号页和商业落地页纳入可归因覆盖；销售结果虽已写入 D1/ledger，却无法可靠回映到内容与商业主题。下一轮应在 Ops 分析层扩展 product/solution/cost/depot/partner page mapping，保持路径直接证据与产品/segment 邻近证据分离，不能把产品类别相关性伪装成内容归因。
+
+Brevo 对账还发现：SAL/SAQO 两条 Deal 联系人和金额与 ledger 一致，但 `deal_stage` 是同一个默认 stage，`stage_updated_at == created_at`；生命周期状态只存在于 deal_name/deal_description 文本，CRM stage 本身未推进。该项需销售在 Brevo UI 人工确认阶段；当前没有可用 stage list API，不能猜 stage ID 或自动 PATCH。
+
 ### 2.1 外部算法 rollout 是混杂因素，不是确定因果
 
 Ops 已保存 Google Search Status Dashboard 记录：December 2026 Core Update 于 2026-12-02 开始，公告称 rollout 可能持续最多三周（约至 12-23）。2026-12-08/09 spam update 也发生在相近时段。当前窗口落在 core update rollout 中。
@@ -94,13 +110,19 @@ R16 冻结期内只读分析，不对站点做链接改动。解冻后先人工�
 
 已提交 D1 生命周期记录：总询盘样本仅 2 条，SAL 1、SAQO 1、已确认 Pipeline $80,000、Won 0。该样本只报告原始数量；不算转化率，也不证明归因体系/增长机制有效。
 
-已提交 D1 原始记录审计显示，SAQO 行的 `anon_id`、`session_id`、`attr_first`、`content_path` 为 NULL。当前 `track.js` 规定：用户未授予 analytics consent 时，不生成/存储访客 ID、会话 ID、first/last touch 或内容路径；表单提交仍可正常进行。这是隐私边界，不足以单独证明代码丢数。缺失字段应标为 attribution unknown，不可用 0 替代，不可事后猜测补写，也不可绕过 consent。
+已提交 D1 原始记录审计显示，SAQO 行的 `anon_id`、`session_id`、`attr_first`、`content_path` 为 NULL。该 SAQO D1 行的 created_at 为 2026-11-11T19:12:06Z：`anon_id`/`session_id`/`attr_first`/`content_path` 均 NULL，但 `attr_last.referrer` 为 `/about?utm_source=chatgpt.com`、landing 为 `/inquiry`。12-16 smoke 将缺口定位在当时 D1 采集层（不是 ledger sync，也不是后续 _path_key 解析）。当前 `track.js` 有 consent gate，但没有该条历史记录当时的 consent snapshot，不能把缺失归因为 consent，也不能断言当前版本仍存在同样问题。准确状态是历史来源 attribution unknown；不猜测回填、不绕过 consent。
 
 建议把两类数据分开治理：
 1. **服务请求运营数据**：用户主动提交该次询盘所必需的 submission_id、form_type、提交页/语言、时间、请求内容与 D1 状态；只收完成请求与销售响应所需字段。
 2. **分析归因数据**：跨页面/跨会话 ID、cookie/localStorage/sessionStorage 路径、广告点击 ID、来源跟踪等，严格服从 consent 与适用隐私规则。
 
 SAQO 当前 Brevo Deal stage 未推进的历史问题应由销售人工更新；本轮不擅自改 CRM 状态、发邮件或重放 Outbox。
+
+## 5.1 团队 KPI 失去报警作用
+
+12-15 的搜索下滑诊断报告记载：当周 7 条 weekly goals 全部 on_track，但同一时期周点击 23→11（-52%）、展示 3,910→3,199（-18%）、CTR 0.59%→0.34%、加权位次 22.12→23.19。该证据说明目标看板过度奖励活动/产量而没有让自然搜索结果下滑触发红灯。根因不是简单的团队任务做少了，而是绩效评价没有对结果指标设置优先级与硬止损。
+
+后续增长运营应以 SAQO、SAL、可核验 Pipeline 与 lead quality 为结果；GSC clicks/impressions/CTR/position 为诊断指标；内容发布、页面数、外联动作、AI agent run 数仅为投入/过程指标，不能让过程指标覆盖结果恶化。
 
 ## 6. 增长系统本身的治理缺口
 
