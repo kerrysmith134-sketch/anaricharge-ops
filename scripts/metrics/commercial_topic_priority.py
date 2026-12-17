@@ -259,6 +259,118 @@ def _unknown_content_path_totals(payload: dict | None) -> dict:
     return totals
 
 
+def _validate_page_family_registry(payload: dict) -> dict:
+    """Validate a deterministic first-party route-family registry."""
+    if not isinstance(payload, dict) or payload.get("schema_version") != "commercial-page-family-registry-v1":
+        raise ValueError("page registry schema_version is unsupported")
+    families = payload.get("families")
+    if not isinstance(families, list):
+        raise ValueError("page registry families must be an array")
+    exact: dict[str, str] = {}
+    prefixes: list[tuple[str, str]] = []
+    seen_families = set()
+    for row in families:
+        if not isinstance(row, dict):
+            raise ValueError("page registry family rows must be objects")
+        family = str(row.get("family") or "").strip()
+        if not family or family in seen_families:
+            raise ValueError("page registry family names must be unique and non-empty")
+        seen_families.add(family)
+        exact_paths = row.get("exact_paths", [])
+        path_prefixes = row.get("path_prefixes", [])
+        if not isinstance(exact_paths, list) or not isinstance(path_prefixes, list):
+            raise ValueError(f"page registry {family}: exact_paths and path_prefixes must be arrays")
+        for raw in exact_paths:
+            path = normalize_site_path(raw)
+            if path is None or path == "/":
+                raise ValueError(f"page registry {family}: invalid exact path {raw!r}")
+            if path in exact:
+                raise ValueError(f"page registry exact path is assigned more than once: {path}")
+            exact[path] = family
+        for raw in path_prefixes:
+            if not isinstance(raw, str) or not raw.startswith("/") or not raw.endswith("/"):
+                raise ValueError(f"page registry {family}: prefix must start and end with '/': {raw!r}")
+            path = normalize_site_path(raw)
+            if path is None or path == "/":
+                raise ValueError(f"page registry {family}: invalid path prefix {raw!r}")
+            prefix = path + "/"
+            if any(existing == prefix for existing, _ in prefixes):
+                raise ValueError(f"page registry path prefix is assigned more than once: {prefix}")
+            prefixes.append((prefix, family))
+    prefixes.sort(key=lambda item: (-len(item[0]), item[0], item[1]))
+    source = payload.get("source") if isinstance(payload.get("source"), dict) else {}
+    return {
+        "status": "valid",
+        "source_repository": source.get("repository"),
+        "source_commit": source.get("commit"),
+        "family_count": len(seen_families),
+        "exact_path_count": len(exact),
+        "path_prefix_count": len(prefixes),
+        "exact": exact,
+        "prefixes": prefixes,
+    }
+
+
+def _classify_page_family(path: str, registry: dict) -> str | None:
+    family = registry["exact"].get(path)
+    if family:
+        return family
+    for prefix, family in registry["prefixes"]:
+        if path.startswith(prefix):
+            return family
+    return None
+
+
+def _build_commercial_page_feedback(by_path: dict, topic_paths: dict,
+                                    registry: dict | None) -> dict:
+    if registry is None:
+        return {
+            "status": "registry_not_provided",
+            "indexability_inferred": False,
+            "topic_mapping_inferred": False,
+            "path_count": None,
+            "paths": None,
+            "family_counts": None,
+            "unclassified_paths": None,
+        }
+    entries = []
+    family_counts: dict[str, dict] = {}
+    unclassified = []
+    for path, stats in sorted(by_path.items()):
+        family = _classify_page_family(path, registry)
+        topic_slugs = sorted(topic_paths.get(path, []))
+        entry = {
+            "path": path,
+            "page_family": family,
+            "page_family_status": "classified" if family else "unknown",
+            "topic_mapping_status": "mapped_to_topic_coverage" if topic_slugs else "unmapped_to_topic_coverage",
+            "topic_slugs": topic_slugs,
+            **stats,
+        }
+        entries.append(entry)
+        if family is None:
+            unclassified.append(path)
+            continue
+        bucket = family_counts.setdefault(family, {
+            "paths": 0, "records": 0, "saqo_current": 0, "won": 0,
+            "pipeline_usd_confirmed": 0,
+        })
+        bucket["paths"] += 1
+        for key in ("records", "saqo_current", "won", "pipeline_usd_confirmed"):
+            bucket[key] += stats[key]
+    return {
+        "status": "valid",
+        "source_repository": registry["source_repository"],
+        "source_commit": registry["source_commit"],
+        "indexability_inferred": False,
+        "topic_mapping_inferred": False,
+        "path_count": len(entries),
+        "paths": entries,
+        "family_counts": family_counts,
+        "unclassified_paths": unclassified,
+    }
+
+
 def _index_opportunities(payload: dict | None, as_of: dt.datetime | None = None) -> tuple[dict, dict | None, dict]:
     if payload is None:
         return {}, None, {"status": "not_provided", "usable": False}
@@ -320,7 +432,8 @@ def build_report(demand: dict, opportunity: dict | None, leads: dict | None,
                  policy: dict, demand_source: str = "(memory)",
                  opportunity_source: str | None = None, leads_source: str | None = None,
                  max_lead_report_age_days: int = 7,
-                 as_of: dt.datetime | None = None) -> dict:
+                 as_of: dt.datetime | None = None,
+                 page_registry: dict | None = None) -> dict:
     demand_quality = _validate_demand_source(demand, as_of)
     demand_rows = _validate_rows(demand, "rows", "demand")
     demand_window = _window(demand.get("window"))
@@ -332,8 +445,10 @@ def build_report(demand: dict, opportunity: dict | None, leads: dict | None,
     lead_freshness = _lead_report_freshness(leads, max_lead_report_age_days, as_of)
     usable_leads = leads if lead_freshness["usable"] else None
     by_path, by_product, by_segment = _index_leads(usable_leads)
+    registry_quality = _validate_page_family_registry(page_registry) if page_registry is not None else None
     results = []
     covered_paths = set()
+    topic_slugs_by_path: dict[str, list[str]] = {}
     seen_slugs = set()
 
     for row in demand_rows:
@@ -359,6 +474,8 @@ def build_report(demand: dict, opportunity: dict | None, leads: dict | None,
             if path and path not in paths:
                 paths.append(path)
         covered_paths.update(paths)
+        for path in paths:
+            topic_slugs_by_path.setdefault(path, []).append(slug)
         direct = [(p, by_path[p]) for p in paths if p in by_path]
         direct_stats = {k: sum(v[k] for _, v in direct) for k in _stats(None)}
         product_rows = [{"category": k, **by_product[k]} for k in matched_products if k in by_product]
@@ -458,6 +575,7 @@ def build_report(demand: dict, opportunity: dict | None, leads: dict | None,
                                -r["search_opportunity"]["opportunity_clicks_estimate"] if r["search_opportunity"]["opportunity_clicks_estimate"] is not None else 0,
                                -r["demand_evidence"]["focused_impressions"], r["slug"]))
     counts = {key: sum(1 for row in results if row["priority"] == key) for key in PRIORITY_ORDER}
+    commercial_page_feedback = _build_commercial_page_feedback(by_path, topic_slugs_by_path, registry_quality)
     if usable_leads is None:
         attribution_coverage = {
             "status": "lead_report_unusable",
@@ -485,7 +603,12 @@ def build_report(demand: dict, opportunity: dict | None, leads: dict | None,
             "attributed_feedback_path_count": len(by_path),
             "mapped_feedback_path_count": len(matched_feedback_paths),
             "unmapped_direct_content_paths": [
-                {"path": path, **by_path[path]} for path in unmapped_paths
+                {
+                    "path": path,
+                    "page_family": _classify_page_family(path, registry_quality) if registry_quality else None,
+                    "topic_slugs": sorted(topic_slugs_by_path.get(path, [])),
+                    **by_path[path],
+                } for path in unmapped_paths
             ],
             "unknown_path_feedback": unknown_path_stats,
         }
@@ -520,6 +643,7 @@ def build_report(demand: dict, opportunity: dict | None, leads: dict | None,
         },
         "priority_counts": counts,
         "attribution_coverage": attribution_coverage,
+        "commercial_page_feedback": commercial_page_feedback,
         "topics": results,
         "interpretation": [
             "Priorities are evidence classes, not a synthetic probability or conversion rate.",
@@ -528,6 +652,7 @@ def build_report(demand: dict, opportunity: dict | None, leads: dict | None,
             "Lead feedback is excluded when its timestamp is missing, invalid, future-dated, or older than the configured freshness limit.",
             "Search opportunity values are unusable when demand and opportunity windows differ.",
             "Unmapped first-party content paths are surfaced separately and are never auto-assigned to a topic.",
+            "Commercial page families classify known paths only; they do not infer indexability or topic attribution.",
             "Unknown path sentinels remain unattributed and are never normalized into synthetic URLs.",
             "No D1/CRM query, outreach, publication, or website mutation is performed.",
         ],
@@ -544,6 +669,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--as-of", help="Override policy date (YYYY-MM-DD), mainly for reproducible tests")
     parser.add_argument("--max-lead-report-age-days", type=int, default=7,
                         help="Do not join lead feedback older than this many days (default: 7)")
+    parser.add_argument("--page-registry", default=str(ROOT / "knowledge/attribution/commercial-page-family-registry.json"),
+                        help="First-party route-family registry; classification is not topic attribution")
     parser.add_argument("--out", help="Write report JSON to this path; inputs remain read-only")
     args = parser.parse_args(argv)
     try:
@@ -551,6 +678,7 @@ def main(argv: list[str] | None = None) -> int:
         demand = load_json(args.demand)
         opportunity = load_json(args.opportunity) if args.opportunity else None
         leads = load_json(args.leads) if args.leads else None
+        page_registry = load_json(args.page_registry) if args.page_registry else None
         policy = _freeze_context(Path(args.freeze), Path(args.cohort), as_of)
         if args.max_lead_report_age_days < 0:
             raise ValueError("--max-lead-report-age-days must be >= 0")
@@ -561,7 +689,7 @@ def main(argv: list[str] | None = None) -> int:
             )
         report = build_report(demand, opportunity, leads, policy,
                               str(args.demand), args.opportunity, args.leads,
-                              args.max_lead_report_age_days, freshness_as_of)
+                              args.max_lead_report_age_days, freshness_as_of, page_registry)
     except (ValueError, OSError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2
