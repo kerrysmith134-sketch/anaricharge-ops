@@ -8,6 +8,7 @@
 import argparse
 import datetime as dt
 import json
+import math
 import os
 import sys
 import urllib.error
@@ -43,12 +44,29 @@ def access_token(d=None):
         return json.load(r)["access_token"]
 
 
-def gsc(dimensions, start, end, row_limit=1000, at=None, filters=None, data_state="all"):
+def gsc(dimensions, start, end, row_limit=1000, at=None, filters=None,
+        data_state="all", search_type=None, scope=None, start_row=0,
+        return_response=False):
+    """Run one Search Analytics API request.
+
+    Existing callers keep the original defaults. Generative AI callers pass
+    search_type and scope=generativeAi explicitly.
+    """
+    if isinstance(row_limit, bool) or not isinstance(row_limit, int) or not 1 <= row_limit <= 25000:
+        raise ValueError("row_limit must be an integer between 1 and 25000")
+    if isinstance(start_row, bool) or not isinstance(start_row, int) or start_row < 0:
+        raise ValueError("start_row must be a non-negative integer")
     at = at or access_token()
     body = {"startDate": start, "endDate": end,
             "dimensions": dimensions, "rowLimit": row_limit}
     if data_state:
         body["dataState"] = data_state
+    if search_type:
+        body["type"] = search_type
+    if scope:
+        body["scope"] = scope
+    if start_row:
+        body["startRow"] = start_row
     if filters:
         body["dimensionFilterGroups"] = [{"filters": filters}]
     req = urllib.request.Request(
@@ -56,7 +74,173 @@ def gsc(dimensions, start, end, row_limit=1000, at=None, filters=None, data_stat
         data=json.dumps(body).encode(),
         headers={"Authorization": "Bearer " + at, "Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=90) as r:
-        return json.load(r).get("rows") or []
+        payload = json.load(r)
+    if not isinstance(payload, dict):
+        raise ValueError("Search Analytics API response must be a JSON object")
+    return payload if return_response else (payload.get("rows") or [])
+
+
+def gsc_paged(dimensions, start, end, at=None, data_state="all",
+              search_type=None, scope=None, row_limit=25000, filters=None,
+              max_pages=1000):
+    """Fetch a complete dimension result with explicit startRow pagination."""
+    if isinstance(max_pages, bool) or not isinstance(max_pages, int) or max_pages < 1:
+        raise ValueError("max_pages must be a positive integer")
+    rows = []
+    metadata = {}
+    aggregation = None
+    requests = 0
+    start_row = 0
+    while requests < max_pages:
+        response = gsc(
+            dimensions, start, end, row_limit=row_limit, at=at, filters=filters,
+            data_state=data_state, search_type=search_type, scope=scope,
+            start_row=start_row, return_response=True,
+        )
+        batch = response.get("rows") or []
+        if not isinstance(batch, list):
+            raise ValueError("Search Analytics API rows must be an array")
+        rows.extend(batch)
+        if isinstance(response.get("metadata"), dict):
+            metadata.update(response["metadata"])
+        if response.get("responseAggregationType"):
+            aggregation = response["responseAggregationType"]
+        requests += 1
+        if len(batch) < row_limit:
+            break
+        start_row += len(batch)
+    else:
+        raise RuntimeError("Search Analytics API pagination exceeded max_pages")
+    return {
+        "rows": rows,
+        "metadata": metadata,
+        "response_aggregation_type": aggregation,
+        "request_count": requests,
+        "row_count": len(rows),
+        "row_limit": row_limit,
+    }
+
+
+def shape_generative_ai(rows, dimensions):
+    """Shape AI-scope rows without inventing an average-position metric."""
+    shaped = []
+    for row in rows:
+        if not isinstance(row, dict):
+            raise ValueError("Generative AI Search Analytics rows must be objects")
+        keys = row.get("keys")
+        if not isinstance(keys, list) or len(keys) != len(dimensions):
+            raise ValueError("Generative AI row keys do not match requested dimensions")
+        item = {name: keys[index] for index, name in enumerate(dimensions)}
+        metrics = {}
+        for key in ("clicks", "impressions", "ctr"):
+            value = row.get(key)
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(float(value)):
+                raise ValueError("Generative AI %s must be a finite number" % key)
+            if value < 0:
+                raise ValueError("Generative AI %s cannot be negative" % key)
+            metrics[key] = float(value)
+        if metrics["clicks"] > metrics["impressions"]:
+            raise ValueError("Generative AI clicks cannot exceed impressions")
+        if metrics["ctr"] > 1:
+            raise ValueError("Generative AI CTR must be between 0 and 1")
+        item.update(
+            clicks=round(metrics["clicks"], 3),
+            impressions=round(metrics["impressions"], 3),
+            ctr_pct=round(metrics["ctr"] * 100, 3),
+        )
+        shaped.append(item)
+    return shaped
+
+
+def generative_ai_totals(rows):
+    clicks = sum(row["clicks"] for row in rows)
+    impressions = sum(row["impressions"] for row in rows)
+    return {
+        "clicks": round(clicks, 3),
+        "impressions": round(impressions, 3),
+        "ctr_pct": round(clicks / impressions * 100, 3) if impressions else None,
+        "position": None,
+        "position_status": "not_available_for_generative_ai_scope",
+    }
+
+
+def collect_generative_ai(start, end, at, data_state="all",
+                          search_types=("web", "webMultimodal", "discover"),
+                          dimensions=("page", "date", "country", "device"),
+                          row_limit=25000):
+    """Collect native Search Console Generative AI performance, by surface.
+
+    This endpoint reports clicks/impressions/CTR, but not position or
+    individual queries. Empty row arrays are preserved as no_rows_returned;
+    API errors are preserved as unavailable/partial, never coerced to zero.
+    """
+    if not isinstance(at, str) or not at.strip():
+        return {"available": False, "status": "auth_unavailable",
+                "scope": "generativeAi", "surfaces": {},
+                "error": "A live OAuth access token is required."}
+    surfaces = {}
+    any_available = False
+    any_error = False
+    for search_type in search_types:
+        dim_results = {}
+        errors = {}
+        for dimension in dimensions:
+            try:
+                fetched = gsc_paged(
+                    [dimension], start, end, at=at, data_state=data_state,
+                    search_type=search_type, scope="generativeAi",
+                    row_limit=row_limit,
+                )
+                shaped = shape_generative_ai(fetched["rows"], [dimension])
+                dim_results[dimension] = {
+                    "rows": shaped,
+                    "row_count": len(shaped),
+                    "response_aggregation_type": fetched["response_aggregation_type"],
+                    "request_count": fetched["request_count"],
+                }
+                if dimension == "date" and fetched["metadata"]:
+                    dim_results[dimension]["metadata"] = fetched["metadata"]
+            except Exception as exc:  # noqa: BLE001
+                errors[dimension] = "%s: %s" % (type(exc).__name__, str(exc)[:240])
+        page_rows = (dim_results.get("page") or {}).get("rows")
+        successful_dimensions = len(dim_results)
+        status = ("unavailable" if successful_dimensions == 0 else
+                  "partial" if errors else
+                  "rows_returned" if any((entry.get("row_count") or 0) for entry in dim_results.values())
+                  else "no_rows_returned")
+        totals_by_page = generative_ai_totals(page_rows) if page_rows is not None else None
+        surfaces[search_type] = {
+            "available": successful_dimensions > 0,
+            "status": status,
+            "type": search_type,
+            "scope": "generativeAi",
+            "data_state": data_state,
+            "metrics": ["clicks", "impressions", "ctr"],
+            "position_available": False,
+            "query_level_available": False,
+            "dimensions": dim_results,
+            "page_totals": totals_by_page,
+            "errors": errors,
+        }
+        any_available = any_available or successful_dimensions > 0
+        any_error = any_error or bool(errors)
+    status = ("unavailable" if not any_available else
+              "partial" if any_error else "available")
+    return {
+        "available": any_available,
+        "status": status,
+        "scope": "generativeAi",
+        "property": "sc-domain:anaricharge.com",
+        "window": {"start": start, "end": end},
+        "collected_at": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
+        "data_state": data_state,
+        "surfaces": surfaces,
+        "query_level_available": False,
+        "position_available": False,
+        "note": ("Google Search Console Generative AI performance is separate from "
+                 "third-party LLM citation sampling and GA4 AI-referral sessions. "
+                 "No individual query or average-position breakdown is returned."),
+    }
 
 
 def ga4(body, at=None):
@@ -102,6 +286,8 @@ def main():
                     help="all=含未定稿 fresh（与 GSC 网页一致，默认）；final=只取定稿")
     ap.add_argument("--tz", default=PROPERTY_TZ,
                     help="GSC 属性时区（默认 America/Los_Angeles，日期边界以此为准）")
+    ap.add_argument("--skip-generative-ai", action="store_true",
+                    help="Skip native Search Console Generative AI API requests")
     a = ap.parse_args()
 
     result = {"generated_at": dt.datetime.now().astimezone().isoformat(),
@@ -154,6 +340,24 @@ def main():
     except Exception as e:  # noqa: BLE001
         result["gsc_error"] = "%s: %s" % (type(e).__name__, e)
 
+    # Native Google Search Console Generative AI performance.
+    # Failures are isolated from standard Web Search Analytics and never treated as zero.
+    if a.skip_generative_ai:
+        result["generative_ai"] = {
+            "available": False, "status": "skipped", "scope": "generativeAi",
+            "surfaces": {}, "query_level_available": False,
+            "position_available": False,
+        }
+    elif "at" in locals():
+        result["generative_ai"] = collect_generative_ai(
+            a.start, a.end, at, data_state=a.data_state
+        )
+    else:
+        result["generative_ai"] = {
+            "available": False, "status": "auth_unavailable", "scope": "generativeAi",
+            "surfaces": {}, "query_level_available": False,
+            "position_available": False,
+        }
     # GA4（走系统代理；失败不致命）
     # 2026-11-09：按 (eventName, sessionSource) 拆分后在本地聚合，把
     # **Tag Assistant / GTM 预览会话**（sessionSource 含 tagassistant）从业务口径里剔除。
@@ -189,6 +393,7 @@ def main():
     print("query_totals:", json.dumps(result.get("query_totals"), ensure_ascii=False))
     print("page_totals:", json.dumps(result.get("page_totals"), ensure_ascii=False))
     print("pages_with_impressions:", result.get("pages_with_impressions"))
+    print("generative_ai:", result.get("generative_ai", {}).get("status"))
     print("ga4:", "ok" if "ga4_events" in result else result.get("ga4_error"))
     return 0
 
