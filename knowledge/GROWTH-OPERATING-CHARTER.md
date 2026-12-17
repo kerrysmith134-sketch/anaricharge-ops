@@ -133,3 +133,8 @@ GEO 以可检索、可核验、易引用的原创资料为基础；按不同引�
 - Site Gates / Browser Audit 必须有真实 runner、执行步骤、可核验日志及 success；`runner_id=0`、`steps=[]`、skipped/cancelled 或仅 Cloudflare Build success 均不能视为通过。
 - PR #60 merge 后 Site Gates 未真正运行；12-17 main commit 的 Site Gates 仍显示同类 runner blocker。Branch protection / bypass 权限未能通过 connector 核验，必须由管理员在 GitHub Settings 人工确认。
 - 在门禁修复前，网站 PR 不得仅凭 build 成功放行；没有真实测试结果时必须标记 BLOCKED / NOT_RUN。
+
+## 2026-12-17 增补：商业反馈闭环
+- 12-16 real-data smoke 的 15 个商业主题中 P1_COMMERCIAL_PROOF=0；唯一可追溯 SAL 路径 /products/aquila 不在主题 coverage，SAQO 路径 unknown。Ops topic mapping 必须覆盖产品页与商业落地页，同时严守 direct attribution 与 adjacent product/segment signal 的区别。
+- Brevo deal_name/deal_description 的 SAL/SAQO 文本不能替代真实 deal_stage；必须核对 stage_updated_at。当前两条 Deal 的 stage 未推进，需销售人工核实。
+- 结果 KPI 优先于过程 KPI；周目标全部 on_track 但点击、展示、CTR、位置持续恶化时必须触发红灯复盘。
