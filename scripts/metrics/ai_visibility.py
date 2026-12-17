@@ -122,6 +122,8 @@ def _ai_surface_summary(surface):
         "status": surface.get("status", "unknown"),
         "type": surface.get("type"),
         "scope": surface.get("scope"),
+        "requested_dimensions": surface.get("requested_dimensions", list(dimensions.keys())),
+        "unsupported_dimensions": surface.get("unsupported_dimensions") or [],
         "page_dimension_returned_totals": surface.get("page_dimension_returned_totals"),
         "page_dimension_row_count": surface.get("page_dimension_row_count"),
         "page_dimension_totals_basis": surface.get("page_dimension_totals_basis"),
