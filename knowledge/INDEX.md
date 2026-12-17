@@ -99,3 +99,10 @@
 - 验证状态 **pending**，到期 **2026-12-15**
 - 最近一轮：`knowledge/reports/2026-12-cycle-3.md`
 
+
+
+## 2026-12-17 搜索下滑根因审计
+- 根因与恢复边界：[`reports/2026-12-17-root-cause-growth-recovery.md`](reports/2026-12-17-root-cause-growth-recovery.md)
+- 强制索引价值审查、真实 CI 执行、D1 页面反馈口径：见 `PLAYBOOK.md` 的 2026-12-17 增补。
+- Ops 商业页面反馈代码：Draft PR #9；双版本 Python CI 已通过，真实数据回放待做。
+- 管理员任务：Ops Issue #10（main branch protection）、Website Issue #61（Actions runner/required checks）、Ops Issue #8（page→D1→SAQO feedback coverage）。
