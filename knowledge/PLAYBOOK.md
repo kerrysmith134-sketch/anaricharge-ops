@@ -192,3 +192,12 @@ python3 scripts/knowledge/cohort_batch2_candidates.py --top 12
 - 合并前核对 PR 的实际 head SHA、全部 required checks、检查执行完成时间和结论；PR 描述中有不得合并直到检查通过的条件时，不得在 checks 尚未完成时合并。
 - GitHub branch protection 当前设置若无法读取，标 `not_verified`，交仓库管理员在 Settings 核实 required status checks 与 bypass permissions；不从 PR merged 状态反推门禁已配置。
 - 本次 PR #60 的 Site Gates 在 merge 后才启动并失败，`runner_id=0`、`steps=[]`；12-17 main commit 的 Site Gates 仍出现同样问题。问题未解决前，任何新站点代码 PR 应保持 Draft / BLOCKED，不通过 Cloudflare Build success 单项放行。
+
+## 2026-12-17：商业反馈闭环与结果 KPI（强制）
+
+- 每轮 topic priority 必须同时检查 content_path_feedback 与 product/project feedback。产品页、解决方案、成本、车队、经销合作和工具页不能因不在文章队列而从商业归因中消失。
+- exact page path 直连 SAL/SAQO/Won 才能成为该页面的 direct commercial proof；产品类别/ICP/segment 只能标 adjacent signal，不能冒充页面归因。
+- 每次输出必须单列：D1 submissions、SAL、SAQO、verified Pipeline、Won、unknown attribution；样本小只报数量，不算 rate。
+- 若 D1 有 SAQO 而 topic priority 的 P1_COMMERCIAL_PROOF=0，必须解释是 attribution unknown、页面未纳入 coverage、还是销售路径无记录；不得以普通搜索机会取代商业证明。
+- CRM deal name/description 中写有 SAL/SAQO，不代表 pipeline stage 已更新；必须核对实际 CRM stage 和 stage_updated_at。无可信 stage ID 时由销售人工处理，不能猜 API 参数。
+- 周目标若全部 on_track 而 clicks/impressions/CTR/position 持续恶化，结果指标应触发红灯与诊断；活动数量、文章数、AI 任务数不允许覆盖结果下滑。
