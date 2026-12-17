@@ -188,6 +188,26 @@
         "/pt/who-we-serve",
         "/ru/who-we-serve"
       ]
+    },
+    {
+      "family": "maintenance_service",
+      "role": "Operations, maintenance and service capability pages",
+      "path_prefixes": [
+        "/maintenance/"
+      ],
+      "exact_paths": [
+        "/maintenance"
+      ]
+    },
+    {
+      "family": "technical_data",
+      "role": "Engineering datasets, observations and technical evidence pages",
+      "path_prefixes": [
+        "/data/"
+      ],
+      "exact_paths": [
+        "/data"
+      ]
     }
   ]
 }
