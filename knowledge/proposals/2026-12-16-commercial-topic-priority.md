@@ -75,3 +75,19 @@ The report now exposes a top-level `attribution_coverage` block in addition to p
 - This is a read-only diagnostic. It does not mutate demand queues, map pages to topics, query D1/Brevo, or authorize any website action.
 
 Regression coverage added for the Aquila-style unmatched product page, unknown SAQO path, stale lead report, and a fully matched page path. These tests are authored but have not yet been executed in this environment; PR CI is the required verification.
+
+
+## Commercial page-family coverage (2026-12-17)
+
+The report now loads `knowledge/attribution/commercial-page-family-registry.json` by default (override with `--page-registry`). The registry is derived from the Website main tree at commit `35711f59a31729d77ccf404ec8db832fbf2caa4f` and classifies first-party routes into product, solution, cost, depot, case, tool, market, regulation, partner and inquiry families across the existing EN/ES/PT/RU path layouts.
+
+Output: `commercial_page_feedback`:
+- lists each exact, known `content_path_feedback` path;
+- assigns a page family using exact route/prefix matching only;
+- separately reports whether the exact path appears in any topic's GSC coverage (`topic_mapping_status`);
+- aggregates path counts and lead counts by page family;
+- lists unclassified paths without guessing from product category or segment.
+
+**Important boundaries:** this is a first-party route-family classification, not Google indexability, live deployment, page quality or topic attribution. A path family match cannot create P1 proof. Exact page-to-topic mapping still requires the path in topic coverage. Unknown source path remains unknown. If the lead report is missing/stale/invalid/future-dated, page coverage path counts and rows are null, not zero.
+
+The registry stores its source Website commit and uses `indexability_inferred=false` and `topic_mapping_inferred=false` in report output. Updating the registry itself is included in the Lead Priority Regression workflow triggers.
