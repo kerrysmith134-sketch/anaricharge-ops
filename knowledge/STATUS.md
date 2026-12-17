@@ -2,6 +2,10 @@
 
 > 本附录以 2026-12-17 GitHub main 实际提交和当前实验登记表为准。下方 12-14 / 12-06 内容保留为历史记录；若与本附录矛盾，不得照旧执行。
 
+## 2026-12-17 发布门禁核查
+- Website PR #60 于 12-15 07:56:02 UTC 合并，但 merge commit 上 Site Gates run 49492489236 在 runner setup 阶段失败：job runner_id=0、steps=[]；Cloudflare Build success 不能代替测试。
+- 12-17 网站 main commit 1b551640 的 Site Gates run 49956423608 仍 runner_id=0、steps=[]，Cloudflare Build success。状态为 BLOCKED/NOT_RUN，不是测试通过。
+- PR 正文写明未真实运行 Site Gates / Browser Audit 不得合并，但 PR 最终仍合并；这是发布控制风险。Branch protection API 当前不可读（403），required status checks / bypass 需管理员在 GitHub Settings 核实。详见根因报告 §3.1。
 ## 2026-12-17 当前核实状态
 - **Ops main HEAD**：`1526638ccc3fde1cb8b66c791ea8c56e468f586d`（本次创建文档分支时的基线）。
 - **Website main HEAD**：`35711f59a31729d77ccf404ec8db832fbf2caa4f`。
