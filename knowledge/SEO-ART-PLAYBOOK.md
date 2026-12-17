@@ -38,8 +38,8 @@
 | Q6 | **不扩页（冻结期）**：禁止新增 pSEO / 翻译 / 批量 title | `freeze_check.py` 必须 exit 0；实验页另看 hold |
 
 ## 4. 技术侧（书 + 2026 现状）
-- **索引管理**：0 展示页 noindex + 从 sitemap/llms/feed 移出（12-15 已做 105 页）；
-  守：`build-llms-full.js`/`build-markdown-mirrors.js`/`build-llms-index.js` 的过滤（PR #60）
+- **索引管理（规则已修订 2026-12-17）**：过去 28 天 0 展示只能触发人工诊断，不是 noindex 充分条件。任何 noindex/移出 sitemap 前必须逐页核对 28/90 日 GSC、业务角色/ICP、D1/SAL/SAQO/Pipeline、入链、hreflang、索引历史和独特证据，并取得人工批准。12-15 的 105 页批次包含商业页，不能把该批次当成功范例；详见 `reports/2026-12-17-root-cause-growth-recovery.md`。
+  PR #60 的共享 parser 与 Markdown/LLM 过滤已合并，解决生成器识别问题；但 merge commit 的 Site Gates 未实际运行（runner_id=0、steps=[]），Cloudflare Build success 不是测试成功。过滤实现与页面选择策略必须分开验收。
 - **canonical / hreflang / 结构化数据**：现有门禁已覆盖（validate / hreflang-audit / consolidation）
 - **CWV**：未测（本次未做 → 不吹）
 - **标题**：别再把"页面级 0 点击"当改标题依据；**必须看主查询级位次**（12-11 裁定已写）
@@ -65,3 +65,7 @@
 - SEJ, *November Core Update Hit Scaled And Commodity Content*：https://www.searchenginejournal.com/november-core-update-hit-scaled-and-commodity-content-patterns-from-30-sites/600622/
 - Google Search Status Dashboard：https://status.search.google.com/
 - SEJ SEO Pulse（Dec 2026 spam update）：https://www.searchenginejournal.com/seo-pulse-googles-year-in-search-a-fast-spam-update-ai-slop-signals/601109/
+
+
+### 2026-12-17 修订声明
+本方法论早期将“零展示 noindex”列为技术优化步骤。12-15 批次审计证明这会把商业产品、合作、价格、工具和案例页与普通文章混为一类；旧表述已被上面的逐页商业价值规则取代。任何旧快照或卡片仍出现“零展示自动 noindex”，都视为过期规则，不可执行。
