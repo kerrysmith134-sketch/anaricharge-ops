@@ -161,8 +161,8 @@ class GscGenerativeAiTests(unittest.TestCase):
         self.assertTrue(result["available"])
         self.assertEqual(result["status"], "available")
         self.assertEqual(result["surfaces"]["web"]["status"], "no_rows_returned")
-        self.assertEqual(result["surfaces"]["web"]["page_totals"]["impressions"], 0)
-        self.assertIsNone(result["surfaces"]["web"]["page_totals"]["ctr_pct"])
+        self.assertEqual(result["surfaces"]["web"]["page_dimension_returned_totals"]["impressions"], 0)
+        self.assertIsNone(result["surfaces"]["web"]["page_dimension_returned_totals"]["ctr_pct"])
 
     def test_api_errors_remain_unavailable_or_partial_not_zero(self):
         def failing(*args, **kwargs):
