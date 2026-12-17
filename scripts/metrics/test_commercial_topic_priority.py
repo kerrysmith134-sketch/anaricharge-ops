@@ -258,5 +258,86 @@ class CommercialTopicPriorityTests(unittest.TestCase):
         self.assertEqual(out["sources"]["opportunity_source_quality"]["status"], "unknown")
 
 
+    def test_unmapped_first_party_feedback_is_visible_but_not_assigned_to_a_topic(self):
+        leads = dict(
+            self.leads,
+            content_path_feedback=[{
+                "path": "/products/aquila", "records": 1, "saqo_current": 0,
+                "won": 0, "lost": 0, "pipeline_usd_confirmed": 0,
+            }],
+            project_feedback=[],
+            segment_feedback={},
+        )
+        out = C.build_report(
+            self.demand, None, leads, self.policy,
+            as_of=dt.datetime(2026, 12, 16, 12, tzinfo=dt.timezone.utc),
+        )
+        topic = out["topics"][0]
+        coverage = out["attribution_coverage"]
+        self.assertEqual(topic["commercial_evidence"]["direct_content_paths"], [])
+        self.assertNotEqual(topic["priority"], "P1_COMMERCIAL_PROOF")
+        self.assertEqual(coverage["status"], "unmapped_paths")
+        self.assertEqual(coverage["attributed_feedback_path_count"], 1)
+        self.assertEqual(coverage["mapped_feedback_path_count"], 0)
+        self.assertEqual(
+            coverage["unmapped_direct_content_paths"][0]["path"],
+            "/products/aquila",
+        )
+        self.assertEqual(
+            coverage["unmapped_direct_content_paths"][0]["records"], 1
+        )
+
+    def test_unknown_path_feedback_is_not_normalized_into_a_site_url(self):
+        demand = dict(self.demand, rows=[dict(
+            self.demand["rows"][0],
+            coverage=[{"url": "https://www.anaricharge.com/(unknown)", "impressions": 1}],
+        )])
+        leads = dict(
+            self.leads,
+            content_path_feedback=[{
+                "path": "(unknown)", "records": 1, "saqo_current": 1,
+                "won": 0, "lost": 0, "pipeline_usd_confirmed": 80000,
+            }],
+            project_feedback=[],
+            segment_feedback={},
+        )
+        out = C.build_report(
+            demand, None, leads, self.policy,
+            as_of=dt.datetime(2026, 12, 16, 12, tzinfo=dt.timezone.utc),
+        )
+        topic = out["topics"][0]
+        coverage = out["attribution_coverage"]
+        self.assertIsNone(C.normalize_site_path("(unknown)"))
+        self.assertEqual(topic["commercial_evidence"]["direct_content_paths"], [])
+        self.assertFalse(topic["commercial_evidence"]["has_commercial_proof"])
+        self.assertNotEqual(topic["priority"], "P1_COMMERCIAL_PROOF")
+        self.assertEqual(coverage["status"], "unknown_path_attribution")
+        self.assertEqual(coverage["unmapped_direct_content_paths"], [])
+        self.assertEqual(coverage["unknown_path_feedback"]["records"], 1)
+        self.assertEqual(coverage["unknown_path_feedback"]["saqo_current"], 1)
+
+    def test_unusable_lead_report_does_not_report_missing_paths_as_zero(self):
+        stale = dict(self.leads, generated_at="2026-12-01T10:00:00+00:00")
+        out = C.build_report(
+            self.demand, None, stale, self.policy,
+            as_of=dt.datetime(2026, 12, 16, 12, tzinfo=dt.timezone.utc),
+        )
+        coverage = out["attribution_coverage"]
+        self.assertEqual(coverage["status"], "lead_report_unusable")
+        self.assertIsNone(coverage["attributed_feedback_path_count"])
+        self.assertIsNone(coverage["unmapped_direct_content_paths"])
+        self.assertIsNone(coverage["unknown_path_feedback"])
+
+    def test_mapped_page_feedback_does_not_appear_as_unmapped(self):
+        out = C.build_report(
+            self.demand, None, self.leads, self.policy,
+            as_of=dt.datetime(2026, 12, 16, 12, tzinfo=dt.timezone.utc),
+        )
+        coverage = out["attribution_coverage"]
+        self.assertEqual(coverage["status"], "all_known_paths_mapped")
+        self.assertEqual(coverage["attributed_feedback_path_count"], 1)
+        self.assertEqual(coverage["mapped_feedback_path_count"], 1)
+        self.assertEqual(coverage["unmapped_direct_content_paths"], [])
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
