@@ -1,0 +1,54 @@
+name: GSC Generative AI API Regression
+
+on:
+  pull_request:
+    paths:
+      - "scripts/gsc_pull.py"
+      - "scripts/metrics/ai_visibility.py"
+      - "scripts/metrics/daily_dashboard.py"
+      - "scripts/metrics/test_gsc_pull.py"
+      - "scripts/metrics/test_ai_visibility.py"
+      - ".github/workflows/gsc-generative-ai-regression.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/gsc_pull.py"
+      - "scripts/metrics/ai_visibility.py"
+      - "scripts/metrics/daily_dashboard.py"
+      - "scripts/metrics/test_gsc_pull.py"
+      - "scripts/metrics/test_ai_visibility.py"
+      - ".github/workflows/gsc-generative-ai-regression.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gsc-generative-ai-regression-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  regression:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Compile
+        run: |
+          python -m py_compile \
+            scripts/gsc_pull.py \
+            scripts/metrics/ai_visibility.py \
+            scripts/metrics/daily_dashboard.py \
+            scripts/metrics/test_gsc_pull.py \
+            scripts/metrics/test_ai_visibility.py
+      - name: Run offline regressions
+        run: |
+          python -m unittest -v \
+            scripts.metrics.test_gsc_pull \
+            scripts.metrics.test_ai_visibility
