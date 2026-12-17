@@ -25,6 +25,13 @@ GA4_PROPERTY = "553998974"  # G-MT63H5Q8EV
 PROPERTY_TZ = "America/Los_Angeles"
 
 
+GENAI_DIMENSIONS_BY_TYPE = {
+    "web": ("page", "date", "country", "device"),
+    "webMultimodal": ("page", "date", "country", "device"),
+    "discover": ("page", "date", "country"),
+}
+
+
 def _load():
     with open(SECRETS) as f:
         return json.load(f)
@@ -184,9 +191,18 @@ def collect_generative_ai(start, end, at, data_state="all",
     any_available = False
     any_error = False
     for search_type in search_types:
+        supported_dimensions = GENAI_DIMENSIONS_BY_TYPE.get(search_type)
+        if supported_dimensions is None:
+            raise ValueError("Unsupported Generative AI search type: %s" % search_type)
+        surface_dimensions = tuple(
+            dimension for dimension in dimensions if dimension in supported_dimensions
+        )
+        unsupported_dimensions = [
+            dimension for dimension in dimensions if dimension not in supported_dimensions
+        ]
         dim_results = {}
         errors = {}
-        for dimension in dimensions:
+        for dimension in surface_dimensions:
             try:
                 fetched = gsc_paged(
                     [dimension], start, end, at=at, data_state=data_state,
@@ -221,6 +237,8 @@ def collect_generative_ai(start, end, at, data_state="all",
             "position_available": False,
             "query_level_available": False,
             "dimensions": dim_results,
+            "requested_dimensions": list(surface_dimensions),
+            "unsupported_dimensions": unsupported_dimensions,
             "page_dimension_returned_totals": totals_by_page,
             "page_dimension_row_count": len(page_rows) if page_rows is not None else None,
             "page_dimension_totals_basis": "sum_of_returned_page_rows_not_authoritative_property_total",
