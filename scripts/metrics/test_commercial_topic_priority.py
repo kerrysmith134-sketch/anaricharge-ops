@@ -332,6 +332,9 @@ class CommercialTopicPriorityTests(unittest.TestCase):
             "/ru/markets/armenia": "market",
             "/cases/bus-depot-czechia": "case",
             "/regulations/ethiopia": "regulation",
+            "/turnkey/anari-os": "turnkey",
+            "/who-we-serve/fleet-operators": "buyer_role",
+            "/pt/who-we-serve": "buyer_role",
         }
         validated = C._validate_page_family_registry(self.page_registry)
         for raw, expected in cases.items():
