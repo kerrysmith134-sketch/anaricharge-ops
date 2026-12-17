@@ -74,6 +74,18 @@ python3 scripts/knowledge/cohort_verdict.py --gsc 08-execution/daily/gsc-cohort-
 ① 主判 7 页（可判 6 页）点击/展示与基线差；② `cohort_live_check.py --expect new` 确认线上已是新标题；
 ③ `cohort_contamination_check.py` 看窗口内有无他人改动。
 
+## 三之二、12-24~26 · rollout 后复核（**2026-12-17 用户同意，原 12-22 裁决顺延**）
+> 背景：Google Status Dashboard 12-16 08:35 PST 公告 **December 2026 core update 12-02 开始，rollout 最长 3 周（约 12-23 结束）**。
+> 12-22 在 rollout 中间 → **12-22 只做中检视，不下「止跌 / 未止跌」结论**；裁决改为 **12-24~26**。
+```bash
+# 12-25 21:00 一次性排期 schedule-57cf069b-0486-449b-8792-6e31aef05f0e：先看 rollout 是否结束
+# https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X
+python3 scripts/gsc_pull.py --start 2026-12-16 --end 2026-12-23 --out 08-execution/daily/gsc-post-rollout-2026-12-23.json
+python3 scripts/team/goal_activation.py --write     # v8 结果目标
+```
+**判据（不改）**：周曝光 < 2,500 → 止损线触发（承认页面侧无解，渠道转向外联+社区）；周曝光 ≥ 3,800 → 恢复判据（01-05）。介于两者 → 继续观察 01-05。
+**12-22 当天只记录**：`freeze_check.py` 必须 exit 0；不删页、不改 title。
+
 ## 四、12-28 · 14 天机械判定
 ```bash
 # 1) 拉完整窗口

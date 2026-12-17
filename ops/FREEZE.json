@@ -30,7 +30,9 @@
    "0 展示页比例",
    "每周增速"
   ],
-  "decision": "12-22 看是否止跌；01-05 看是否回到 12-05 前水位（周曝光 ≥ 3,800）"
+  "decision": "12-24~26（December core update rollout 结束后）看是否止跌；01-05 看是否回到 12-05 前水位（周曝光 ≥ 3,800）",
+  "decision_deferred_note": "2026-12-17 用户同意：原 12-22 裁决顺延到 12-24~26 —— Google Status Dashboard 12-16 08:35 PST 公告 December 2026 core update 12-02 开始、rollout 最长 3 周（约 12-23 结束）；12-22 在 rollout 中间，不能当定论。",
+  "review_on_after_rollout": "2026-12-24~26"
  },
  "baseline_commit": "bc0560d3",
  "baseline_note": "冻结生效时 HEAD 42c3dd3d；2026-12-15 晚更新为 bc0560d3 —— 窗口内唯一改动 = 合入 PR #56 首页 AC wallbox 事实修正（R16 允许的『修复事实错误』）+ PR #60/#59 的生成器/lead 修复。其余冻结条款不变。",
