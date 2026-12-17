@@ -183,3 +183,12 @@ python3 scripts/knowledge/cohort_batch2_candidates.py --top 12
 
 ### 本轮基线与报告
 详见 [2026-12-17 根因审计与恢复护栏](reports/2026-12-17-root-cause-growth-recovery.md)。最新已提交 GSC 报告显示 12-02～08 到 12-09～15：点击 21→8、展示 4,008→2,887、CTR 0.52%→0.28%、加权位次 21.06→26.07；但该文件缺 pull timestamp/dataState/raw JSON path，本轮未重新拉取，不能视为本轮 fresh T+2 数据。
+
+## 2026-12-17：发布门禁必须是真实执行（强制）
+
+- Site Gates / Browser Audit 只有在实际分配 runner、执行必需步骤、产出日志且结论 success 时才算通过。
+- `runner_id=0`、runner name 为空、`steps=[]`、workflow skipped/cancelled、job 在 runner setup 前失败或没有可核验的输出，一律是 **NOT_RUN / BLOCKED**，不得标绿色、不得称为测试通过。
+- Cloudflare Workers Build success 只能说明该构建/部署检查成功，不能替代 Site Gates、facts、validate、links、llms 或 Browser Audit。
+- 合并前核对 PR 的实际 head SHA、全部 required checks、检查执行完成时间和结论；PR 描述中有不得合并直到检查通过的条件时，不得在 checks 尚未完成时合并。
+- GitHub branch protection 当前设置若无法读取，标 `not_verified`，交仓库管理员在 Settings 核实 required status checks 与 bypass permissions；不从 PR merged 状态反推门禁已配置。
+- 本次 PR #60 的 Site Gates 在 merge 后才启动并失败，`runner_id=0`、`steps=[]`；12-17 main commit 的 Site Gates 仍出现同样问题。问题未解决前，任何新站点代码 PR 应保持 Draft / BLOCKED，不通过 Cloudflare Build success 单项放行。
