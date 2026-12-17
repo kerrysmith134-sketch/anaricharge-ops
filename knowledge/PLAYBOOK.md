@@ -151,3 +151,23 @@ python3 scripts/knowledge/cohort_batch2_candidates.py --top 12
 2. **规则落在最近处**：写在文档里的规则=假设没人读；写进输出行/退出码才算数
 3. **改数据前先 grep 谁在读这个路径**（`sources.json` vs `sources_110.json` 的血泪）
 
+
+
+## 2026-12-17：Google 原生 AI 搜索表现测量
+
+每日 GSC 原始数据由 `scripts/gsc_pull.py` 拉取时，会额外尝试 Search Analytics API 的 `scope=generativeAi`：
+- Surface 分开记录：`type=web`、`webMultimodal`、`discover`。
+- 维度分开记录：page/date/country/device；不请求 query，不生成 position。
+- 使用同一数据窗口与 `dataState`，date 维度的 `first_incomplete_date` 原样保留。
+- 数据写入 raw snapshot 的 `generative_ai` 节点；daily dashboard 将它并入 AI visibility 报告。
+- 若要临时跳过新接口，可使用 `--skip-generative-ai`；标准 Web Search 查询应继续正常执行。
+
+**状态语义：**
+- `available`：API 请求成功且至少有一个 surface 返回行。
+- `no_rows_returned`：请求成功，但三个 surface 均没有返回行；不能解释成外部 LLM 引用为零。
+- `partial`：部分维度/surface 成功，其他请求失败；逐项查看 errors。
+- `unavailable` / `auth_unavailable`：请求失败或没有有效 OAuth；未知，不可记 0。
+- `not_collected`：旧快照没有该节点；不能回填猜测。
+- `skipped`：操作人显式跳过。
+
+**严禁合并为一个 GEO 分数：** Google Generative AI Search 数据、GA4 第三方 AI referral sessions、Perplexity/ChatGPT/Claude 定期 citation sampling 必须分开汇报。API 没有 query/average position；页面求和只覆盖 API 返回行，必须保留 returned-row basis。
