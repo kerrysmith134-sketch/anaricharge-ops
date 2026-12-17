@@ -162,6 +162,32 @@
         "/pt/inquiry",
         "/ru/inquiry"
       ]
+    },
+    {
+      "family": "turnkey",
+      "role": "Turnkey delivery and integrated charging project pages",
+      "path_prefixes": [
+        "/turnkey/"
+      ],
+      "exact_paths": [
+        "/turnkey"
+      ]
+    },
+    {
+      "family": "buyer_role",
+      "role": "Buyer-role landing pages for CPOs, engineering contractors, fleet operators and energy/real-estate owners",
+      "path_prefixes": [
+        "/who-we-serve/",
+        "/es/who-we-serve/",
+        "/pt/who-we-serve/",
+        "/ru/who-we-serve/"
+      ],
+      "exact_paths": [
+        "/who-we-serve",
+        "/es/who-we-serve",
+        "/pt/who-we-serve",
+        "/ru/who-we-serve"
+      ]
     }
   ]
 }
