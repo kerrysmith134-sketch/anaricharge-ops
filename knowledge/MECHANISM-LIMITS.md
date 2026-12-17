@@ -129,3 +129,11 @@ D1 生命周期的已提交样本仍为 2 条（SAL 1、SAQO 1、Pipeline $80,00
 Website PR #60 虽在 2026-12-15 合并，但其 PR 描述明确要求 Site Gates 和 Browser Audit 真正执行成功后才合并。merge commit 上的 Site Gates 随后 failure，job 记录 `runner_id=0`、空 runner name、`steps=[]`；Cloudflare Build success 不能替代测试。2026-12-17 main 的 Site Gates 仍相同（runner_id=0、steps=[]），说明 Runner 执行阻塞仍在。
 
 边界：这证明测试没有运行，不证明测试 assertion 失败，也不能单凭该记录确认 GitHub 账户的 Runner 配额/权限/平台根因。Branch protection API 读取返回 403，因此 required status checks / bypass 设置为 not_verified。PR 已合并不等于验证完成；CI 显示 failure 不能降格为 pass。需由仓库管理员核实 Settings 与 runner allocation，修复后以新的 commit SHA 重新执行真实测试。
+
+## 2026-12-17：商业反馈回路未闭合
+
+12-16 真实数据 smoke 的管线跑通，但 15 个商业主题中 P1_COMMERCIAL_PROOF = 0。2 条 D1 记录仅 1 条 SAL 的 feedback path 为 /products/aquila，1 条 SAQO path 为 unknown；产品页不在原内容主题 coverage 内。9 个 P2_COMMERCIAL_SIGNAL 只是 product/segment 邻近证据，不能升级为 direct page attribution。故现阶段增长团队尚不能根据 SAQO 识别是哪一页/主题产生了商业机会。
+
+同一 smoke 对账显示 Brevo Deal 的 name/description/amount/contact 与 ledger 对齐，但两条记录的实际 deal_stage 是同一个默认 stage，stage_updated_at 等于 created_at。CRM 生命周期不能只以文本描述代替 stage 字段。
+
+同时，12-15 记录 7 条 weekly goals 全 on_track，而周点击 23→11、展示 3,910→3,199、CTR 0.59%→0.34%、位次 22.12→23.19。说明活动 KPI 没有触发结果红灯。后续须把 SAQO/Pipeline 和搜索结果列为主结果，生产内容数量/任务数量降为过程指标。
