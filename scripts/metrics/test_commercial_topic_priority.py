@@ -259,6 +259,41 @@ class CommercialTopicPriorityTests(unittest.TestCase):
         self.assertEqual(out["sources"]["opportunity_source_quality"]["status"], "unknown")
 
 
+    def test_cli_loads_page_registry_and_writes_page_family_feedback(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            demand_path = root / "demand.json"
+            leads_path = root / "leads.json"
+            registry_path = root / "page-registry.json"
+            output_path = root / "report.json"
+            demand_path.write_text(json.dumps(self.demand), encoding="utf-8")
+            leads = dict(
+                self.leads,
+                content_path_feedback=[{
+                    "path": "/products/aquila", "records": 1, "saqo_current": 1,
+                    "won": 0, "lost": 0, "pipeline_usd_confirmed": 80000,
+                }],
+                project_feedback=[],
+                segment_feedback={},
+            )
+            leads_path.write_text(json.dumps(leads), encoding="utf-8")
+            registry_path.write_text(json.dumps(self.page_registry), encoding="utf-8")
+            rc = C.main([
+                "--demand", str(demand_path),
+                "--leads", str(leads_path),
+                "--page-registry", str(registry_path),
+                "--freeze", str(root / "missing-freeze.json"),
+                "--cohort", str(root / "missing-cohort.json"),
+                "--as-of", "2026-12-16",
+                "--out", str(output_path),
+            ])
+            self.assertEqual(rc, 0)
+            report = json.loads(output_path.read_text(encoding="utf-8"))
+            self.assertEqual(report["commercial_page_feedback"]["path_count"], 1)
+            self.assertEqual(report["commercial_page_feedback"]["paths"][0]["page_family"], "product")
+            self.assertEqual(report["commercial_page_feedback"]["paths"][0]["topic_mapping_status"],
+                             "unmapped_to_topic_coverage")
+
     def test_product_path_is_classified_without_becoming_topic_attribution(self):
         leads = dict(
             self.leads,
