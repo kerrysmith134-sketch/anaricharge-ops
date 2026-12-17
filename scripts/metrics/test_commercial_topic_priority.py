@@ -335,6 +335,8 @@ class CommercialTopicPriorityTests(unittest.TestCase):
             "/turnkey/anari-os": "turnkey",
             "/who-we-serve/fleet-operators": "buyer_role",
             "/pt/who-we-serve": "buyer_role",
+            "/maintenance": "maintenance_service",
+            "/data/hot-climate-charging": "technical_data",
         }
         validated = C._validate_page_family_registry(self.page_registry)
         for raw, expected in cases.items():
