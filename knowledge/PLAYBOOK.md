@@ -171,3 +171,27 @@ python3 scripts/knowledge/cohort_batch2_candidates.py --top 12
 - `skipped`：操作人显式跳过。
 
 **严禁合并为一个 GEO 分数：** Google Generative AI Search 数据、GA4 第三方 AI referral sessions、Perplexity/ChatGPT/Claude 定期 citation sampling 必须分开汇报。API 没有 query/average position；页面求和只覆盖 API 返回行，必须保留 returned-row basis。
+
+
+## 2026-12-17：Google 原生 Generative AI Search Console 只读取数验收
+
+每日看板在生成 GSC raw snapshot 时，会并行增加 `generative_ai` 节点；不需要另开第三方 API，也不会改变原有标准 Web Search Analytics 的查询字段。
+
+### 凭证环境中的首轮验收
+1. 先用属性时区 `America/Los_Angeles` 计算窗口。使用已 finalized 的历史窗口先做权限/结构验收；如要观察近期数据，设 `dataState=all` 并保存 date 维度 metadata 中的 `first_incomplete_date`。
+2. 在有现成、授权的 GSC OAuth 凭证环境执行标准拉取命令，AI scope 默认随同采集：
+   ```bash
+   python3 scripts/gsc_pull.py --start <START_YYYY-MM-DD> --end <END_YYYY-MM-DD> --out 08-execution/daily/gsc-<PULL_DATE>.json
+   ```
+3. 检查输出 raw JSON 的 `generative_ai.status` 与三个 surface 的状态；保存 `generated_at`、`pulled_at_property_tz`、`property_today`、`property_tz`、`data_state`、请求窗口和 raw JSON。
+4. `available` 表示至少有一个 surface 成功且有行；`no_rows_returned` 表示 API 成功但该窗口没有返回 GenAI rows；`partial` 要查逐 surface / dimension errors；`unavailable` 或 `auth_unavailable` 是未知/权限问题，绝不转成 0。
+5. `page_dimension_returned_totals` 只是 API 实际返回页面行的合计，不是权威 property total；不要用于与 Search Console UI 的总量直接作等值断言。
+6. 复核每日 dashboard 的 `ai_visibility.gsc_generative_ai` 和 `ai_visibility.headline.gsc_generative_ai`。同时保留 GA4 AI referral sessions 与外部 GEO query citation sampling 三个独立分项。
+
+### 安全与事实边界
+- 不读取/输出 OAuth secret，不复制凭证，不修改 OAuth scopes；如 403/401，交管理员检查已有 readonly scope 与该 property 的访问权限。
+- 不用 `type=aiOverview` 或 `type=generativeAI`；请求采用 `type=web|webMultimodal|discover` + `scope=generativeAi`。
+- 不请求 query 维度，不生成 average position，也不将 Google 原生 GenAI impressions 解释为 ChatGPT/Claude/Perplexity 引用。
+- API 的 rows 受 top-row 限制，不能保证全部数据；任何页面维度合计必须披露 returned-row basis。
+- 无权限、请求失败、旧快照、跳过采集、成功但无返回行是不同状态，不能统称为零曝光。
+- 这段代码与 Python 3.12/3.13 离线 CI 通过，仅证明请求/解析/状态处理契约；**只有在已授权环境完成一次真实 property read 后，才可把 API capability 标为 production-verified。**
