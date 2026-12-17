@@ -104,3 +104,23 @@
 | **测试开关绕过生产约束** | 2026-12-04：`FREEZE_TODAY=12-13 --apply` 把 11 页补丁写进生产（已 checkout 还原，未提交未部署）| 冻结校验强制拒绝 `FREEZE_TODAY + --apply`；演练只能用 worktree 或 dry-run |
 | **GEO 检索缺失无法归因到域权重** | 2026-12-05 排除索引（319/328 已索引，含目标页）与形态（50kw 页 50 个价格点仍未被检索）后，剩「域权重/外链」与「检索工具偏好平台站」两个候选，**但两者都无法用现有工具测量**（无 Ahrefs API、GSC Links 不在 API）| 结论只能写「未归因」，不能写「外链是原因」|
 | **三道「假闸」同时存在** | 2026-12-05 实测发现判定链三道闸形同虚设：执行证据闸把卡片引用算成证据（0/11 也报有执行）、主判<5 闸数的是队列定义页数（数据缺页不变）、位次恶化闸只在注释里从未实现。**共同点：正常路径永不触发，只在异常时走到，而平时没人测异常** | 已修 + 加反向自测 `cohort_gate_selftest.py`（6 条反例，6/6）；教训：**任何「只在异常时生效」的闸，必须同时写它的反例测试** |
+
+
+## 2026-12-17：Google 原生生成式 AI 搜索数据可编程读取
+
+Google 于 2026-12-09 更新 Search Analytics API：新增可选 `scope=generativeAi`，可对 `type=web`、`webMultimodal`、`discover` 拉取生成式 AI 功能表现。返回 clicks、impressions、CTR；没有 average position，也没有 individual query 维度；历史数据从 2026-05-18 起。API 支持 page/date/country/device 等报告维度。参考：
+- https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms
+- https://developers.google.com/webmaster-tools/v1/searchanalytics/query
+
+### 必须保留的限制
+1. 这只衡量 Google Search / Discover 生成式 AI surface，不代表 ChatGPT、Claude、Perplexity 或其他第三方模型的引用。
+2. API 不返回单条 query，也不返回平均排名；Search Console Insights 的 AI query groups / impression share 是另一项 UI 能力，正在逐步开放，不得冒充 API 已支持。
+3. Search Analytics API 只返回 top rows，不能保证完整返回全部数据行；页面维度求和必须标为 returned-row aggregate，不能伪称权威全站总量。
+4. 空 rows、API error、auth failure、跳过采集、旧快照必须是不同状态。空 rows 按 API 说明表示该窗口没有返回 Generative AI impression 记录；它不是第三方 AI 引用率为零，也不能当作品牌整体没有 GEO 能见度。
+5. 使用 `dataState=all` 时，如果按 date 分组且包含未完成数据，API metadata 可带 `first_incomplete_date`；必须保留并标记 provisional 区间。T+2/T+3 读数应优先使用明确结束日期并保存 pull timestamp/property timezone。
+
+### Anari 实现状态
+- `scripts/gsc_pull.py` 新增独立 `generative_ai` 节点；按 web/webMultimodal/discover 分开请求 page/date/country/device，使用 `startRow` 分页，AI rows 不生成 position 字段。
+- `scripts/metrics/ai_visibility.py` 将原先静态写死的 API unavailable 状态改为读取同一轮 GSC raw snapshot；GA4 AI-referral sessions、外部 GEO 引用抽样和 Google 原生 GenAI 数据保持分列。
+- Daily dashboard 将 raw GSC snapshot 路径传给 AI visibility collector；旧快照缺失新字段时标记 `not_collected`，不补零。
+- 当前这轮是代码与离线测试接入；尚未访问生产 OAuth secret，也未实际调用 Anari Search Console property。**是否获得权限、API 是否为此 property 返回数据、实际返回 rows 和 freshness 仍是待真实运行验收。**
