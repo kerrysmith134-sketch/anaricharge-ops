@@ -162,8 +162,10 @@ python3 scripts/knowledge/cohort_batch2_candidates.py --top 12
 - 页面维度仍可能只返回 top rows；`page_dimension_returned_totals` 只作返回行合计。全站/Surface 汇总优先使用 `summary_aggregate.metrics`，并保留 `requested_aggregation_type` 与 `response_aggregation_type`。
 - 日期边界和 `first_incomplete_date` 固定按 Pacific Time (`America/Los_Angeles`)；`property_tz`、`property_today`、`pulled_at_property_tz` 是旧版兼容字段，不代表可配置的网站属性时区。
 - 使用同一数据窗口与 `dataState`，date 维度的 `first_incomplete_date` 原样保留。
-- 数据写入 raw snapshot 的 `generative_ai` 节点；daily dashboard 将它并入 AI visibility 报告。
-- 若要临时跳过新接口，可使用 `--skip-generative-ai`；标准 Web Search 查询应继续正常执行。
+- 标准 `gsc_pull.py` raw snapshot 写入 `generative_ai` 节点；daily dashboard 优先复用 36 小时内、包含 GenAI 节点的窗口匹配快照。
+- 如果快照缺少该节点、时间戳不可验证或超过 36 小时，daily dashboard 使用已取得的只读 token 补采 GenAI（不覆盖标准 GSC raw 文件），写入 `gsc-generative-ai-YYYYMMDD.json`，并在 dashboard 中保存相对路径、SHA-256、窗口、状态和 freshness。
+- `ai_visibility.py` 接受文件或内存 snapshot；原始快照 freshness 缺失/过期不会当成新鲜。飞轮读取最新 `ai-visibility-YYYYMMDD.json`，但仅作为独立 observation，不进入 O1–O4、KPI gap 或自动动作。
+- 若要临时跳过标准拉数脚本的新接口，可使用 `--skip-generative-ai`；daily dashboard 若其自身仍被执行且已授权，会在没有新鲜 GenAI 节点时单独补采。
 
 **状态语义：**
 - `available`：至少一个 surface 的汇总或维度请求成功，且至少一个请求返回行。
@@ -191,7 +193,7 @@ python3 scripts/knowledge/cohort_batch2_candidates.py --top 12
 4. `available` 表示至少有一个 surface 的汇总或维度请求成功且返回行；`no_rows_returned` 表示该窗口全部汇总和维度请求成功但没有行；`partial` 要查逐 surface / dimension errors，尤其汇总请求失败；`unavailable` 或 `auth_unavailable` 是未知/权限问题，绝不转成 0。
 5. 全站/Surface 指标读取 `summary_aggregate.metrics` 并检查 `summary_aggregation_basis`。Search 是 byProperty；Discover 是 byPage，必须显式标为 Discover page-aggregated，不得与 Search property-aggregated 指标混作同一口径。
 6. `page_dimension_returned_totals` 只是 API 实际返回页面行的合计，不是权威总量；不要用于与 Search Console UI 的总量直接作等值断言。
-7. 复核每日 dashboard 的 `ai_visibility.gsc_generative_ai` 和 `ai_visibility.headline.gsc_generative_ai`。同时保留 GA4 AI referral sessions 与外部 GEO query citation sampling 三个独立分项。
+7. 复核每日 dashboard 的 `ai_visibility.gsc_generative_ai`、`ai_visibility.gsc_generative_ai.freshness` 与 `ai_visibility_snapshot.path/sha256`。若快照是补采文件，确认其窗口与 dashboard 一致。飞轮 `snapshot-YYYY-MM-DD.json` 的 `ai_visibility` 仅作观测，不进入 O1–O4。GA4 AI referral sessions、外部 GEO query citation sampling 和 Google GenAI 三类数据必须保持独立。
 
 ### 安全与事实边界
 - 不读取/输出 OAuth secret，不复制凭证，不修改 OAuth scopes；如 403/401，交管理员检查已有 readonly scope 与该 property 的访问权限。
