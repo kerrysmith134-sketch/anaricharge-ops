@@ -122,7 +122,7 @@ Google 于 2026-12-09 更新 Search Analytics API：新增可选 `scope=generati
 5. GSC API 的 `startDate`、`endDate` 与 `first_incomplete_date` 固定按 Pacific Time (`America/Los_Angeles`)；时间戳保存 `report_timezone`、`pulled_at_report_tz`。旧 `property_tz` 字段仅作兼容别名。使用 `dataState=all` 且按 date 分组时，如果包含未完成数据，必须保留 `first_incomplete_date` 并标记 provisional 区间。
 
 ### Anari 实现状态
-- `scripts/gsc_pull.py` 新增独立 `generative_ai` 节点；各 surface 均有无维度汇总请求（Search 使用 byProperty，Discover 使用 byPage）和分维度请求；web/webMultimodal 请求 page/date/country/device，discover 请求 page/date/country，device 记入 `unsupported_dimensions`；使用 `startRow` 分页，AI rows 不生成 position 字段。
+- `scripts/gsc_pull.py` 新增独立 `generative_ai` 节点；各 surface 均有无维度汇总请求（Search 使用 byProperty，Discover 使用 byPage）和分维度请求；Search 的 page = byPage、date/country/device = byProperty，Discover 的 page/date/country 全部 = byPage；Discover device 记入 `unsupported_dimensions`；使用 `startRow` 分页，AI rows 不生成 position 字段。
 - `scripts/metrics/ai_visibility.py` 将原先静态写死的 API unavailable 状态改为读取同一轮 GSC raw snapshot；GA4 AI-referral sessions、外部 GEO 引用抽样和 Google 原生 GenAI 数据保持分列。
 - Daily dashboard 将 raw GSC snapshot 路径传给 AI visibility collector；旧快照缺失新字段时标记 `not_collected`，不补零。
 - 当前这轮是代码与离线测试接入；尚未访问生产 OAuth secret，也未实际调用 Anari Search Console property。**是否获得权限、API 是否为此 property 返回数据、实际返回 rows 和 freshness 仍是待真实运行验收。**
