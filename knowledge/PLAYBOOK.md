@@ -158,7 +158,7 @@ python3 scripts/knowledge/cohort_batch2_candidates.py --top 12
 每日 GSC 原始数据由 `scripts/gsc_pull.py` 拉取时，会额外尝试 Search Analytics API 的 `scope=generativeAi`：
 - Surface 分开记录：`type=web`、`webMultimodal`、`discover`。
 - 每个 surface 先执行无维度汇总：web/webMultimodal 请求 `dimensions=[]` + `aggregationType=byProperty`，与 Search 报告属性级图表口径一致；Discover 的 API 不支持 `byProperty`，因此使用 `dimensions=[]` + `aggregationType=byPage`，并明确记录聚合口径。
-- 分维度请求：web/webMultimodal = page/date/country/device；discover = page/date/country。Discover 的 device 记录在 `unsupported_dimensions`，不作为 API error。所有 surface 均不请求 query，不生成 position。
+- 分维度请求的聚合口径也固定：Search 的 page = `byPage`，date/country/device = `byProperty`；Discover 的 page/date/country 全部 = `byPage`。Discover 的 device 记录在 `unsupported_dimensions`，不作为 API error。所有 surface 均不请求 query，不生成 position。
 - 页面维度仍可能只返回 top rows；`page_dimension_returned_totals` 只作返回行合计。全站/Surface 汇总优先使用 `summary_aggregate.metrics`，并保留 `requested_aggregation_type` 与 `response_aggregation_type`。
 - 日期边界和 `first_incomplete_date` 固定按 Pacific Time (`America/Los_Angeles`)；`property_tz`、`property_today`、`pulled_at_property_tz` 是旧版兼容字段，不代表可配置的网站属性时区。
 - 使用同一数据窗口与 `dataState`，date 维度的 `first_incomplete_date` 原样保留。
@@ -182,15 +182,16 @@ python3 scripts/knowledge/cohort_batch2_candidates.py --top 12
 每日看板在生成 GSC raw snapshot 时，会并行增加 `generative_ai` 节点；不需要另开第三方 API，也不会改变原有标准 Web Search Analytics 的查询字段。
 
 ### 凭证环境中的首轮验收
-1. 先用属性时区 `America/Los_Angeles` 计算窗口。使用已 finalized 的历史窗口先做权限/结构验收；如要观察近期数据，设 `dataState=all` 并保存 date 维度 metadata 中的 `first_incomplete_date`。
+1. Search Console 的日期边界固定按 Pacific Time (`America/Los_Angeles`) 计算，不是可任意配置的网站属性时区。使用已 finalized 的历史窗口先做权限/结构验收；如要观察近期数据，默认 `dataState=all` 并保存 date 维度 metadata 中的 `first_incomplete_date`。
 2. 在有现成、授权的 GSC OAuth 凭证环境执行标准拉取命令，AI scope 默认随同采集：
    ```bash
    python3 scripts/gsc_pull.py --start <START_YYYY-MM-DD> --end <END_YYYY-MM-DD> --out 08-execution/daily/gsc-<PULL_DATE>.json
    ```
-3. 检查输出 raw JSON 的 `generative_ai.status` 与三个 surface 的状态；保存 `generated_at`、`pulled_at_property_tz`、`property_today`、`property_tz`、`data_state`、请求窗口和 raw JSON。确认 web/webMultimodal 有 page/date/country/device；Discover 有 page/date/country，并将 device 列入 `unsupported_dimensions`，而不是报错。
-4. `available` 表示至少有一个 surface 成功且有行；`no_rows_returned` 表示 API 成功但该窗口没有返回 GenAI rows；`partial` 要查逐 surface / dimension errors；`unavailable` 或 `auth_unavailable` 是未知/权限问题，绝不转成 0。
-5. `page_dimension_returned_totals` 只是 API 实际返回页面行的合计，不是权威 property total；不要用于与 Search Console UI 的总量直接作等值断言。
-6. 复核每日 dashboard 的 `ai_visibility.gsc_generative_ai` 和 `ai_visibility.headline.gsc_generative_ai`。同时保留 GA4 AI referral sessions 与外部 GEO query citation sampling 三个独立分项。
+3. 检查输出 raw JSON 的 `generative_ai.status` 与三个 surface 的状态；保存 `generated_at`、`report_timezone`、`pulled_at_report_tz`、`report_today`、`data_state`、请求窗口和 raw JSON。旧字段 `property_tz` 等仅用于兼容。确认每个 surface 都有 `summary_aggregate`；Search web/webMultimodal 是 `byProperty`，Discover 是 `byPage`。同时确认各维度的 aggregation type 符合本节约定。
+4. `available` 表示至少有一个 surface 的汇总或维度请求成功且返回行；`no_rows_returned` 表示该窗口全部汇总和维度请求成功但没有行；`partial` 要查逐 surface / dimension errors，尤其汇总请求失败；`unavailable` 或 `auth_unavailable` 是未知/权限问题，绝不转成 0。
+5. 全站/Surface 指标读取 `summary_aggregate.metrics` 并检查 `summary_aggregation_basis`。Search 是 byProperty；Discover 是 byPage，必须显式标为 Discover page-aggregated，不得与 Search property-aggregated 指标混作同一口径。
+6. `page_dimension_returned_totals` 只是 API 实际返回页面行的合计，不是权威总量；不要用于与 Search Console UI 的总量直接作等值断言。
+7. 复核每日 dashboard 的 `ai_visibility.gsc_generative_ai` 和 `ai_visibility.headline.gsc_generative_ai`。同时保留 GA4 AI referral sessions 与外部 GEO query citation sampling 三个独立分项。
 
 ### 安全与事实边界
 - 不读取/输出 OAuth secret，不复制凭证，不修改 OAuth scopes；如 403/401，交管理员检查已有 readonly scope 与该 property 的访问权限。
