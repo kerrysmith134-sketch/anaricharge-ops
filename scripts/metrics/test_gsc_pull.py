@@ -149,6 +149,18 @@ class GscGenerativeAiTests(unittest.TestCase):
             {(call[0], call[3]) for call in summary_calls},
             {("web", "byProperty"), ("webMultimodal", "byProperty"), ("discover", "byPage")},
         )
+        dimension_calls = [call for call in calls if call[1] != "summary_aggregate"]
+        self.assertEqual(
+            {(call[0], call[1], call[3]) for call in dimension_calls},
+            {
+                ("web", "page", "byPage"), ("web", "date", "byProperty"),
+                ("web", "country", "byProperty"), ("web", "device", "byProperty"),
+                ("webMultimodal", "page", "byPage"), ("webMultimodal", "date", "byProperty"),
+                ("webMultimodal", "country", "byProperty"), ("webMultimodal", "device", "byProperty"),
+                ("discover", "page", "byPage"), ("discover", "date", "byPage"),
+                ("discover", "country", "byPage"),
+            },
+        )
 
         web = result["surfaces"]["web"]
         self.assertEqual(web["requested_dimensions"], ["page", "date", "country", "device"])
@@ -156,6 +168,8 @@ class GscGenerativeAiTests(unittest.TestCase):
         self.assertEqual(web["summary_aggregate"]["status"], "row_returned")
         self.assertEqual(web["summary_aggregate"]["requested_aggregation_type"], "byProperty")
         self.assertEqual(web["summary_aggregate"]["metrics"]["impressions"], 50)
+        self.assertEqual(web["dimension_aggregation_types"]["page"], "byPage")
+        self.assertEqual(web["dimension_aggregation_types"]["date"], "byProperty")
         self.assertEqual(web["page_dimension_returned_totals"]["impressions"], 20)
         self.assertIsNone(web["page_dimension_returned_totals"]["position"])
         self.assertFalse(web["query_level_available"])
@@ -168,6 +182,8 @@ class GscGenerativeAiTests(unittest.TestCase):
         self.assertEqual(discover["requested_dimensions"], ["page", "date", "country"])
         self.assertEqual(discover["unsupported_dimensions"], ["device"])
         self.assertEqual(discover["summary_aggregate"]["requested_aggregation_type"], "byPage")
+        self.assertEqual(discover["dimension_aggregation_types"]["date"], "byPage")
+        self.assertEqual(discover["dimension_aggregation_types"]["country"], "byPage")
         self.assertEqual(discover["status"], "rows_returned")
         self.assertFalse(any(call[0] == "discover" and call[1] == "device" for call in calls))
 
