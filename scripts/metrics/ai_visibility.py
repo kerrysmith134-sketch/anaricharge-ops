@@ -177,13 +177,16 @@ def gsc_generative_ai_status(snapshot_path=None):
         "window": payload.get("window", snapshot.get("window")),
         "snapshot_generated_at": snapshot.get("generated_at"),
         "collected_at": payload.get("collected_at"),
-        "report_timezone": payload.get("report_timezone", payload.get("property_tz", REPORT_TZ)),
-        "pulled_at_report_tz": payload.get("pulled_at_report_tz", payload.get("pulled_at_property_tz")),
-        "report_today": payload.get("report_today", payload.get("property_today")),
-        # Legacy aliases retained for older dashboard readers.
-        "pulled_at_property_tz": payload.get("pulled_at_property_tz", payload.get("pulled_at_report_tz")),
-        "property_today": payload.get("property_today", payload.get("report_today")),
-        "property_tz": payload.get("property_tz", payload.get("report_timezone", REPORT_TZ)),
+        # New report-clock fields are populated only when the raw snapshot
+        # explicitly carries them. Never relabel an old configurable property
+        # timezone/timestamp as Pacific Time.
+        "report_timezone": payload.get("report_timezone", REPORT_TZ),
+        "pulled_at_report_tz": payload.get("pulled_at_report_tz"),
+        "report_today": payload.get("report_today"),
+        # Legacy fields are passed through unchanged for older readers.
+        "pulled_at_property_tz": payload.get("pulled_at_property_tz"),
+        "property_today": payload.get("property_today"),
+        "property_tz": payload.get("property_tz"),
         "data_state": payload.get("data_state", (snapshot.get("method") or {}).get("data_state")),
         "surfaces": summaries,
         "query_level_available": False,
