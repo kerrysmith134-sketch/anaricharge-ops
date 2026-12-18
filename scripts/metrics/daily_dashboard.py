@@ -837,10 +837,16 @@ def build(day, days, raw_path, lag_days=2, end_override=None):
         ai_snapshot_path = raw_path if (snapshot_has_genai and not refresh_genai) else None
 
         if refresh_genai:
+            method_meta = ai_snapshot.get("method")
+            if not isinstance(method_meta, dict):
+                method_meta = {}
+            report_data_state = method_meta.get("data_state")
+            if report_data_state not in ("all", "final"):
+                report_data_state = "all"
             try:
                 genai_node = gp.collect_generative_ai(
                     _iso(start), _iso(end), at,
-                    data_state=((ai_snapshot.get("method") or {}).get("data_state") or "all"),
+                    data_state=report_data_state,
                     report_tz=gp.GSC_REPORT_TZ,
                 )
             except Exception as exc:  # noqa: BLE001
@@ -859,8 +865,8 @@ def build(day, days, raw_path, lag_days=2, end_override=None):
                 "property": "sc-domain:anaricharge.com",
                 "window": {"start": _iso(start), "end": _iso(end)},
                 "method": {
-                    **(ai_snapshot.get("method") or {}),
-                    "data_state": genai_node.get("data_state", "all"),
+                    **method_meta,
+                    "data_state": genai_node.get("data_state", report_data_state),
                     "report_timezone": gp.GSC_REPORT_TZ,
                 },
                 "generative_ai": genai_node,
