@@ -8,6 +8,8 @@ on:
       - "scripts/metrics/daily_dashboard.py"
       - "scripts/metrics/test_gsc_pull.py"
       - "scripts/metrics/test_ai_visibility.py"
+      - "knowledge/PLAYBOOK.md"
+      - "knowledge/MECHANISM-LIMITS.md"
       - ".github/workflows/gsc-generative-ai-regression.yml"
   push:
     branches: [main]
@@ -17,6 +19,8 @@ on:
       - "scripts/metrics/daily_dashboard.py"
       - "scripts/metrics/test_gsc_pull.py"
       - "scripts/metrics/test_ai_visibility.py"
+      - "knowledge/PLAYBOOK.md"
+      - "knowledge/MECHANISM-LIMITS.md"
       - ".github/workflows/gsc-generative-ai-regression.yml"
 
 permissions:
