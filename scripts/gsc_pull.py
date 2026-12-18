@@ -182,6 +182,23 @@ def generative_ai_totals(rows):
     }
 
 
+def gsc_report_time_fields():
+    """Return stable Search Console report-clock fields (always Pacific Time)."""
+    return {
+        "report_timezone": GSC_REPORT_TZ,
+        "pulled_at_report_tz": report_stamp,
+        "report_today": report_today,
+        # Legacy aliases retained for existing dashboard/runbook consumers.
+        "pulled_at_property_tz": report_stamp,
+        "property_today": report_today,
+        "property_tz": GSC_REPORT_TZ,
+        "timezone_compatibility_note": (
+            "Search Console API dates and first_incomplete_date are Pacific Time (PT); "
+            "property_* fields are legacy aliases, not a configurable property timezone."
+        ),
+    }
+
+
 def collect_generative_ai(start, end, at, data_state="all",
                           search_types=("web", "webMultimodal", "discover"),
                           dimensions=("page", "date", "country", "device"),
@@ -196,9 +213,18 @@ def collect_generative_ai(start, end, at, data_state="all",
     if report_tz != GSC_REPORT_TZ:
         raise ValueError("Search Console date boundaries are fixed to America/Los_Angeles (PT)")
     if not isinstance(at, str) or not at.strip():
-        return {"available": False, "status": "auth_unavailable",
-                "scope": "generativeAi", "surfaces": {},
-                "error": "A live OAuth access token is required."}
+        return {
+            "available": False, "status": "auth_unavailable",
+            "scope": "generativeAi",
+            "property": "sc-domain:anaricharge.com",
+            "window": {"start": start, "end": end},
+            "data_state": data_state,
+            "surfaces": {},
+            **gsc_report_time_fields(),
+            "query_level_available": False,
+            "position_available": False,
+            "error": "A live OAuth access token is required.",
+        }
     surfaces = {}
     any_available = False
     any_error = False
@@ -328,17 +354,7 @@ def collect_generative_ai(start, end, at, data_state="all",
         "property": "sc-domain:anaricharge.com",
         "window": {"start": start, "end": end},
         "collected_at": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
-        "report_timezone": GSC_REPORT_TZ,
-        "pulled_at_report_tz": report_stamp,
-        "report_today": report_today,
-        # Legacy aliases retained for existing dashboard/runbook consumers.
-        "pulled_at_property_tz": report_stamp,
-        "property_today": report_today,
-        "property_tz": GSC_REPORT_TZ,
-        "timezone_compatibility_note": (
-            "Search Console API dates and first_incomplete_date are Pacific Time (PT); "
-            "property_* fields are legacy aliases, not a configurable property timezone."
-        ),
+        **gsc_report_time_fields(),
         "data_state": data_state,
         "row_completeness": (
             "Dimension queries may return top rows only. summary_aggregate is a separate "
@@ -412,10 +428,9 @@ def main():
         result["auth"] = "ok"
     except Exception as e:  # noqa: BLE001
         result["auth"] = "failed: %s" % e
-        result["generative_ai"] = {
-            "available": False, "status": "auth_unavailable", "scope": "generativeAi",
-            "surfaces": {}, "query_level_available": False, "position_available": False,
-        }
+        result["generative_ai"] = collect_generative_ai(
+            a.start, a.end, None, data_state=a.data_state, report_tz=GSC_REPORT_TZ
+        )
         json.dump(result, open(a.out, "w"), ensure_ascii=False, indent=2)
         print("AUTH FAILED", e)
         return 1
@@ -471,7 +486,12 @@ def main():
     if a.skip_generative_ai:
         result["generative_ai"] = {
             "available": False, "status": "skipped", "scope": "generativeAi",
-            "surfaces": {}, "query_level_available": False,
+            "property": "sc-domain:anaricharge.com",
+            "window": {"start": a.start, "end": a.end},
+            "data_state": a.data_state,
+            "surfaces": {},
+            **gsc_report_time_fields(),
+            "query_level_available": False,
             "position_available": False,
         }
     elif "at" in locals():
