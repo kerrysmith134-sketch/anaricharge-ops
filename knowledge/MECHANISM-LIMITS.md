@@ -124,5 +124,7 @@ Google 于 2026-12-09 更新 Search Analytics API：新增可选 `scope=generati
 ### Anari 实现状态
 - `scripts/gsc_pull.py` 新增独立 `generative_ai` 节点；各 surface 均有无维度汇总请求（Search 使用 byProperty，Discover 使用 byPage）和分维度请求；Search 的 page = byPage、date/country/device = byProperty，Discover 的 page/date/country 全部 = byPage；Discover device 记入 `unsupported_dimensions`；使用 `startRow` 分页，AI rows 不生成 position 字段。
 - `scripts/metrics/ai_visibility.py` 将原先静态写死的 API unavailable 状态改为读取同一轮 GSC raw snapshot；GA4 AI-referral sessions、外部 GEO 引用抽样和 Google 原生 GenAI 数据保持分列。
-- Daily dashboard 将 raw GSC snapshot 路径传给 AI visibility collector；旧快照缺失新字段时标记 `not_collected`，不补零。
+- Daily dashboard 优先复用 36 小时内且含 GenAI 节点的 raw snapshot；缺失或过期时使用已有只读 token 补采，并保存独立 `gsc-generative-ai-YYYYMMDD.json`，dashboard 记录文件路径与 SHA-256。原始标准 GSC 文件不被覆盖。
+- `ai_visibility.py` 支持文件/内存快照并显式检查 freshness；旧时间戳不会被伪装成 PT。
+- Flywheel 将最新 AI visibility 写入独立 `ai_visibility` observation：GA4 AI referrals、外部 GEO citation sample、Google GenAI Search/Discover 分列；该字段不进入 O1-O4、KPI gap 或自动动作。
 - 当前这轮是代码与离线测试接入；尚未访问生产 OAuth secret，也未实际调用 Anari Search Console property。**是否获得权限、API 是否为此 property 返回数据、实际返回 rows 和 freshness 仍是待真实运行验收。**
