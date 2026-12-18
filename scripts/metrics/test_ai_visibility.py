@@ -125,6 +125,28 @@ class GscGenerativeAiVisibilityTests(unittest.TestCase):
         self.assertFalse(result["query_level_available"])
         self.assertNotIn("queries", result["surfaces"]["web"])
 
+    def test_legacy_property_clock_is_not_relabelled_as_report_pt(self):
+        with tempfile.TemporaryDirectory() as td:
+            path = self._snapshot(td, {
+                "generated_at": "2026-12-17T08:00:00Z",
+                "generative_ai": {
+                    "available": True,
+                    "status": "available",
+                    "property_tz": "Europe/London",
+                    "pulled_at_property_tz": "2026-12-17T08:00:00+00:00",
+                    "property_today": "2026-12-17",
+                    "surfaces": {},
+                },
+            })
+            result = A.gsc_generative_ai_status(path)
+        self.assertEqual(result["report_timezone"], "America/Los_Angeles")
+        self.assertIsNone(result["pulled_at_report_tz"])
+        self.assertIsNone(result["report_today"])
+        self.assertEqual(result["property_tz"], "Europe/London")
+        self.assertEqual(result["pulled_at_property_tz"], "2026-12-17T08:00:00+00:00")
+        self.assertEqual(result["property_today"], "2026-12-17")
+
+
     def test_api_failure_is_not_translated_into_empty_result(self):
         payload = {
             "generated_at": "2026-12-17T08:00:00+00:00",
