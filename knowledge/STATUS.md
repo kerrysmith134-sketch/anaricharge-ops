@@ -223,3 +223,12 @@ docs_links 全存在 · date_consistency 52 文件 0 漂移 · 周检 **45 项**
 - **Google Status Dashboard 12-16 08:35 PST**：December 2026 core update **12-02 开始**，rollout up to 3 weeks（→约 12-23）；12-22 裁决点在 rollout 中间 → 建议顺延到 12-24~26
 - 不新改站（R16）；准备「质量冲刺包」：7d 跌幅 Top10 页 + Q1–Q6；内链泄漏 1,346 条待 12-22 后
 - 报告 `knowledge/reports/2026-12-17-decline-core-update-response.md`；watch 更新 `knowledge/ALGORITHM-WATCH-2026-12.md`
+
+## 2026-12-18 · ChatGPT PR #9 真实 D1/GSC 回放（商业转化优先）
+- ChatGPT 最新提交：PR #9 `feat(metrics): surface unmapped commercial page feedback`（head 7444a936，18 commits，+662/−3）→ 已评论回放结果、ready、合并 `d03e86a`
+- 回放（gsc-20261218 窗口 11-19~12-16，queue 12-14，D1 ledger 2 条，alignment=aligned）：
+  P1_COMMERCIAL_PROOF 0 · P2_COMMERCIAL_SIGNAL 9 · P2_SEARCH_OPPORTUNITY 3 · P3_WEAK 1 · HOLD 2
+  attribution_coverage=unmapped_paths（mapped 0 / attributed 1 / unknown 1）
+  **唯一直接路径：/products/aquila（product）→ 1 SAL（qualification 2/6）**；**SAQO $80k 路径 unknown**；solution/cost/partner = 0
+- 结论：无任何页面有 SAQO 级路径证据（P1=0 如实）；`aquila dc` 查询 5 展示 位次 5.8 0 点击 → 产品页内容/CTA 复盘候选
+- 报告 `knowledge/reports/2026-12-18-commercial-feedback-replay.md`；下一步：unmapped path 人工映射 + 修 D1 content_path 采集
