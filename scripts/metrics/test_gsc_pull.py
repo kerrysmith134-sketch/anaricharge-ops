@@ -17,13 +17,14 @@ class GscGenerativeAiTests(unittest.TestCase):
             self.assertEqual(body["scope"], "generativeAi")
             self.assertEqual(body["dataState"], "all")
             self.assertEqual(body["startRow"], 25)
+            self.assertEqual(body["aggregationType"], "byProperty")
             return io.BytesIO(json.dumps(payload).encode("utf-8"))
 
         with mock.patch.object(G.urllib.request, "urlopen", side_effect=fake_urlopen):
             response = G.gsc(
                 ["page"], "2026-11-01", "2026-11-30", at="token",
                 data_state="all", search_type="web", scope="generativeAi",
-                start_row=25, return_response=True,
+                start_row=25, return_response=True, aggregation_type="byProperty",
             )
         self.assertEqual(response, payload)
 
@@ -35,6 +36,7 @@ class GscGenerativeAiTests(unittest.TestCase):
             self.assertNotIn("scope", body)
             self.assertNotIn("type", body)
             self.assertNotIn("startRow", body)
+            self.assertNotIn("aggregationType", body)
             return io.BytesIO(json.dumps(payload).encode("utf-8"))
 
         with mock.patch.object(G.urllib.request, "urlopen", side_effect=fake_urlopen):
@@ -45,7 +47,7 @@ class GscGenerativeAiTests(unittest.TestCase):
         calls = []
 
         def fake_gsc(dimensions, start, end, **kwargs):
-            calls.append(kwargs["start_row"])
+            calls.append((kwargs["start_row"], kwargs.get("aggregation_type")))
             if kwargs["start_row"] == 0:
                 return {
                     "rows": [
@@ -64,8 +66,9 @@ class GscGenerativeAiTests(unittest.TestCase):
             result = G.gsc_paged(
                 ["page"], "2026-11-01", "2026-11-30", at="token",
                 search_type="web", scope="generativeAi", row_limit=2,
+                aggregation_type="byProperty",
             )
-        self.assertEqual(calls, [0, 2])
+        self.assertEqual(calls, [(0, "byProperty"), (2, "byProperty")])
         self.assertEqual(result["row_count"], 3)
         self.assertEqual(result["request_count"], 2)
         self.assertEqual(result["metadata"]["first_incomplete_date"], "2026-11-30")
@@ -106,23 +109,26 @@ class GscGenerativeAiTests(unittest.TestCase):
         self.assertIsNone(totals["position"])
         self.assertEqual(totals["position_status"], "not_available_for_generative_ai_scope")
 
-    def test_collect_generative_ai_queries_each_supported_surface_and_dimension(self):
+    def test_collect_generative_ai_queries_summary_and_supported_dimensions_by_surface(self):
         calls = []
 
         def fake_paged(dimensions, start, end, **kwargs):
-            dimension = dimensions[0]
+            dimension = dimensions[0] if dimensions else "summary_aggregate"
             search_type = kwargs["search_type"]
-            calls.append((search_type, dimension, kwargs["scope"]))
+            aggregation_type = kwargs.get("aggregation_type")
+            calls.append((search_type, dimension, kwargs["scope"], aggregation_type))
             sample_rows = {
                 "page": [{"keys": ["/guide"], "clicks": 2, "impressions": 20, "ctr": 0.1}],
                 "date": [{"keys": ["2026-11-30"], "clicks": 2, "impressions": 20, "ctr": 0.1}],
                 "country": [{"keys": ["USA"], "clicks": 2, "impressions": 20, "ctr": 0.1}],
                 "device": [{"keys": ["MOBILE"], "clicks": 2, "impressions": 20, "ctr": 0.1}],
+                "summary_aggregate": [{"keys": [], "clicks": 5, "impressions": 50, "ctr": 0.1}],
             }
+            response_aggregation = aggregation_type or ("byPage" if dimension == "page" else None)
             return {
                 "rows": sample_rows[dimension],
                 "metadata": {"first_incomplete_date": "2026-11-30"} if dimension == "date" else {},
-                "response_aggregation_type": "byPage" if dimension == "page" else None,
+                "response_aggregation_type": response_aggregation,
                 "request_count": 1,
             }
 
@@ -131,15 +137,25 @@ class GscGenerativeAiTests(unittest.TestCase):
 
         self.assertTrue(result["available"])
         self.assertEqual(result["status"], "available")
-        self.assertEqual(len(calls), 11)
-        self.assertTrue(all(scope == "generativeAi" for _, _, scope in calls))
+        self.assertEqual(len(calls), 14)
+        self.assertTrue(all(scope == "generativeAi" for _, _, scope, _ in calls))
         self.assertEqual(
-            set(search_type for search_type, _, _ in calls),
+            set(search_type for search_type, _, _, _ in calls),
             {"web", "webMultimodal", "discover"},
         )
+        summary_calls = [call for call in calls if call[1] == "summary_aggregate"]
+        self.assertEqual(len(summary_calls), 3)
+        self.assertEqual(
+            {(call[0], call[3]) for call in summary_calls},
+            {("web", "byProperty"), ("webMultimodal", "byProperty"), ("discover", "byPage")},
+        )
+
         web = result["surfaces"]["web"]
         self.assertEqual(web["requested_dimensions"], ["page", "date", "country", "device"])
         self.assertEqual(web["unsupported_dimensions"], [])
+        self.assertEqual(web["summary_aggregate"]["status"], "row_returned")
+        self.assertEqual(web["summary_aggregate"]["requested_aggregation_type"], "byProperty")
+        self.assertEqual(web["summary_aggregate"]["metrics"]["impressions"], 50)
         self.assertEqual(web["page_dimension_returned_totals"]["impressions"], 20)
         self.assertIsNone(web["page_dimension_returned_totals"]["position"])
         self.assertFalse(web["query_level_available"])
@@ -147,9 +163,11 @@ class GscGenerativeAiTests(unittest.TestCase):
             web["dimensions"]["date"]["metadata"]["first_incomplete_date"],
             "2026-11-30",
         )
+
         discover = result["surfaces"]["discover"]
         self.assertEqual(discover["requested_dimensions"], ["page", "date", "country"])
         self.assertEqual(discover["unsupported_dimensions"], ["device"])
+        self.assertEqual(discover["summary_aggregate"]["requested_aggregation_type"], "byPage")
         self.assertEqual(discover["status"], "rows_returned")
         self.assertFalse(any(call[0] == "discover" and call[1] == "device" for call in calls))
 
@@ -170,6 +188,8 @@ class GscGenerativeAiTests(unittest.TestCase):
         self.assertEqual(result["surfaces"]["web"]["status"], "no_rows_returned")
         self.assertEqual(result["surfaces"]["web"]["page_dimension_returned_totals"]["impressions"], 0)
         self.assertIsNone(result["surfaces"]["web"]["page_dimension_returned_totals"]["ctr_pct"])
+        self.assertEqual(result["surfaces"]["web"]["summary_aggregate"]["status"], "no_rows_returned")
+        self.assertIsNone(result["surfaces"]["web"]["summary_aggregate"]["metrics"])
 
     def test_api_errors_remain_unavailable_or_partial_not_zero(self):
         def failing(*args, **kwargs):
@@ -184,9 +204,11 @@ class GscGenerativeAiTests(unittest.TestCase):
         self.assertEqual(result["status"], "unavailable")
         self.assertEqual(result["surfaces"]["web"]["status"], "unavailable")
         self.assertIn("page", result["surfaces"]["web"]["errors"])
+        self.assertIn("summary_aggregate", result["surfaces"]["web"]["errors"])
+        self.assertIsNone(result["surfaces"]["web"]["summary_aggregate"])
         self.assertIsNone(result["surfaces"]["web"]["page_dimension_returned_totals"])
 
-    def test_collect_generative_ai_uses_requested_property_timezone(self):
+    def test_gsc_report_timezone_is_fixed_to_pacific_time(self):
         def fake_paged(*args, **kwargs):
             return {
                 "rows": [], "metadata": {}, "response_aggregation_type": None,
@@ -197,11 +219,36 @@ class GscGenerativeAiTests(unittest.TestCase):
             result = G.collect_generative_ai(
                 "2026-11-01", "2026-11-30", "token",
                 search_types=("web",), dimensions=("page",),
-                property_tz="Africa/Johannesburg",
+            )
+        self.assertEqual(result["report_timezone"], "America/Los_Angeles")
+        self.assertEqual(result["property_tz"], "America/Los_Angeles")
+        self.assertIn("legacy aliases", result["timezone_compatibility_note"])
+
+        with self.assertRaisesRegex(ValueError, "fixed to America/Los_Angeles"):
+            G.collect_generative_ai(
+                "2026-11-01", "2026-11-30", "token",
+                search_types=("web",), dimensions=("page",),
+                report_tz="Africa/Johannesburg",
             )
 
-        self.assertEqual(result["property_tz"], "Africa/Johannesburg")
-        self.assertTrue(result["pulled_at_property_tz"].endswith("+02:00"))
+    def test_summary_aggregate_failure_is_partial_when_dimensions_succeed(self):
+        def fake_paged(dimensions, *args, **kwargs):
+            if not dimensions:
+                raise RuntimeError("aggregate denied")
+            return {
+                "rows": [], "metadata": {}, "response_aggregation_type": None,
+                "request_count": 1,
+            }
+
+        with mock.patch.object(G, "gsc_paged", side_effect=fake_paged):
+            result = G.collect_generative_ai(
+                "2026-11-01", "2026-11-30", "token",
+                search_types=("web",), dimensions=("page",),
+            )
+        self.assertTrue(result["available"])
+        self.assertEqual(result["status"], "partial")
+        self.assertIsNone(result["surfaces"]["web"]["summary_aggregate"])
+        self.assertIn("summary_aggregate", result["surfaces"]["web"]["errors"])
 
     def test_missing_access_token_is_not_reported_as_zero(self):
         result = G.collect_generative_ai("2026-11-01", "2026-11-30", None)
