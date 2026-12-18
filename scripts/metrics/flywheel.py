@@ -1069,6 +1069,8 @@ def snapshot():
         "non_en": non_english_demand(),
         "locale_organic": locale_organic(),
         "locale_ga4": ga4_locale_sessions(),
+        # Independent observation layer only; never merged into organic KPI/O1-O4.
+        "ai_visibility": ai_visibility_latest(),
         "outcome": outcome_goals(),
     }
     if org.get("impressions") and snap["sitemap_urls"]:
