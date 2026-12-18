@@ -6,8 +6,10 @@ on:
       - "scripts/gsc_pull.py"
       - "scripts/metrics/ai_visibility.py"
       - "scripts/metrics/daily_dashboard.py"
+      - "scripts/metrics/flywheel.py"
       - "scripts/metrics/test_gsc_pull.py"
       - "scripts/metrics/test_ai_visibility.py"
+      - "scripts/metrics/test_flywheel_ai_visibility.py"
       - "knowledge/PLAYBOOK.md"
       - "knowledge/MECHANISM-LIMITS.md"
       - ".github/workflows/gsc-generative-ai-regression.yml"
@@ -17,8 +19,10 @@ on:
       - "scripts/gsc_pull.py"
       - "scripts/metrics/ai_visibility.py"
       - "scripts/metrics/daily_dashboard.py"
+      - "scripts/metrics/flywheel.py"
       - "scripts/metrics/test_gsc_pull.py"
       - "scripts/metrics/test_ai_visibility.py"
+      - "scripts/metrics/test_flywheel_ai_visibility.py"
       - "knowledge/PLAYBOOK.md"
       - "knowledge/MECHANISM-LIMITS.md"
       - ".github/workflows/gsc-generative-ai-regression.yml"
@@ -49,10 +53,13 @@ jobs:
             scripts/gsc_pull.py \
             scripts/metrics/ai_visibility.py \
             scripts/metrics/daily_dashboard.py \
+            scripts/metrics/flywheel.py \
             scripts/metrics/test_gsc_pull.py \
-            scripts/metrics/test_ai_visibility.py
+            scripts/metrics/test_ai_visibility.py \
+            scripts/metrics/test_flywheel_ai_visibility.py
       - name: Run offline regressions
         run: |
           python -m unittest -v \
             scripts.metrics.test_gsc_pull \
-            scripts.metrics.test_ai_visibility
+            scripts.metrics.test_ai_visibility \
+            scripts.metrics.test_flywheel_ai_visibility
