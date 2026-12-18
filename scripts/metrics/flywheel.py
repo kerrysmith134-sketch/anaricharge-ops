@@ -1912,6 +1912,28 @@ def main():
     for k, v in kpis.items():
         print("  %-28s %-8s 值=%-8s 目标=%-6s %s" % (
             k, v["pod"], v["value"], v["target"], v["status"]))
+    ai = snap.get("ai_visibility") or {}
+    if ai.get("available"):
+        ga4_ai = ai.get("ga4_ai_referrals") or {}
+        geo_ai = ai.get("external_geo_citations") or {}
+        google_ai = ai.get("google_generative_ai") or {}
+        surfaces = google_ai.get("surfaces") or {}
+        print(
+            "AI 可见度观察层（不计入 O1-O4）：freshness=%s · GA4=%s sessions · "
+            "外部 GEO=%s/%s · GSC GenAI=%s [web=%s / multimodal=%s / discover=%s]"
+            % (
+                ai.get("freshness"),
+                ga4_ai.get("sessions") if ga4_ai.get("available") else "unknown",
+                geo_ai.get("cited") if geo_ai.get("available") else "unknown",
+                geo_ai.get("checked") if geo_ai.get("available") else "unknown",
+                google_ai.get("status", "unknown"),
+                (surfaces.get("web") or {}).get("status", "missing"),
+                (surfaces.get("webMultimodal") or {}).get("status", "missing"),
+                (surfaces.get("discover") or {}).get("status", "missing"),
+            )
+        )
+    else:
+        print("AI 可见度观察层：%s" % ai.get("reason", "no_snapshot"))
     return 0
 
 
