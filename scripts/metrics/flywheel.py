@@ -527,7 +527,14 @@ def index_coverage():
         return "full" in os.path.basename(path)
 
     full = [f for f in cand if is_full(f)] or sorted(cand, key=lambda f: os.path.getmtime(f))[-1:]
-    files = sorted(full, key=lambda f: os.path.getmtime(f))
+    # 2026-12-18 事故：3 条 spot-check 也写成 scope=full（restored3-20261218.json）→ 按 mtime 被当成
+    # 全站审计，KPI 在 100.0 与 66.7 之间跳。规则：sitemap_urls 必须 ≥ 最大候选的 90% 才算全站。
+    def _size(p):
+        x = load(p, None) or {}
+        return int(x.get("sitemap_urls") or x.get("inspected") or 0)
+    _ref = max([_size(p) for p in full] or [0])
+    _big = [p for p in full if _ref > 0 and _size(p) >= 0.9 * _ref]
+    files = sorted(_big or full, key=lambda f: os.path.getmtime(f))
     d = load(files[-1], None) or {}
     inspected = int(d.get("inspected") or 0)
     # 2026-12-07 事故：审计脚本换成新 schema（summary.by_verdict / results），旧读取只认
