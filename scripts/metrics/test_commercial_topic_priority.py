@@ -38,6 +38,7 @@ class CommercialTopicPriorityTests(unittest.TestCase):
         }
         self.policy = {"freeze_active": True, "freeze_state": "active", "freeze_end": "2027-01-05",
                        "cohort_active": True, "cohort_state": "active", "protected_paths": {"/solutions/cpo"}}
+        self.page_registry = C.load_json(C.ROOT / "knowledge/attribution/commercial-page-family-registry.json")
 
     def test_direct_content_path_proof_is_top_priority_and_freeze_defers_execution(self):
         out = C.build_report(self.demand, self.opportunity, self.leads, self.policy)
@@ -257,6 +258,210 @@ class CommercialTopicPriorityTests(unittest.TestCase):
         self.assertFalse(row["search_opportunity"]["usable"])
         self.assertEqual(out["sources"]["opportunity_source_quality"]["status"], "unknown")
 
+
+    def test_cli_loads_page_registry_and_writes_page_family_feedback(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            demand_path = root / "demand.json"
+            leads_path = root / "leads.json"
+            registry_path = root / "page-registry.json"
+            output_path = root / "report.json"
+            demand_path.write_text(json.dumps(self.demand), encoding="utf-8")
+            leads = dict(
+                self.leads,
+                content_path_feedback=[{
+                    "path": "/products/aquila", "records": 1, "saqo_current": 1,
+                    "won": 0, "lost": 0, "pipeline_usd_confirmed": 80000,
+                }],
+                project_feedback=[],
+                segment_feedback={},
+            )
+            leads_path.write_text(json.dumps(leads), encoding="utf-8")
+            registry_path.write_text(json.dumps(self.page_registry), encoding="utf-8")
+            rc = C.main([
+                "--demand", str(demand_path),
+                "--leads", str(leads_path),
+                "--page-registry", str(registry_path),
+                "--freeze", str(root / "missing-freeze.json"),
+                "--cohort", str(root / "missing-cohort.json"),
+                "--as-of", "2026-12-16",
+                "--out", str(output_path),
+            ])
+            self.assertEqual(rc, 0)
+            report = json.loads(output_path.read_text(encoding="utf-8"))
+            self.assertEqual(report["commercial_page_feedback"]["path_count"], 1)
+            self.assertEqual(report["commercial_page_feedback"]["paths"][0]["page_family"], "product")
+            self.assertEqual(report["commercial_page_feedback"]["paths"][0]["topic_mapping_status"],
+                             "unmapped_to_topic_coverage")
+
+    def test_product_path_is_classified_without_becoming_topic_attribution(self):
+        leads = dict(
+            self.leads,
+            content_path_feedback=[{
+                "path": "/products/aquila", "records": 1, "saqo_current": 1,
+                "won": 0, "lost": 0, "pipeline_usd_confirmed": 80000,
+            }],
+            project_feedback=[],
+            segment_feedback={},
+        )
+        out = C.build_report(
+            self.demand, None, leads, self.policy,
+            as_of=dt.datetime(2026, 12, 16, 12, tzinfo=dt.timezone.utc),
+            page_registry=self.page_registry,
+        )
+        feedback = out["commercial_page_feedback"]
+        self.assertEqual(feedback["status"], "valid")
+        self.assertEqual(feedback["path_count"], 1)
+        self.assertEqual(feedback["paths"][0]["path"], "/products/aquila")
+        self.assertEqual(feedback["paths"][0]["page_family"], "product")
+        self.assertEqual(feedback["paths"][0]["topic_mapping_status"], "unmapped_to_topic_coverage")
+        self.assertEqual(feedback["paths"][0]["topic_slugs"], [])
+        # Classification must not silently upgrade an unrelated topic to P1.
+        self.assertNotEqual(out["topics"][0]["priority"], "P1_COMMERCIAL_PROOF")
+        self.assertFalse(feedback["indexability_inferred"])
+        self.assertFalse(feedback["topic_mapping_inferred"])
+
+    def test_localized_product_tools_and_partner_inquiry_routes_are_classified(self):
+        cases = {
+            "/pt/products/aquila": "product",
+            "/ru/tools/": "tool",
+            "/es/partners": "partner",
+            "/ru/inquiry": "inquiry",
+            "/depot": "depot",
+            "/es/cost/cargador-20-40-kw": "cost",
+            "/ru/markets/armenia": "market",
+            "/cases/bus-depot-czechia": "case",
+            "/regulations/ethiopia": "regulation",
+            "/turnkey/anari-os": "turnkey",
+            "/who-we-serve/fleet-operators": "buyer_role",
+            "/pt/who-we-serve": "buyer_role",
+            "/maintenance": "maintenance_service",
+            "/data/hot-climate-charging": "technical_data",
+        }
+        validated = C._validate_page_family_registry(self.page_registry)
+        for raw, expected in cases.items():
+            with self.subTest(path=raw):
+                normalized = C.normalize_site_path(raw)
+                self.assertEqual(C._classify_page_family(normalized, validated), expected)
+
+    def test_page_family_registry_rejects_duplicate_path_assignment(self):
+        invalid = {
+            "schema_version": "commercial-page-family-registry-v1",
+            "families": [
+                {"family": "a", "exact_paths": ["/products"], "path_prefixes": []},
+                {"family": "b", "exact_paths": ["/products/"], "path_prefixes": []},
+            ],
+        }
+        with self.assertRaisesRegex(ValueError, "assigned more than once"):
+            C._validate_page_family_registry(invalid)
+
+    def test_unclassified_path_does_not_get_guessed_from_product_category(self):
+        leads = dict(
+            self.leads,
+            content_path_feedback=[{
+                "path": "/about", "records": 1, "saqo_current": 1,
+                "won": 0, "lost": 0, "pipeline_usd_confirmed": 80000,
+            }],
+            project_feedback=[{
+                "product_category": "dc_ev_charging", "records": 1,
+                "saqo_current": 1, "won": 0, "lost": 0,
+                "pipeline_usd_confirmed": 80000,
+            }],
+            segment_feedback={},
+        )
+        out = C.build_report(
+            self.demand, None, leads, self.policy,
+            as_of=dt.datetime(2026, 12, 16, 12, tzinfo=dt.timezone.utc),
+            page_registry=self.page_registry,
+        )
+        feedback = out["commercial_page_feedback"]
+        self.assertEqual(feedback["paths"][0]["page_family"], None)
+        self.assertEqual(feedback["unclassified_paths"], ["/about"])
+        self.assertFalse(feedback["indexability_inferred"])
+
+    def test_unmapped_first_party_feedback_is_visible_but_not_assigned_to_a_topic(self):
+        leads = dict(
+            self.leads,
+            content_path_feedback=[{
+                "path": "/products/aquila", "records": 1, "saqo_current": 0,
+                "won": 0, "lost": 0, "pipeline_usd_confirmed": 0,
+            }],
+            project_feedback=[],
+            segment_feedback={},
+        )
+        out = C.build_report(
+            self.demand, None, leads, self.policy,
+            as_of=dt.datetime(2026, 12, 16, 12, tzinfo=dt.timezone.utc),
+        )
+        topic = out["topics"][0]
+        coverage = out["attribution_coverage"]
+        self.assertEqual(topic["commercial_evidence"]["direct_content_paths"], [])
+        self.assertNotEqual(topic["priority"], "P1_COMMERCIAL_PROOF")
+        self.assertEqual(coverage["status"], "unmapped_paths")
+        self.assertEqual(coverage["attributed_feedback_path_count"], 1)
+        self.assertEqual(coverage["mapped_feedback_path_count"], 0)
+        self.assertEqual(
+            coverage["unmapped_direct_content_paths"][0]["path"],
+            "/products/aquila",
+        )
+        self.assertEqual(
+            coverage["unmapped_direct_content_paths"][0]["records"], 1
+        )
+
+    def test_unknown_path_feedback_is_not_normalized_into_a_site_url(self):
+        demand = dict(self.demand, rows=[dict(
+            self.demand["rows"][0],
+            coverage=[{"url": "https://www.anaricharge.com/(unknown)", "impressions": 1}],
+        )])
+        leads = dict(
+            self.leads,
+            content_path_feedback=[{
+                "path": "(unknown)", "records": 1, "saqo_current": 1,
+                "won": 0, "lost": 0, "pipeline_usd_confirmed": 80000,
+            }],
+            project_feedback=[],
+            segment_feedback={},
+        )
+        out = C.build_report(
+            demand, None, leads, self.policy,
+            as_of=dt.datetime(2026, 12, 16, 12, tzinfo=dt.timezone.utc),
+        )
+        topic = out["topics"][0]
+        coverage = out["attribution_coverage"]
+        self.assertIsNone(C.normalize_site_path("(unknown)"))
+        self.assertEqual(topic["commercial_evidence"]["direct_content_paths"], [])
+        self.assertFalse(topic["commercial_evidence"]["has_commercial_proof"])
+        self.assertNotEqual(topic["priority"], "P1_COMMERCIAL_PROOF")
+        self.assertEqual(coverage["status"], "unknown_path_attribution")
+        self.assertEqual(coverage["unmapped_direct_content_paths"], [])
+        self.assertEqual(coverage["unknown_path_feedback"]["records"], 1)
+        self.assertEqual(coverage["unknown_path_feedback"]["saqo_current"], 1)
+
+    def test_unusable_lead_report_does_not_report_missing_paths_as_zero(self):
+        stale = dict(self.leads, generated_at="2026-12-01T10:00:00+00:00")
+        out = C.build_report(
+            self.demand, None, stale, self.policy,
+            as_of=dt.datetime(2026, 12, 16, 12, tzinfo=dt.timezone.utc),
+        )
+        coverage = out["attribution_coverage"]
+        self.assertEqual(coverage["status"], "lead_report_unusable")
+        self.assertIsNone(coverage["attributed_feedback_path_count"])
+        self.assertIsNone(coverage["unmapped_direct_content_paths"])
+        self.assertIsNone(coverage["unknown_path_feedback"])
+        self.assertEqual(out["commercial_page_feedback"]["status"], "lead_report_unusable")
+        self.assertIsNone(out["commercial_page_feedback"]["path_count"])
+        self.assertIsNone(out["commercial_page_feedback"]["paths"])
+
+    def test_mapped_page_feedback_does_not_appear_as_unmapped(self):
+        out = C.build_report(
+            self.demand, None, self.leads, self.policy,
+            as_of=dt.datetime(2026, 12, 16, 12, tzinfo=dt.timezone.utc),
+        )
+        coverage = out["attribution_coverage"]
+        self.assertEqual(coverage["status"], "all_known_paths_mapped")
+        self.assertEqual(coverage["attributed_feedback_path_count"], 1)
+        self.assertEqual(coverage["mapped_feedback_path_count"], 1)
+        self.assertEqual(coverage["unmapped_direct_content_paths"], [])
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
