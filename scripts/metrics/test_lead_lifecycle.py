@@ -17,7 +17,10 @@ from contextlib import redirect_stdout
 from types import SimpleNamespace
 from unittest.mock import patch
 
-import lead_lifecycle as L
+try:
+    import lead_lifecycle as L
+except ModuleNotFoundError:
+    from scripts.metrics import lead_lifecycle as L
 
 
 def record(status="new", submission_id="sid-1", **extra):
