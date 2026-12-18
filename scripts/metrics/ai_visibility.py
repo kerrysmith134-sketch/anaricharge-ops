@@ -142,29 +142,62 @@ def _ai_surface_summary(surface):
     }
 
 
-def gsc_generative_ai_status(snapshot_path=None):
-    """Read native GSC Generative AI metrics from a gsc_pull snapshot."""
-    if not snapshot_path or not os.path.isfile(snapshot_path):
+def snapshot_freshness(snapshot, max_age_hours=36, now=None):
+    """Evaluate the raw snapshot timestamp without guessing missing values."""
+    if not isinstance(snapshot, dict):
+        return {"status": "unknown", "age_hours": None, "reason": "snapshot_missing"}
+    generated = snapshot.get("generated_at")
+    if not isinstance(generated, str) or not generated.strip():
+        return {"status": "unknown", "age_hours": None, "reason": "generated_at_missing"}
+    try:
+        stamp = dt.datetime.fromisoformat(generated.strip().replace("Z", "+00:00"))
+    except ValueError:
+        return {"status": "unknown", "age_hours": None, "reason": "generated_at_invalid"}
+    if stamp.tzinfo is None:
+        stamp = stamp.replace(tzinfo=dt.timezone.utc)
+    else:
+        stamp = stamp.astimezone(dt.timezone.utc)
+    reference = now or dt.datetime.now(dt.timezone.utc)
+    if reference.tzinfo is None:
+        reference = reference.replace(tzinfo=dt.timezone.utc)
+    else:
+        reference = reference.astimezone(dt.timezone.utc)
+    age_hours = (reference - stamp).total_seconds() / 3600
+    if age_hours < 0:
+        return {"status": "future_timestamp", "age_hours": round(age_hours, 2)}
+    status = "fresh" if age_hours <= max_age_hours else "stale"
+    return {"status": status, "age_hours": round(age_hours, 2),
+            "max_age_hours": max_age_hours}
+
+
+def gsc_generative_ai_status(snapshot_path=None, snapshot_data=None):
+    """Read native GSC Generative AI metrics from a file or in-memory raw snapshot."""
+    if snapshot_data is not None:
+        snapshot = snapshot_data
+    elif snapshot_path and os.path.isfile(snapshot_path):
+        try:
+            with open(snapshot_path, encoding="utf-8") as handle:
+                snapshot = json.load(handle)
+        except Exception as exc:  # noqa: BLE001
+            return {"available": False, "status": "snapshot_unreadable",
+                    "error": "%s: %s" % (type(exc).__name__, str(exc)[:200])}
+    else:
         return {
             "available": False, "status": "no_snapshot",
             "reason": "No GSC raw snapshot was supplied to the AI visibility collector.",
             "manual_fallback": "Run scripts/gsc_pull.py to create a snapshot containing generative_ai.",
         }
-    try:
-        with open(snapshot_path, encoding="utf-8") as handle:
-            snapshot = json.load(handle)
-    except Exception as exc:  # noqa: BLE001
-        return {"available": False, "status": "snapshot_unreadable",
-                "error": "%s: %s" % (type(exc).__name__, str(exc)[:200])}
     if not isinstance(snapshot, dict):
         return {"available": False, "status": "snapshot_malformed",
                 "error": "GSC snapshot must be a JSON object."}
+    freshness = snapshot_freshness(snapshot)
     payload = snapshot.get("generative_ai")
     if not isinstance(payload, dict):
         return {
             "available": False, "status": "not_collected",
             "reason": "This GSC snapshot predates native Search Console Generative AI collection or collection was skipped.",
             "snapshot_generated_at": snapshot.get("generated_at"),
+            "freshness": freshness,
         }
     surfaces = payload.get("surfaces") if isinstance(payload.get("surfaces"), dict) else {}
     summaries = {name: _ai_surface_summary(value) for name, value in surfaces.items()}
@@ -176,6 +209,7 @@ def gsc_generative_ai_status(snapshot_path=None):
         "property": payload.get("property", snapshot.get("property")),
         "window": payload.get("window", snapshot.get("window")),
         "snapshot_generated_at": snapshot.get("generated_at"),
+        "freshness": freshness,
         "collected_at": payload.get("collected_at"),
         # New report-clock fields are populated only when the raw snapshot
         # explicitly carries them. Never relabel an old configurable property
@@ -196,7 +230,7 @@ def gsc_generative_ai_status(snapshot_path=None):
         "error": payload.get("error"),
     }
 
-def collect(start=None, end=None, gsc_snapshot_path=None):
+def collect(start=None, end=None, gsc_snapshot_path=None, gsc_snapshot_data=None):
     today = _pt_today()
     end = end or (today - dt.timedelta(days=2))
     start = start or (end - dt.timedelta(days=27))
@@ -210,7 +244,9 @@ def collect(start=None, end=None, gsc_snapshot_path=None):
                    "note": "AI 可见度分层：GA4 AI 引荐会话、外部 GEO 引用抽样、Google 原生 Search Generative AI API。"},
         "ga4_ai_referrals": ga4_ai_referrals(start, end),
         "geo_citations": geo_citations(),
-        "gsc_generative_ai": gsc_generative_ai_status(gsc_snapshot_path),
+        "gsc_generative_ai": gsc_generative_ai_status(
+            gsc_snapshot_path, snapshot_data=gsc_snapshot_data
+        ),
     }
     # 一句话结论用的 headline：优先 AI 引荐会话数
     g = data["ga4_ai_referrals"]
