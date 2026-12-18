@@ -281,11 +281,18 @@ class GscGenerativeAiTests(unittest.TestCase):
         self.assertIsNone(result["surfaces"]["web"]["summary_aggregate"])
         self.assertIn("summary_aggregate", result["surfaces"]["web"]["errors"])
 
-    def test_missing_access_token_is_not_reported_as_zero(self):
+    def test_missing_access_token_is_not_reported_as_zero_and_keeps_report_clock(self):
         result = G.collect_generative_ai("2026-11-01", "2026-11-30", None)
         self.assertFalse(result["available"])
         self.assertEqual(result["status"], "auth_unavailable")
         self.assertEqual(result["surfaces"], {})
+        self.assertEqual(result["window"], {"start": "2026-11-01", "end": "2026-11-30"})
+        self.assertEqual(result["data_state"], "all")
+        self.assertEqual(result["report_timezone"], "America/Los_Angeles")
+        self.assertEqual(result["property_tz"], "America/Los_Angeles")
+        self.assertTrue(result["pulled_at_report_tz"].endswith("-08:00") or
+                        result["pulled_at_report_tz"].endswith("-07:00"))
+        self.assertEqual(result["report_today"], result["property_today"])
 
 
 if __name__ == "__main__":
