@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import json
+import datetime as dt
 import tempfile
 import unittest
 from pathlib import Path
@@ -29,7 +30,7 @@ class GscGenerativeAiVisibilityTests(unittest.TestCase):
 
     def test_in_memory_snapshot_is_used_without_a_file_path(self):
         payload = {
-            "generated_at": "2026-12-18T00:00:00Z",
+            "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(),
             "property": "sc-domain:anaricharge.com",
             "window": {"start": "2026-11-01", "end": "2026-11-30"},
             "generative_ai": {
@@ -78,7 +79,7 @@ class GscGenerativeAiVisibilityTests(unittest.TestCase):
 
     def test_valid_snapshot_exposes_surface_totals_and_never_position_or_queries(self):
         payload = {
-            "generated_at": "2026-12-17T08:00:00+00:00",
+            "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(),
             "property": "sc-domain:anaricharge.com",
             "window": {"start": "2026-11-01", "end": "2026-11-30"},
             "generative_ai": {
