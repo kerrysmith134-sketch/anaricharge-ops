@@ -14,6 +14,50 @@ class GscGenerativeAiVisibilityTests(unittest.TestCase):
         path.write_text(json.dumps(payload), encoding="utf-8")
         return str(path)
 
+    def test_snapshot_freshness_distinguishes_fresh_stale_missing_and_future(self):
+        now = __import__("datetime").datetime(2026, 12, 18, 12, 0, tzinfo=__import__("datetime").timezone.utc)
+        fresh = A.snapshot_freshness({"generated_at": "2026-12-18T00:00:00Z"}, now=now)
+        stale = A.snapshot_freshness({"generated_at": "2026-12-16T00:00:00Z"}, now=now)
+        missing = A.snapshot_freshness({}, now=now)
+        future = A.snapshot_freshness({"generated_at": "2026-12-19T00:00:00Z"}, now=now)
+        self.assertEqual(fresh["status"], "fresh")
+        self.assertEqual(fresh["age_hours"], 12.0)
+        self.assertEqual(stale["status"], "stale")
+        self.assertEqual(missing["status"], "unknown")
+        self.assertEqual(missing["reason"], "generated_at_missing")
+        self.assertEqual(future["status"], "future_timestamp")
+
+    def test_in_memory_snapshot_is_used_without_a_file_path(self):
+        payload = {
+            "generated_at": "2026-12-18T00:00:00Z",
+            "property": "sc-domain:anaricharge.com",
+            "window": {"start": "2026-11-01", "end": "2026-11-30"},
+            "generative_ai": {
+                "available": True,
+                "status": "available",
+                "scope": "generativeAi",
+                "surfaces": {
+                    "web": {
+                        "available": True,
+                        "status": "rows_returned",
+                        "type": "web",
+                        "scope": "generativeAi",
+                        "dimensions": {},
+                        "summary_aggregate": {
+                            "status": "row_returned",
+                            "metrics": {"clicks": 2, "impressions": 20, "ctr_pct": 10},
+                        },
+                    },
+                },
+            },
+        }
+        result = A.gsc_generative_ai_status(snapshot_data=payload)
+        self.assertTrue(result["available"])
+        self.assertEqual(result["status"], "available")
+        self.assertEqual(result["window"], payload["window"])
+        self.assertEqual(result["surfaces"]["web"]["summary_aggregate"]["metrics"]["impressions"], 20)
+        self.assertEqual(result["freshness"]["status"], "fresh")
+
     def test_missing_snapshot_is_not_collected_not_zero(self):
         result = A.gsc_generative_ai_status(None)
         self.assertFalse(result["available"])
@@ -193,6 +237,7 @@ class GscGenerativeAiVisibilityTests(unittest.TestCase):
         self.assertEqual(result["ga4_ai_referrals"]["sessions"], 4)
         self.assertEqual(result["geo_citations"]["citation_rate_pct"], 40.0)
         self.assertEqual(result["gsc_generative_ai"]["status"], "available")
+        self.assertEqual(result["gsc_generative_ai"]["freshness"]["status"], "fresh")
         self.assertEqual(result["headline"]["gsc_generative_ai"], "available")
 
 
