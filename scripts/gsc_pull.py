@@ -184,6 +184,10 @@ def generative_ai_totals(rows):
 
 def gsc_report_time_fields():
     """Return stable Search Console report-clock fields (always Pacific Time)."""
+    from zoneinfo import ZoneInfo
+    now_report = dt.datetime.now(ZoneInfo(GSC_REPORT_TZ))
+    report_stamp = now_report.isoformat(timespec="seconds")
+    report_today = now_report.date().isoformat()
     return {
         "report_timezone": GSC_REPORT_TZ,
         "pulled_at_report_tz": report_stamp,
