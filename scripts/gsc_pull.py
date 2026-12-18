@@ -243,10 +243,15 @@ def collect_generative_ai(start, end, at, data_state="all",
 
         for dimension in surface_dimensions:
             try:
+                dimension_aggregation_type = (
+                    "byPage" if search_type == "discover" or dimension == "page"
+                    else "byProperty"
+                )
                 fetched = gsc_paged(
                     [dimension], start, end, at=at, data_state=data_state,
                     search_type=search_type, scope="generativeAi",
                     row_limit=row_limit,
+                    aggregation_type=dimension_aggregation_type,
                 )
                 shaped = shape_generative_ai(fetched["rows"], [dimension])
                 dim_results[dimension] = {
@@ -282,8 +287,13 @@ def collect_generative_ai(start, end, at, data_state="all",
             "summary_aggregate": summary_aggregate,
             "summary_aggregation_basis": (
                 "byProperty" if search_type in ("web", "webMultimodal") else
-                "byPage; byProperty is unsupported for Discover"
+                "byPage; Discover impressions are not property-aggregated"
             ),
+            "dimension_aggregation_types": {
+                dimension: ("byPage" if search_type == "discover" or dimension == "page"
+                            else "byProperty")
+                for dimension in surface_dimensions
+            },
             "dimensions": dim_results,
             "requested_dimensions": list(surface_dimensions),
             "unsupported_dimensions": unsupported_dimensions,
