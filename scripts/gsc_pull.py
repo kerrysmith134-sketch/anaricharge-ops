@@ -139,7 +139,13 @@ def shape_generative_ai(rows, dimensions):
         if not isinstance(row, dict):
             raise ValueError("Generative AI Search Analytics rows must be objects")
         keys = row.get("keys")
-        if not isinstance(keys, list) or len(keys) != len(dimensions):
+        # Search Analytics may omit the empty keys array for no-dimension
+        # aggregate rows. Non-empty dimension queries still require exact keys.
+        if not dimensions:
+            if keys not in (None, []):
+                raise ValueError("No-dimension aggregate row must not contain dimension keys")
+            keys = []
+        elif not isinstance(keys, list) or len(keys) != len(dimensions):
             raise ValueError("Generative AI row keys do not match requested dimensions")
         item = {name: keys[index] for index, name in enumerate(dimensions)}
         metrics = {}
