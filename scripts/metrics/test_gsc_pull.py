@@ -87,6 +87,21 @@ class GscGenerativeAiTests(unittest.TestCase):
         self.assertEqual(shaped[0]["ctr_pct"], 5.0)
         self.assertNotIn("position", shaped[0])
 
+    def test_no_dimension_aggregate_accepts_missing_or_empty_keys(self):
+        rows = [
+            {"clicks": 3, "impressions": 30, "ctr": 0.1},
+            {"keys": [], "clicks": 4, "impressions": 40, "ctr": 0.1},
+        ]
+        shaped = G.shape_generative_ai(rows, [])
+        self.assertEqual(len(shaped), 2)
+        self.assertEqual(shaped[0]["clicks"], 3)
+        self.assertEqual(shaped[1]["impressions"], 40)
+        with self.assertRaisesRegex(ValueError, "must not contain dimension keys"):
+            G.shape_generative_ai(
+                [{"keys": ["/unexpected"], "clicks": 1, "impressions": 1, "ctr": 1}],
+                [],
+            )
+
     def test_ai_shape_rejects_malformed_metrics(self):
         bad_rows = [
             {"keys": ["/x"], "clicks": 2, "impressions": 1, "ctr": 0.1},
