@@ -495,6 +495,24 @@ def inquiry_alert_latency():
     return out
 
 
+def outcome_goals():
+    """结果目标（R18 2026-12-15 起）：读 ops/goal-activation.json。
+
+    为什么必须进飞轮：活动 KPI（页数/收录/发稿）在 12-15 一周仍然全绿，
+    而周曝光 3910→3199、周点击 23→11 —— 飞轮不能用绿灯掩盖结果下滑。
+    """
+    p = os.path.join(WS, "ops", "goal-activation.json")
+    d = load(p, None)
+    if not d or not d.get("goals"):
+        return {"available": False}
+    return {"available": True, "as_of": d.get("as_of"), "window": d.get("window"),
+            "goals": {g.get("id"): {"metric": g.get("metric"), "value": g.get("value"),
+                                    "prev": g.get("prev"), "status": g.get("status"),
+                                    "stop_line": g.get("stop_line"),
+                                    "recovery_line": g.get("recovery_line")}
+                      for g in d.get("goals") or []}}
+
+
 def index_coverage():
     """收录覆盖（GSC URL Inspection API 结果，样本或全量）。
 
@@ -527,7 +545,22 @@ def index_coverage():
         return "full" in os.path.basename(path)
 
     full = [f for f in cand if is_full(f)] or sorted(cand, key=lambda f: os.path.getmtime(f))[-1:]
-    files = sorted(full, key=lambda f: os.path.getmtime(f))
+    # 2026-12-18 事故：3 条 spot-check 也写成 scope=full（restored3-20261218.json）→ 按 mtime 被当成
+    # 全站审计，KPI 在 100.0 与 66.7 之间跳。规则：sitemap_urls 必须 ≥ 最大候选的 90% 才算全站。
+    def _size(p):
+        x = load(p, None) or {}
+        return int(x.get("sitemap_urls") or x.get("inspected") or 0)
+    _ref = max([_size(p) for p in full] or [0])
+
+    def _self_ok(p):
+        x = load(p, None) or {}
+        tot = int(x.get("sitemap_urls") or 0)
+        insp = int(x.get("inspected") or 0)
+        # 站点 sitemap 因 noindex 从 414 缩到 313（2026-12-18）——所以不能要求 ≥ 历史最大，
+        # 只要求「不是小样本」：≥ 历史最大的 50%，且自己检查了本人 sitemap 的 ≥90%。
+        return tot > 0 and tot >= 0.5 * _ref and insp >= 0.9 * tot
+    _big = [p for p in full if _self_ok(p)]
+    files = sorted(_big or full, key=lambda f: os.path.getmtime(f))
     d = load(files[-1], None) or {}
     inspected = int(d.get("inspected") or 0)
     # 2026-12-07 事故：审计脚本换成新 schema（summary.by_verdict / results），旧读取只认
@@ -929,6 +962,7 @@ def snapshot():
         "non_en": non_english_demand(),
         "locale_organic": locale_organic(),
         "locale_ga4": ga4_locale_sessions(),
+        "outcome": outcome_goals(),
     }
     if org.get("impressions") and snap["sitemap_urls"]:
         snap["impressions_per_page_month"] = round(
@@ -984,6 +1018,11 @@ def compute_kpis(snap, state):
         "C.outreach_sent": ob.get("sent"),
         # 2026-11-25 用户批准 M1 重定义：外联看「有效动作」而不是冷邮件封数
         "C.outreach_actions": _outreach_actions_total(),
+        # 结果目标（R18 outcome-first）
+        "O1.weekly_impressions": ((snap.get("outcome") or {}).get("goals") or {}).get("O1", {}).get("value"),
+        "O2.weekly_clicks": ((snap.get("outcome") or {}).get("goals") or {}).get("O2", {}).get("value"),
+        "O3.ctr_pct": ((snap.get("outcome") or {}).get("goals") or {}).get("O3", {}).get("value"),
+        "O4.avg_position": ((snap.get("outcome") or {}).get("goals") or {}).get("O4", {}).get("value"),
         "C.outreach_reply_rate_pct": ob.get("reply_rate_pct"),
         "C.prospect_pool_ready": (snap.get("pool") or {}).get("ready"),
         "C.geo_cited": ((snap.get("geo_ai") or {}).get("cited")
