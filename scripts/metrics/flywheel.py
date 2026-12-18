@@ -933,6 +933,113 @@ def ga4_locale_sessions():
                 "reason": "%s: %s" % (type(e).__name__, str(e)[:150])}
 
 
+def ai_visibility_latest(daily_dir=None, now=None, max_age_hours=36):
+    """Load the newest AI visibility observation without merging measurement layers.
+
+    This is deliberately informational: it does not feed O1-O4, target status,
+    KPI gaps, or automatic action selection.
+    """
+    daily_dir = daily_dir or os.path.join(WS, "08-execution", "daily")
+    files = glob.glob(os.path.join(daily_dir, "ai-visibility-*.json"))
+    dated = []
+    for path in files:
+        match = re.search(r"ai-visibility-(\\d{8})\\.json$", os.path.basename(path))
+        if match:
+            dated.append((match.group(1), path))
+    if not dated:
+        return {"available": False, "freshness": "unknown",
+                "reason": "no_ai_visibility_snapshot"}
+    _, path = max(dated, key=lambda item: item[0])
+    payload = load(path, None)
+    if not isinstance(payload, dict):
+        return {"available": False, "freshness": "unknown",
+                "reason": "snapshot_unreadable", "source_file": os.path.basename(path)}
+
+    generated = payload.get("generated_at")
+    age_hours = None
+    freshness = "unknown"
+    try:
+        stamp = dt.datetime.fromisoformat(str(generated).replace("Z", "+00:00"))
+        if stamp.tzinfo is None:
+            stamp = stamp.replace(tzinfo=dt.timezone.utc)
+        else:
+            stamp = stamp.astimezone(dt.timezone.utc)
+        reference = now or dt.datetime.now(dt.timezone.utc)
+        if reference.tzinfo is None:
+            reference = reference.replace(tzinfo=dt.timezone.utc)
+        else:
+            reference = reference.astimezone(dt.timezone.utc)
+        age_hours = (reference - stamp).total_seconds() / 3600
+        freshness = ("future_timestamp" if age_hours < 0 else
+                     "fresh" if age_hours <= max_age_hours else "stale")
+    except (TypeError, ValueError):
+        freshness = "unknown"
+
+    ga4 = payload.get("ga4_ai_referrals") or {}
+    geo = payload.get("geo_citations") or {}
+    gsc = payload.get("gsc_generative_ai") or {}
+    surfaces = gsc.get("surfaces") if isinstance(gsc.get("surfaces"), dict) else {}
+
+    def surface_observation(value):
+        if not isinstance(value, dict):
+            return {"status": "missing", "metrics": None}
+        aggregate = value.get("summary_aggregate")
+        metrics = None
+        if isinstance(aggregate, dict) and aggregate.get("status") == "row_returned":
+            candidate = aggregate.get("metrics")
+            if isinstance(candidate, dict):
+                metrics = {
+                    key: candidate.get(key)
+                    for key in ("clicks", "impressions", "ctr_pct")
+                }
+        return {
+            "status": value.get("status", "unknown"),
+            "available": bool(value.get("available")),
+            "metrics": metrics,
+            "aggregation_basis": value.get("summary_aggregation_basis"),
+            "aggregation_type": (aggregate or {}).get("response_aggregation_type")
+                if isinstance(aggregate, dict) else None,
+            "errors": value.get("errors") or {},
+        }
+
+    return {
+        "available": True,
+        "usable": freshness == "fresh",
+        "freshness": freshness,
+        "snapshot_age_hours": round(age_hours, 2) if age_hours is not None else None,
+        "max_age_hours": max_age_hours,
+        "generated_at": generated,
+        "source_file": os.path.basename(path),
+        "window": payload.get("window"),
+        "ga4_ai_referrals": {
+            "available": bool(ga4.get("available")),
+            "sessions": ga4.get("sessions") if ga4.get("available") else None,
+            "users": ga4.get("users") if ga4.get("available") else None,
+        },
+        "external_geo_citations": {
+            "available": bool(geo.get("available")),
+            "engine": geo.get("engine"),
+            "checked": geo.get("checked"),
+            "cited": geo.get("cited"),
+            "citation_rate_pct": geo.get("citation_rate_pct"),
+            "checked_at": geo.get("checked_at"),
+        },
+        "google_generative_ai": {
+            "available": bool(gsc.get("available")),
+            "status": gsc.get("status", "unknown"),
+            "report_timezone": gsc.get("report_timezone"),
+            "pulled_at_report_tz": gsc.get("pulled_at_report_tz"),
+            "window": gsc.get("window"),
+            "surfaces": {
+                name: surface_observation(value)
+                for name, value in surfaces.items()
+            },
+        },
+        "layers_separate": True,
+        "decision_use": "observation_only; excluded from O1-O4 and KPI gap ranking",
+    }
+
+
 def snapshot():
     g = gsc_latest()
     org = {}
