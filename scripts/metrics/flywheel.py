@@ -943,7 +943,7 @@ def ai_visibility_latest(daily_dir=None, now=None, max_age_hours=36):
     files = glob.glob(os.path.join(daily_dir, "ai-visibility-*.json"))
     dated = []
     for path in files:
-        match = re.search(r"ai-visibility-(\\d{8})\\.json$", os.path.basename(path))
+        match = re.search(r"ai-visibility-(\d{8})\.json$", os.path.basename(path))
         if match:
             dated.append((match.group(1), path))
     if not dated:
