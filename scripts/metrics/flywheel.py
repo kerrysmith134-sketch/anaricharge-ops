@@ -975,9 +975,12 @@ def ai_visibility_latest(daily_dir=None, now=None, max_age_hours=36):
     except (TypeError, ValueError):
         freshness = "unknown"
 
-    ga4 = payload.get("ga4_ai_referrals") or {}
-    geo = payload.get("geo_citations") or {}
-    gsc = payload.get("gsc_generative_ai") or {}
+    ga4 = payload.get("ga4_ai_referrals")
+    geo = payload.get("geo_citations")
+    gsc = payload.get("gsc_generative_ai")
+    ga4 = ga4 if isinstance(ga4, dict) else {}
+    geo = geo if isinstance(geo, dict) else {}
+    gsc = gsc if isinstance(gsc, dict) else {}
     surfaces = gsc.get("surfaces") if isinstance(gsc.get("surfaces"), dict) else {}
 
     def surface_observation(value):
