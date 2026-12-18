@@ -21,7 +21,8 @@ from zoneinfo import ZoneInfo
 WS = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(WS, "scripts", "metrics"))
 
-PROPERTY_TZ = "America/Los_Angeles"
+REPORT_TZ = "America/Los_Angeles"
+PROPERTY_TZ = REPORT_TZ  # legacy alias; Search Console reporting is always PT
 GEO_AI_FILE = os.path.join(WS, "08-execution", "geo", "geo-citations-ai.json")
 GEO_HISTORY = os.path.join(WS, "08-execution", "geo", "geo-citations-ai-history.jsonl")
 
@@ -33,7 +34,7 @@ AI_SOURCE_RE = re.compile(
 
 
 def _pt_today():
-    return dt.datetime.now(ZoneInfo(PROPERTY_TZ)).date()
+    return dt.datetime.now(ZoneInfo(REPORT_TZ)).date()
 
 
 def ga4_ai_referrals(start, end):
@@ -124,6 +125,8 @@ def _ai_surface_summary(surface):
         "scope": surface.get("scope"),
         "requested_dimensions": surface.get("requested_dimensions", list(dimensions.keys())),
         "unsupported_dimensions": surface.get("unsupported_dimensions") or [],
+        "summary_aggregate": surface.get("summary_aggregate"),
+        "summary_aggregation_basis": surface.get("summary_aggregation_basis"),
         "page_dimension_returned_totals": surface.get("page_dimension_returned_totals"),
         "page_dimension_row_count": surface.get("page_dimension_row_count"),
         "page_dimension_totals_basis": surface.get("page_dimension_totals_basis"),
@@ -173,9 +176,13 @@ def gsc_generative_ai_status(snapshot_path=None):
         "window": payload.get("window", snapshot.get("window")),
         "snapshot_generated_at": snapshot.get("generated_at"),
         "collected_at": payload.get("collected_at"),
-        "pulled_at_property_tz": payload.get("pulled_at_property_tz"),
-        "property_today": payload.get("property_today"),
-        "property_tz": payload.get("property_tz"),
+        "report_timezone": payload.get("report_timezone", payload.get("property_tz", REPORT_TZ)),
+        "pulled_at_report_tz": payload.get("pulled_at_report_tz", payload.get("pulled_at_property_tz")),
+        "report_today": payload.get("report_today", payload.get("property_today")),
+        # Legacy aliases retained for older dashboard readers.
+        "pulled_at_property_tz": payload.get("pulled_at_property_tz", payload.get("pulled_at_report_tz")),
+        "property_today": payload.get("property_today", payload.get("report_today")),
+        "property_tz": payload.get("property_tz", payload.get("report_timezone", REPORT_TZ)),
         "data_state": payload.get("data_state", (snapshot.get("method") or {}).get("data_state")),
         "surfaces": summaries,
         "query_level_available": False,
@@ -190,9 +197,12 @@ def collect(start=None, end=None, gsc_snapshot_path=None):
     end = end or (today - dt.timedelta(days=2))
     start = start or (end - dt.timedelta(days=27))
     data = {
-        "generated_at": dt.datetime.now(ZoneInfo(PROPERTY_TZ)).isoformat(timespec="seconds"),
+        "generated_at": dt.datetime.now(ZoneInfo(REPORT_TZ)).isoformat(timespec="seconds"),
         "window": {"start": start.isoformat(), "end": end.isoformat(), "days": 28},
-        "method": {"property_tz": PROPERTY_TZ, "ga4": "G-MT63H5Q8EV",
+        "method": {
+            "report_timezone": REPORT_TZ,
+            "property_tz": REPORT_TZ,  # legacy alias
+            "ga4": "G-MT63H5Q8EV",
                    "note": "AI 可见度分层：GA4 AI 引荐会话、外部 GEO 引用抽样、Google 原生 Search Generative AI API。"},
         "ga4_ai_referrals": ga4_ai_referrals(start, end),
         "geo_citations": geo_citations(),
