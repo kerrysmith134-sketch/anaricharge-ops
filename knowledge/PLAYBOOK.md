@@ -157,14 +157,18 @@ python3 scripts/knowledge/cohort_batch2_candidates.py --top 12
 
 每日 GSC 原始数据由 `scripts/gsc_pull.py` 拉取时，会额外尝试 Search Analytics API 的 `scope=generativeAi`：
 - Surface 分开记录：`type=web`、`webMultimodal`、`discover`。
-- 维度按 surface 分开记录：web/webMultimodal = page/date/country/device；discover = page/date/country。Discover 的 device 记录在 `unsupported_dimensions`，不作为 API error。所有 surface 均不请求 query，不生成 position。
+- 每个 surface 先执行无维度汇总：web/webMultimodal 请求 `dimensions=[]` + `aggregationType=byProperty`，与 Search 报告属性级图表口径一致；Discover 的 API 不支持 `byProperty`，因此使用 `dimensions=[]` + `aggregationType=byPage`，并明确记录聚合口径。
+- 分维度请求：web/webMultimodal = page/date/country/device；discover = page/date/country。Discover 的 device 记录在 `unsupported_dimensions`，不作为 API error。所有 surface 均不请求 query，不生成 position。
+- 页面维度仍可能只返回 top rows；`page_dimension_returned_totals` 只作返回行合计。全站/Surface 汇总优先使用 `summary_aggregate.metrics`，并保留 `requested_aggregation_type` 与 `response_aggregation_type`。
+- 日期边界和 `first_incomplete_date` 固定按 Pacific Time (`America/Los_Angeles`)；`property_tz`、`property_today`、`pulled_at_property_tz` 是旧版兼容字段，不代表可配置的网站属性时区。
 - 使用同一数据窗口与 `dataState`，date 维度的 `first_incomplete_date` 原样保留。
 - 数据写入 raw snapshot 的 `generative_ai` 节点；daily dashboard 将它并入 AI visibility 报告。
 - 若要临时跳过新接口，可使用 `--skip-generative-ai`；标准 Web Search 查询应继续正常执行。
 
 **状态语义：**
-- `available`：API 请求成功且至少有一个 surface 返回行。
-- `no_rows_returned`：请求成功，但三个 surface 均没有返回行；不能解释成外部 LLM 引用为零。
+- `available`：至少一个 surface 的汇总或维度请求成功，且至少一个请求返回行。
+- `no_rows_returned`：三个 surface 的汇总和维度请求均成功，但都没有返回行；不能解释成外部 LLM 引用为零，也不能据此推断站点没有生成式 AI 曝光资格。
+- `summary_aggregate.status=row_returned`：汇总行真实返回；若为 `no_rows_returned`，汇总指标保持未知，不补零。
 - `partial`：部分维度/surface 成功，其他请求失败；逐项查看 errors。
 - `unavailable` / `auth_unavailable`：请求失败或没有有效 OAuth；未知，不可记 0。
 - `not_collected`：旧快照没有该节点；不能回填猜测。
