@@ -117,12 +117,12 @@ Google 于 2026-12-09 更新 Search Analytics API：新增可选 `scope=generati
 ### 必须保留的限制
 1. 这只衡量 Google Search / Discover 生成式 AI surface，不代表 ChatGPT、Claude、Perplexity 或其他第三方模型的引用。
 2. API 不返回单条 query，也不返回平均排名；Search Console Insights 的 AI query groups / impression share 是另一项 UI 能力，正在逐步开放，不得冒充 API 已支持。
-3. Search Analytics API 只返回 top rows，不能保证完整返回全部数据行；页面维度求和必须标为 returned-row aggregate，不能伪称权威全站总量。
-4. 空 rows、API error、auth failure、跳过采集、旧快照必须是不同状态。空 rows 按 API 说明表示该窗口没有返回 Generative AI impression 记录；它不是第三方 AI 引用率为零，也不能当作品牌整体没有 GEO 能见度。
-5. 使用 `dataState=all` 时，如果按 date 分组且包含未完成数据，API metadata 可带 `first_incomplete_date`；必须保留并标记 provisional 区间。T+2/T+3 读数应优先使用明确结束日期并保存 pull timestamp/property timezone。
+3. Search Analytics API 的维度表可能只返回 top rows；页面维度求和必须标为 returned-row aggregate，不能伪称权威全站总量。实现另做 `dimensions=[]` 汇总请求：Search 的 web/webMultimodal 使用 `aggregationType=byProperty`；Discover 不支持 `byProperty`，使用 `byPage` 并保留 `responseAggregationType`，不能把 Discover 口径冒充为 Search 属性级口径。
+4. 空 rows、API error、auth failure、跳过采集、旧快照必须是不同状态。空 rows 表示该具体 API 请求窗口没有返回记录，不能据此推断整个站点没有展示量、没有资格，或第三方 AI 引用率为零。
+5. GSC API 的 `startDate`、`endDate` 与 `first_incomplete_date` 固定按 Pacific Time (`America/Los_Angeles`)；时间戳保存 `report_timezone`、`pulled_at_report_tz`。旧 `property_tz` 字段仅作兼容别名。使用 `dataState=all` 且按 date 分组时，如果包含未完成数据，必须保留 `first_incomplete_date` 并标记 provisional 区间。
 
 ### Anari 实现状态
-- `scripts/gsc_pull.py` 新增独立 `generative_ai` 节点；按 surface 配置维度：web/webMultimodal 请求 page/date/country/device，discover 请求 page/date/country，device 记入 `unsupported_dimensions` 而不触发错误；使用 `startRow` 分页，AI rows 不生成 position 字段。
+- `scripts/gsc_pull.py` 新增独立 `generative_ai` 节点；各 surface 均有无维度汇总请求（Search 使用 byProperty，Discover 使用 byPage）和分维度请求；web/webMultimodal 请求 page/date/country/device，discover 请求 page/date/country，device 记入 `unsupported_dimensions`；使用 `startRow` 分页，AI rows 不生成 position 字段。
 - `scripts/metrics/ai_visibility.py` 将原先静态写死的 API unavailable 状态改为读取同一轮 GSC raw snapshot；GA4 AI-referral sessions、外部 GEO 引用抽样和 Google 原生 GenAI 数据保持分列。
 - Daily dashboard 将 raw GSC snapshot 路径传给 AI visibility collector；旧快照缺失新字段时标记 `not_collected`，不补零。
 - 当前这轮是代码与离线测试接入；尚未访问生产 OAuth secret，也未实际调用 Anari Search Console property。**是否获得权限、API 是否为此 property 返回数据、实际返回 rows 和 freshness 仍是待真实运行验收。**
