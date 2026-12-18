@@ -42,6 +42,9 @@ class GscGenerativeAiVisibilityTests(unittest.TestCase):
                 "property": "sc-domain:anaricharge.com",
                 "window": {"start": "2026-11-01", "end": "2026-11-30"},
                 "data_state": "all",
+                "report_timezone": "America/Los_Angeles",
+                "pulled_at_report_tz": "2026-12-17T01:00:00-08:00",
+                "report_today": "2026-12-17",
                 "pulled_at_property_tz": "2026-12-17T01:00:00-08:00",
                 "property_today": "2026-12-17",
                 "property_tz": "America/Los_Angeles",
@@ -50,6 +53,14 @@ class GscGenerativeAiVisibilityTests(unittest.TestCase):
                         "available": True, "status": "rows_returned", "type": "web",
                         "scope": "generativeAi", "position_available": False,
                         "query_level_available": False,
+                        "summary_aggregate": {
+                            "available": True, "status": "row_returned",
+                            "requested_aggregation_type": "byProperty",
+                            "response_aggregation_type": "byProperty",
+                            "row_count": 1,
+                            "metrics": {"clicks": 3, "impressions": 30, "ctr_pct": 10},
+                        },
+                        "summary_aggregation_basis": "byProperty",
                         "page_dimension_returned_totals": {"clicks": 2, "impressions": 20, "ctr_pct": 10,
                                                           "position": None},
                         "page_dimension_row_count": 1,
@@ -87,9 +98,14 @@ class GscGenerativeAiVisibilityTests(unittest.TestCase):
             result = A.gsc_generative_ai_status(path)
         self.assertTrue(result["available"])
         self.assertEqual(result["status"], "available")
+        self.assertEqual(result["report_timezone"], "America/Los_Angeles")
+        self.assertEqual(result["pulled_at_report_tz"], "2026-12-17T01:00:00-08:00")
+        self.assertEqual(result["report_today"], "2026-12-17")
         self.assertEqual(result["pulled_at_property_tz"], "2026-12-17T01:00:00-08:00")
         self.assertEqual(result["property_today"], "2026-12-17")
         self.assertEqual(result["property_tz"], "America/Los_Angeles")
+        self.assertEqual(result["surfaces"]["web"]["summary_aggregate"]["metrics"]["clicks"], 3)
+        self.assertEqual(result["surfaces"]["web"]["summary_aggregation_basis"], "byProperty")
         self.assertEqual(result["surfaces"]["web"]["page_dimension_returned_totals"]["clicks"], 2)
         self.assertEqual(result["surfaces"]["web"]["top_pages"][0]["page"],
                          "https://www.anaricharge.com/products/aquila")
@@ -112,8 +128,9 @@ class GscGenerativeAiVisibilityTests(unittest.TestCase):
                 "surfaces": {
                     "web": {
                         "available": False, "status": "unavailable",
-                        "errors": {"page": "HTTPError: 403 permission denied"},
-                        "dimensions": {}, "page_dimension_returned_totals": None, "page_dimension_row_count": None,
+                        "errors": {"summary_aggregate": "HTTPError: 403 permission denied"},
+                        "dimensions": {}, "summary_aggregate": None,
+                        "page_dimension_returned_totals": None, "page_dimension_row_count": None,
                     }
                 },
             },
