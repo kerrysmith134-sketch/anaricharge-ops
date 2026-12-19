@@ -239,3 +239,9 @@ docs_links 全存在 · date_consistency 52 文件 0 漂移 · 周检 **45 项**
 - D1 只读回放：`lead_lifecycle.py sync` → D1 2 条 · 回填 **attr_last 2 项** · 冲突 0；**SAQO 的 content_path/attr_first 仍空 → 无页面路径可回填**
 - 回填后 lead_priority：`/products/aquila` 1 SAL · (unknown) 1 SAQO · **P1_COMMERCIAL_PROOF 仍 0**
 - 报告 `knowledge/reports/2026-12-19-pr14-d1-replay-acceptance.md`
+
+## 2026-12-19 · Mission v1 实现包应用 + 验证（PR #20 Draft）
+- ZIP 6 文件应用到 `feat/mission-schema-validator-2026-12-19`（base c327cb4）→ commit `3e167c3` → push → **Draft PR #20**
+- 本地：43/43 tests OK · json.tool OK · bash -n OK · `local_ci.sh --ops-only` **全绿**（20261219-160219）· checksums OK · diff --check clean
+- GitHub Actions（PR #20）：Python 3.12 / 3.13 均 pass（run 50475370274）
+- 未合并（等独立 review）
