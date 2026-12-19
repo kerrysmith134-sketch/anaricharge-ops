@@ -313,5 +313,73 @@ class LeadPriorityTests(unittest.TestCase):
         paths = {r["path"] for r in out["content_path_feedback"]}
         self.assertEqual(paths, {"(unknown)"})
 
+    def test_last_touch_referrer_is_separate_from_content_path_feedback(self):
+        row = record(
+            "saqo-last-touch",
+            status="saqo",
+            qualification={key: True for key in P.QUAL_KEYS},
+            attr_first="",
+            attr_last=json.dumps({
+                "referrer": "https://www.anaricharge.com/about?utm_source=chatgpt.com",
+                "line": "C-organic",
+            }),
+            content_path="",
+            pipeline_value=80000,
+        )
+        out = P.build_feedback_report(
+            [row], as_of=dt.datetime(2026, 12, 19, tzinfo=dt.timezone.utc)
+        )
+
+        refs = {item["referrer_key"]: item for item in out["last_touch_referrer_feedback"]}
+        self.assertEqual(refs["/about"]["saqo_current"], 1)
+        self.assertEqual(refs["/about"]["pipeline_usd_confirmed"], 80000)
+        self.assertEqual(refs["/about"]["signal_type"], "referrer_path")
+        self.assertEqual(refs["/about"]["evidence_class"], "last_touch_referrer_only")
+        self.assertEqual(out["content_path_feedback"][0]["path"], "(unknown)")
+        self.assertEqual(out["current_saqo"], 1)
+        self.assertIn("must not be mapped", out["last_touch_interpretation"])
+
+    def test_last_touch_external_referrer_is_host_only_and_not_page_evidence(self):
+        row = record(
+            "external-last-touch",
+            attr_last='{"referrer":"https://chatgpt.com/share/private-path?token=secret"}',
+            content_path="",
+            attr_first="",
+        )
+        out = P.build_feedback_report(
+            [row], as_of=dt.datetime(2026, 12, 19, tzinfo=dt.timezone.utc)
+        )
+        refs = {item["referrer_key"]: item for item in out["last_touch_referrer_feedback"]}
+        self.assertIn("(external:chatgpt.com)", refs)
+        self.assertEqual(refs["(external:chatgpt.com)"]["signal_type"], "external_host")
+        self.assertNotIn("private-path", json.dumps(out["last_touch_referrer_feedback"]))
+        self.assertNotIn("token=secret", json.dumps(out["last_touch_referrer_feedback"]))
+        self.assertEqual(out["content_path_feedback"][0]["path"], "(unknown)")
+
+    def test_missing_last_touch_is_counted_as_unknown_not_dropped(self):
+        row = record("no-last-touch", attr_last="", content_path="", attr_first="")
+        out = P.build_feedback_report(
+            [row], as_of=dt.datetime(2026, 12, 19, tzinfo=dt.timezone.utc)
+        )
+        refs = {item["referrer_key"]: item for item in out["last_touch_referrer_feedback"]}
+        self.assertEqual(refs["(unknown)"]["records"], 1)
+        self.assertEqual(refs["(unknown)"]["signal_type"], "unknown")
+
+    def test_malformed_last_touch_referrer_is_invalid_not_report_fatal(self):
+        row = record(
+            "malformed-last-touch",
+            attr_last='{"referrer":"https://[invalid-ipv6"}',
+            content_path="",
+            attr_first="",
+        )
+        out = P.build_feedback_report(
+            [row], as_of=dt.datetime(2026, 12, 19, tzinfo=dt.timezone.utc)
+        )
+        refs = {item["referrer_key"]: item for item in out["last_touch_referrer_feedback"]}
+        self.assertEqual(refs["(invalid_source)"]["records"], 1)
+        self.assertEqual(refs["(invalid_source)"]["signal_type"], "invalid")
+        self.assertEqual(out["content_path_feedback"][0]["path"], "(unknown)")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

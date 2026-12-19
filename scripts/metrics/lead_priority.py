@@ -326,6 +326,32 @@ def _content_key(row):
     return key
 
 
+def _last_touch_referrer_key(row):
+    """Return a normalized last-touch referrer signal, separate from page-path evidence.
+
+    This field is useful for source diagnostics, but it is not a session content
+    path and must never be used to create page-family/topic attribution.
+    """
+    row = row or {}
+    last = row.get("attr_last")
+    if isinstance(last, str):
+        try:
+            last = json.loads(last) if last.strip() else {}
+        except (TypeError, ValueError):
+            last = {}
+    if not isinstance(last, dict):
+        return "(unknown)"
+    referrer = _txt(last.get("referrer"))
+    if not referrer:
+        return "(unknown)"
+    try:
+        return _path_key(referrer)
+    except ValueError:
+        # Malformed absolute URLs (for example, an invalid IPv6 authority)
+        # must not make the read-only feedback report fail for the whole ledger.
+        return "(invalid_source)"
+
+
 def _terminal_reason(row):
     if row.get("status") not in ("lost", "disqualified"):
         return ""
@@ -400,6 +426,9 @@ def build_feedback_report(records, days=90, as_of=None):
 
     by_project = _group(feedback_eligible, lambda r: "|".join(detect_products(r)) or "unclassified")
     by_content = _group(feedback_eligible, lambda r: _content_key(r))
+    by_last_touch_referrer = _group(
+        feedback_eligible, lambda r: _last_touch_referrer_key(r)
+    )
     losses = {}
     for row in feedback_eligible:
         reason = _terminal_reason(row)
@@ -423,6 +452,21 @@ def build_feedback_report(records, days=90, as_of=None):
         {"product_category": key, **value,
          "sample_status": "descriptive_only" if value["records"] < 5 else "counts_only_no_conversion_rate"}
         for key, value in by_project.items()
+    ]
+    last_touch_referrer_feedback = [
+        {
+            "referrer_key": key,
+            **value,
+            "signal_type": (
+                "unknown" if key == "(unknown)" else
+                "external_host" if key.startswith("(external:") else
+                "invalid" if key == "(invalid_source)" else
+                "referrer_path"
+            ),
+            "evidence_class": "last_touch_referrer_only",
+            "sample_status": "descriptive_only" if value["records"] < 5 else "counts_only_no_conversion_rate",
+        }
+        for key, value in by_last_touch_referrer.items()
     ]
     scored = [assess_lead(r) for r in recent]
     queue = [a for a in scored if a["priority"] not in (
@@ -453,6 +497,12 @@ def build_feedback_report(records, days=90, as_of=None):
         "segment_counts_may_overlap": True,
         "project_feedback": project_feedback,
         "content_path_feedback": content_feedback,
+        "last_touch_referrer_feedback": last_touch_referrer_feedback,
+        "last_touch_interpretation": (
+            "Last-touch referrer is a separate source-context signal. It does not prove "
+            "a page was viewed, does not replace content_path/first-touch evidence, and "
+            "must not be mapped to commercial page families or GSC topic coverage."
+        ),
         "lost_reasons": dict(sorted(losses.items(), key=lambda item: (-item[1], item[0]))),
         "priority_review_queue": queue[:20],
         "sample_policy": {"minimum_n_for_rate": 5, "conversion_rates": "not_computed",
