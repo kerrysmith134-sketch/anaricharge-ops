@@ -93,8 +93,8 @@ signals（D1 / GSC / 公开招标与新闻）
 5. 本轮仅候选研究；不外联、不写 D1/CRM、不改站、不花费、不触发 Provider。
 
 ## 12. Stage 1 运行记录（2026-12-19）
-- Candidate registry：`ops/research/senegal/2026-12-19-candidate-pool-v1.json`（27 个候选线索，8 个首轮人工复核对象；全部 `unverified`）。
+- Candidate registry：`ops/research/senegal/2026-12-19-candidate-pool-v1.json`（28 个候选线索、26 条来源记录，8 个首轮人工复核对象；全部 `unverified`）。
 - Pilot report：`knowledge/reports/2026-12-19-senegal-account-signal-pilot.md`。
-- 当前计数：27 candidate seeds / 0 human-verified dossiers / 0 validated Mission drafts。
-- UNDP Site #1 与 Site #2 两项公共充电枢纽采购均已过截止日期；仅作为规格/复制需求信号，不作为开放招标。
+- 当前计数：28 candidate seeds / 26 source records / 8 dossier review drafts / 0 human-verified dossiers / 0 validated Mission drafts。
+- UNDP Site #1 与 Site #2 两项公共充电枢纽采购均已过截止日期；仅作为规格/复制需求信号，不作为开放招标。\n- 新增 CETUD AMI C_PSMTES_038：EV 与充电基础设施标准咨询，2026-11-13 截止，已过期；CETUD 是标准/项目影响方，不是已证实的硬件买家。\n- SENELEC DP 12/2026 的顾问采购临时中标结果被二手采购结果页报告为 EDF International–Tactis（2026-10-22）；尚需官方最终结果确认。EDF–Tactis 单列为生态观察对象，不作为设备买家。\n- Arco Mobility 公司帖自述 6 周 Beta 超过 6,000 次充电、约 100,000 kWh、200+ 辆车和 180+ 驾驶者，并称下一步将开放公众充电；全部数据仍属公司自报。\n- 新增 11 条短摘录 SHA-256 归档：`ops/research/senegal/source-excerpts/2026-12-19-excerpt-archive-v1.json`；哈希仅绑定摘录本身，不是整页网页哈希。
 - 下一检查点：2027-01-02；若未达到至少 5 个 verified dossier，暂停扩张并复盘，不自动进入代码阶段。
