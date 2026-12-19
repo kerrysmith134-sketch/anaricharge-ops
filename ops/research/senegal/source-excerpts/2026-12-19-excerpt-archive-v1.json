@@ -2,7 +2,7 @@
   "schema_version": "anari.research.source_excerpt_archive.v1",
   "pilot_id": "SEN-PUBLIC-DC-FAST-2026-12",
   "captured_at": "2026-12-19T17:53:30+05:45",
-  "count": 10,
+  "count": 11,
   "records": [
     {
       "source_id": "SEN-E02",
@@ -133,6 +133,19 @@
       "hash_algorithm": "sha256",
       "hash_scope": "exact UTF-8 excerpt string only; not the complete source page",
       "excerpt_sha256": "43e6f7e9b4571464bd423fc5dff169849e25880a1270ce649a624f2539c9bde6"
+    },
+    {
+      "source_id": "SEN-E25",
+      "title": "PAPS official corporate website",
+      "url": "https://papslogistics.com/",
+      "grade": "B",
+      "excerpt": "Paps est une entreprise de transport et de logistique axée sur la technologie, qui propose des services de bout en bout.",
+      "capture_basis": "Verbatim excerpt from PAPS' official website.",
+      "fact_supported": "PAPS's official site identifies it as a technology-led logistics business, lists Senegal as a market and provides a public corporate contact route; it does not confirm the EV fleet MoU was executed.",
+      "captured_at": "2026-12-19T17:53:30+05:45",
+      "hash_algorithm": "sha256",
+      "hash_scope": "exact UTF-8 excerpt string only; not the complete source page",
+      "excerpt_sha256": "76103e102591a9741322f8a903c5b859b05ef31f4713019699190aaf859af32d"
     }
   ],
   "limitations": [
@@ -140,6 +153,7 @@
     "The SHA-256 digest binds only the exact UTF-8 excerpt string stored in each record.",
     "A hash does not establish truth, independence, legal-entity resolution, or source permanence.",
     "Grade C award and MoU reports require primary-source corroboration before dossier verification.",
-    "All associated dossiers remain unverified until the business owner completes review."
+    "All associated dossiers remain unverified until the business owner completes review.",
+    "PAPS corporate website confirms the business and public route, not vehicle delivery or DC charging demand."
   ]
 }
