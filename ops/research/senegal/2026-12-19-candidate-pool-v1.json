@@ -409,7 +409,7 @@
       "id": "SEN-003",
       "name": "JIWO SARL / CHARJE",
       "domain": "jiwo.sn",
-      "segment": "REGIONAL_INTEGRATOR",
+      "segment": "CPO",
       "motion": "CPO_integrator_platform",
       "priority": "P1_human_review",
       "score": {
