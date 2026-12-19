@@ -247,13 +247,19 @@ def _snapshot_value(value):
 
 
 def _snapshot_values_equal(left, right):
-    """Treat JSON object key order/whitespace as immaterial when comparing snapshots."""
+    """Compare JSON snapshots canonically without conflating bools and numbers."""
     try:
         left_value = json.loads(left)
         right_value = json.loads(right)
     except (TypeError, ValueError):
         return left == right
-    return left_value == right_value
+    # Python considers True == 1; JSON does not. Canonical serialization keeps
+    # JSON scalar types distinct while ignoring object key order and whitespace.
+    return json.dumps(
+        left_value, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+    ) == json.dumps(
+        right_value, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+    )
 
 
 def _record_attribution_conflict(rec, field, existing, incoming):
