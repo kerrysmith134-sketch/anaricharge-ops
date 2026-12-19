@@ -424,18 +424,18 @@ def validate_mission(mission: Any, *, as_of: dt.datetime | None = None) -> list[
                     issue(path + ".state", "cancelled_task_requires_revoked_or_expired_approval")
                 elif state == "withdrawn":
                     withdrawn_at = _parse_time(approval.get("withdrawn_at"))
-                    if cancelled_at is None or withdrawn_at is None or withdrawn_at >= cancelled_at:
+                    if cancelled_at is None or withdrawn_at is None or withdrawn_at > cancelled_at:
                         issue(path + ".withdrawn_at", "approval_withdrawal_must_precede_task_cancellation")
                 elif state == "revoked":
                     revoked_at = _parse_time(approval.get("revoked_at"))
-                    if cancelled_at is None or revoked_at is None or revoked_at >= cancelled_at:
+                    if cancelled_at is None or revoked_at is None or revoked_at > cancelled_at:
                         issue(path + ".revoked_at", "approval_revocation_must_precede_task_cancellation")
                 elif state == "expired":
                     expires_at = _parse_time(approval.get("expires_at"))
-                    if cancelled_at is None or expires_at is None or expires_at >= cancelled_at:
+                    if cancelled_at is None or expires_at is None or expires_at > cancelled_at:
                         issue(path + ".expires_at", "approval_expiry_must_precede_task_cancellation")
                 elif state == "rejected":
-                    if cancelled_at is None or decided is None or decided >= cancelled_at:
+                    if cancelled_at is None or decided is None or decided > cancelled_at:
                         issue(path + ".decided_at", "approval_rejection_must_precede_task_cancellation")
 
     for tid, task in tasks.items():

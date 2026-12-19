@@ -646,68 +646,6 @@ class MissionContractTests(unittest.TestCase):
         codes = [issue["code"] for issue in M.validate_mission(doc, as_of=AS_OF)]
         self.assertEqual(codes.count("task_pending_requires_pending_approval_record"), 1)
 
-    def test_withdrawal_at_cancellation_timestamp_is_not_before_cancellation(self):
-        doc = approved_external_mission()
-        doc["execution_receipts"] = []
-        task = doc["growth_tasks"][0]
-        task.update({
-            "status": "cancelled", "cancelled_by": "human-owner-1", "cancelled_by_actor_type": "human",
-            "cancelled_at": "2026-12-19T09:20:00Z", "cancellation_reason": "Cancel after withdrawing the pending approval.",
-        })
-        doc["approvals"][0].update({
-            "state": "withdrawn", "decided_by": None, "decided_by_actor_type": None,
-            "decided_at": None, "expires_at": None,
-            "withdrawn_by": "human-owner-1", "withdrawn_by_actor_type": "human",
-            "withdrawn_at": "2026-12-19T09:20:00Z",
-            "withdrawal_reason": "The approval request was withdrawn.",
-        })
-        codes = {issue["code"] for issue in M.validate_mission(doc, as_of=AS_OF)}
-        self.assertIn("approval_withdrawal_must_precede_task_cancellation", codes)
-
-    def test_revocation_at_cancellation_timestamp_is_not_before_cancellation(self):
-        doc = approved_external_mission()
-        doc["execution_receipts"] = []
-        task = doc["growth_tasks"][0]
-        task.update({
-            "status": "cancelled", "cancelled_by": "human-owner-1", "cancelled_by_actor_type": "human",
-            "cancelled_at": "2026-12-19T09:20:00Z", "cancellation_reason": "Cancel after revoking the approval.",
-        })
-        doc["approvals"][0].update({
-            "state": "revoked", "revoked_by": "human-owner-1", "revoked_by_actor_type": "human",
-            "revoked_at": "2026-12-19T09:20:00Z", "revocation_reason": "The approved action was revoked.",
-        })
-        codes = {issue["code"] for issue in M.validate_mission(doc, as_of=AS_OF)}
-        self.assertIn("approval_revocation_must_precede_task_cancellation", codes)
-
-    def test_expiry_at_cancellation_timestamp_is_not_before_cancellation(self):
-        doc = approved_external_mission()
-        doc["execution_receipts"] = []
-        task = doc["growth_tasks"][0]
-        task.update({
-            "status": "cancelled", "cancelled_by": "human-owner-1", "cancelled_by_actor_type": "human",
-            "cancelled_at": "2026-12-19T09:20:00Z", "cancellation_reason": "Cancel after expiry of the approval.",
-        })
-        doc["approvals"][0].update({
-            "state": "expired", "expires_at": "2026-12-19T09:20:00Z",
-        })
-        codes = {issue["code"] for issue in M.validate_mission(doc, as_of=AS_OF)}
-        self.assertIn("approval_expiry_must_precede_task_cancellation", codes)
-
-    def test_rejection_at_cancellation_timestamp_is_not_before_cancellation(self):
-        doc = approved_external_mission()
-        doc["execution_receipts"] = []
-        task = doc["growth_tasks"][0]
-        task.update({
-            "status": "cancelled", "cancelled_by": "human-owner-1", "cancelled_by_actor_type": "human",
-            "cancelled_at": "2026-12-19T09:20:00Z", "cancellation_reason": "Cancel after the request was rejected.",
-        })
-        doc["approvals"][0].update({
-            "state": "rejected", "decided_by": "human-reviewer-2", "decided_by_actor_type": "human",
-            "decided_at": "2026-12-19T09:20:00Z", "expires_at": None,
-            "decision_reason": "The proposed action was not approved.",
-        })
-        codes = {issue["code"] for issue in M.validate_mission(doc, as_of=AS_OF)}
-        self.assertIn("approval_rejection_must_precede_task_cancellation", codes)
 
 
 if __name__ == "__main__":

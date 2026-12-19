@@ -10,7 +10,7 @@
 #           (= scripts/tools/verify-gates.sh，它已覆盖并更多)
 #           + tests/lead-capture-worker.test.js（若存在，PR #59 起）
 #   运营仓: .github/workflows/ops-seo-tests.yml 的 unittest
-#           + .github/workflows/brevo-crm-regression.yml 的两个测试脚本
+#           + .github/workflows/brevo-crm-regression.yml 的测试脚本
 #
 # 用法:
 #   bash scripts/tools/local_ci.sh              # 两仓都跑
@@ -60,7 +60,7 @@ if [ "$MODE" != "site" ]; then
   # 2026-12-15：compileall 会往 ~/Library/Caches 写 pyc —— 沙箱下 PermissionError。改 py_compile（写工作区内 __pycache__）
   export PYTHONPYCACHEPREFIX="$(mktemp -d)"   # 不然 macOS python 写 ~/Library/Caches 被沙箱拒
   run "ops: py_compile" 4 python3 -m py_compile scripts/metrics/growth_trend.py scripts/ops/workflow_run.py scripts/metrics/brevo_crm.py scripts/metrics/lead_lifecycle.py scripts/metrics/mission_contract.py
-  run "ops: unittest (growth/workflow/brevo/lead)" 12 \
+  run "ops: unittest (growth/workflow/brevo/lead/mission)" 12 \
     python3 -m unittest scripts.metrics.test_growth_trend scripts.ops.test_workflow_run scripts.metrics.test_brevo_crm scripts.metrics.test_lead_lifecycle scripts.metrics.test_mission_contract
 fi
 
