@@ -290,6 +290,29 @@ class LifecycleLedgerIntegrityTests(unittest.TestCase):
             self.assertEqual(L.cmd_sync(Namespace()), 0)
         self.assertEqual(len(L.load()["sid-attribution-conflict"]["attribution_conflicts"]), 2)
 
+    def test_sync_normalizes_legacy_empty_json_attribution_values(self):
+        for empty_value in ('[]', '{}', 'null', '""'):
+            with self.subTest(empty_value=empty_value):
+                self.put(record(
+                    submission_id="sid-empty-normalized",
+                    attr_first=empty_value,
+                    attr_last=empty_value,
+                    content_path=empty_value,
+                ))
+                rows = [{
+                    "submission_id": "sid-empty-normalized",
+                    "status": "stored",
+                    "attr_first": None,
+                    "attr_last": None,
+                    "content_path": None,
+                }]
+                with patch.object(L, "d1_submissions", return_value=rows):
+                    self.assertEqual(L.cmd_sync(Namespace()), 0)
+                saved = L.load()["sid-empty-normalized"]
+                self.assertEqual(saved["attr_first"], "")
+                self.assertEqual(saved["attr_last"], "")
+                self.assertEqual(saved["content_path"], "")
+
     def test_sync_keeps_unknown_when_d1_attribution_is_absent(self):
         original = record(
             submission_id="sid-attribution-unknown",
