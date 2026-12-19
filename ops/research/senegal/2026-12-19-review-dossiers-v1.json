@@ -311,10 +311,11 @@
         "Local commissioning, service and monitoring partnership"
       ],
       "public_route": {
-        "type": "official corporate website and contact page",
-        "url": "https://www.agtemotors.com/",
-        "status": "public route and Dakar business address published; exact general mailbox not captured",
-        "note": "No individual contact details copied."
+        "type": "official corporate contact page",
+        "url": "https://www.agtemotors.com/contact.html",
+        "status": "public company email and contact form confirmed on official page",
+        "note": "Only general company mailbox captured; no staff or personal contact data stored.",
+        "email": "contact@agtemotors.com"
       },
       "primary_unknowns": [
         "Actual commissioned site list and charger ratings",
@@ -388,10 +389,10 @@
         "Charging operations, payment and maintenance"
       ],
       "public_route": {
-        "type": "official company contact page",
-        "url": "https://senegalgreenmobility.com/",
+        "type": "official corporate contact page",
+        "url": "https://senegalgreenmobility.com/contactez-nous/",
         "email": "info@senegalgreenmobility.com",
-        "status": "public corporate mailbox and contact form visible on official site"
+        "status": "public company mailbox and website contact form confirmed"
       },
       "primary_unknowns": [
         "Registered entity number and ownership",
@@ -532,9 +533,10 @@
         "Solar+BESS only if measured depot load/grid limits show a need"
       ],
       "public_route": {
-        "type": "official corporate website and contact route",
-        "url": "https://papslogistics.com/",
-        "status": "official site and contact navigation available; route not tested"
+        "type": "official corporate contact page",
+        "url": "https://papslogistics.com/contact/",
+        "status": "public contact form confirmed; Senegal office address is published on page",
+        "note": "No personal email or phone captured."
       },
       "primary_unknowns": [
         "MoU execution and delivered van count/specification",
@@ -605,9 +607,11 @@
         "Public procurement packages / technical specifications"
       ],
       "public_route": {
-        "type": "official institutional website and public procurement route",
-        "url": "https://cetud.sn/",
-        "status": "official institutional website and public AMI published; submission deadline expired"
+        "type": "official institutional contact page",
+        "url": "https://cetud.sn/contact/",
+        "status": "institutional contact form, organisation mailbox and Dakar office address confirmed",
+        "email": "cetud@cetud.sn",
+        "note": "Use only the institutional route; no personal official email from the expired AMI copied."
       },
       "primary_unknowns": [
         "Awarded consultant and current state of work",
