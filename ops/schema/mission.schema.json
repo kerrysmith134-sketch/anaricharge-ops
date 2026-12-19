@@ -1,0 +1,1636 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:anaricharge:mission:1.0",
+  "title": "AnariCharge Growth Mission",
+  "description": "Evidence-backed growth mission contract. Cross-record references, approval binding and execution safety are enforced by scripts/metrics/mission_contract.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "mission_id",
+    "status",
+    "created_at",
+    "updated_at",
+    "owner_id",
+    "objective",
+    "account",
+    "evidence",
+    "growth_tasks",
+    "approvals",
+    "execution_receipts",
+    "commercial_result"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "mission_id": {
+      "type": "string",
+      "pattern": "^MSN-[A-Z0-9][A-Z0-9_-]{3,59}$"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "ready",
+        "pending_approval",
+        "approved",
+        "executing",
+        "completed",
+        "blocked",
+        "cancelled",
+        "failed"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "owner_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 2000
+    },
+    "account": {
+      "$ref": "#/$defs/account"
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 500,
+      "items": {
+        "$ref": "#/$defs/evidence"
+      }
+    },
+    "growth_tasks": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 200,
+      "items": {
+        "$ref": "#/$defs/task"
+      }
+    },
+    "approvals": {
+      "type": "array",
+      "maxItems": 500,
+      "items": {
+        "$ref": "#/$defs/approval"
+      }
+    },
+    "execution_receipts": {
+      "type": "array",
+      "maxItems": 1000,
+      "items": {
+        "$ref": "#/$defs/receipt"
+      }
+    },
+    "commercial_result": {
+      "$ref": "#/$defs/commercial_result"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "ready",
+              "pending_approval",
+              "approved",
+              "executing",
+              "completed"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "evidence": {
+            "contains": {
+              "properties": {
+                "verification_status": {
+                  "const": "verified"
+                }
+              },
+              "required": [
+                "verification_status"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "completed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "growth_tasks": {
+            "items": {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "completed",
+                    "cancelled"
+                  ]
+                }
+              },
+              "required": [
+                "status"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "account": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "account_id",
+        "name",
+        "segment",
+        "markets",
+        "verification_status",
+        "evidence_ids"
+      ],
+      "properties": {
+        "account_id": {
+          "type": "string",
+          "pattern": "^ACC-[A-Z0-9][A-Z0-9_-]{2,59}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "domain": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-z0-9.-]+$"
+        },
+        "segment": {
+          "enum": [
+            "CPO",
+            "EPC",
+            "FLEET_OPERATOR",
+            "REGIONAL_INTEGRATOR",
+            "DISTRIBUTOR",
+            "ENERGY_COMPANY",
+            "PROJECT_OWNER",
+            "OTHER"
+          ]
+        },
+        "markets": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 50,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          }
+        },
+        "verification_status": {
+          "enum": [
+            "unverified",
+            "verified",
+            "disputed"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^EV-[A-Z0-9][A-Z0-9_-]{2,59}$"
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_id",
+        "evidence_type",
+        "source_ref",
+        "captured_at",
+        "title",
+        "observation",
+        "sha256",
+        "verification_status",
+        "classification"
+      ],
+      "properties": {
+        "evidence_id": {
+          "type": "string",
+          "pattern": "^EV-[A-Z0-9][A-Z0-9_-]{2,59}$"
+        },
+        "evidence_type": {
+          "enum": [
+            "tender_notice",
+            "company_website",
+            "press_release",
+            "public_registry",
+            "customer_provided",
+            "first_party",
+            "official_document",
+            "other"
+          ]
+        },
+        "source_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "source_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "captured_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "published_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "observation": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 2000
+        },
+        "excerpt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 500
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "verification_status": {
+          "enum": [
+            "unverified",
+            "verified",
+            "rejected"
+          ]
+        },
+        "verified_by": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "verified_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "classification": {
+          "enum": [
+            "public",
+            "customer_provided",
+            "internal"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "verification_status": {
+                "const": "verified"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "verified_by",
+              "verified_at"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "verification_status": {
+                "enum": [
+                  "unverified",
+                  "rejected"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "verified_by": {
+                "type": "null"
+              },
+              "verified_at": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "task_id",
+        "task_type",
+        "action_class",
+        "channel",
+        "status",
+        "owner_id",
+        "objective",
+        "evidence_ids",
+        "acceptance_criteria",
+        "requires_approval",
+        "policy_gate",
+        "approval_ids"
+      ],
+      "properties": {
+        "task_id": {
+          "type": "string",
+          "pattern": "^TSK-[A-Z0-9][A-Z0-9_-]{2,59}$"
+        },
+        "task_type": {
+          "enum": [
+            "research",
+            "account_qualification",
+            "opportunity_brief",
+            "email_draft",
+            "email_send",
+            "form_submit",
+            "social_publish",
+            "content_refresh",
+            "paid_campaign",
+            "crm_update",
+            "follow_up",
+            "other"
+          ]
+        },
+        "action_class": {
+          "enum": [
+            "internal_only",
+            "draft_only",
+            "external_action",
+            "data_write"
+          ]
+        },
+        "channel": {
+          "enum": [
+            "internal",
+            "email",
+            "web_form",
+            "linkedin",
+            "website",
+            "crm",
+            "paid_media",
+            "other"
+          ]
+        },
+        "status": {
+          "enum": [
+            "planned",
+            "in_progress",
+            "pending_approval",
+            "approved",
+            "executing",
+            "completed",
+            "blocked",
+            "cancelled",
+            "failed"
+          ]
+        },
+        "owner_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "objective": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1000
+        },
+        "evidence_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^EV-[A-Z0-9][A-Z0-9_-]{2,59}$"
+          }
+        },
+        "acceptance_criteria": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1000
+        },
+        "requires_approval": {
+          "type": "boolean"
+        },
+        "policy_gate": {
+          "enum": [
+            "not_applicable",
+            "pending_review",
+            "cleared",
+            "blocked"
+          ]
+        },
+        "approval_ids": {
+          "type": "array",
+          "maxItems": 100,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^APR-[A-Z0-9][A-Z0-9_-]{2,59}$"
+          }
+        },
+        "action_payload_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "approval_scope": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 10,
+          "maxLength": 1000
+        },
+        "cancelled_by": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "cancelled_by_actor_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "human",
+            null
+          ]
+        },
+        "cancelled_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "cancellation_reason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 5,
+          "maxLength": 1000
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "action_class": {
+                "enum": [
+                  "external_action",
+                  "data_write"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "requires_approval": {
+                "const": true
+              }
+            },
+            "required": [
+              "action_payload_sha256",
+              "approval_scope"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "task_type": {
+                "enum": [
+                  "email_send",
+                  "form_submit",
+                  "social_publish",
+                  "paid_campaign",
+                  "crm_update",
+                  "content_refresh"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "requires_approval": {
+                "const": true
+              }
+            },
+            "required": [
+              "action_payload_sha256",
+              "approval_scope"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "requires_approval": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "action_payload_sha256",
+              "approval_scope"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "approved",
+                  "executing",
+                  "completed"
+                ]
+              },
+              "requires_approval": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "policy_gate": {
+                "const": "cleared"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "approved",
+                  "executing"
+                ]
+              },
+              "requires_approval": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "action_payload_sha256",
+              "approval_scope"
+            ],
+            "properties": {
+              "policy_gate": {
+                "const": "cleared"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "cancelled"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "cancelled_by",
+              "cancelled_by_actor_type",
+              "cancelled_at",
+              "cancellation_reason"
+            ],
+            "properties": {
+              "cancelled_by": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "cancelled_by_actor_type": {
+                "const": "human"
+              },
+              "cancelled_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "cancellation_reason": {
+                "type": "string",
+                "minLength": 5,
+                "maxLength": 1000
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "not": {
+                  "const": "cancelled"
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "cancelled_by": {
+                "type": "null"
+              },
+              "cancelled_by_actor_type": {
+                "type": "null"
+              },
+              "cancelled_at": {
+                "type": "null"
+              },
+              "cancellation_reason": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "approval_id",
+        "task_id",
+        "state",
+        "requested_by",
+        "requested_at",
+        "scope",
+        "payload_sha256"
+      ],
+      "properties": {
+        "approval_id": {
+          "type": "string",
+          "pattern": "^APR-[A-Z0-9][A-Z0-9_-]{2,59}$"
+        },
+        "task_id": {
+          "type": "string",
+          "pattern": "^TSK-[A-Z0-9][A-Z0-9_-]{2,59}$"
+        },
+        "state": {
+          "enum": [
+            "pending",
+            "approved",
+            "rejected",
+            "revoked",
+            "expired",
+            "withdrawn"
+          ]
+        },
+        "requested_by": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "requested_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "decided_by": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "decided_by_actor_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "human",
+            null
+          ]
+        },
+        "decided_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "expires_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1000
+        },
+        "payload_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "decision_reason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 1000
+        },
+        "revoked_by": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "revoked_by_actor_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "human",
+            null
+          ]
+        },
+        "revoked_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "revocation_reason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 5,
+          "maxLength": 1000
+        },
+        "withdrawn_by": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "withdrawn_by_actor_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "human",
+            null
+          ]
+        },
+        "withdrawn_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "withdrawal_reason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 5,
+          "maxLength": 1000
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "pending"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "decided_by": {
+                "type": "null"
+              },
+              "decided_by_actor_type": {
+                "type": "null"
+              },
+              "decided_at": {
+                "type": "null"
+              },
+              "expires_at": {
+                "type": "null"
+              },
+              "revoked_by": {
+                "type": "null"
+              },
+              "revoked_by_actor_type": {
+                "type": "null"
+              },
+              "revoked_at": {
+                "type": "null"
+              },
+              "revocation_reason": {
+                "type": "null"
+              },
+              "withdrawn_by": {
+                "type": "null"
+              },
+              "withdrawn_by_actor_type": {
+                "type": "null"
+              },
+              "withdrawn_at": {
+                "type": "null"
+              },
+              "withdrawal_reason": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "approved"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "decided_by",
+              "decided_by_actor_type",
+              "decided_at",
+              "expires_at"
+            ],
+            "properties": {
+              "decided_by_actor_type": {
+                "const": "human"
+              },
+              "revoked_at": {
+                "type": "null"
+              },
+              "revoked_by": {
+                "type": "null"
+              },
+              "revoked_by_actor_type": {
+                "type": "null"
+              },
+              "revocation_reason": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "rejected"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "decided_by",
+              "decided_by_actor_type",
+              "decided_at",
+              "decision_reason"
+            ],
+            "properties": {
+              "decided_by_actor_type": {
+                "const": "human"
+              },
+              "expires_at": {
+                "type": "null"
+              },
+              "decision_reason": {
+                "type": "string",
+                "minLength": 5
+              },
+              "revoked_by": {
+                "type": "null"
+              },
+              "revoked_by_actor_type": {
+                "type": "null"
+              },
+              "revoked_at": {
+                "type": "null"
+              },
+              "revocation_reason": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "revoked"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "decided_by",
+              "decided_by_actor_type",
+              "decided_at",
+              "expires_at",
+              "revoked_by",
+              "revoked_by_actor_type",
+              "revoked_at",
+              "revocation_reason"
+            ],
+            "properties": {
+              "decided_by_actor_type": {
+                "const": "human"
+              },
+              "revoked_by_actor_type": {
+                "const": "human"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "expired"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "decided_by",
+              "decided_by_actor_type",
+              "decided_at",
+              "expires_at"
+            ],
+            "properties": {
+              "decided_by_actor_type": {
+                "const": "human"
+              },
+              "revoked_at": {
+                "type": "null"
+              },
+              "revoked_by": {
+                "type": "null"
+              },
+              "revoked_by_actor_type": {
+                "type": "null"
+              },
+              "revocation_reason": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "withdrawn"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "withdrawn_by",
+              "withdrawn_by_actor_type",
+              "withdrawn_at",
+              "withdrawal_reason"
+            ],
+            "properties": {
+              "decided_by": {
+                "type": "null"
+              },
+              "decided_by_actor_type": {
+                "type": "null"
+              },
+              "decided_at": {
+                "type": "null"
+              },
+              "expires_at": {
+                "type": "null"
+              },
+              "decision_reason": {
+                "type": "null"
+              },
+              "revoked_by": {
+                "type": "null"
+              },
+              "revoked_by_actor_type": {
+                "type": "null"
+              },
+              "revoked_at": {
+                "type": "null"
+              },
+              "revocation_reason": {
+                "type": "null"
+              },
+              "withdrawn_by": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "withdrawn_by_actor_type": {
+                "const": "human"
+              },
+              "withdrawn_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "withdrawal_reason": {
+                "type": "string",
+                "minLength": 5,
+                "maxLength": 1000
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "not": {
+                  "enum": [
+                    "pending",
+                    "withdrawn"
+                  ]
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "withdrawn_by": {
+                "type": "null"
+              },
+              "withdrawn_by_actor_type": {
+                "type": "null"
+              },
+              "withdrawn_at": {
+                "type": "null"
+              },
+              "withdrawal_reason": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "receipt_id",
+        "task_id",
+        "approval_id",
+        "action",
+        "status",
+        "provider",
+        "actor_id",
+        "idempotency_key",
+        "payload_sha256",
+        "executed_at"
+      ],
+      "properties": {
+        "receipt_id": {
+          "type": "string",
+          "pattern": "^RCT-[A-Z0-9][A-Z0-9_-]{2,59}$"
+        },
+        "task_id": {
+          "type": "string",
+          "pattern": "^TSK-[A-Z0-9][A-Z0-9_-]{2,59}$"
+        },
+        "approval_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^APR-[A-Z0-9][A-Z0-9_-]{2,59}$"
+        },
+        "action": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "status": {
+          "enum": [
+            "accepted",
+            "delivered",
+            "succeeded",
+            "failed",
+            "bounced",
+            "rejected",
+            "timed_out",
+            "unknown"
+          ]
+        },
+        "provider": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "actor_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "idempotency_key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "payload_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "executed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "provider_event_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 256
+        },
+        "http_status": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 100,
+          "maximum": 599
+        },
+        "response_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "commercial_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stage",
+        "source_system",
+        "source_record_id",
+        "updated_at",
+        "qualification"
+      ],
+      "properties": {
+        "stage": {
+          "enum": [
+            "unknown",
+            "new",
+            "mql",
+            "sal",
+            "saqo",
+            "quoted",
+            "won",
+            "lost",
+            "disqualified"
+          ]
+        },
+        "source_system": {
+          "enum": [
+            "unknown",
+            "d1",
+            "lifecycle_ledger",
+            "brevo_crm",
+            "human_verified",
+            "imported"
+          ]
+        },
+        "source_record_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "verified_by": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "verified_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "qualification": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "real_contact",
+            "icp",
+            "market",
+            "need",
+            "trigger",
+            "accepted"
+          ],
+          "properties": {
+            "real_contact": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "icp": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "market": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "need": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "trigger": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "accepted": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          }
+        },
+        "pipeline_value": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "amount",
+            "currency",
+            "valuation_status"
+          ],
+          "properties": {
+            "amount": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "exclusiveMinimum": 0
+            },
+            "currency": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^[A-Z]{3}$"
+            },
+            "valuation_status": {
+              "enum": [
+                "unknown",
+                "estimated",
+                "confirmed"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "valuation_status": {
+                    "const": "unknown"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "amount": {
+                    "type": "null"
+                  },
+                  "currency": {
+                    "type": "null"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "valuation_status": {
+                    "enum": [
+                      "estimated",
+                      "confirmed"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "amount": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "currency": {
+                    "type": "string",
+                    "pattern": "^[A-Z]{3}$"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "close_reason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 5,
+          "maxLength": 1000
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "stage": {
+                "enum": [
+                  "saqo",
+                  "quoted",
+                  "won"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "verified_by",
+              "verified_at",
+              "pipeline_value"
+            ],
+            "properties": {
+              "qualification": {
+                "properties": {
+                  "real_contact": {
+                    "const": true
+                  },
+                  "icp": {
+                    "const": true
+                  },
+                  "market": {
+                    "const": true
+                  },
+                  "need": {
+                    "const": true
+                  },
+                  "trigger": {
+                    "const": true
+                  },
+                  "accepted": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "stage": {
+                "enum": [
+                  "quoted",
+                  "won"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "pipeline_value": {
+                "properties": {
+                  "valuation_status": {
+                    "const": "confirmed"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "stage": {
+                "const": "lost"
+              },
+              "pipeline_value": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "pipeline_value"
+            ]
+          },
+          "then": {
+            "required": [
+              "verified_by",
+              "verified_at"
+            ],
+            "properties": {
+              "qualification": {
+                "properties": {
+                  "real_contact": {
+                    "const": true
+                  },
+                  "icp": {
+                    "const": true
+                  },
+                  "market": {
+                    "const": true
+                  },
+                  "need": {
+                    "const": true
+                  },
+                  "trigger": {
+                    "const": true
+                  },
+                  "accepted": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "stage": {
+                "const": "disqualified"
+              },
+              "pipeline_value": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "pipeline_value"
+            ]
+          },
+          "then": {
+            "properties": {
+              "pipeline_value": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "stage": {
+                "enum": [
+                  "lost",
+                  "disqualified"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "close_reason"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "stage": {
+                "enum": [
+                  "saqo",
+                  "quoted",
+                  "won"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source_system": {
+                "not": {
+                  "const": "unknown"
+                }
+              },
+              "source_record_id": {
+                "not": {
+                  "enum": [
+                    "",
+                    "not-linked",
+                    "unknown"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
