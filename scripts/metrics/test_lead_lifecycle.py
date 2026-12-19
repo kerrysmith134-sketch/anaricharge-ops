@@ -45,6 +45,21 @@ def add_record_in_process(ledger_path, submission_id):
 
 
 class LifecycleLedgerIntegrityTests(unittest.TestCase):
+    def test_snapshot_json_comparison_preserves_json_types(self):
+        self.assertFalse(L._snapshot_values_equal("true", "1"))
+        self.assertFalse(
+            L._snapshot_values_equal('{"nested":[true]}', '{"nested":[1]}')
+        )
+        self.assertTrue(
+            L._snapshot_values_equal(
+                '{"b":2, "a":1}', '{"a":1,"b":2}'
+            )
+        )
+        self.assertFalse(L._snapshot_values_equal('["a","b"]', '["b","a"]'))
+        self.assertTrue(L._snapshot_values_equal("not-json", "not-json"))
+        self.assertFalse(L._snapshot_values_equal("not-json", "other"))
+
+
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.ledger_path = os.path.join(self.tmp.name, "lifecycle.jsonl")
