@@ -2,7 +2,7 @@
   "schema_version": "anari.research.source_excerpt_archive.v1",
   "pilot_id": "SEN-PUBLIC-DC-FAST-2026-12",
   "captured_at": "2026-12-19T17:53:30+05:45",
-  "count": 11,
+  "count": 15,
   "records": [
     {
       "source_id": "SEN-E02",
@@ -146,6 +146,62 @@
       "hash_algorithm": "sha256",
       "hash_scope": "exact UTF-8 excerpt string only; not the complete source page",
       "excerpt_sha256": "76103e102591a9741322f8a903c5b859b05ef31f4713019699190aaf859af32d"
+    },
+    {
+      "source_id": "SEN-E27",
+      "title": "JIWO Charje official history and network milestones",
+      "url": "https://www.charje.online/fr/about",
+      "grade": "B",
+      "excerpt": "Extension de notre réseau à 10 bornes à travers Dakar, rendant la recharge VE plus accessible.",
+      "capture_basis": "Verbatim company-site timeline excerpt under the March 2023 ten-station milestone.",
+      "fact_supported": "JIWO Charje reports ten chargers across Dakar by March 2023.",
+      "captured_at": null,
+      "captured_on": "2026-12-19",
+      "hash_algorithm": "sha256",
+      "hash_scope": "exact UTF-8 excerpt string only; not the complete source page",
+      "excerpt_sha256": "98aaa7ea5bf093ed85f608291212c0a32c7e4e145668e5e3c592805caf0fb816"
+    },
+    {
+      "source_id": "SEN-E28",
+      "title": "JIWO Charje company blog: five station rollout in Thiès",
+      "url": "https://www.charje.online/fr/blog/new-charging-stations-thies",
+      "grade": "B",
+      "excerpt": "l'ouverture de cinq nouvelles stations à Thiès",
+      "capture_basis": "Verbatim phrase from the company blog result/article describing the May 2023 expansion.",
+      "fact_supported": "JIWO Charje announced five additional stations in Thiès on 1 May 2023.",
+      "captured_at": null,
+      "captured_on": "2026-12-19",
+      "hash_algorithm": "sha256",
+      "hash_scope": "exact UTF-8 excerpt string only; not the complete source page",
+      "excerpt_sha256": "4adc594be910ae13ef8b6515320a30551b618093d0458ce101be9325abf72e11"
+    },
+    {
+      "source_id": "SEN-E29",
+      "title": "JIWO Charje official partner page and station-status panel",
+      "url": "https://www.charje.online/fr/partner",
+      "grade": "B",
+      "excerpt": "50+\nStations\n99.9%\nDisponibilité\n5k+\nUtilisateurs actifs",
+      "capture_basis": "Verbatim displayed network-metric labels and values from the partner page.",
+      "fact_supported": "The company page claims more than 50 stations, 99.9% availability and more than 5,000 active users; the page's same-capture dynamic availability counters show zero.",
+      "captured_at": null,
+      "captured_on": "2026-12-19",
+      "hash_algorithm": "sha256",
+      "hash_scope": "exact UTF-8 excerpt string only; not the complete source page",
+      "excerpt_sha256": "c3e26cd1f80d284dcb6632c427667bdcfff8d294284a12a75093ffc61ad3bff5"
+    },
+    {
+      "source_id": "SEN-E30",
+      "title": "Zaman Capital investor announcement about Africa Green Transport / AGT E-MOTORS",
+      "url": "https://fr.linkedin.com/posts/zaman-capital_impact-for-people-planet-activity-7270842322676858880-D7va",
+      "grade": "B",
+      "excerpt": "a signé un protocole d’investissement avec le promoteur Africa Green Transport (AGT)",
+      "capture_basis": "Verbatim excerpt from Zaman Capital's own public investor announcement.",
+      "fact_supported": "Zaman Capital says an investment protocol was signed with Africa Green Transport; its post specifies 21 November 2024 as the signing date.",
+      "captured_at": null,
+      "captured_on": "2026-12-19",
+      "hash_algorithm": "sha256",
+      "hash_scope": "exact UTF-8 excerpt string only; not the complete source page",
+      "excerpt_sha256": "e6f904874d516f27ec543bba776146674f6005db9d58efa9646b94f42ba5fa99"
     }
   ],
   "limitations": [
@@ -154,6 +210,10 @@
     "A hash does not establish truth, independence, legal-entity resolution, or source permanence.",
     "Grade C award and MoU reports require primary-source corroboration before dossier verification.",
     "All associated dossiers remain unverified until the business owner completes review.",
-    "PAPS corporate website confirms the business and public route, not vehicle delivery or DC charging demand."
-  ]
+    "PAPS corporate website confirms the business and public route, not vehicle delivery or DC charging demand.",
+    "JIWO Charje's current partner page claims 50+ stations, 99.9% availability and 5k+ active users, but its same-capture dynamic availability/occupancy counters show zero; the featured 60kW DC station card is not independent operating proof.",
+    "Zaman Capital's 2024 investment-protocol announcement for AGT does not disclose the amount or establish closing, capital drawdown, procurement or commissioning.",
+    "New records captured on 2026-12-19 are date-stamped only; captured_at remains null because a precise capture time was not recorded."
+  ],
+  "last_updated_on": "2026-12-19"
 }
