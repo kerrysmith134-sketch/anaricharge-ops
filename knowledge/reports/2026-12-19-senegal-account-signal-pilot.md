@@ -8,15 +8,15 @@
 
 | Measure | Result | Interpretation |
 |---|---:|---|
-| Candidate seeds | **27** | Meets the 20–30 seed target |
-| Priority human-review queue | **8** | Proposed first set for business-owner review |
+| Candidate seeds | **28** | Within the 20–30 seed target |
+| Source records | **26** | Includes official procurement, company and public programme sources |\n| Priority human-review queue | **8** | Proposed first set for business-owner review |
 | Human-verified dossiers | **0** | No evidence has been marked verified |
 | Mission v1 drafts | **0** | Correctly held until human verification and evidence archiving |
 | External contacts / D1 / CRM writes / site changes | **0** | No execution or production mutation occurred |
 
-The pool includes direct prospects, channel/integration partners, fleet operators, public project owners and ecosystem stakeholders. It is not 27 qualified buyers. The candidate registry is a research queue, not a sales pipeline.
+The pool includes direct prospects, channel/integration partners, fleet operators, public project owners and ecosystem stakeholders. It is not 28 qualified buyers. The candidate registry is a research queue, not a sales pipeline.
 
-Candidate registry: `ops/research/senegal/2026-12-19-candidate-pool-v1.json`.
+Candidate registry: `ops/research/senegal/2026-12-19-candidate-pool-v1.json`. The source excerpt archive is `ops/research/senegal/source-excerpts/2026-12-19-excerpt-archive-v1.json` (11 exact excerpts, each SHA-256 hashed).
 
 Eight review-ready but still unverified dossier drafts: `ops/research/senegal/2026-12-19-review-dossiers-v1.json`. These contain role hypotheses, trigger status, public-route status and explicit evidence gaps; no candidate is marked verified.
 
@@ -34,27 +34,27 @@ Primary notices:
 
 ### SENELEC: strategic account, but distinguish planning from equipment buying
 
-A separate 2026 SENELEC notice (AMII No. 12/2026) sought a consultant to prepare a national mobility-electrification master plan, including EV charging infrastructure deployment. It cites Africa Climate Foundation funding. This is a **consulting procurement**, not an order for chargers. SENELEC is still the most important strategic utility account because it is also named as a partner in both UNDP hub notices. The award status and future implementation packages remain unknown.
+A separate 2026 SENELEC notice (AMII No. 12/2026) sought a consultant to prepare a national mobility-electrification master plan, including EV charging infrastructure deployment. It cites Africa Climate Foundation funding. This is a **consulting procurement**, not an order for chargers. SENELEC is still the most important strategic utility account because it is also named as a partner in both UNDP hub notices. A secondary procurement-results page now reports a **provisional award** on 22 October 2026 to the EDF International–Tactis consortium (136,742,246 XOF TTC). This is a consultant award, not charger supply, and still needs confirmation from an official SENELEC/public procurement record. Treat EDF International–Tactis as a specification/consultant ecosystem watchlist, not a hardware buyer.
 
 [AFD/dgMarket notice for SENELEC AMII 12/2026](https://afd.dgmarket.com/tenders/np-notice.do?keywords=&noticeId=107072743)
 
 ### Operating CPO and integration candidates
 
-- **Arco Mobility:** its company post describes a Dakar charging platform, connected chargers, mobile payment and fleet management, and reports operating metrics. Those metrics are self-reported and require independent verification.
-- **JIWO / CHARJE:** the official site positions CHARJE as a charging application/platform and partner proposition for businesses, institutions and municipalities; installed base and hardware ownership remain unknown.
-- **AGT E MOTORS:** the official site lists Sen E-CHARGE network-management capabilities, ultra-fast chargers, PV, EMS and BESS. Reported station ratings and installed sites need confirmation.
-- **Green Mobility / CONECT:** official positioning covers fast charging and on-site/destination/en-route services. Its page's station counters are zero-style placeholders; they are not evidence of an installed operating network.
+- **Arco Mobility:** a recent company launch post reports over 6,000 charging sessions in six beta weeks, about 100,000 kWh, 200+ EVs and 180+ drivers; the post says public charging access is the next step. The figures are self-reported. The post links `arco.sn` and `contact@arco.sn`; legal identity, site ownership and charger ratings remain unverified.
+- **JIWO / CHARJE:** the official site identifies JIWO SARL at a Dakar address, lists `contact@jiwo.sn`, and positions CHARJE as an EV charging-management platform for businesses, institutions and municipalities. The live installed base and hardware ownership remain unknown.
+- **AGT E MOTORS:** the official site lists Sen E-CHARGE network management, fast chargers, PV, EMS and BESS, and a Dakar office address. Deployed sites, nameplate ratings, OEM mix and sourcing model need confirmation.
+- **Senegal Green Mobility / CONECT:** the homepage identifies a Senegalese company with two brands. CONECT describes destination/en-route fast charging, but the visible three-year station counter shows `+0`; treat it as pre-deployment until commissioned assets are evidenced.
 - **WOMA:** official site describes a solar DC charging, swapping and fleet ecosystem, but mixes launch statements and future projections. Confirm whether the October 2026 launch translated into commissioned assets.
 
 ### Channel and fleet signals
 
 - **LOXEA / CFAO Mobility:** CFAO's official 2024 release documents BYD EV sales/rental, charging and solar services, and identifies Green Infra Senegal as a customer-site charging installer. The age of the announcement means current purchasing activity must be revalidated.
 - **TotalEnergies Senegal:** the same official CFAO announcement documents a partnership around two charging-station installations. It does not prove TotalEnergies is the current direct buyer or that the sites remain operational.
-- **PAPS Logistics / Bako Motors:** *Le Soleil* reported a February 2026 MoU to supply electric vans for PAPS urban last-mile delivery. This is a good fleet trigger, but delivery, fleet size, depot and charger requirement are unknown.
+- **PAPS Logistics / Bako Motors:** *Le Soleil* reported a MoU signed 3 February 2026 for Bako electric vans for PAPS last-mile delivery. PAPS's official site confirms the logistics business and Senegal market, but vehicle delivery and depot needs remain unknown. Do not assume DC charging: overnight AC may be sufficient depending on the actual vans and routes.
 
 ### Public transport and development-programme ecosystem
 
-CETUD's official BRT page identifies Dakar Mobilité as the electric-bus concessionaire and names Meridiam and FONSIS as shareholders; CETUD also identifies CRRC as the electric-bus supplier. UNEP lists an ongoing Senegal e-mobility project through 2030 with CETUD as partner. These are meaningful ecosystem relationships, but existing BRT charging may already be contracted. A World Bank early-market-sounding notice involving CETUD and AGEROUTE concerns BRT road works, not a demonstrated EV-charger package.
+CETUD's official BRT page identifies Dakar Mobilité as the electric-bus concessionaire and names Meridiam and FONSIS as shareholders; UNEP lists an ongoing Senegal e-mobility project through 2030 with CETUD as partner. More directly, CETUD published AMI C_PSMTES_038 for a standards consultant covering EVs and charging infrastructure, prioritising public buses and including building/parking charging prescriptions, training and stakeholder consultation. The submission deadline was **13 November 2026**, now expired; the award is unknown. This elevates CETUD as a technical specifier/programme authority, not as an evidenced charger buyer. A World Bank early-market-sounding notice involving CETUD and AGEROUTE concerns BRT road works, not a demonstrated EV-charger package.
 
 Sources:
 - [CETUD BRT project](https://cetud.sn/projet/bus-rapid-transit/)
@@ -67,7 +67,7 @@ The first eight dossiers should be reviewed in this order:
 
 | Candidate | Why it is in the queue | Critical fact to verify |
 |---|---|---|
-| **SENELEC** | Utility, public hub partner and national mobility-roadmap sponsor | Award/outcome of the two hub tenders; owner of future rollout and vendor route |
+| **Arco Mobility** | Strongest recent direct CPO launch signal; company reports meaningful beta usage and imminent public rollout | Legal entity, active station list, DC power mix and capex for opening network |\n| **JIWO / CHARJE** | Local platform/integrator with official corporate identity and public partner offer | Hardware ownership, installed DC base and actual project procurement |\n| **AGT E MOTORS** | Charging platform plus fast charging and PV/EMS/BESS portfolio | Commissioned sites, power/OEM mix and third-party sourcing |\n| **SENELEC** | Utility, public hub partner and mobility-roadmap sponsor | Hub award/commissioning and future procurement owner; consultant award remains provisional secondary evidence |
 | **Arco Mobility** | Emerging CPO with company-reported charging activity and a public-facing platform | Legal entity, real commissioned sites, charger ratings, ownership and expansion capex |
 | **JIWO / CHARJE** | Local energy integrator and charging platform | Active installed base, hardware-vs-software role and DC charger sourcing |
 | **AGT E MOTORS** | Charging management, fast chargers and PV/BESS offer | Actual sites, DC nameplate power, OEM mix and buying model |
@@ -76,7 +76,7 @@ The first eight dossiers should be reviewed in this order:
 | **PAPS Logistics** | Dated electric-van MoU and last-mile fleet use case | Whether vans were delivered, fleet/depot details and charging window |
 | **CETUD** | Public transport authority and UNEP e-mobility programme partner | Work packages, feeder fleet plans and actual procurement owner for charging assets |
 
-Green Infra is kept as a related CFAO entity under the LOXEA family for the first review pass. Dakar Mobilité remains a separate second-wave fleet account because the BRT charging supply may already be contracted. UNDP is an expired-tender watchlist, not a current open-bid target.
+Green Infra is kept as a related CFAO entity under the LOXEA family for the first review pass. Dakar Mobilité remains a separate second-wave fleet account because the BRT charging supply may already be contracted. UNDP is an expired-tender watchlist, not a current open-bid target. EDF International–Tactis is recorded separately as a provisional-award consultant/specification influencer; it is not included in the eight-account review queue or treated as a charger buyer.
 
 ## 4. Evidence quality, hashing and Mission v1 gate
 
@@ -86,13 +86,13 @@ Evidence grades:
 - **C:** credible third-party reporting; corroboration required.
 - **D:** directory/aggregator only; discovery clue only.
 
-All 27 candidates currently have:
+All 28 candidates currently have:
 - `evidence_status = unverified`
 - `verified_by = null`
 - `verified_at = null`
 - `commercial_stage = unknown`
 
-This initial registry stores URLs, source descriptions and publication dates, but does not yet archive the exact source bodies or compute evidence SHA-256. It is deliberately **not** a Mission v1 evidence bundle. For each dossier approved for human review, the exact source extract must be frozen, timestamped in RFC3339, hashed and linked to the resolved legal entity. Only then may the business owner set `verified_by` / `verified_at`.
+The research now stores 11 short verbatim source excerpts with individual SHA-256 digests in `ops/research/senegal/source-excerpts/2026-12-19-excerpt-archive-v1.json`. **The digest scope is only the exact UTF-8 excerpt string, not the full source page.** It is a reproducible excerpt archive, not a full-page capture and not proof of factual accuracy. For each dossier approved for human review, a complete source capture or controlled evidence extract must still be frozen, timestamped in RFC3339, hashed and linked to the resolved legal entity. Grade C award/MoU records require primary-source corroboration. Only then may the business owner set `verified_by` / `verified_at`.
 
 No Mission drafts have been created. Once 5–8 dossiers pass human verification, create at most three `status: draft` Missions, with only research / account-qualification / opportunity-brief / email-draft tasks. Keep commercial stage `unknown` and the six qualification flags `null`. Run the Mission v1 validator against every draft. No `email_send`, CRM write, D1 write or provider action is included.
 
@@ -121,7 +121,18 @@ If fewer than five verified dossiers exist by the stop line, stop expansion and 
 
 **No scripts or automation were built in this manual-first round.** The next engineering stage begins only after the human-reviewed dossier set reveals stable fields, evidence patterns, duplicate rules and failure cases.
 
-## 7. Scope and safety
+## 7. Evidence revalidation addendum · 2026-12-19
+
+The second research pass materially changed the queue:
+- Arco Mobility is now ranked first because its company launch post contains a recent quantified activity claim and a stated move toward public charging. Metrics remain self-reported.
+- SENELEC's mobility master-plan consultant procurement was not a charger tender. A secondary source reports a provisional award to EDF International–Tactis on 22 October 2026; the official final award remains to be confirmed.
+- CETUD issued a separate standards consultancy AMI (C_PSMTES_038), closed 13 November 2026. This covers EV and charging-infrastructure standards and makes CETUD a specifier/programme influence account, not an evidenced charger buyer.
+- PAPS now has a linked official corporate site, but the electric-van MoU remains unverified as executed. DC fast charging should not be assumed before checking van charging curves, depot dwell and route utilisation.
+- Senegal Green Mobility / CONECT appears to be pre-deployment rather than a verified operating CPO; the site displays a +0 deployment counter.
+
+One additional ecosystem entity is recorded outside the eight-account review queue: **EDF International–Tactis**, a provisional consultant-award watchlist entry, not a direct buyer.
+
+## 8. Scope and safety
 
 - Public-source research only; no login walls, paid sources, closed groups or private contact data.
 - No outbound, email, phone, WhatsApp, CRM/D1 write, paid spend, public publishing or site change.
