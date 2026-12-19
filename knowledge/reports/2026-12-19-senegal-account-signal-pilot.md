@@ -9,7 +9,8 @@
 | Measure | Result | Interpretation |
 |---|---:|---|
 | Candidate seeds | **28** | Within the 20–30 seed target |
-| Source records | **26** | Includes official procurement, company and public programme sources |\n| Priority human-review queue | **8** | Proposed first set for business-owner review |
+| Source records | **26** | Includes official procurement, company and public programme sources |
+| Priority human-review queue | **8** | Proposed first set for business-owner review |
 | Human-verified dossiers | **0** | No evidence has been marked verified |
 | Mission v1 drafts | **0** | Correctly held until human verification and evidence archiving |
 | External contacts / D1 / CRM writes / site changes | **0** | No execution or production mutation occurred |
@@ -67,14 +68,14 @@ The first eight dossiers should be reviewed in this order:
 
 | Candidate | Why it is in the queue | Critical fact to verify |
 |---|---|---|
-| **Arco Mobility** | Strongest recent direct CPO launch signal; company reports meaningful beta usage and imminent public rollout | Legal entity, active station list, DC power mix and capex for opening network |\n| **JIWO / CHARJE** | Local platform/integrator with official corporate identity and public partner offer | Hardware ownership, installed DC base and actual project procurement |\n| **AGT E MOTORS** | Charging platform plus fast charging and PV/EMS/BESS portfolio | Commissioned sites, power/OEM mix and third-party sourcing |\n| **SENELEC** | Utility, public hub partner and mobility-roadmap sponsor | Hub award/commissioning and future procurement owner; consultant award remains provisional secondary evidence |
-| **Arco Mobility** | Emerging CPO with company-reported charging activity and a public-facing platform | Legal entity, real commissioned sites, charger ratings, ownership and expansion capex |
-| **JIWO / CHARJE** | Local energy integrator and charging platform | Active installed base, hardware-vs-software role and DC charger sourcing |
-| **AGT E MOTORS** | Charging management, fast chargers and PV/BESS offer | Actual sites, DC nameplate power, OEM mix and buying model |
-| **Green Mobility / CONECT** | Dedicated charging brand with fast-charging positioning | Whether any stations are commissioned and who owns the infrastructure |
-| **LOXEA / CFAO Mobility** | EV distribution, installation, solar and after-sales channel | Current project volume and whether LOXEA, Green Infra or end clients procure hardware |
-| **PAPS Logistics** | Dated electric-van MoU and last-mile fleet use case | Whether vans were delivered, fleet/depot details and charging window |
-| **CETUD** | Public transport authority and UNEP e-mobility programme partner | Work packages, feeder fleet plans and actual procurement owner for charging assets |
+| **Arco Mobility** | Strongest recent direct CPO launch signal; company reports meaningful beta usage and imminent public rollout | Legal entity, active station list, DC power mix and capex for opening network |
+| **JIWO / CHARJE** | Local platform/integrator with official corporate identity and public partner offer | Hardware ownership, installed DC base and actual project procurement |
+| **AGT E MOTORS** | Charging platform plus fast charging and PV/EMS/BESS portfolio | Commissioned sites, power/OEM mix and third-party sourcing |
+| **SENELEC** | Utility, public hub partner and mobility-roadmap sponsor | Hub award/commissioning and future procurement owner; consultant award remains provisional secondary evidence |
+| **LOXEA / CFAO Mobility** | Current agency and BYD showroom network plus documented charger/solar service history | Who buys chargers today and whether new customer-site projects exist |
+| **PAPS Logistics** | Dated electric-van MoU plus official logistics company presence | Whether vans were delivered, depot details and whether DC is required at all |
+| **Senegal Green Mobility / CONECT** | Named local charging developer, but appears pre-deployment | Legal entity, funded rollout and actual commissioned sites |
+| **CETUD** | Public transport authority, active e-mobility programme and standards role | Consultant award, technical standards work and future packages; not direct hardware buyer |
 
 Green Infra is kept as a related CFAO entity under the LOXEA family for the first review pass. Dakar Mobilité remains a separate second-wave fleet account because the BRT charging supply may already be contracted. UNDP is an expired-tender watchlist, not a current open-bid target. EDF International–Tactis is recorded separately as a provisional-award consultant/specification influencer; it is not included in the eight-account review queue or treated as a charger buyer.
 
