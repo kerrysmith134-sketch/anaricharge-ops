@@ -1,0 +1,552 @@
+{
+  "schema_version": "anari.account_dossier_review_queue.v1",
+  "pilot_id": "SEN-PUBLIC-DC-FAST-2026-12",
+  "created_on": "2026-12-19",
+  "status": "draft_unverified_review_queue",
+  "human_verification_owner": "business_owner",
+  "verified_by": null,
+  "verified_at": null,
+  "policy": "This file contains research hypotheses for human validation. It is not a verified AccountDossier, not a Mission and not an authorization to contact any entity.",
+  "common_controls": {
+    "evidence_verification_status": "unverified",
+    "sha256": null,
+    "exact_source_capture_frozen": false,
+    "personal_contact_data_included": false,
+    "public_contact_route_only": true,
+    "commercial_stage": "unknown",
+    "mission_draft_created": false,
+    "external_contact_authorized": false
+  },
+  "review_checklist": [
+    "Resolve the legal entity name, company registration and parent/operating relationship using official records.",
+    "Confirm source claims and whether the trigger is current, expired, awarded, completed or only planned.",
+    "Verify actual site/fleet details, DC charger count and nameplate rating, connectors, utilization, grid capacity and charging windows where evidence exists.",
+    "Identify buyer, technical specifier and procurement-owner role functions; do not collect personal data in this file.",
+    "Confirm a public corporate/institutional route and check suppression/duplicate state inside approved internal systems before any later outreach.",
+    "Archive exact source content or an auditable excerpt, record RFC3339 captured_at, compute SHA-256 and human-review it.",
+    "Set verified_by/verified_at only after the business owner has actually checked the evidence; otherwise retain unverified."
+  ],
+  "dossiers": [
+    {
+      "candidate_id": "SEN-001",
+      "account_name": "SENELEC",
+      "domain": "senelec.sn",
+      "segment": "ENERGY_COMPANY",
+      "entity_resolution": {
+        "status": "unverified",
+        "legal_name": "Société Nationale d'Électricité du Sénégal (SENELEC)",
+        "parent_or_related_entities": [
+          "Ministry of Energy, Petroleum and Mines",
+          "SENTER",
+          "UNDP Senegal"
+        ],
+        "domain_status": "known_public_domain_but_not_yet_archived_in_this_pilot"
+      },
+      "fit_rationale": "National electricity utility named in two UNDP public charging-hub procurements and in a separate mobility-electrification master-plan consultant notice. Potential strategic buyer, grid partner, specifier or procurement sponsor for repeatable public charging hubs.",
+      "buyer_roles_to_confirm": [
+        "Mobility electrification / strategic planning",
+        "Procurement and tender management",
+        "Distribution network / grid interconnection engineering",
+        "Energy services / public charging programme ownership"
+      ],
+      "trigger": {
+        "type": "public_charging_hub_and_mobility_master_plan",
+        "date": "2026-11-06",
+        "date_basis": "UNDP Site #2 publication date; separate SENELEC AMII notice also appeared in 2026",
+        "status": "hub_tender_closed; master-plan consultant award/status unknown",
+        "summary": "Site #1 and Site #2 public hub procurement activity plus national master-plan consulting notice.",
+        "source_ids": [
+          "SEN-E01",
+          "SEN-E02",
+          "SEN-E03"
+        ]
+      },
+      "buyer_need_hypotheses": [
+        "Replicate public hubs beyond two pilot sites",
+        "Supply/integrate DC chargers into SENELEC network",
+        "Local maintenance, training and after-sales delivery"
+      ],
+      "public_route": {
+        "type": "official corporate website / procurement notice portal",
+        "url": null,
+        "status": "not_yet_validated_for_this_use",
+        "note": "Use only institutional procurement channels; no individual contact details captured."
+      },
+      "primary_unknowns": [
+        "Award status and awarded supplier for both hubs",
+        "Whether hub assets are owned by UNDP, SENELEC or another project entity",
+        "Next site rollout, capex authority and supplier registration process",
+        "Grid/site power and charger standards"
+      ],
+      "evidence": [
+        {
+          "source_id": "SEN-E01",
+          "grade": "A",
+          "verification_status": "unverified",
+          "captured_at": null,
+          "sha256": null
+        },
+        {
+          "source_id": "SEN-E02",
+          "grade": "A",
+          "verification_status": "unverified",
+          "captured_at": null,
+          "sha256": null
+        },
+        {
+          "source_id": "SEN-E03",
+          "grade": "A",
+          "verification_status": "unverified",
+          "captured_at": null,
+          "sha256": null
+        }
+      ],
+      "mission_readiness": "not_ready_requires_human_verification",
+      "reviewer_decision": "pending"
+    },
+    {
+      "candidate_id": "SEN-004",
+      "account_name": "Arco Mobility",
+      "domain": "arco.sn",
+      "segment": "CPO",
+      "entity_resolution": {
+        "status": "unverified",
+        "legal_name": "Arco Mobility (legal entity to confirm)",
+        "parent_or_related_entities": [],
+        "domain_status": "domain_linked_from_company_post_but_not_independently_validated"
+      },
+      "fit_rationale": "Potential direct CPO buyer: company post describes connected charging stations, network platform, mobile payment, fleet management and a planned move to broaden public charging access.",
+      "buyer_roles_to_confirm": [
+        "Founder / executive decision-maker (role only)",
+        "Charging network operations and expansion",
+        "Technical / infrastructure engineering",
+        "Procurement and finance"
+      ],
+      "trigger": {
+        "type": "reported_network_growth_and_public_rollout",
+        "date": null,
+        "date_basis": "company post capture only; exact publication date not reliably surfaced",
+        "status": "self_reported_activity; expansion intent requires confirmation",
+        "summary": "Company reports charging usage and says the next step is opening charging more broadly.",
+        "source_ids": [
+          "SEN-E05"
+        ]
+      },
+      "buyer_need_hypotheses": [
+        "New DC fast-charging sites or power upgrades",
+        "Hardware supply for network expansion",
+        "OCPP/backend integration and local maintenance"
+      ],
+      "public_route": {
+        "type": "company-owned website linked by company post",
+        "url": "https://arco.sn",
+        "status": "destination_not_yet_validated",
+        "note": "No direct email/phone recorded."
+      },
+      "primary_unknowns": [
+        "Exact legal entity and operating address",
+        "Actual station locations and whether company-owned or partner-owned",
+        "Power ratings, connector mix and uptime",
+        "Next expansion date and capex owner",
+        "Whether reported usage metrics can be independently corroborated"
+      ],
+      "evidence": [
+        {
+          "source_id": "SEN-E05",
+          "grade": "B",
+          "verification_status": "unverified",
+          "captured_at": null,
+          "sha256": null
+        }
+      ],
+      "mission_readiness": "not_ready_requires_human_verification",
+      "reviewer_decision": "pending"
+    },
+    {
+      "candidate_id": "SEN-003",
+      "account_name": "JIWO SARL / CHARJE",
+      "domain": "jiwo.sn",
+      "segment": "REGIONAL_INTEGRATOR",
+      "entity_resolution": {
+        "status": "unverified",
+        "legal_name": "JIWO SARL (official website uses JIWO; registry confirmation pending)",
+        "parent_or_related_entities": [
+          "CHARJE charging platform"
+        ],
+        "domain_status": "company_website_seen"
+      },
+      "fit_rationale": "Local energy-project integrator with an EV charging app/platform and public partner positioning for businesses, institutions and municipalities. Potential DC hardware buyer, channel partner or operator.",
+      "buyer_roles_to_confirm": [
+        "Management / business development",
+        "Energy project engineering and delivery",
+        "Charging operations / platform owner",
+        "Equipment procurement"
+      ],
+      "trigger": {
+        "type": "official_platform_and_partner_offer",
+        "date": null,
+        "date_basis": "evergreen company page; no dated new procurement located",
+        "status": "ongoing_company_positioning; no live deployment trigger verified",
+        "summary": "Official CHARJE page invites business, institutional and municipal partnerships.",
+        "source_ids": [
+          "SEN-E04"
+        ]
+      },
+      "buyer_need_hypotheses": [
+        "DC charger supply to fulfil partner projects",
+        "Charger-network integration / interoperability",
+        "Project design, installation and O&M capability"
+      ],
+      "public_route": {
+        "type": "official company contact page",
+        "url": "https://jiwo.sn/contacts/",
+        "status": "public_business_route_published_but_not_tested",
+        "note": "Do not copy individual contact data into this review record."
+      },
+      "primary_unknowns": [
+        "Current deployed charger inventory, locations and power levels",
+        "Whether JIWO owns/operates hardware or mainly integrates third-party assets",
+        "Near-term projects and procurement timetable",
+        "Preferred charger OEM and certification needs"
+      ],
+      "evidence": [
+        {
+          "source_id": "SEN-E04",
+          "grade": "B",
+          "verification_status": "unverified",
+          "captured_at": null,
+          "sha256": null
+        }
+      ],
+      "mission_readiness": "not_ready_requires_human_verification",
+      "reviewer_decision": "pending"
+    },
+    {
+      "candidate_id": "SEN-005",
+      "account_name": "AGT E MOTORS",
+      "domain": "agtemotors.com",
+      "segment": "REGIONAL_INTEGRATOR",
+      "entity_resolution": {
+        "status": "unverified",
+        "legal_name": "AGT E MOTORS (registry confirmation pending)",
+        "parent_or_related_entities": [
+          "Sen E-CHARGE"
+        ],
+        "domain_status": "company_website_seen"
+      },
+      "fit_rationale": "Offers a charging-network management platform plus ultra-fast chargers, PV, EMS and BESS. Could be a DC hardware buyer, EPC/integrator, partner or competitor.",
+      "buyer_roles_to_confirm": [
+        "Management / commercial projects",
+        "IRVE engineering and network operations",
+        "Energy systems / PV-BESS integration",
+        "Equipment sourcing and service"
+      ],
+      "trigger": {
+        "type": "charging_network_management_and_product_portfolio",
+        "date": null,
+        "date_basis": "current official company page; no dated tender identified",
+        "status": "product_claims_current_on_site; commissioned base unverified",
+        "summary": "Official website promotes Sen E-CHARGE and an integrated charger/solar/EMS/BESS product portfolio.",
+        "source_ids": [
+          "SEN-E06",
+          "SEN-E09"
+        ]
+      },
+      "buyer_need_hypotheses": [
+        "Supply of high-power DC chargers for projects",
+        "PV+BESS+charger integration",
+        "Local commissioning, service and monitoring partnership"
+      ],
+      "public_route": {
+        "type": "official corporate website",
+        "url": "https://www.agtemotors.com/",
+        "status": "public_business_route_published_but_not_tested"
+      },
+      "primary_unknowns": [
+        "Actual commissioned site list and power ratings",
+        "The reported up-to-350kW installations need direct confirmation",
+        "Owned versus customer assets",
+        "Third-party charger OEM openness and procurement process"
+      ],
+      "evidence": [
+        {
+          "source_id": "SEN-E06",
+          "grade": "B",
+          "verification_status": "unverified",
+          "captured_at": null,
+          "sha256": null
+        },
+        {
+          "source_id": "SEN-E09",
+          "grade": "C",
+          "verification_status": "unverified",
+          "captured_at": null,
+          "sha256": null
+        }
+      ],
+      "mission_readiness": "not_ready_requires_human_verification",
+      "reviewer_decision": "pending"
+    },
+    {
+      "candidate_id": "SEN-006",
+      "account_name": "Green Mobility Senegal / CONECT",
+      "domain": "senegalgreenmobility.com",
+      "segment": "CPO",
+      "entity_resolution": {
+        "status": "unverified",
+        "legal_name": "Green Mobility Senegal (brand/legal entity to confirm)",
+        "parent_or_related_entities": [
+          "CONECT charging brand"
+        ],
+        "domain_status": "company_website_seen"
+      },
+      "fit_rationale": "Dedicated charging brand describing fast-charging stations at destination and en-route plus on-site and mobile charging services. Potential CPO or deployment partner.",
+      "buyer_roles_to_confirm": [
+        "Company management / investment decision",
+        "Charging infrastructure rollout",
+        "Technical operations / maintenance",
+        "Equipment procurement"
+      ],
+      "trigger": {
+        "type": "fast_charge_network_development",
+        "date": null,
+        "date_basis": "official page; no specific dated procurement trigger",
+        "status": "development_claim; deployed-station counters are placeholder-like and not evidence of live sites",
+        "summary": "CONECT describes fast-charge network development but actual installed stations are not proven.",
+        "source_ids": [
+          "SEN-E07"
+        ]
+      },
+      "buyer_need_hypotheses": [
+        "DC charger supply for destination/en-route network",
+        "Site/grid/solar integration",
+        "Charging operations, payment and maintenance"
+      ],
+      "public_route": {
+        "type": "official brand contact page",
+        "url": "https://senegalgreenmobility.com/connect/",
+        "status": "public_route_page_seen_but_not_tested"
+      },
+      "primary_unknowns": [
+        "Exact operating/legal company",
+        "Any commissioned stations, locations and ratings",
+        "Who funds and owns equipment",
+        "Whether stated rollout is funded or only planned"
+      ],
+      "evidence": [
+        {
+          "source_id": "SEN-E07",
+          "grade": "B",
+          "verification_status": "unverified",
+          "captured_at": null,
+          "sha256": null
+        }
+      ],
+      "mission_readiness": "not_ready_requires_human_verification",
+      "reviewer_decision": "pending"
+    },
+    {
+      "candidate_id": "SEN-007",
+      "account_name": "LOXEA Senegal / CFAO Mobility",
+      "domain": "senegal.loxea.com",
+      "segment": "DISTRIBUTOR",
+      "entity_resolution": {
+        "status": "unverified",
+        "legal_name": "LOXEA Senegal (CFAO Mobility subsidiary; registry record pending)",
+        "parent_or_related_entities": [
+          "CFAO Mobility",
+          "Green Infra Senegal",
+          "BYD Senegal"
+        ],
+        "domain_status": "current_public_LOXEA_site_seen"
+      },
+      "fit_rationale": "EV sales/rental channel with documented charging-station installation, solar solutions, maintenance and after-sales. Could create demand via retail, fleet and customer-site installations.",
+      "buyer_roles_to_confirm": [
+        "Mobility business-line management",
+        "EV product / fleet sales",
+        "Charging installation / after-sales management",
+        "Group procurement / supplier onboarding"
+      ],
+      "trigger": {
+        "type": "EV_sales_and_charging_service_rollout",
+        "date": "2024-07-16",
+        "date_basis": "CFAO official press-release publication date; current LOXEA network page also found",
+        "status": "historical announcement; current project activity requires refresh",
+        "summary": "CFAO described BYD EV distribution, charger installation, solar and service and a partnership with TotalEnergies.",
+        "source_ids": [
+          "SEN-E08",
+          "SEN-E14"
+        ]
+      },
+      "buyer_need_hypotheses": [
+        "Charger sourcing for BYD showroom/customer sites",
+        "Customer site charger packages",
+        "After-sales and local service partner"
+      ],
+      "public_route": {
+        "type": "official LOXEA Senegal website / network page",
+        "url": "https://senegal.loxea.com/en/loxea-network/",
+        "status": "public_contact_route_published_but_not_tested"
+      },
+      "primary_unknowns": [
+        "Current EV units sold/leased and B2B fleet activity",
+        "Whether CFAO/LOXEA buys chargers directly or through Green Infra",
+        "Current station deployments and new site rollout",
+        "Supplier qualification and warranty requirements"
+      ],
+      "evidence": [
+        {
+          "source_id": "SEN-E08",
+          "grade": "B",
+          "verification_status": "unverified",
+          "captured_at": null,
+          "sha256": null
+        },
+        {
+          "source_id": "SEN-E14",
+          "grade": "B",
+          "verification_status": "unverified",
+          "captured_at": null,
+          "sha256": null
+        }
+      ],
+      "mission_readiness": "not_ready_requires_human_verification",
+      "reviewer_decision": "pending"
+    },
+    {
+      "candidate_id": "SEN-010",
+      "account_name": "PAPS Logistics",
+      "domain": null,
+      "segment": "FLEET_OPERATOR",
+      "entity_resolution": {
+        "status": "unverified",
+        "legal_name": "PAPS Logistics (reported legal/business name; registry and official domain not captured)",
+        "parent_or_related_entities": [
+          "Bako Motors"
+        ],
+        "domain_status": "not_yet_resolved"
+      },
+      "fit_rationale": "Last-mile fleet operator with a dated MoU to introduce electric vans. Depot charging is a plausible need, but not yet evidenced.",
+      "buyer_roles_to_confirm": [
+        "Fleet operations and route planning",
+        "Depot/facilities management",
+        "Vehicle procurement and maintenance",
+        "Finance / capex owner"
+      ],
+      "trigger": {
+        "type": "electric_van_supply_MOU",
+        "date": "2026-02-05",
+        "date_basis": "Le Soleil publication date; report states MoU with Bako Motors",
+        "status": "MoU_announced; delivery_and_deployment_unknown",
+        "summary": "MoU for Bako electric vans intended for PAPS urban delivery operations in Senegal.",
+        "source_ids": [
+          "SEN-E10"
+        ]
+      },
+      "buyer_need_hypotheses": [
+        "Depot charging for electric delivery vans",
+        "Managed charging / load management",
+        "Solar+BESS support if depot grid is constrained"
+      ],
+      "public_route": {
+        "type": "public corporate route",
+        "url": null,
+        "status": "not_yet_resolved",
+        "note": "No official route validated in this research pass; do not use personal details from press coverage."
+      },
+      "primary_unknowns": [
+        "MoU execution and delivered fleet count",
+        "Vehicle battery capacity and charging power",
+        "Depot location, daily mileage and dwell windows",
+        "Who selects chargers and whether procurement is upcoming"
+      ],
+      "evidence": [
+        {
+          "source_id": "SEN-E10",
+          "grade": "C",
+          "verification_status": "unverified",
+          "captured_at": null,
+          "sha256": null
+        }
+      ],
+      "mission_readiness": "not_ready_requires_human_verification",
+      "reviewer_decision": "pending"
+    },
+    {
+      "candidate_id": "SEN-012",
+      "account_name": "CETUD",
+      "domain": "cetud.sn",
+      "segment": "PROJECT_OWNER",
+      "entity_resolution": {
+        "status": "unverified",
+        "legal_name": "Conseil Exécutif des Transports Urbains Durables (CETUD)",
+        "parent_or_related_entities": [
+          "UNEP/GEF Senegal e-mobility project",
+          "Dakar Mobilité",
+          "AGEROUTE Sénégal"
+        ],
+        "domain_status": "official_public_domain_seen"
+      },
+      "fit_rationale": "Public transport authority and project/programme stakeholder in Dakar's electric transport transition; partner in an ongoing UNEP/GEF e-mobility project. Potential specifier, project owner or route to fleet/depot opportunities, not necessarily a direct equipment buyer.",
+      "buyer_roles_to_confirm": [
+        "E-mobility / sustainable transport programme",
+        "Public procurement and project implementation",
+        "Bus/depot technical planning",
+        "Grid/charging infrastructure coordination"
+      ],
+      "trigger": {
+        "type": "ongoing_e_mobility_programme_and_public_transport_pipeline",
+        "date": "2025-02-27",
+        "date_basis": "UNEP project start date; public project page lists end date 2030-03-31",
+        "status": "programme_ongoing; individual charger work packages_unknown",
+        "summary": "UNEP lists CETUD as partner in an ongoing Senegal e-mobility project; CETUD also leads BRT-related public transport planning.",
+        "source_ids": [
+          "SEN-E11",
+          "SEN-E12",
+          "SEN-E13"
+        ]
+      },
+      "buyer_need_hypotheses": [
+        "Charging infrastructure for future electric feeder fleets",
+        "Depot capacity planning and charger upgrades",
+        "Public procurement packages / technical specifications"
+      ],
+      "public_route": {
+        "type": "official institutional website",
+        "url": "https://cetud.sn/",
+        "status": "public_institutional_route_published_but_not_tested"
+      },
+      "primary_unknowns": [
+        "Programme work-package scope and procurement owner",
+        "Future electric feeder fleet and depot charging plans",
+        "Existing BRT charging provider and asset ownership",
+        "Whether any current packages include DC chargers rather than road works"
+      ],
+      "evidence": [
+        {
+          "source_id": "SEN-E11",
+          "grade": "A",
+          "verification_status": "unverified",
+          "captured_at": null,
+          "sha256": null
+        },
+        {
+          "source_id": "SEN-E12",
+          "grade": "A",
+          "verification_status": "unverified",
+          "captured_at": null,
+          "sha256": null
+        },
+        {
+          "source_id": "SEN-E13",
+          "grade": "A",
+          "verification_status": "unverified",
+          "captured_at": null,
+          "sha256": null
+        }
+      ],
+      "mission_readiness": "not_ready_requires_human_verification",
+      "reviewer_decision": "pending"
+    }
+  ]
+}
