@@ -1,3 +1,24 @@
+# 2026-12-17 当前审计状态覆盖层（优先于下方历史快照）
+
+> 以下状态以当前 GitHub main 为准；下方较早的 STATUS 内容保留作历史记录。遇到冲突必须采用本覆盖层，不得按旧状态执行。
+
+- Ops main HEAD：`afbabd43349e7aa0a7e8f616e811c2ce9974f064`（12-17 最新目标激活快照）。
+- Website main HEAD：`35711f59a31729d77ccf404ec8db832fbf2caa4f`（12-17 IndexNow 状态同步）。
+- Website PR #56：已于 2026-12-15 合并；PR #59（D1-first Lead Chat）和 PR #60（noindex generator guard）已合并。旧文档中的 Draft/open/未合并说法过期。合并状态不代表生产测试/部署已完整核验。
+- R16 冻结：active，2026-12-15 至 2027-01-05；不得扩页/翻译、批量改 title/meta、合并/301、模板级改动或首页改动（紧急 bug 除外）。允许范围以 `ops/FREEZE.json` 为准，不在本覆盖层重新授权。
+- 第一批 11 页实验：2026-12-13 至 12-26；12-20 directional only，12-28 正式判定。第二批仍 planned，不得自动启动。
+- 搜索下滑历史观测：12-02～08 vs 12-09～15，点击 21→8、展示 4,008→2,887、CTR 0.52%→0.28%、加权位次 21.06→26.07。该报告缺精确 pull timestamp/dataState/raw JSON path；本轮未重新拉 GSC API，不得称 fresh T+2。
+- December 2026 Core Update：Ops 已保存 Status Dashboard 记录，12-02 开始、最长约 3 周 rollout；与观察窗口重叠，是混杂因素，不是确定唯一原因。原 12-22 止跌裁决已顺延至 12-24～26。
+- 105 页 noindex 批次：按零展示选页且包含多语言产品、成本、合作、解决方案、案例、工具、询盘资产。三处已恢复：`/ru/inquiry`、`/ru/tools/`、`/pt/tools/`。其他商业页面需解冻后逐页审核；零展示不得单独触发 noindex。
+- D1 生命周期现有样本 2 条（SAL 1、SAQO 1、Pipeline USD 80,000、Won 0），不得计算转化率。SAL path 为 `/products/aquila`，SAQO path unknown。Brevo 两条 Deal stage 未推进，需销售人工核实。
+- Ops PR #9：`attribution_coverage` 诊断代码，Python 3.12/3.13 各 105 测试通过；仍 Draft，未做生产原始数据回放。
+- Ops PR #7 原分支已与当前 main 分叉，不得直接合并。干净替代文档分支见待创建 PR（本覆盖层由当前 main 派生）。
+- CI/管理员事项：Ops main `protected=false` 且 rulesets 为空（Issue #10）；Website Site Gates 曾出现 `runner_id=0`、`steps=[]`（Issue #61）。Cloudflare Build success 不能替代测试。
+- 技能：当前运行时 `.agents/skills` 路径不可访问，状态 `skill_unavailable / not_verified`；不能声称本轮加载了对应 Skills。
+- 详细证据、时间因果和不能推断的内容：`reports/2026-12-17-root-cause-growth-recovery.md`。
+
+---
+
 # 2026-12-14 最新状态附录（覆盖旧状态叙述）
 
 > 本文件主体最初更新于 2026-12-06。以下附录按 2026-12-14 当前仓库证据追加；与下方旧计划/旧状态矛盾时，以本附录和具体实验登记表为准。

@@ -151,3 +151,40 @@ python3 scripts/knowledge/cohort_batch2_candidates.py --top 12
 2. **规则落在最近处**：写在文档里的规则=假设没人读；写进输出行/退出码才算数
 3. **改数据前先 grep 谁在读这个路径**（`sources.json` vs `sources_110.json` 的血泪）
 
+
+
+## 2026-12-17：搜索下滑根因与索引商业价值保护（强制）
+
+**GSC 近 28 天 0 impressions 只能触发调查，不是 noindex 充分条件。** 不得仅凭零展示、低展示、深排名或单次 Indexing API 检查，将页面改成 noindex、从 sitemap/LLM/Markdown/feed 删除或执行 301。
+
+noindex 候选逐页必须提供：
+1. GSC 页面维度 28/90 天窗口、property/timezone、pull timestamp、dataState、T+2 完整性和原始输出路径；query 隐私截断下缺失查询不等于无需求。
+2. 页面业务角色：产品、解决方案、国家/市场、成本/报价、经销合作、案例、Depot/Fleet、工具、询盘或支持；是否为客户任务入口、销售资料或内链枢纽。
+3. 商业证据：ICP 采购意图、销售使用、D1 submissions、SAL/SAQO/Pipeline/Won；unknown 保留 unknown，不推断来源。
+4. canonical、hreflang、索引历史、入链来源、重复意图/蚕食、内容独特性与第一手证据。
+5. 分类 keep-indexed / improve-after-freeze / merge-candidate / noindex-candidate / unknown；说明反证与回滚方案。noindex-candidate 必须人工批准，不允许脚本自动执行。
+
+### 搜索下滑分类而非一刀切改标题
+- impressions 下降、固定成熟页队列排名稳定：先核验需求变化和时间混杂因素。
+- 固定成熟页排名恶化：检查抓取/索引、页面质量、内链、SERP 竞争与算法 rollout。
+- 排名约 4–20 且有足够展示，CTR 异常：以 query/page 交叉证据检查 snippet 与意图；不能用全页 CTR 推断单一 query。
+- 同意图多个 URL 分流：先做 query overlap 与主承接页判断，不直接 canonical/301。
+- 产品/合作/成本/案例/工具/询盘页面必须单列商业角色，不得套普通文章的零展示清理阈值。
+
+### 发布门禁必须是真实执行（强制）
+- Site Gates / Browser Audit 只有在实际分配 runner、执行必需步骤、产出可核验日志并 success 时才算通过。
+- `runner_id=0`、runner name 为空、`steps=[]`、skipped/cancelled、runner setup 前失败或没有日志，一律 NOT_RUN/BLOCKED。
+- Cloudflare Build success 不能替代 facts、validate、links、Site Gates 或 Browser Audit。
+- 合并前核对精确 head SHA、required checks、执行步骤和完成时间；PR 已合并不能反推测试已通过。
+- 当前 Ops main 未启用 branch protection 且 rulesets 为空；管理员跟踪项见 Ops Issue #10。Website 管理员跟踪项见 Website Issue #61。
+
+### 商业反馈闭环
+- D1 的精确 page path 与 SAL/SAQO/Won 对应时，才是 direct page proof；产品类别/ICP/segment 只能作为 adjacent signal。
+- topic coverage 必须覆盖产品、解决方案、成本、车队/Depot、合作伙伴、案例、工具和询盘等商业路径；未映射路径列入诊断，不可自动塞进某个主题。
+- D1 仅 1–2 条样本时只报原始 counts；不算转化率。SAQO path unknown 不猜测回填。
+- Deal name/description 写着 SAL/SAQO 不代表 CRM stage 已推进；核对真实 stage 和 stage_updated_at，无可信 stage ID 时交销售人工核实。
+- 过程 KPI（文章量、发布量、任务数、Agent runs）不能覆盖 clicks/impressions/CTR/position、SAL/SAQO 和 verified Pipeline 的结果恶化。
+
+### 本轮时间边界
+R16 冻结至 2027-01-05；第一批 11 页实验 12-13～12-26，12-20 仅方向、12-28 正式判定。冻结期不修改实验页，不扩页/翻译，不批量 title/meta，不合并/301；本节只作为未来决策护栏。
+详见 `reports/2026-12-17-root-cause-growth-recovery.md`。
