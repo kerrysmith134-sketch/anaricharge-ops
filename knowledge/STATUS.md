@@ -251,3 +251,9 @@ docs_links 全存在 · date_consistency 52 文件 0 漂移 · 周检 **45 项**
 - 全仓 `bash scripts/tools/local_ci.sh`：**全绿**（ops py_compile+unittest / site verify-gates / lead-capture tests）→ 20261219-172910
 - 56/56 mission tests OK（py3.9 + py3.12）· 合并后 main 复跑 56/56 OK
 - PR #20 **merged b77a066**；下一阶段：**Account Intelligence Engine**
+
+## 2026-12-19 · Account Intelligence Engine v1 kickoff（提案）
+- Mission v1 已合并（b77a066）→ 下一阶段 AIE：`knowledge/proposals/2026-12-19-account-intelligence-engine-v1.md`
+- 提案：信号 → 证据账户档案 → Mission draft 校验 → 人审 → 才执行；v1 只读
+- 试点建议 A：Sénégal public DC fast charging（唯一 SAQO $80k）；备选 B：Uruguay fleet（1 SAL via /products/aquila）
+- 待用户确认：试点 A/B、手动 vs 脚本、公开来源范围、verified_by 人选
