@@ -136,6 +136,19 @@ class MissionContractTests(unittest.TestCase):
     def test_valid_draft_mission(self):
         self.assertEqual(M.validate_mission(base_mission(), as_of=AS_OF), [])
 
+    def test_timestamps_require_rfc3339_date_time_syntax(self):
+        self.assertIsNotNone(M._parse_time("2026-12-19T08:30:00Z"))
+        self.assertIsNotNone(M._parse_time("2026-12-19t08:30:00z"))
+        for value in (
+            "2026-12-19 08:30:00+00:00",
+            "20261219T083000+0000",
+            "2026-12-19T08:30Z",
+            "2026-12-19T08:30:00",
+            " 2026-12-19T08:30:00Z",
+        ):
+            with self.subTest(value=value):
+                self.assertIsNone(M._parse_time(value))
+
 
     def test_machine_actor_cannot_approve_external_action(self):
         doc = approved_external_mission()
