@@ -215,9 +215,9 @@
         "parent_or_related_entities": [
           "CHARJE charging platform"
         ],
-        "domain_status": "official company site and contact page live in search results"
+        "domain_status": "The charje.online brand site cross-links to jiwo.sn and displays the same Dakar address; this supports brand/domain association with JIWO, but the RCCM/NINEA record and legal identity still require registry confirmation."
       },
-      "fit_rationale": "Local energy-project integrator/platform. JIWO's own website identifies JIWO SARL in Dakar, provides a company email/contact route and positions CHARJE as a platform for charging management for businesses, institutions and municipalities.",
+      "fit_rationale": "JIWO/CHARJE should now be treated as a possible CPO/network operator as well as an integrator and software platform. Its company site reports the first Dakar charging point in June 2022, ten chargers across Dakar by March 2023, and a five-station Thiès expansion announcement dated 1 May 2023. Its current partner page markets a 50+ station network and partner-host model. This creates a more substantial historical operating signal than the initial product-page-only view, but the network claims remain company-reported and internally inconsistent.",
       "buyer_roles_to_confirm": [
         "Management / business development",
         "Energy project engineering and delivery",
@@ -225,19 +225,23 @@
         "Equipment procurement"
       ],
       "trigger": {
-        "type": "official_platform_and_partner_offer",
-        "date": null,
-        "date_basis": "evergreen company page; no dated new procurement located",
-        "status": "ongoing_company_positioning; no live deployment trigger verified",
-        "summary": "Official CHARJE page invites business, institutional and municipal partnerships.",
+        "type": "historical_company_reported_network_deployment_and_partner_network_claims",
+        "date": "2023-05-01",
+        "date_basis": "Company blog publication date for five additional Thiès stations; separate company timeline reports first Dakar charger in June 2022 and ten chargers by March 2023.",
+        "status": "historical_rollout_claims; current_50_plus_network_claim_unverified; live_status_panel_inconsistent; no_current_procurement_trigger",
+        "summary": "JIWO Charje reported historical Dakar/Thiès network expansion. Its current partner page claims 50+ stations but shows zero availability/occupancy counters while featuring a 60kW DC station card with three chargers; treat current operating scale as unverified.",
         "source_ids": [
-          "SEN-E04"
+          "SEN-E04",
+          "SEN-E27",
+          "SEN-E28",
+          "SEN-E29"
         ]
       },
       "buyer_need_hypotheses": [
-        "DC charger supply to fulfil partner projects",
-        "Charger-network integration / interoperability",
-        "Project design, installation and O&M capability"
+        "Additional DC charging points or power upgrades for a network expansion, if the reported network and demand are confirmed",
+        "Third-party OEM supply or replacement hardware for partner-hosted charging sites",
+        "OCPP interoperability, charger commissioning, local service and warranty support",
+        "PV+BESS integration for constrained-grid sites, subject to project-level evidence"
       ],
       "public_route": {
         "type": "official company contact page",
@@ -247,10 +251,12 @@
         "note": "Company mailbox only; no personal contact data stored."
       },
       "primary_unknowns": [
-        "Legal registration number and shareholders",
-        "Actual commissioned charger inventory, locations and power levels",
-        "Whether JIWO owns/operates hardware or mainly integrates third-party assets",
-        "Near-term projects, hardware procurement process and preferred OEM"
+        "Exact registered legal name, RCCM/NINEA and relationship between JIWO SARL and the CHARJE brand/domain",
+        "Current dated station inventory, station locations and live status; the 50+ claim is not independently corroborated",
+        "Actual charger quantity, AC/DC mix, nameplate ratings, connectors, OEM/model and grid connection per site",
+        "Whether JIWO owns hardware, operates partner-hosted assets, or only provides the software/platform; site-host and revenue-share contracts",
+        "Current expansion pipeline, funding/capex owner, procurement process, preferred OEM and third-party hardware openness",
+        "The partner page's dynamic zero availability/occupancy counters conflict with its featured 60kW DC / three-charger station card; confirm whether dashboard figures are live production data or demonstration content"
       ],
       "evidence": [
         {
@@ -263,6 +269,48 @@
             "archive_path": "ops/research/senegal/source-excerpts/2026-12-19-excerpt-archive-v1.json",
             "captured_at": "2026-12-19T17:53:30+05:45",
             "excerpt_sha256": "029120cf7dbd0552bc00a226aa195bdcb3ce06459a4b9a39a036c51f6057d463",
+            "hash_scope": "exact short UTF-8 excerpt only; not complete page content"
+          }
+        },
+        {
+          "source_id": "SEN-E27",
+          "grade": "B",
+          "verification_status": "unverified",
+          "captured_at": null,
+          "sha256": null,
+          "source_excerpt_capture": {
+            "archive_path": "ops/research/senegal/source-excerpts/2026-12-19-excerpt-archive-v1.json",
+            "captured_at": null,
+            "captured_on": "2026-12-19",
+            "excerpt_sha256": "98aaa7ea5bf093ed85f608291212c0a32c7e4e145668e5e3c592805caf0fb816",
+            "hash_scope": "exact short UTF-8 excerpt only; not complete page content"
+          }
+        },
+        {
+          "source_id": "SEN-E28",
+          "grade": "B",
+          "verification_status": "unverified",
+          "captured_at": null,
+          "sha256": null,
+          "source_excerpt_capture": {
+            "archive_path": "ops/research/senegal/source-excerpts/2026-12-19-excerpt-archive-v1.json",
+            "captured_at": null,
+            "captured_on": "2026-12-19",
+            "excerpt_sha256": "4adc594be910ae13ef8b6515320a30551b618093d0458ce101be9325abf72e11",
+            "hash_scope": "exact short UTF-8 excerpt only; not complete page content"
+          }
+        },
+        {
+          "source_id": "SEN-E29",
+          "grade": "B",
+          "verification_status": "unverified",
+          "captured_at": null,
+          "sha256": null,
+          "source_excerpt_capture": {
+            "archive_path": "ops/research/senegal/source-excerpts/2026-12-19-excerpt-archive-v1.json",
+            "captured_at": null,
+            "captured_on": "2026-12-19",
+            "excerpt_sha256": "c3e26cd1f80d284dcb6632c427667bdcfff8d294284a12a75093ffc61ad3bff5",
             "hash_scope": "exact short UTF-8 excerpt only; not complete page content"
           }
         }
@@ -287,7 +335,7 @@
         ],
         "domain_status": "official company website and contact details published"
       },
-      "fit_rationale": "Local charging and energy-systems integrator/platform. AGT's official site promotes Sen E-CHARGE network management alongside fast chargers, EVs, PV, EMS and BESS, and lists a Dakar office address.",
+      "fit_rationale": "AGT is more clearly a project developer / charging integrator and potential competitor or technical partner than a qualified third-party charger buyer. Its official site promotes fast charging, Sen E-CHARGE, PV, EMS and BESS. Zaman Capital's investor announcement describes a 2024 investment protocol and a charging-network development project, but provides no financing amount or proof of capital deployment, commissioned assets or open hardware procurement.",
       "buyer_roles_to_confirm": [
         "Management / commercial projects",
         "IRVE engineering and network operations",
@@ -295,20 +343,21 @@
         "Equipment sourcing and service"
       ],
       "trigger": {
-        "type": "charging_network_management_and_product_portfolio",
-        "date": null,
-        "date_basis": "current official company page; no dated tender identified",
-        "status": "product_claims_current_on_site; commissioned base unverified",
-        "summary": "Official website promotes Sen E-CHARGE and an integrated charger/solar/EMS/BESS product portfolio.",
+        "type": "investor_reported_network_development_and_investment_protocol",
+        "date": "2024-11-21",
+        "date_basis": "Zaman Capital investor post states that an investment protocol was signed on 21 November 2024.",
+        "status": "investment_protocol_reported; amount_and_disbursement_unknown; network_and_taxi_programme_execution_unverified; no_current_hardware_procurement_signal",
+        "summary": "Zaman Capital says an investor consortium and Africa Green Transport signed a protocol to co-develop an EV charging network and created AGT E-MOTORS to lead it. The post references EV-PETRODIS fuel-station partnerships and an AIBD taxi-replacement protocol, but does not establish funding drawdown or deployment.",
         "source_ids": [
           "SEN-E06",
-          "SEN-E09"
+          "SEN-E09",
+          "SEN-E30"
         ]
       },
       "buyer_need_hypotheses": [
-        "Supply of high-power DC chargers for projects",
-        "PV+BESS+charger integration",
-        "Local commissioning, service and monitoring partnership"
+        "Third-party DC charger supply if project sites are funded and AGT is open to external OEMs",
+        "PV+BESS+DC charger integration for EV-PETRODIS fuel-station or public charging locations",
+        "Commissioning, monitoring, service and warranty partnership where AGT lacks in-house coverage"
       ],
       "public_route": {
         "type": "official corporate contact page",
@@ -318,10 +367,12 @@
         "email": "contact@agtemotors.com"
       },
       "primary_unknowns": [
-        "Actual commissioned site list and charger ratings",
-        "Whether chargers are own-brand or third-party sourced",
-        "Hardware OEM openness and customer/project references",
-        "Legal entity registration, procurement authority and service/warranty model"
+        "Exact legal entity registration, RCCM/NINEA, beneficial ownership and scope of AGT E-MOTORS",
+        "Whether the 21 November 2024 investment protocol closed and whether funds were disbursed",
+        "Actual EV-PETRODIS fuel-station partners, site permissions and commissioned stations",
+        "Actual charger count, OEM/model, nameplate power, connectors, ownership and utilization",
+        "Whether the AIBD 500-taxi replacement protocol was executed and what charging infrastructure was procured",
+        "Whether AGT buys external hardware, resells its own brand, uses an affiliated supplier or competes directly with Anari"
       ],
       "evidence": [
         {
@@ -343,6 +394,20 @@
           "verification_status": "unverified",
           "captured_at": null,
           "sha256": null
+        },
+        {
+          "source_id": "SEN-E30",
+          "grade": "B",
+          "verification_status": "unverified",
+          "captured_at": null,
+          "sha256": null,
+          "source_excerpt_capture": {
+            "archive_path": "ops/research/senegal/source-excerpts/2026-12-19-excerpt-archive-v1.json",
+            "captured_at": null,
+            "captured_on": "2026-12-19",
+            "excerpt_sha256": "e6f904874d516f27ec543bba776146674f6005db9d58efa9646b94f42ba5fa99",
+            "hash_scope": "exact short UTF-8 excerpt only; not complete page content"
+          }
         }
       ],
       "mission_readiness": "not_ready_requires_human_verification",
@@ -691,32 +756,33 @@
       },
       {
         "candidate_id": "SEN-003",
-        "relationship": "integrator_platform_and_channel_candidate",
+        "relationship": "CPO_network_operator_platform_and_integrator_candidate",
         "priority": "P1_partner",
-        "sales_motion": "integrator / OEM partnership discovery",
-        "buyer_readiness": "platform_and_business_identity_visible_but_project_demand_unknown",
-        "Anari_fit": "medium_high_if_active_customer_projects_and_3rd_party_hardware_open",
+        "sales_motion": "CPO + partner-hosted site network and software/integration discovery",
+        "buyer_readiness": "historical_company_reported_network_deployments_and_current_50_plus_claim_but_inventory_and_procurement_unverified",
+        "Anari_fit": "medium_high_if_DC_expansion_capex_or_third_party_hardware_openness_is_confirmed",
         "must_prove": [
-          "current project pipeline",
-          "hardware purchasing responsibility",
-          "installed charger mix",
-          "OEM openness and certification needs",
-          "after-sales capability"
+          "RCCM/NINEA and legal link between JIWO SARL and CHARJE",
+          "current dated station inventory and independently verifiable operating status",
+          "asset ownership versus partner-host model and site-host contracts",
+          "DC power mix, charger OEM/model and current utilization",
+          "near-term expansion capex, procurement authority and third-party OEM openness"
         ]
       },
       {
         "candidate_id": "SEN-005",
-        "relationship": "integrator_platform_competitor_or_partner",
+        "relationship": "project_developer_integrator_platform_competitor_or_partner",
         "priority": "P1_partner_review",
-        "sales_motion": "technical partner / competitive positioning review",
-        "buyer_readiness": "public_product_portfolio_visible_but_install_base_unknown",
-        "Anari_fit": "medium_only_if_supply_gap_or_joint_project_confirmed",
+        "sales_motion": "project developer / charging integrator and technical-partner-versus-competitor review",
+        "buyer_readiness": "investor_reported_2024_investment_protocol_and_current_product_portfolio; closing_and_project_execution_unverified",
+        "Anari_fit": "medium_only_if_external_OEM_supply_gap_or_joint_project_is_confirmed",
         "must_prove": [
-          "commissioned sites and charger nameplates",
-          "own-brand versus third-party charger sourcing",
-          "customer references",
-          "hardware procurement role",
-          "whether Anari is a complement or competitor"
+          "legal entity and scope of AGT E-MOTORS",
+          "investment protocol closing and capital deployed",
+          "actual commissioned EV-PETRODIS / public charging sites and ratings",
+          "charger OEM sourcing and whether third-party brands are procured",
+          "execution of the AIBD taxi fleet programme and associated charging contracts",
+          "whether a supply gap or complementary JV exists rather than direct competition"
         ]
       },
       {
@@ -806,5 +872,6 @@
         ]
       }
     ]
-  }
+  },
+  "last_updated_on": "2026-12-19"
 }
