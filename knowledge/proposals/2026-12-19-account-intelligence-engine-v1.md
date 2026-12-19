@@ -93,12 +93,22 @@ signals（D1 / GSC / 公开招标与新闻）
 5. 本轮仅候选研究；不外联、不写 D1/CRM、不改站、不花费、不触发 Provider。
 
 ## 12. Stage 1 运行记录（2026-12-19）
-- Candidate registry：`ops/research/senegal/2026-12-19-candidate-pool-v1.json`（28 个候选线索、26 条来源记录，8 个首轮人工复核对象；全部 `unverified`）。
+- Candidate registry：`ops/research/senegal/2026-12-19-candidate-pool-v1.json`（28 个候选线索、30 条来源记录，8 个首轮人工复核对象；全部 `unverified`）。
 - Pilot report：`knowledge/reports/2026-12-19-senegal-account-signal-pilot.md`。
-- 当前计数：28 candidate seeds / 26 source records / 8 dossier review drafts / 0 human-verified dossiers / 0 validated Mission drafts。
+- 当前计数：28 candidate seeds / 30 source records / 8 dossier review drafts / 0 human-verified dossiers / 0 validated Mission drafts。
 - UNDP Site #1 与 Site #2 两项公共充电枢纽采购均已过截止日期；仅作为规格/复制需求信号，不作为开放招标。
 - 新增 CETUD AMI C_PSMTES_038：EV 与充电基础设施标准咨询，2026-11-13 截止，已过期；CETUD 是标准/项目影响方，不是已证实的硬件买家。
 - SENELEC DP 12/2026 的顾问采购临时中标结果被二手采购结果页报告为 EDF International–Tactis（2026-10-22）；尚需官方最终结果确认。EDF–Tactis 单列为生态观察对象，不作为设备买家。
 - Arco Mobility 公司帖自述 6 周 Beta 超过 6,000 次充电、约 100,000 kWh、200+ 辆车和 180+ 驾驶者，并称下一步将开放公众充电；全部数据仍属公司自报。
-- 新增 11 条短摘录 SHA-256 归档：`ops/research/senegal/source-excerpts/2026-12-19-excerpt-archive-v1.json`；哈希仅绑定摘录本身，不是整页网页哈希。
+- 累计 15 条短摘录 SHA-256 归档：`ops/research/senegal/source-excerpts/2026-12-19-excerpt-archive-v1.json`；哈希仅绑定摘录本身，不是整页网页哈希。
 - 下一检查点：2027-01-02；若未达到至少 5 个 verified dossier，暂停扩张并复盘，不自动进入代码阶段。
+
+
+
+## 13. 第二轮公开证据补强（2026-12-19）
+- JIWO/CHARJE 官方品牌站链接回 jiwo.sn，称 2022 年 6 月在 Dakar 启动首个充电点、2023 年 3 月达到 10 个充电点；公司博客于 2023-05-01 宣布 Thiès 新增 5 个站点。均为公司自述，不等同于独立验收或当前运营证明。
+- CHARJE 合作页面目前宣称 50+ 站点、99.9% 可用率、5k+ 用户，但同页实时可用/占用计数显示为 0，另有一张 60kW DC / 3 充电器的 Dakar 站点卡。判定为页面数据不一致，不能作为已核验装机量或在线遥测。
+- JIWO/CHARJE 的角色假设更新为 CPO/network operator + 平台/集成商，但当前站点清单、资产所有权、设备品牌/功率、采购权限与新增 capex 仍待核实。
+- Zaman Capital 对外公告称 2024-11-21 与 Africa Green Transport 签署投资合作协议以共同开发充电网络，并成立 AGT E-MOTORS 负责项目；未披露投资额、资金实际到位、采购订单或已投运站点。500 辆出租车项目也只能视为协议/计划信号。
+- SEN'INFOGREFFE 是塞内加尔司法部 RCCM 官方信息门户，但完整文件/服务需注册；本轮没有取得 Arco、JIWO 或 AGT 的可用工商摘录。没有检索到公开结果不能推断企业未注册。
+- 最新计数：28 candidates / 30 sources / 8 dossier drafts / 0 human-verified / 0 Mission drafts；累计 15 个短摘录哈希。所有状态保持 unverified。
