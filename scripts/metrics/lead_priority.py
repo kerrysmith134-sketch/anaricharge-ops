@@ -344,7 +344,12 @@ def _last_touch_referrer_key(row):
     referrer = _txt(last.get("referrer"))
     if not referrer:
         return "(unknown)"
-    return _path_key(referrer)
+    try:
+        return _path_key(referrer)
+    except ValueError:
+        # Malformed absolute URLs (for example, an invalid IPv6 authority)
+        # must not make the read-only feedback report fail for the whole ledger.
+        return "(invalid_source)"
 
 
 def _terminal_reason(row):
