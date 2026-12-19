@@ -318,11 +318,19 @@ def cmd_sync(a):
                 for field in ATTRIBUTION_FIELDS:
                     incoming = _snapshot_value(r.get(field))
                     existing = _snapshot_value(rec.get(field))
-                    if not existing and incoming:
-                        rec[field] = incoming
-                        attribution_backfilled += 1
-                        updated += 1
-                    elif existing and incoming and not _snapshot_values_equal(existing, incoming):
+                    if not existing:
+                        if incoming:
+                            rec[field] = incoming
+                            attribution_backfilled += 1
+                            updated += 1
+                        elif rec.get(field) not in (None, ""):
+                            # Persist the empty normalization too. Otherwise legacy
+                            # JSON strings such as "[]" remain truthy to downstream
+                            # consumers (e.g. lead_priority._path_key) and can become
+                            # fabricated paths like "/[]".
+                            rec[field] = ""
+                            updated += 1
+                    elif incoming and not _snapshot_values_equal(existing, incoming):
                         if _record_attribution_conflict(rec, field, existing, incoming):
                             attribution_conflicts += 1
                             updated += 1
