@@ -1,6 +1,6 @@
 # Account Intelligence Engine v1 — 方案（kickoff）· 2026-12-19
 
-> 状态：**提案 / 待用户确认试点范围**（尚未开始跑账户研究）
+> 状态：**已采纳默认决策 / Stage 1 手动试点进行中**（2026-12-19；候选研究已启动，尚无人核验）
 > 前置：Mission v1（PR #20，merged `b77a066`）提供了 account → evidence → task → approval → receipt → commercial_result 的契约。
 > 依据：`knowledge/reports/2026-12-19-ai-growth-army-operating-model.md` 的 Stage 1「Account-signal pilot」。
 
@@ -85,8 +85,16 @@ signals（D1 / GSC / 公开招标与新闻）
 - 只用公开信息；不放个人手机号/私人邮箱；遵守来源 ToS
 - 无证据就不写；unknown 保持 null；任何 external_action 需 approval（Mission v1 强制）
 
-## 11. 需要你确认（否则我按「推荐 A + 手动 pilot」开工）
-1. 试点：**A（Sénégal public DC）** 还是 B（Uruguay fleet）？
-2. 先做**手动 pilot**（0 代码，先出 20–30 候选人 + 5–8 dossier）还是先写**引擎脚本 + fixtures**？
-3. 公开网络研究（官网/招标/新闻）可用吗？有无来源白名单/禁区？
-4. 谁来承担 `verified_by`（人核验签名）？
+## 11. 初始决策（2026-12-19 已确认）
+1. 试点：**A — Sénégal public DC fast charging**。
+2. 启动：**手动 pilot 优先**；在人工验证前不写自动化引擎。
+3. 研究范围：公开官网、公共采购/招标、政府与监管/发展机构、项目业主/CPO 官网、可靠新闻；不访问登录墙/付费墙/封闭群组。
+4. `verified_by`：由业务负责人/用户本人承担；研究人员或 Agent 仅搜集资料，不得自行标记 verified。
+5. 本轮仅候选研究；不外联、不写 D1/CRM、不改站、不花费、不触发 Provider。
+
+## 12. Stage 1 运行记录（2026-12-19）
+- Candidate registry：`ops/research/senegal/2026-12-19-candidate-pool-v1.json`（27 个候选线索，8 个首轮人工复核对象；全部 `unverified`）。
+- Pilot report：`knowledge/reports/2026-12-19-senegal-account-signal-pilot.md`。
+- 当前计数：27 candidate seeds / 0 human-verified dossiers / 0 validated Mission drafts。
+- UNDP Site #1 与 Site #2 两项公共充电枢纽采购均已过截止日期；仅作为规格/复制需求信号，不作为开放招标。
+- 下一检查点：2027-01-02；若未达到至少 5 个 verified dossier，暂停扩张并复盘，不自动进入代码阶段。
