@@ -18,6 +18,8 @@ The pool includes direct prospects, channel/integration partners, fleet operator
 
 Candidate registry: `ops/research/senegal/2026-12-19-candidate-pool-v1.json`.
 
+Eight review-ready but still unverified dossier drafts: `ops/research/senegal/2026-12-19-review-dossiers-v1.json`. These contain role hypotheses, trigger status, public-route status and explicit evidence gaps; no candidate is marked verified.
+
 ## 2. What the public evidence says
 
 ### Strongest signal: repeatable public DC hub requirements
