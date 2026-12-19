@@ -33,6 +33,9 @@ SOURCE_SYSTEMS = {"unknown", "d1", "lifecycle_ledger", "brevo_crm", "human_verif
 QUALIFICATION_KEYS = ("real_contact", "icp", "market", "need", "trigger", "accepted")
 EXTERNAL_TASK_TYPES = {"email_send", "form_submit", "social_publish", "paid_campaign", "crm_update", "content_refresh"}
 HEX_64 = re.compile(r"^[a-f0-9]{64}$")
+RFC3339_TIMESTAMP = re.compile(
+    r"^[0-9]{4}-[0-9]{2}-[0-9]{2}[Tt][0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]+)?(?:[Zz]|[+-][0-9]{2}:[0-9]{2})$"
+)
 ID_PATTERNS = {
     "mission_id": re.compile(r"^MSN-[A-Z0-9][A-Z0-9_-]{3,59}$"),
     "account_id": re.compile(r"^ACC-[A-Z0-9][A-Z0-9_-]{2,59}$"),
@@ -48,10 +51,15 @@ class MissionValidationError(ValueError):
 
 
 def _parse_time(value: Any) -> dt.datetime | None:
-    if not isinstance(value, str) or not value.strip():
+    # fromisoformat() is deliberately permissive (for example, it accepts a
+    # space separator and compact dates). Keep the runtime contract aligned
+    # with JSON Schema's RFC 3339 date-time format instead of accepting those
+    # alternative ISO 8601 spellings.
+    if not isinstance(value, str) or value != value.strip() or not RFC3339_TIMESTAMP.fullmatch(value):
         return None
+    normalized = value[:-1] + "+00:00" if value[-1:] in {"Z", "z"} else value
     try:
-        stamp = dt.datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+        stamp = dt.datetime.fromisoformat(normalized)
     except (TypeError, ValueError, OverflowError):
         return None
     if stamp.tzinfo is None:
