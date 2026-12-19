@@ -232,3 +232,10 @@ docs_links 全存在 · date_consistency 52 文件 0 漂移 · 周检 **45 项**
   **唯一直接路径：/products/aquila（product）→ 1 SAL（qualification 2/6）**；**SAQO $80k 路径 unknown**；solution/cost/partner = 0
 - 结论：无任何页面有 SAQO 级路径证据（P1=0 如实）；`aquila dc` 查询 5 展示 位次 5.8 0 点击 → 产品页内容/CTA 复盘候选
 - 报告 `knowledge/reports/2026-12-18-commercial-feedback-replay.md`；下一步：unmapped path 人工映射 + 修 D1 content_path 采集
+
+## 2026-12-19 · PR #14 验收通过并合并（本地 CI + 生产 D1 只读回放）
+- PR #14（ChatGPT）`backfill missing D1 attribution into lifecycle ledger`：原 head 78967a62 → 同步 main 055bb03 → **merged 6e63b60**
+- 本地 CI：PR worktree `--ops-only` 全绿；main 全量 `local_ci.sh` 全绿（site verify-gates + lead-capture 也过）；本地 python3.12 LeadPriority 141 / Brevo 18 + lifecycle 31
+- D1 只读回放：`lead_lifecycle.py sync` → D1 2 条 · 回填 **attr_last 2 项** · 冲突 0；**SAQO 的 content_path/attr_first 仍空 → 无页面路径可回填**
+- 回填后 lead_priority：`/products/aquila` 1 SAL · (unknown) 1 SAQO · **P1_COMMERCIAL_PROOF 仍 0**
+- 报告 `knowledge/reports/2026-12-19-pr14-d1-replay-acceptance.md`
