@@ -365,6 +365,21 @@ class LeadPriorityTests(unittest.TestCase):
         self.assertEqual(refs["(unknown)"]["records"], 1)
         self.assertEqual(refs["(unknown)"]["signal_type"], "unknown")
 
+    def test_malformed_last_touch_referrer_is_invalid_not_report_fatal(self):
+        row = record(
+            "malformed-last-touch",
+            attr_last='{"referrer":"https://[invalid-ipv6"}',
+            content_path="",
+            attr_first="",
+        )
+        out = P.build_feedback_report(
+            [row], as_of=dt.datetime(2026, 12, 19, tzinfo=dt.timezone.utc)
+        )
+        refs = {item["referrer_key"]: item for item in out["last_touch_referrer_feedback"]}
+        self.assertEqual(refs["(invalid_source)"]["records"], 1)
+        self.assertEqual(refs["(invalid_source)"]["signal_type"], "invalid")
+        self.assertEqual(out["content_path_feedback"][0]["path"], "(unknown)")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
