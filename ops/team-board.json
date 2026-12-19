@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16",
+ "updated_at": "2026-12-18",
  "cycle": "W51 (2026-12-14 → 2026-12-20)",
  "manager": "R1",
  "members": [
@@ -20,7 +20,7 @@
    "id": "G1",
    "metric": "收录率",
    "target": "≥90%",
-   "current": "100.0% (310/310, index-coverage-full-20261216.json)",
+   "current": "99.7% (313/313, index-coverage-full-20261218.json)",
    "owner": "R2",
    "status": "on_track"
   },
@@ -54,7 +54,7 @@
    "id": "G5",
    "metric": "内容上线",
    "target": "≥5 篇/周",
-   "current": "本周 58 篇",
+   "current": "本周 60 篇",
    "owner": "R3",
    "status": "on_track"
   },
@@ -62,7 +62,7 @@
    "id": "G6",
    "metric": "GA4 数据链路",
    "target": "page_view + 4 漏斗事件可用",
-   "current": "昨日 page_view 1 / form_start None",
+   "current": "昨日 page_view 5 / form_start None",
    "owner": "R6",
    "status": "on_track"
   },
@@ -70,7 +70,7 @@
    "id": "G7",
    "metric": "社媒发布",
    "target": "≥3 条/周且 0 失败",
-   "current": "本周 4 条",
+   "current": "本周 7 条",
    "owner": "R5",
    "status": "on_track"
   }
@@ -136,7 +136,7 @@
    "subject": "外联替代：目录/表单 3 家 + 11-29 引用包跟进",
    "owner": "R4",
    "due": "2026-11-30",
-   "status": "open",
+   "status": "review",
    "evidence": [],
    "result": "outreach_actions 34→40（+6）；引用域 4→5",
    "started": "2026-11-27",
@@ -150,7 +150,7 @@
     "D-20261129-3"
    ],
    "blocked_by_authorization": "同上：需用户一句\"发跟进/可提交表单\"",
-   "effect_none": "outreach_actions 未见改善（36）",
+   "effect_none": "outreach_actions 未见改善（41）",
    "baseline": 41
   },
   {
