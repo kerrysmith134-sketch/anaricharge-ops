@@ -17,7 +17,10 @@ from contextlib import redirect_stdout
 from types import SimpleNamespace
 from unittest.mock import patch
 
-import lead_lifecycle as L
+try:
+    import lead_lifecycle as L
+except ModuleNotFoundError:
+    from scripts.metrics import lead_lifecycle as L
 
 
 def record(status="new", submission_id="sid-1", **extra):
@@ -42,6 +45,21 @@ def add_record_in_process(ledger_path, submission_id):
 
 
 class LifecycleLedgerIntegrityTests(unittest.TestCase):
+    def test_snapshot_json_comparison_preserves_json_types(self):
+        self.assertFalse(L._snapshot_values_equal("true", "1"))
+        self.assertFalse(
+            L._snapshot_values_equal('{"nested":[true]}', '{"nested":[1]}')
+        )
+        self.assertTrue(
+            L._snapshot_values_equal(
+                '{"b":2, "a":1}', '{"a":1,"b":2}'
+            )
+        )
+        self.assertFalse(L._snapshot_values_equal('["a","b"]', '["b","a"]'))
+        self.assertTrue(L._snapshot_values_equal("not-json", "not-json"))
+        self.assertFalse(L._snapshot_values_equal("not-json", "other"))
+
+
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.ledger_path = os.path.join(self.tmp.name, "lifecycle.jsonl")
@@ -224,6 +242,135 @@ class LifecycleLedgerIntegrityTests(unittest.TestCase):
                 status,
             )
         self.assertEqual(saved["sid-future-state"]["intake_review"], "pending")
+
+    def test_sync_backfills_missing_attribution_fields_for_existing_submission(self):
+        original = record(
+            status="saqo",
+            submission_id="sid-attribution-backfill",
+            source_status="stored",
+            intake_review="not_required",
+            attr_first="",
+            attr_last=None,
+            content_path="",
+            events=[{"reason": "keep sales history"}],
+        )
+        self.put(original)
+        rows = [{
+            "submission_id": "sid-attribution-backfill",
+            "status": "stored",
+            "attr_first": '{"line":"C-organic","landing":"/markets/kenya"}',
+            "attr_last": '{"line":"C-organic","landing":"/products/aquila"}',
+            "content_path": '[{"p":"/markets/kenya"},{"p":"/products/aquila"}]',
+        }]
+        with patch.object(L, "d1_submissions", return_value=rows):
+            self.assertEqual(L.cmd_sync(Namespace()), 0)
+        saved = L.load()["sid-attribution-backfill"]
+        self.assertEqual(saved["attr_first"], rows[0]["attr_first"])
+        self.assertEqual(saved["attr_last"], rows[0]["attr_last"])
+        self.assertEqual(saved["content_path"], rows[0]["content_path"])
+        self.assertEqual(saved["status"], "saqo")
+        self.assertEqual(saved["events"], original["events"])
+        self.assertNotIn("attribution_conflicts", saved)
+
+    def test_sync_never_overwrites_nonempty_attribution_and_hashes_conflicts(self):
+        original = record(
+            submission_id="sid-attribution-conflict",
+            source_status="stored",
+            intake_review="not_required",
+            attr_first='{"line":"C-organic","landing":"/old"}',
+            attr_last='{"line":"C-organic","landing":"/same"}',
+            content_path='["/old"]',
+        )
+        self.put(original)
+        rows = [{
+            "submission_id": "sid-attribution-conflict",
+            "status": "stored",
+            "attr_first": '{"line":"C-organic","landing":"/new"}',
+            "attr_last": '{"landing":"/same","line":"C-organic"}',
+            "content_path": '["/new"]',
+        }]
+        with patch.object(L, "d1_submissions", return_value=rows):
+            self.assertEqual(L.cmd_sync(Namespace()), 0)
+        saved = L.load()["sid-attribution-conflict"]
+        self.assertEqual(saved["attr_first"], original["attr_first"])
+        self.assertEqual(saved["attr_last"], original["attr_last"])
+        self.assertEqual(saved["content_path"], original["content_path"])
+        conflicts = saved["attribution_conflicts"]
+        self.assertEqual({item["field"] for item in conflicts}, {"attr_first", "content_path"})
+        for item in conflicts:
+            self.assertRegex(item["existing_sha256"], r"^[0-9a-f]{64}$")
+            self.assertRegex(item["d1_sha256"], r"^[0-9a-f]{64}$")
+            self.assertNotIn("value", item)
+        with patch.object(L, "d1_submissions", return_value=rows):
+            self.assertEqual(L.cmd_sync(Namespace()), 0)
+        self.assertEqual(len(L.load()["sid-attribution-conflict"]["attribution_conflicts"]), 2)
+
+    def test_sync_normalizes_legacy_empty_json_attribution_values(self):
+        for empty_value in ('[]', '{}', 'null', '""'):
+            with self.subTest(empty_value=empty_value):
+                self.put(record(
+                    submission_id="sid-empty-normalized",
+                    attr_first=empty_value,
+                    attr_last=empty_value,
+                    content_path=empty_value,
+                ))
+                rows = [{
+                    "submission_id": "sid-empty-normalized",
+                    "status": "stored",
+                    "attr_first": None,
+                    "attr_last": None,
+                    "content_path": None,
+                }]
+                with patch.object(L, "d1_submissions", return_value=rows):
+                    self.assertEqual(L.cmd_sync(Namespace()), 0)
+                saved = L.load()["sid-empty-normalized"]
+                self.assertEqual(saved["attr_first"], "")
+                self.assertEqual(saved["attr_last"], "")
+                self.assertEqual(saved["content_path"], "")
+
+    def test_sync_keeps_unknown_when_d1_attribution_is_absent(self):
+        original = record(
+            submission_id="sid-attribution-unknown",
+            source_status="stored",
+            intake_review="not_required",
+            attr_first="",
+            attr_last="",
+            content_path="",
+        )
+        self.put(original)
+        rows = [{
+            "submission_id": "sid-attribution-unknown",
+            "status": "stored",
+            "attr_first": None,
+            "attr_last": None,
+            "content_path": "[]",
+        }]
+        with patch.object(L, "d1_submissions", return_value=rows):
+            self.assertEqual(L.cmd_sync(Namespace()), 0)
+        saved = L.load()["sid-attribution-unknown"]
+        self.assertEqual(saved["attr_first"], "")
+        self.assertEqual(saved["attr_last"], "")
+        self.assertEqual(saved["content_path"], "")
+        self.assertNotIn("attribution_conflicts", saved)
+
+    def test_sync_new_records_include_first_last_and_content_path(self):
+        rows = [{
+            "submission_id": "sid-new-attribution",
+            "email": "buyer@example.com",
+            "form_type": "inquiry",
+            "payload": "{}",
+            "consent": 0,
+            "status": "stored",
+            "attr_first": '{"line":"C-organic"}',
+            "attr_last": '{"line":"C-organic"}',
+            "content_path": '["/products/aquila"]',
+        }]
+        with patch.object(L, "d1_submissions", return_value=rows):
+            self.assertEqual(L.cmd_sync(Namespace()), 0)
+        saved = L.load()["sid-new-attribution"]
+        self.assertEqual(saved["attr_first"], rows[0]["attr_first"])
+        self.assertEqual(saved["attr_last"], rows[0]["attr_last"])
+        self.assertEqual(saved["content_path"], rows[0]["content_path"])
 
     def test_sync_marks_turnstile_failed_as_pending_manual_review(self):
         rows = [

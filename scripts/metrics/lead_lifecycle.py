@@ -42,6 +42,7 @@ Opportunity，销售接受的合格项目机会）及其 pipeline value**。
 import argparse
 import datetime as dt
 import fcntl
+import hashlib
 import json
 import os
 import sys
@@ -59,6 +60,7 @@ KNOWN_D1_SOURCE_STATUSES = {
     "stored", "pending_brevo", "sent", "dead", "suppressed",
     "email_fallback", "turnstile_failed",
 }
+ATTRIBUTION_FIELDS = ("attr_first", "attr_last", "content_path")
 ORDER = {s: i for i, s in enumerate(STATES)}
 
 
@@ -222,6 +224,69 @@ def pick_ci(d, key):
             return v.strip()
     return ""
 
+def _snapshot_value(value):
+    """Normalize a D1 snapshot field without inventing values for absent data."""
+    if value is None:
+        return ""
+    if isinstance(value, str):
+        candidate = value.strip()
+        if not candidate:
+            return ""
+        try:
+            decoded = json.loads(candidate)
+        except (TypeError, ValueError):
+            return candidate
+        if decoded is None or decoded == "" or decoded == [] or decoded == {}:
+            return ""
+        return candidate
+    if isinstance(value, (dict, list)):
+        if not value:
+            return ""
+        return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return str(value).strip()
+
+
+def _snapshot_values_equal(left, right):
+    """Compare JSON snapshots canonically without conflating bools and numbers."""
+    try:
+        left_value = json.loads(left)
+        right_value = json.loads(right)
+    except (TypeError, ValueError):
+        return left == right
+    # Python considers True == 1; JSON does not. Canonical serialization keeps
+    # JSON scalar types distinct while ignoring object key order and whitespace.
+    return json.dumps(
+        left_value, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+    ) == json.dumps(
+        right_value, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+    )
+
+
+def _record_attribution_conflict(rec, field, existing, incoming):
+    """Record a value conflict using hashes only; never duplicate raw attribution data."""
+    existing_hash = hashlib.sha256(existing.encode("utf-8")).hexdigest()
+    incoming_hash = hashlib.sha256(incoming.encode("utf-8")).hexdigest()
+    conflicts = rec.get("attribution_conflicts")
+    if not isinstance(conflicts, list):
+        conflicts = []
+        rec["attribution_conflicts"] = conflicts
+    for item in conflicts:
+        if (
+            isinstance(item, dict)
+            and item.get("field") == field
+            and item.get("existing_sha256") == existing_hash
+            and item.get("d1_sha256") == incoming_hash
+        ):
+            return False
+    conflicts.append({
+        "field": field,
+        "existing_sha256": existing_hash,
+        "d1_sha256": incoming_hash,
+        "first_seen_at": now(),
+    })
+    return True
+
+
 def cmd_sync(a):
     rows = d1_submissions()
     if rows is None:
@@ -230,6 +295,7 @@ def cmd_sync(a):
     if not rows:
         print("D1 里 0 条询盘（查询成功）。账本保持不变；北极星为 0 时先看流量与转化。")
     added = updated = review_flagged = 0
+    attribution_backfilled = attribution_conflicts = 0
     with edit_ledger() as (recs, commit):
         for r in rows:
             sid = (r.get("submission_id") or "").strip()
@@ -252,6 +318,28 @@ def cmd_sync(a):
                     if needs_review:
                         review_flagged += 1
                     updated += 1
+                # Enrich only missing legacy snapshot fields from the current D1 row.
+                # A non-empty ledger value is immutable here: disagreements are surfaced,
+                # hashed and deduplicated rather than silently overwritten.
+                for field in ATTRIBUTION_FIELDS:
+                    incoming = _snapshot_value(r.get(field))
+                    existing = _snapshot_value(rec.get(field))
+                    if not existing:
+                        if incoming:
+                            rec[field] = incoming
+                            attribution_backfilled += 1
+                            updated += 1
+                        elif rec.get(field) not in (None, ""):
+                            # Persist the empty normalization too. Otherwise legacy
+                            # JSON strings such as "[]" remain truthy to downstream
+                            # consumers (e.g. lead_priority._path_key) and can become
+                            # fabricated paths like "/[]".
+                            rec[field] = ""
+                            updated += 1
+                    elif incoming and not _snapshot_values_equal(existing, incoming):
+                        if _record_attribution_conflict(rec, field, existing, incoming):
+                            attribution_conflicts += 1
+                            updated += 1
                 continue
             payload = r.get("payload") or {}
             if isinstance(payload, str):
@@ -273,8 +361,9 @@ def cmd_sync(a):
                 "consent": r.get("consent"),
                 "source_status": source_status,
                 "intake_review": "pending" if needs_review else "not_required",
-                "attr_first": r.get("attr_first") or "",
-                "content_path": r.get("content_path") or "",
+                "attr_first": _snapshot_value(r.get("attr_first")),
+                "attr_last": _snapshot_value(r.get("attr_last")),
+                "content_path": _snapshot_value(r.get("content_path")),
                 "created_at": r.get("created_at") or "",
                 "status": "new",
                 "max_stage": ORDER["new"],
@@ -290,7 +379,8 @@ def cmd_sync(a):
             commit()
     print(
         f"sync 完成：D1 记录 {len(rows)} 条，本次新增 {added} 条、元数据更新 {updated} 条，"
-        f"待人工复核 {review_flagged} 条（账本共 {len(recs)} 条）"
+        f"待人工复核 {review_flagged} 条；归因字段回填 {attribution_backfilled} 项，"
+        f"归因冲突 {attribution_conflicts} 项（账本共 {len(recs)} 条）"
     )
     if added:
         new_sid = next(
