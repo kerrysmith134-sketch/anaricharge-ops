@@ -79,6 +79,24 @@ The first eight dossiers should be reviewed in this order:
 
 Green Infra is kept as a related CFAO entity under the LOXEA family for the first review pass. Dakar Mobilité remains a separate second-wave fleet account because the BRT charging supply may already be contracted. UNDP is an expired-tender watchlist, not a current open-bid target. EDF International–Tactis is recorded separately as a provisional-award consultant/specification influencer; it is not included in the eight-account review queue or treated as a charger buyer.
 
+## 3A. Commercial role fit for Anari
+
+This is a role hypothesis, not a forecast. A lead is not a qualified buyer until the team confirms project ownership, hardware procurement authority, DC power requirement, timing and budget.
+
+| Entity | Likely relationship | Anari sales motion | Main gating evidence |
+|---|---|---|---|
+| **Arco Mobility** | Direct CPO buyer candidate | CPO expansion / charger supply discovery | Owned/contracted site list, DC rating mix, capex and rollout date |
+| **JIWO / CHARJE** | Integrator, platform and channel partner | OEM / integration partnership | Active project pipeline, hardware procurement responsibility, third-party OEM openness |
+| **AGT E MOTORS** | Integrator, platform, possible competitor or partner | Technical partner assessment | Commissioned sites, own-brand vs sourced hardware, client projects and sourcing model |
+| **SENELEC** | Utility, project sponsor, grid partner and possible buyer | Institutional account / future hub procurement mapping | Hub award/commissioning, future rollout, asset owner and procurement route |
+| **LOXEA / CFAO** | EV distributor and installation channel | Customer-site and fleet channel mapping | Who procures chargers and current BYD/fleet/site project volume |
+| **PAPS Logistics** | Fleet buyer candidate, execution unconfirmed | Fleet electrification feasibility | Van deliveries, battery/charge curves, depot, dwell windows; AC may be sufficient |
+| **Senegal Green Mobility / CONECT** | Pre-deployment CPO developer | Funded rollout watch | Commissioned stations, permits, grid connection and procurement owner |
+| **CETUD** | Public authority and specification influencer | Standards / programme intelligence | Future work packages and the separate entity that actually buys chargers |
+| **EDF International–Tactis** | Consultant / specification influencer | Ecosystem watch only | Official final award and consultant scope; not an equipment buyer |
+
+For fleet prospects, DC fit must be demonstrated rather than presumed. A light commercial fleet with overnight depot dwell may be better served by AC charging. For integrators, Anari should test whether the company actually buys third-party hardware rather than assuming that an EV charging website implies OEM demand.
+
 ## 4. Evidence quality, hashing and Mission v1 gate
 
 Evidence grades:
