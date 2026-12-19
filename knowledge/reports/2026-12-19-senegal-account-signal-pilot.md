@@ -111,7 +111,7 @@ All 28 candidates currently have:
 - `verified_at = null`
 - `commercial_stage = unknown`
 
-The research now stores 11 short verbatim source excerpts with individual SHA-256 digests in `ops/research/senegal/source-excerpts/2026-12-19-excerpt-archive-v1.json`. **The digest scope is only the exact UTF-8 excerpt string, not the full source page.** It is a reproducible excerpt archive, not a full-page capture and not proof of factual accuracy. For each dossier approved for human review, a complete source capture or controlled evidence extract must still be frozen, timestamped in RFC3339, hashed and linked to the resolved legal entity. Grade C award/MoU records require primary-source corroboration. Only then may the business owner set `verified_by` / `verified_at`.
+The research now stores 15 short verbatim source excerpts with individual SHA-256 digests in `ops/research/senegal/source-excerpts/2026-12-19-excerpt-archive-v1.json`. **The digest scope is only the exact UTF-8 excerpt string, not the full source page.** It is a reproducible excerpt archive, not a full-page capture and not proof of factual accuracy. For each dossier approved for human review, a complete source capture or controlled evidence extract must still be frozen, timestamped in RFC3339, hashed and linked to the resolved legal entity. Grade C award/MoU records require primary-source corroboration. Only then may the business owner set `verified_by` / `verified_at`.
 
 No Mission drafts have been created. Once 5–8 dossiers pass human verification, create at most three `status: draft` Missions, with only research / account-qualification / opportunity-brief / email-draft tasks. Keep commercial stage `unknown` and the six qualification flags `null`. Run the Mission v1 validator against every draft. No `email_send`, CRM write, D1 write or provider action is included.
 
@@ -157,3 +157,25 @@ One additional ecosystem entity is recorded outside the eight-account review que
 - No outbound, email, phone, WhatsApp, CRM/D1 write, paid spend, public publishing or site change.
 - The website freeze remains respected.
 - Existing public procurement notices are historical evidence only where their deadlines have passed.
+
+
+## 9. Second-pass operator and project-finance validation · 2026-12-19
+
+### JIWO / CHARJE — stronger CPO signal, but network claims conflict
+- The JIWO Charje brand site links back to `jiwo.sn`, displays the same Dakar address, and reports a first Dakar charger in June 2022 and ten chargers across Dakar by March 2023. A company blog dated 1 May 2023 announced five additional stations in Thiès. These are historical company statements, not independent commissioning records.
+- Its current partner page claims 50+ stations, 99.9% availability and 5k+ active users. The same page's availability/occupancy counters display zero while a featured Dakar station card shows 60kW DC and three chargers. This is an internal page-data inconsistency; the counters, network statistics and station card must not be treated as independently verified production telemetry.
+- Role hypothesis is upgraded from integrator/platform-only to **CPO/network operator + platform/integrator**, but ownership versus partner-hosted assets, station inventory, OEM/power mix and procurement authority remain unknown. Keep the candidate unverified.
+
+### AGT E-MOTORS — investor-reported project protocol, not confirmed deployed capital
+- Zaman Capital's public investor announcement states that an investor consortium signed an investment protocol with Africa Green Transport on 21 November 2024 to co-develop an EV charging network, with AGT E-MOTORS created to lead the project. It also references fuel-station partnerships under EV-PETRODIS and an AIBD taxi-replacement protocol.
+- The announcement provides no amount, closing evidence, capital drawdown, procurement record, commissioned site inventory or charger nameplate list. The 500-taxi programme remains a protocol/plan claim, not proof of delivered vehicles or charging demand.
+- AGT remains classified as a project developer / integrator / potential competitor or technical partner, not a qualified hardware buyer.
+
+### Legal-entity lookup limitation
+- The Senegal Ministry of Justice's SEN'INFOGREFFE portal was identified as the official RCCM information service. The public landing page says full documents and services require registration; the accessible web view did not provide a usable entity extract for Arco Mobility, JIWO SARL or AGT E-MOTORS. This is **not evidence that any entity is unregistered**. All three legal-entity/RCCM/NINEA checks remain open.
+- No new independent corroboration was found for Arco's self-reported beta metrics or for the actual ownership, OEM and power rating of its stations.
+
+### Updated evidence ledger
+- 28 candidate seeds / 30 source records / 8 human-review dossiers / 0 human-verified dossiers / 0 Mission drafts.
+- 15 short excerpt strings are archived and SHA-256 hashed. Hash scope remains the exact excerpt only, not the full page. New excerpts are date-stamped 2026-12-19; no precise capture time was recorded for this second pass.
+- All candidate and dossier states remain `unverified`; `verified_by`, `verified_at` and `commercial_stage` remain null/unknown as required. No outreach, CRM/D1 write, public publishing, spend, website edit or provider execution occurred.
