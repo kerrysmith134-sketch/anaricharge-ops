@@ -22,6 +22,8 @@ on:
   push:
     branches: [main]
     paths:
+      - "scripts/metrics/lead_lifecycle.py"
+      - "scripts/metrics/test_lead_lifecycle.py"
       - "scripts/metrics/lead_priority.py"
       - "scripts/metrics/test_lead_priority.py"
       - "scripts/metrics/commercial_topic_priority.py"
