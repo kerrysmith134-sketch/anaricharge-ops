@@ -669,5 +669,142 @@
       "caveat": "Not a demonstrated charger buyer. Confirm final award through official SENELEC/public procurement source before treating consortium status as fact.",
       "next_step": "If award confirmed, map the institutional scope and consider a later approved technical-partner engagement; no contact authorized in this pilot."
     }
-  ]
+  ],
+  "commercial_role_map": {
+    "purpose": "Classify each account by its likely relationship to Anari EV's DC charging equipment. These are qualitative research hypotheses, not qualification decisions or close probabilities.",
+    "decision_rule": "Direct buyer requires evidence of owned/operated sites, installed/procured DC charging assets, project trigger, capex/procurement owner and realistic power specification. Integrator/channel requires evidence of active projects and openness to third-party hardware. Fleet buyer requires confirmed EV delivery, depot, energy demand and charge-window proof. Public authority/consultant is not a buyer unless an actual procurement package identifies the purchasing entity.",
+    "records": [
+      {
+        "candidate_id": "SEN-004",
+        "relationship": "direct_CPO_buyer_candidate",
+        "priority": "P1",
+        "sales_motion": "CPO account discovery / expansion pipeline validation",
+        "buyer_readiness": "early_signal_with_self_reported_operating_metrics",
+        "Anari_fit": "high_if_DC_site_and_rollout_capex_confirmed",
+        "must_prove": [
+          "legal entity",
+          "company-owned or contracted site list",
+          "DC charger count and ratings",
+          "public rollout timing and capex owner",
+          "third-party charger procurement or replacement need"
+        ]
+      },
+      {
+        "candidate_id": "SEN-003",
+        "relationship": "integrator_platform_and_channel_candidate",
+        "priority": "P1_partner",
+        "sales_motion": "integrator / OEM partnership discovery",
+        "buyer_readiness": "platform_and_business_identity_visible_but_project_demand_unknown",
+        "Anari_fit": "medium_high_if_active_customer_projects_and_3rd_party_hardware_open",
+        "must_prove": [
+          "current project pipeline",
+          "hardware purchasing responsibility",
+          "installed charger mix",
+          "OEM openness and certification needs",
+          "after-sales capability"
+        ]
+      },
+      {
+        "candidate_id": "SEN-005",
+        "relationship": "integrator_platform_competitor_or_partner",
+        "priority": "P1_partner_review",
+        "sales_motion": "technical partner / competitive positioning review",
+        "buyer_readiness": "public_product_portfolio_visible_but_install_base_unknown",
+        "Anari_fit": "medium_only_if_supply_gap_or_joint_project_confirmed",
+        "must_prove": [
+          "commissioned sites and charger nameplates",
+          "own-brand versus third-party charger sourcing",
+          "customer references",
+          "hardware procurement role",
+          "whether Anari is a complement or competitor"
+        ]
+      },
+      {
+        "candidate_id": "SEN-001",
+        "relationship": "utility_project_sponsor_grid_partner_and_possible_buyer",
+        "priority": "P1_strategic",
+        "sales_motion": "institutional account and procurement-route mapping",
+        "buyer_readiness": "two_expired_public_hub_tenders_and_masterplan_consultant_award_reported_provisionally",
+        "Anari_fit": "high_strategic_value_but_no_live_hardware_tender",
+        "must_prove": [
+          "final award and commissioning of the two hubs",
+          "future public hub pipeline",
+          "asset owner and procurement authority",
+          "vendor registration requirements",
+          "grid interconnection and service model"
+        ]
+      },
+      {
+        "candidate_id": "SEN-007",
+        "relationship": "EV_distributor_and_installation_channel",
+        "priority": "P2_channel",
+        "sales_motion": "CFAO / LOXEA / Green Infra channel mapping",
+        "buyer_readiness": "active_network_and_historical_charging_programme",
+        "Anari_fit": "medium_if_customer_site_pipeline_requires_DC_supply",
+        "must_prove": [
+          "who buys hardware",
+          "current project count",
+          "B2B/fleet EV sales",
+          "third-party OEM and warranty requirements"
+        ]
+      },
+      {
+        "candidate_id": "SEN-010",
+        "relationship": "fleet_buyer_candidate_unconfirmed",
+        "priority": "P2_fleet",
+        "sales_motion": "fleet electrification feasibility validation",
+        "buyer_readiness": "MoU_announced_but_delivery_and_depot_unknown",
+        "Anari_fit": "unknown_do_not_assume_DC",
+        "must_prove": [
+          "van model and delivery count",
+          "battery size and charge curve",
+          "depot location and grid capacity",
+          "daily routes and dwell windows",
+          "AC overnight versus DC fast-charge business case"
+        ]
+      },
+      {
+        "candidate_id": "SEN-006",
+        "relationship": "predeployment_CPO_network_developer",
+        "priority": "P2_watch",
+        "sales_motion": "funded rollout and project pipeline watch",
+        "buyer_readiness": "company_and_brand_visible_but_deployed_station_count_not_substantiated",
+        "Anari_fit": "future_candidate_if_rollout_is_funded",
+        "must_prove": [
+          "legal entity and cap table/ownership",
+          "funded station rollout",
+          "site permissions and grid approvals",
+          "procurement owner and DC charger specs"
+        ]
+      },
+      {
+        "candidate_id": "SEN-012",
+        "relationship": "public_transport_authority_and_specification_influencer",
+        "priority": "P2_influencer",
+        "sales_motion": "market standards / public programme intelligence",
+        "buyer_readiness": "expired_standards_consultancy_notice_and_ongoing_programme",
+        "Anari_fit": "influence_only_until_a_separate_hardware_procurement_is_found",
+        "must_prove": [
+          "standards consultant award and adopted standards",
+          "future bus/depot work packages",
+          "actual contracting authority for chargers",
+          "whether open procurement will exist"
+        ]
+      },
+      {
+        "candidate_id": "SEN-028",
+        "relationship": "technical_consultant_and_specification_influencer",
+        "priority": "P2_ecosystem_watch",
+        "sales_motion": "consultant / specifier ecosystem mapping",
+        "buyer_readiness": "provisional_award_reported_secondary_source",
+        "Anari_fit": "partner_influence_not_equipment_buyer",
+        "must_prove": [
+          "official final award",
+          "actual scope and deliverables",
+          "whether consultant scope includes vendor-neutral technical evaluation",
+          "institutional collaboration route"
+        ]
+      }
+    ]
+  }
 }
