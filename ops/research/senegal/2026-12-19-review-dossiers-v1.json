@@ -102,7 +102,11 @@
         }
       ],
       "mission_readiness": "not_ready_requires_human_verification",
-      "reviewer_decision": "pending"
+      "reviewer_decision": "pending",
+      "evidence_status": "unverified",
+      "verified_by": null,
+      "verified_at": null,
+      "commercial_stage": "unknown"
     },
     {
       "candidate_id": "SEN-004",
@@ -160,7 +164,11 @@
         }
       ],
       "mission_readiness": "not_ready_requires_human_verification",
-      "reviewer_decision": "pending"
+      "reviewer_decision": "pending",
+      "evidence_status": "unverified",
+      "verified_by": null,
+      "verified_at": null,
+      "commercial_stage": "unknown"
     },
     {
       "candidate_id": "SEN-003",
@@ -219,7 +227,11 @@
         }
       ],
       "mission_readiness": "not_ready_requires_human_verification",
-      "reviewer_decision": "pending"
+      "reviewer_decision": "pending",
+      "evidence_status": "unverified",
+      "verified_by": null,
+      "verified_at": null,
+      "commercial_stage": "unknown"
     },
     {
       "candidate_id": "SEN-005",
@@ -285,7 +297,11 @@
         }
       ],
       "mission_readiness": "not_ready_requires_human_verification",
-      "reviewer_decision": "pending"
+      "reviewer_decision": "pending",
+      "evidence_status": "unverified",
+      "verified_by": null,
+      "verified_at": null,
+      "commercial_stage": "unknown"
     },
     {
       "candidate_id": "SEN-006",
@@ -343,7 +359,11 @@
         }
       ],
       "mission_readiness": "not_ready_requires_human_verification",
-      "reviewer_decision": "pending"
+      "reviewer_decision": "pending",
+      "evidence_status": "unverified",
+      "verified_by": null,
+      "verified_at": null,
+      "commercial_stage": "unknown"
     },
     {
       "candidate_id": "SEN-007",
@@ -411,7 +431,11 @@
         }
       ],
       "mission_readiness": "not_ready_requires_human_verification",
-      "reviewer_decision": "pending"
+      "reviewer_decision": "pending",
+      "evidence_status": "unverified",
+      "verified_by": null,
+      "verified_at": null,
+      "commercial_stage": "unknown"
     },
     {
       "candidate_id": "SEN-010",
@@ -470,7 +494,11 @@
         }
       ],
       "mission_readiness": "not_ready_requires_human_verification",
-      "reviewer_decision": "pending"
+      "reviewer_decision": "pending",
+      "evidence_status": "unverified",
+      "verified_by": null,
+      "verified_at": null,
+      "commercial_stage": "unknown"
     },
     {
       "candidate_id": "SEN-012",
@@ -546,7 +574,11 @@
         }
       ],
       "mission_readiness": "not_ready_requires_human_verification",
-      "reviewer_decision": "pending"
+      "reviewer_decision": "pending",
+      "evidence_status": "unverified",
+      "verified_by": null,
+      "verified_at": null,
+      "commercial_stage": "unknown"
     }
   ]
 }
