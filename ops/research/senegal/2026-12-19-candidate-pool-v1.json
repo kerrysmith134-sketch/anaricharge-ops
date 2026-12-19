@@ -43,7 +43,7 @@
     "candidate_count": 28,
     "human_verified_dossiers": 0,
     "validated_mission_drafts": 0,
-    "candidate_research_sources": 26
+    "candidate_research_sources": 30
   },
   "source_grading": {
     "A": "Primary official procurement, government, regulator, utility, public authority or development-agency source.",
@@ -66,12 +66,13 @@
     "captured_at": "2026-12-19T17:53:30+05:45",
     "exact_content_archived": false,
     "excerpt_archive_path": "ops/research/senegal/source-excerpts/2026-12-19-excerpt-archive-v1.json",
-    "excerpt_archive_records": 11,
+    "excerpt_archive_records": 15,
     "excerpt_archive_hashes_present": true,
     "digest_scope": "SHA-256 binds each exact short verbatim excerpt stored in the excerpt archive, not the complete source webpage.",
     "sha256": null,
     "digest_status": "short_excerpt_capture_complete_full_page_capture_pending",
-    "reason": "Short verbatim source excerpts are frozen and individually hashed. They are not complete-page captures. For Mission evidence, preserve the full source or a controlled extract, recompute SHA-256 from exact bytes, and record the precise capture timestamp."
+    "reason": "Fifteen short verbatim excerpts are frozen and individually hashed. They are not complete-page captures. For Mission evidence, preserve the full source or a controlled extract, recompute SHA-256 from exact bytes, and record the precise capture timestamp.",
+    "last_archive_update_on": "2026-12-19"
   },
   "sources": [
     {
@@ -302,6 +303,47 @@
       "status": "provisional_award_reported_secondary_source",
       "proves": "AOFocus reports a provisional award to the EDF International–Tactis consortium for SENELEC DP 12/2026, a consultant contract for the mobility-electrification master plan; the reported contract amount is 136,742,246 XOF TTC.",
       "limitations": "Secondary procurement-results aggregator whose source field cites national press. Treat as provisional until confirmed in an official SENELEC/public procurement award record; the consortium is a specification/consulting influencer, not a charger buyer."
+    },
+    {
+      "source_id": "SEN-E27",
+      "title": "JIWO Charje official history and network milestones",
+      "url": "https://www.charje.online/fr/about",
+      "grade": "B",
+      "published_on": null,
+      "status": "company_reported_historical_network_milestones",
+      "proves": "JIWO Charje's official brand site says the venture was founded in January 2022, launched its first Dakar charging point in June 2022 and reached ten chargers across Dakar by March 2023. The same site links to jiwo.sn and lists a Dakar address.",
+      "limitations": "Company-controlled statements only. The dates and station count are not independently confirmed; no charger OEM, model, connector mix, asset owner or current operating inventory is published."
+    },
+    {
+      "source_id": "SEN-E28",
+      "title": "JIWO Charje company blog: five station rollout in Thiès",
+      "url": "https://www.charje.online/fr/blog/new-charging-stations-thies",
+      "grade": "B",
+      "published_on": "2023-05-01",
+      "status": "historical_company_reported_expansion",
+      "proves": "JIWO Charje's company blog announced the opening of five additional charging stations in Thiès, describing sites along the Dakar–Thiès corridor.",
+      "limitations": "Historical company announcement; it does not prove that the five stations were commissioned, remain active, are owned by JIWO, or use DC hardware. No power ratings or independent corroboration were found."
+    },
+    {
+      "source_id": "SEN-E29",
+      "title": "JIWO Charje official partner page and station-status panel",
+      "url": "https://www.charje.online/fr/partner",
+      "grade": "B",
+      "published_on": null,
+      "status": "current_company_claimed_network_metrics_unverified",
+      "proves": "The page claims 50+ stations, 99.9% availability and 5k+ active users. It also displays a featured Dakar station card at 60kW DC with three chargers, while the same page's availability/occupancy counters show zero.",
+      "limitations": "Company-controlled page with internally inconsistent status signals; no dated, downloadable station inventory, site coordinates, equipment models, operator/host ownership or third-party telemetry. Treat dashboard values as marketing/demo claims until independently checked."
+    },
+    {
+      "source_id": "SEN-E30",
+      "title": "Zaman Capital investor announcement about Africa Green Transport / AGT E-MOTORS",
+      "url": "https://fr.linkedin.com/posts/zaman-capital_impact-for-people-planet-activity-7270842322676858880-D7va",
+      "grade": "B",
+      "published_on": null,
+      "event_date": "2024-11-21",
+      "status": "investment_protocol_reported_project_execution_unverified",
+      "proves": "Zaman Capital publicly stated that it and an investor consortium signed an investment protocol with Africa Green Transport on 21 November 2024 to co-develop an EV charging network; it says AGT E-MOTORS was created to lead the project. The post also references fuel-station partnerships under EV-PETRODIS and a protocol concerning replacement of 500 AIBD taxis.",
+      "limitations": "Investor/company announcement, not a closing statement or audited project record. No investment amount, capital drawdown, binding procurement, commissioned station inventory, charger OEM/power list or proof of execution of the taxi programme is provided."
     }
   ],
   "candidates": [
@@ -384,11 +426,14 @@
       "verified_at": null,
       "commercial_stage": "unknown",
       "source_ids": [
-        "SEN-E04"
+        "SEN-E04",
+        "SEN-E27",
+        "SEN-E28",
+        "SEN-E29"
       ],
-      "signal": "JIWO's own website identifies JIWO SARL at a Dakar address and lists corporate contact routes; CHARJE is presented as a charging-platform and partner solution for businesses, institutions and municipalities.",
-      "caveat": "The company site verifies the public entity/brand positioning, not its legal registration number, commissioned charger inventory, power ratings, utilization or whether JIWO buys or only manages third-party equipment.",
-      "next_step": "Resolve legal registration and deployed asset list; verify whether JIWO buys DC chargers for its own projects or acts as integrator/platform operator; record any funded projects and procurement horizon."
+      "signal": "JIWO/CHARJE's company-controlled brand site reports its first Dakar charging point in June 2022, ten chargers across Dakar by March 2023 and five additional Thiès stations announced in May 2023. Its current partner page claims 50+ stations, 99.9% availability and 5k+ users, but the same page displays zero availability/occupancy counters alongside a featured 60kW DC station card; all network metrics remain unverified.",
+      "caveat": "Historical rollout and current network metrics are company-reported. The partner page contains conflicting live-status signals; no independently verified station list, asset ownership, OEM, nameplate power mix, utilisation or current procurement/capex evidence was found. Legal registration number remains unverified.",
+      "next_step": "Resolve RCCM/NINEA and legal entity; request a dated station inventory with current status, host/asset ownership, DC/AC mix, OEM/model and power; test whether 50+ is an operating-network count or a partner-platform claim; establish next expansion capex, purchasing authority and third-party OEM openness."
     },
     {
       "id": "SEN-004",
@@ -439,11 +484,12 @@
       "commercial_stage": "unknown",
       "source_ids": [
         "SEN-E06",
-        "SEN-E09"
+        "SEN-E09",
+        "SEN-E30"
       ],
-      "signal": "AGT's current official site promotes Sen E-CHARGE network management alongside fast chargers, PV, EMS and BESS and publishes a Dakar office address and company contact routes.",
-      "caveat": "Product/service positioning is self-reported. Actual commissioned DC sites, ratings, charger OEM, asset ownership and third-party sourcing model are unknown.",
-      "next_step": "Verify installed sites and nameplate power; determine whether AGT is primarily an integrator, platform operator, hardware reseller or competing OEM; map its third-party charger sourcing and EPC model."
+      "signal": "AGT's official product portfolio covers Sen E-CHARGE, fast charging, PV, EMS and BESS. Zaman Capital's investor post says an investor consortium signed an investment protocol with Africa Green Transport on 21 November 2024 to co-develop a charging network and create AGT E-MOTORS to lead it; this is an announced project-finance signal, not proof of funding drawdown or commissioned assets.",
+      "caveat": "The investment protocol, planned fuel-station network and 500-taxi programme are investor/promoter statements. No amount, closing/disbursement, binding equipment order, current commissioned site inventory, charger OEM/nameplate ratings or independent delivery proof is available.",
+      "next_step": "Resolve legal entity and RCCM/NINEA; establish whether the 2024 investment protocol closed and capital was deployed; verify the EV-PETRODIS partner-station sites, actual commissioned DC chargers and ratings; identify the hardware procurement owner and whether AGT is a buyer, integrator, reseller or competing operator."
     },
     {
       "id": "SEN-006",
