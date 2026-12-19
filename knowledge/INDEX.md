@@ -99,3 +99,10 @@
 - 验证状态 **pending**，到期 **2026-12-15**
 - 最近一轮：`knowledge/reports/2026-12-cycle-3.md`
 
+
+
+## 2026-12-17 Google 原生 Generative AI 数据
+- 实现入口：`scripts/gsc_pull.py` 的 `generative_ai` 节点；`scripts/metrics/ai_visibility.py` 消费 raw snapshot；`daily_dashboard.py` 传递当前窗口文件。
+- 规则与限制：`PLAYBOOK.md` 的“Google 原生 AI 搜索表现测量”；完整测量限制见 `MECHANISM-LIMITS.md`。
+- 官方接口：https://developers.google.com/webmaster-tools/v1/searchanalytics/query
+- 2026-12-17 代码变更仍在 Draft PR，不代表已对真实 Search Console property 取数。

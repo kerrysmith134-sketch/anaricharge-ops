@@ -821,11 +821,91 @@ def build(day, days, raw_path, lag_days=2, end_override=None):
                 "Brevo 与 D1 分列，不合并。",
     }
 
-    # --- AI 可见度（2026-12-05 新增）：GA4 AI 引荐 + GEO 抽样；GSC 生成式 AI 报告 API 未开放 ---
+    # --- AI 可见度：GA4 引荐 / 外部 GEO 引用 / Google 原生 GSC GenAI 分层 ---
     try:
         import ai_visibility as aiv
-        av = aiv.collect(start, end)
+        import hashlib as _hashlib
+
+        # The standard raw snapshot is reusable only when its timestamp is fresh
+        # and it already contains the native GenAI node. A date-window match
+        # alone is not sufficient: the same file can otherwise be reused forever.
+        ai_snapshot = dict(raw) if isinstance(raw, dict) else {}
+        snapshot_clock = aiv.snapshot_freshness(ai_snapshot, max_age_hours=36)
+        genai_node = ai_snapshot.get("generative_ai")
+        snapshot_has_genai = isinstance(genai_node, dict)
+        refresh_genai = (not snapshot_has_genai or snapshot_clock.get("status") != "fresh")
+        ai_snapshot_path = raw_path if (snapshot_has_genai and not refresh_genai) else None
+
+        if refresh_genai:
+            method_meta = ai_snapshot.get("method")
+            if not isinstance(method_meta, dict):
+                method_meta = {}
+            report_data_state = method_meta.get("data_state")
+            if report_data_state not in ("all", "final"):
+                report_data_state = "all"
+            try:
+                genai_node = gp.collect_generative_ai(
+                    _iso(start), _iso(end), at,
+                    data_state=report_data_state,
+                    report_tz=gp.GSC_REPORT_TZ,
+                )
+            except Exception as exc:  # noqa: BLE001
+                genai_node = {
+                    "available": False, "status": "unavailable",
+                    "scope": "generativeAi",
+                    "property": "sc-domain:anaricharge.com",
+                    "window": {"start": _iso(start), "end": _iso(end)},
+                    "data_state": "all",
+                    **gp.gsc_report_time_fields(),
+                    "error": "%s: %s" % (type(exc).__name__, str(exc)[:240]),
+                }
+
+            ai_snapshot.update({
+                "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+                "property": "sc-domain:anaricharge.com",
+                "window": {"start": _iso(start), "end": _iso(end)},
+                "method": {
+                    **method_meta,
+                    "data_state": genai_node.get("data_state", report_data_state),
+                    "report_timezone": gp.GSC_REPORT_TZ,
+                },
+                "generative_ai": genai_node,
+            })
+            # Keep the original standard GSC file untouched. The AI-only
+            # snapshot is a separate, hashable evidence artifact.
+            ai_snapshot_path = os.path.join(
+                DAILY, "gsc-generative-ai-%s.json" % day.strftime("%Y%m%d")
+            )
+            try:
+                os.makedirs(DAILY, exist_ok=True)
+                with open(ai_snapshot_path, "w", encoding="utf-8") as handle:
+                    json.dump(ai_snapshot, handle, ensure_ascii=False, indent=2)
+            except Exception as exc:  # noqa: BLE001
+                out["ai_visibility_snapshot_storage"] = {
+                    "status": "write_failed",
+                    "error": "%s: %s" % (type(exc).__name__, str(exc)[:160]),
+                }
+                ai_snapshot_path = None
+
+        av = aiv.collect(
+            start, end,
+            gsc_snapshot_path=ai_snapshot_path,
+            gsc_snapshot_data=ai_snapshot,
+        )
         out["ai_visibility"] = av
+
+        if ai_snapshot_path and os.path.isfile(ai_snapshot_path):
+            with open(ai_snapshot_path, "rb") as handle:
+                snapshot_hash = _hashlib.sha256(handle.read()).hexdigest()
+            out["ai_visibility_snapshot"] = {
+                "path": os.path.relpath(ai_snapshot_path, WS),
+                "sha256": snapshot_hash,
+                "generated_at": ai_snapshot.get("generated_at"),
+                "window": ai_snapshot.get("window"),
+                "genai_status": genai_node.get("status") if isinstance(genai_node, dict) else None,
+                "freshness": aiv.snapshot_freshness(ai_snapshot, max_age_hours=36),
+            }
+
         try:
             os.makedirs(DAILY, exist_ok=True)
             json.dump(av, open(os.path.join(DAILY, "ai-visibility-%s.json" % day.strftime("%Y%m%d")),
@@ -915,8 +995,7 @@ def main():
         h = av.get("headline") or {}
         print("AI 可见度: GA4 AI 引荐 %s sessions | GEO 引用率 %s%% | GSC 生成式 AI %s"
               % (h.get("ai_referral_sessions"), h.get("geo_citation_rate_pct"),
-                 "unavailable(API 无该类型)" if h.get("gsc_generative_ai") == "unavailable"
-                 else h.get("gsc_generative_ai")))
+                 h.get("gsc_generative_ai")))
 
     print("inquiries:", json.dumps(dash.get("inquiries"), ensure_ascii=False))
     return 0
