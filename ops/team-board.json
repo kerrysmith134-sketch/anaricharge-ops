@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-19",
+ "updated_at": "2026-12-20",
  "cycle": "W51 (2026-12-14 → 2026-12-20)",
  "manager": "R1",
  "members": [
@@ -62,15 +62,15 @@
    "id": "G6",
    "metric": "GA4 数据链路",
    "target": "page_view + 4 漏斗事件可用",
-   "current": "昨日 page_view 3 / form_start None",
+   "current": "昨日 page_view 0 / form_start None",
    "owner": "R6",
-   "status": "on_track"
+   "status": "at_risk"
   },
   {
    "id": "G7",
    "metric": "社媒发布",
    "target": "≥3 条/周且 0 失败",
-   "current": "本周 9 条",
+   "current": "本周 10 条",
    "owner": "R5",
    "status": "on_track"
   }
@@ -642,6 +642,19 @@
    "due": "2026-12-22",
    "status": "open",
    "result": "按 12-22 裁决执行或作废"
+  },
+  {
+   "id": "D-20261220-3",
+   "subject": "GA4 事件核查：今日 page_view=0，复测链路",
+   "owner": "R6",
+   "due": "2026-11-28",
+   "status": "open",
+   "evidence": [],
+   "result": "当日 page_view ≥1 或给出断点",
+   "started": "2026-12-20",
+   "expect_metric": "",
+   "priority": "P1",
+   "boost_reason": "数据反馈新增"
   }
  ],
  "feedback_rules": {
