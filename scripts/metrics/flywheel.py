@@ -1348,6 +1348,7 @@ ASSIGNEE_RULE_SINCE = "2026-11-21"
 PREDICT_REQUIRED_TYPES = ("method", "build", "strengthen", "stop", "retire", "expand", "redefine")
 SEED = os.path.join(FW, "calibration-seed.json")
 CALIB = os.path.join(FW, "calibration.jsonl")
+VOID = os.path.join(FW, "calibration-void.json")   # 口径/分母变更而作废的预测（不计命中率）
 
 
 def parse_predict(spec):
@@ -1578,7 +1579,18 @@ def score(print_it=True, write=True):
                       "assignee": rec.get("assignee"), "change": rec.get("change"),
                       "predict": rec.get("predict"), "source": rec.get("stated_in") or "seed"})
     t = dt.date.today()
+    # 2026-12-21：KPI 定义/分母变更时旧预测作废（例：noindex 105 页把收录分母 414→313，
+    # 收录率 94.4→100 是分母效应，不是方法生效）——否则 RSI 会学会"删页面提指标"。
+    _void = []
+    for v in _load_jsonl(VOID):
+        _void.append((str(v.get("date") or ""), str(v.get("kpi") or ""), v.get("reason") or ""))
+    def _is_void(date, kpi):
+        for d0, k0, why in _void:
+            if d0 == str(date) and k0 == kpi:
+                return why or "口径变更"
+        return None
     decided, hits, pending, undecidable, trivial_rows = [], [], [], [], []
+    voided = []
     for it in items:
         pr = it.get("predict") or {}
         if not pr.get("kpi") or pr.get("threshold") is None:
@@ -1593,6 +1605,12 @@ def score(print_it=True, write=True):
                "kpi": pr["kpi"], "direction": pr["direction"], "threshold": pr["threshold"],
                "due": due.isoformat(), "baseline": pr.get("baseline"),
                "source": it["source"], "change": (it.get("change") or "")[:80]}
+        _why = _is_void(it.get("date"), pr.get("kpi"))
+        if _why:
+            row["status"] = "void"
+            row["why"] = _why
+            voided.append(row)
+            continue
         base = pr.get("baseline")
         trivial = False
         if base is not None:
@@ -1641,12 +1659,14 @@ def score(print_it=True, write=True):
            "hit_rate": round(len(hits) / len(decided) * 100, 1) if decided else None,
            "pending": len(pending), "undecidable": len(undecidable),
            "trivial": len(trivial_rows),
+           "void": len(voided),
            "decided_rows": decided,
            "by_type": {k: {"hit": rate(v)[0], "n": rate(v)[1], "rate": rate(v)[2]}
                        for k, v in sorted(by_type.items())},
            "by_assignee": {k: {"hit": rate(v)[0], "n": rate(v)[1], "rate": rate(v)[2]}
                            for k, v in sorted(by_assignee.items())},
-           "pending_rows": pending, "trivial_rows": trivial_rows}
+           "pending_rows": pending, "trivial_rows": trivial_rows,
+           "void_rows": voided}
     if write:
         save(os.path.join(FW, "calibration-%s.json" % t.isoformat()), out)
         try:
@@ -1665,10 +1685,12 @@ def score(print_it=True, write=True):
             print("已裁决 %d 条 · 命中 %d（%.1f%%）· 待观察 %d · 无信息量 %d · 不可判 %d" % (
                 len(decided), len(hits), out["hit_rate"], len(pending),
                 len(trivial_rows), len(undecidable)))
+            if voided:
+                print("已作废 %d 条（口径/分母变更，不计命中率）" % len(voided))
             print("按类型：" + " · ".join("%s %d/%d" % (k, v["hit"], v["n"]) for k, v in out["by_type"].items()))
             print("按档位：" + " · ".join("%s %d/%d" % (k, v["hit"], v["n"]) for k, v in out["by_assignee"].items()))
-        mark = {"hit": "✅", "miss": "❌", "pending": "⏳", "undecidable": "❔", "trivial": "⚪️"}
-        for r in decided + pending + trivial_rows + undecidable:
+        mark = {"hit": "✅", "miss": "❌", "pending": "⏳", "undecidable": "❔", "trivial": "⚪️", "void": "🚫"}
+        for r in decided + pending + trivial_rows + undecidable + voided:
             print("  %s %s %-10s %s %s %s → %s（样本 %s%s）" % (
                 mark.get(r.get("status"), "?"), r.get("date"), r.get("type"),
                 r.get("kpi"), r.get("direction"), r.get("threshold"),
