@@ -1250,6 +1250,10 @@ FIX = {
                                        "只有未授权渠道（Reddit 等）才有意义，排 1 条真草稿而不是刷数"),
     "C.outreach_sent": ("strengthen", "活动已 armed 但没发出去 → 检查 start_date 与发送窗口，不是加名单"),
     "C.outreach_reply_rate_pct": ("measure", "发了但回复率无数据 → 等首批发出后统计 unique reply"),
+    "O1.weekly_impressions": ("strengthen", "周曝光触止损线 → 冻结期内只做修复/清洗；12-22 按 R16 决策点判断止跌，解冻后按 Q3/Q5 质量门重建（不恢复薄页）"),
+    "O2.weekly_clicks": ("strengthen", "周点击崩 → 先查品牌词与站点级可见性（品牌词 −78%），不靠加内容；内容侧只做商业意图页的质量修复"),
+    "O3.ctr_pct": ("strengthen", "CTR 掉 → 标题/描述批量改动在冻结期内禁止；只对单页做修复并留前后基线"),
+    "O4.avg_position": ("strengthen", "位次退 → 只读跟踪 12-13 队列页与品牌词；解冻后先修位次 10–20 的商业意图页"),
     "C.outreach_actions": ("strengthen", "外联有效动作：把『等授权』的队列压成一条可回答清单（本周哪几封发/不发）；"
                                          "已授权未发的 5 封媒体收尾 + 3 封引用包跟进 + 1 封拒报价按优先级发出；每周新增 3 个首触"),
     "C.geo_cited": ("strengthen", "GEO 按 v2 判据继续：按查询多次采样报命中率（panel 中位 1/3，Q16 单查询 40%），"
@@ -1317,6 +1321,18 @@ ROUTE["C.outreach_actions"] = (
 ROUTE["C.outreach_reply_rate_pct"] = (
     "schedule-0fc0c28c-1ec4-4419-90d1-a1476a55dbbb", "营销外联（Pod C）", 7,
     "reply_rate 按 unique 回复统计；样本 <10 只作观测")
+ROUTE["O1.weekly_impressions"] = (
+    "schedule-74e5b711-4869-4674-83eb-ce4c2f2280e6", "技术 SEO（R2）", 7,
+    "goal-activation.json 下个完整周 O1 ≥ 3199 且不再低于前周（止跌），freeze_check 通过")
+ROUTE["O2.weekly_clicks"] = (
+    "schedule-25763395-e753-4fea-b45b-3dbb3f6c3f7c", "内容主编（R3）", 7,
+    "下个完整周 O2 不再下降；品牌词/商业意图查询复盘落文件")
+ROUTE["O3.ctr_pct"] = (
+    "schedule-74e5b711-4869-4674-83eb-ce4c2f2280e6", "技术 SEO（R2）", 7,
+    "下个完整周 O3 不再下降（冻结期内不做批量 title 改）")
+ROUTE["O4.avg_position"] = (
+    "schedule-74e5b711-4869-4674-83eb-ce4c2f2280e6", "技术 SEO（R2）", 7,
+    "下个完整周 O4 不再变差（≤23.19）")
 ROUTE_DEFAULT = ("schedule-64b5e246-e09c-401f-8219-e5e20906f41a", "数据飞轮复盘（L3）", 7,
                  "下轮复盘可见该 KPI 的处置记录，否则算未执行")
 
