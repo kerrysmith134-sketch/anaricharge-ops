@@ -56,3 +56,6 @@
 {"verdict": "rate_limited", "chars": 73, "sources": 0, "ours": 0, "attempt": 3, "page": "/cost/120-kw-dc-fast-charging-station", "query": "120 kW DC fast charger cost", "at": "2026-12-06T22:29:12"}
 {"verdict": "rate_limited", "chars": 84, "sources": 0, "ours": 0, "attempt": 3, "page": "/cost/240-kw-dc-fast-charging-station", "query": "240 kW DC fast charger cost", "at": "2026-12-06T22:36:40"}
 {"verdict": "rate_limited", "chars": 72, "sources": 0, "ours": 0, "attempt": 3, "page": "/cost/90-kw-dc-fast-charging-station", "query": "90 kW DC fast charger cost", "at": "2026-12-06T22:44:06"}
+{"verdict": "not_cited", "chars": 1676, "sources": 2, "ours": 0, "attempt": 1, "page": "/cost/120-kw-dc-fast-charging-station", "query": "120 kW DC fast charger cost", "at": "2026-12-22T21:22:50"}
+{"verdict": "not_cited", "chars": 1587, "sources": 2, "ours": 0, "attempt": 1, "page": "/cost/120-kw-dc-fast-charging-station", "query": "120 kW DC fast charger cost", "at": "2026-12-22T21:33:07"}
+{"verdict": "not_cited", "chars": 1715, "sources": 3, "ours": 0, "attempt": 1, "page": "/cost/120-kw-dc-fast-charging-station", "query": "120 kW DC fast charger cost", "at": "2026-12-22T21:43:21"}

@@ -6,8 +6,8 @@
 |---|---|---|---|---|---|---|
 | `/cost/30-kw-dc-fast-charging-station` | 30 kW DC fast charger cost | **1/8** | 12% | 2%–47% | 2 | 区间不跨 50% → 可下结论 |
 | `/cost/40-kw-dc-fast-charging-station` | 40 kW DC fast charger cost | **8/8** | 100% | 68%–100% | 6 | 区间不跨 50% → 可下结论 |
+| `/cost/120-kw-dc-fast-charging-station` | 120 kW DC fast charger cost | **3/8** | 38% | 14%–69% | 7 | 仍无法区分 50% |
 | `/cost/90-kw-dc-fast-charging-station` | 90 kW DC fast charger cost | **4/6** | 67% | 30%–90% | 7 | 样本不足（<8） |
-| `/cost/120-kw-dc-fast-charging-station` | 120 kW DC fast charger cost | **3/5** | 60% | 23%–88% | 7 | 样本不足（<8） |
 | `/cost/240-kw-dc-fast-charging-station` | 240 kW DC fast charger cost | **3/3** | 100% | 44%–100% | 6 | 样本不足（<8） |
 
 ## 结论门槛
