@@ -54,23 +54,25 @@ def main():
     goals = [
         {"id": "O1", "metric": "周曝光", "unit": "impressions",
          "value": cur["impressions"], "prev": prev["impressions"],
-         "stop_line": cur["impressions"], "recovery_line": 3800,
+         # 2026-12-24 修：stop_line 原先 = cur（自己比自己）→ 永远 holding、breached 恒空，
+         # 连续下滑从不触发 R18 的复盘线。止跌线改成「不低于上周」。
+         "stop_line": prev["impressions"], "recovery_line": 3800,
          "owner": "R1/R2",
-         "status": st_num(cur["impressions"], cur["impressions"], 3800),
+         "status": st_num(cur["impressions"], prev["impressions"], 3800),
          "why": "12-05 前水位 3,800（FREEZE.json decision）"},
         {"id": "O2", "metric": "周点击", "unit": "clicks",
          "value": cur["clicks"], "prev": prev["clicks"],
-         "stop_line": cur["clicks"], "recovery_line": 23, "owner": "R1/R3",
-         "status": st_num(cur["clicks"], cur["clicks"], 23)},
+         "stop_line": prev["clicks"], "recovery_line": 23, "owner": "R1/R3",
+         "status": st_num(cur["clicks"], prev["clicks"], 23)},
         {"id": "O3", "metric": "CTR", "unit": "pct",
          "value": cur["ctr"], "prev": prev["ctr"],
-         "stop_line": cur["ctr"], "recovery_line": 0.59, "owner": "R2/R3",
-         "status": st_num(cur["ctr"], cur["ctr"], 0.59)},
+         "stop_line": prev["ctr"], "recovery_line": 0.59, "owner": "R2/R3",
+         "status": st_num(cur["ctr"], prev["ctr"], 0.59)},
         {"id": "O4", "metric": "加权位次", "unit": "position",
          "value": cur["avg_position_weighted"], "prev": prev["avg_position_weighted"],
-         "stop_line": cur["avg_position_weighted"], "recovery_line": 22.12,
+         "stop_line": prev["avg_position_weighted"], "recovery_line": 22.12,
          "owner": "R2", "higher_better": False,
-         "status": st_num(cur["avg_position_weighted"], cur["avg_position_weighted"], 22.12, False)},
+         "status": st_num(cur["avg_position_weighted"], prev["avg_position_weighted"], 22.12, False)},
     ]
 
     _act = {

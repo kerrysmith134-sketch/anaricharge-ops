@@ -1,14 +1,14 @@
 {
- "as_of": "2026-12-17",
- "dashboard": "08-execution/daily/dashboard-2026-12-17.json",
+ "as_of": "2026-12-24",
+ "dashboard": "08-execution/daily/dashboard-2026-12-24.json",
  "window": {
   "current": [
-   "2026-12-07",
-   "2026-12-13"
+   "2026-12-14",
+   "2026-12-20"
   ],
   "previous": [
-   "2026-11-30",
-   "2026-12-06"
+   "2026-12-07",
+   "2026-12-13"
   ]
  },
  "goal_set": "v8 outcome-first (2026-12-15 activated)",
@@ -17,12 +17,12 @@
    "id": "O1",
    "metric": "周曝光",
    "unit": "impressions",
-   "value": 3199,
-   "prev": 3910,
+   "value": 1999,
+   "prev": 3199,
    "stop_line": 3199,
    "recovery_line": 3800,
    "owner": "R1/R2",
-   "status": "holding",
+   "status": "breached",
    "why": "12-05 前水位 3,800（FREEZE.json decision）",
    "first_action": "R2：12-17 前核对 sitemap 310 vs 414 的收录/展示差（0 展示 noindex 之后），只读，不碰内容",
    "reactivated_at": "2026-12-15",
@@ -32,12 +32,12 @@
    "id": "O2",
    "metric": "周点击",
    "unit": "clicks",
-   "value": 11,
-   "prev": 23,
+   "value": 7,
+   "prev": 11,
    "stop_line": 11,
    "recovery_line": 23,
    "owner": "R1/R3",
-   "status": "holding",
+   "status": "breached",
    "first_action": "R3：12-18 前对 49 条商业意图词做查询级复盘（只读），标出位次 10–20 的 5 个机会",
    "reactivated_at": "2026-12-15",
    "review_on": "2026-12-22"
@@ -46,8 +46,8 @@
    "id": "O3",
    "metric": "CTR",
    "unit": "pct",
-   "value": 0.34,
-   "prev": 0.59,
+   "value": 0.35,
+   "prev": 0.34,
    "stop_line": 0.34,
    "recovery_line": 0.59,
    "owner": "R2/R3",
@@ -60,13 +60,13 @@
    "id": "O4",
    "metric": "加权位次",
    "unit": "position",
-   "value": 23.19,
-   "prev": 22.12,
+   "value": 23.56,
+   "prev": 23.19,
    "stop_line": 23.19,
    "recovery_line": 22.12,
    "owner": "R2",
    "higher_better": false,
-   "status": "holding",
+   "status": "breached",
    "first_action": "R2：跟踪 12-13 队列页位次（12-20 方向读数，不下结论）",
    "reactivated_at": "2026-12-15",
    "review_on": "2026-12-22"
@@ -84,6 +84,10 @@
    "why": "freeze_check exit 0"
   }
  ],
- "breached": [],
+ "breached": [
+  "O1",
+  "O2",
+  "O4"
+ ],
  "note": "结果目标替代活动目标成为主目标；活动指标(收录/发稿/外联)只作辅证"
 }
