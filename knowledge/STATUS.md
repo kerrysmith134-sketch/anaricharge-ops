@@ -257,3 +257,11 @@ docs_links 全存在 · date_consistency 52 文件 0 漂移 · 周检 **45 项**
 - 提案：信号 → 证据账户档案 → Mission draft 校验 → 人审 → 才执行；v1 只读
 - 试点建议 A：Sénégal public DC fast charging（唯一 SAQO $80k）；备选 B：Uruguay fleet（1 SAL via /products/aquila）
 - 待用户确认：试点 A/B、手动 vs 脚本、公开来源范围、verified_by 人选
+
+## 2026-12-25 · rollout 后复核（21:00）
+- Google Status Dashboard：December 2026 core update **ended 2026-12-18 02:10 PST**（rollout 已结束）。
+- 7d vs 7d（12-09~15 → 12-16~22）：点击 8→**10** · 展示 2,887→**2,528（−12.4%）** · CTR 0.28→**0.40%** · 位次 26.07→**17.51**（改善）
+- post-rollout 5 天（12-19~23）：11 点击 / 1,888 展示 / 0.58% / 16.54 → 7 天化曝光 ≈2,643（中间区）
+- v8：12-14~12-20 周 1,999 展示 <2,500 止损线 → O1/O2/O4 breached（但该周跨 rollout）
+- **结论：止跌未确认（数据不足）→ 继续观察 01-05；暂不执行 quality sprint；暂不按止损线转渠道**；/blog 回升（点击 2→9，位次 22.5→17.1）。
+- 报告：`08-execution/growth/2026-12-25-post-rollout-review.md`
