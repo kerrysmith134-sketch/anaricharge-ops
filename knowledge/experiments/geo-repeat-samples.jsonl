@@ -62,4 +62,4 @@
 {"verdict": "browser_error", "chars": 0, "sources": 0, "ours": 0, "attempt": 3, "error": "extension_not_connected: no extension connected: the Kimi browser extension was ", "page": "/cost/90-kw-dc-fast-charging-station", "query": "90 kW DC fast charger cost", "at": "2026-12-25T16:21:49"}
 {"verdict": "not_cited", "chars": 1966, "sources": 2, "ours": 0, "attempt": 1, "page": "/cost/90-kw-dc-fast-charging-station", "query": "90 kW DC fast charger cost", "at": "2026-12-25T16:32:17"}
 {"verdict": "not_cited", "chars": 1656, "sources": 5, "ours": 0, "attempt": 1, "page": "/cost/90-kw-dc-fast-charging-station", "query": "90 kW DC fast charger cost", "at": "2026-12-25T16:33:23"}
-{"verdict": "not_cited", "chars": 1511, "sources": 1, "ours": 0, "attempt": 1, "page": "/cost/40-kw-dc-fast-charging-station", "query": "40 kW DC fast charger cost", "at": "2026-12-25T20:51:31"}
+{"verdict": "not_cited", "chars": 1511, "sources": 1, "ours": 0, "attempt": 1, "page": "/cost/40-kw-dc-fast-charging-station", "query": "40 kW DC fast charger cost", "at": "2026-12-25T20:51:31", "low_retrieval": true}
