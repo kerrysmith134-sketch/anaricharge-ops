@@ -1,6 +1,6 @@
 {
- "at": "2026-12-21T08:32:31+05:45",
- "total_emails": 62,
+ "at": "2026-12-25T16:16:08+08:00",
+ "total_emails": 63,
  "duplicates": [
   {
    "email": "info@evreporter.com",
@@ -28,99 +28,104 @@
  "invalid": [],
  "stale": [
   {
-   "email": "carlos@u-u-s.com",
+   "email": "goksen.erucar@liderpet.com.tr",
    "source": "reply-triage",
    "age_days": 182
+  },
+  {
+   "email": "carlos@u-u-s.com",
+   "source": "reply-triage",
+   "age_days": 186
   },
   {
    "email": "gnebreda@thenostrumgroup.com",
    "source": "reply-triage",
-   "age_days": 182
+   "age_days": 186
   },
   {
    "email": "aman@evc.org.au",
    "source": "reply-triage",
-   "age_days": 188
+   "age_days": 192
   },
   {
    "email": "juliana@pagliaroandpartners.com",
    "source": "reply-triage",
-   "age_days": 195
+   "age_days": 199
   },
   {
    "email": "georg@gameinfluencer.com",
    "source": "reply-triage",
-   "age_days": 201
+   "age_days": 205
   },
   {
    "email": "feuertag@europadesign.hu",
    "source": "reply-triage",
-   "age_days": 206
+   "age_days": 210
   },
   {
    "email": "shantanu@massivemobility.in",
    "source": "reply-triage",
-   "age_days": 208
+   "age_days": 212
   },
   {
    "email": "alberto@divainteam.com",
    "source": "reply-triage",
-   "age_days": 210
+   "age_days": 214
   },
   {
    "email": "merryn.keogh@eonnext.com",
    "source": "reply-triage",
-   "age_days": 213
+   "age_days": 217
   },
   {
    "email": "sanjeev@gaadin.com",
    "source": "reply-triage",
-   "age_days": 214
+   "age_days": 218
   },
   {
    "email": "tom.greaves@bureautechnicalservices.co.uk",
    "source": "reply-triage",
-   "age_days": 217
+   "age_days": 221
   },
   {
    "email": "vincent.holmen@chargeit.se",
    "source": "reply-triage",
-   "age_days": 217
+   "age_days": 221
   },
   {
    "email": "ani@lemacollective.com",
    "source": "reply-triage",
-   "age_days": 221
+   "age_days": 225
   },
   {
    "email": "jmedlock@propensifymail.com",
    "source": "reply-triage",
-   "age_days": 222
+   "age_days": 226
   },
   {
    "email": "israely@powerfill.co",
    "source": "reply-triage",
-   "age_days": 222
+   "age_days": 226
   },
   {
    "email": "karthika.gopi@carbelim.com",
    "source": "reply-triage",
-   "age_days": 223
+   "age_days": 227
   },
   {
    "email": "jan@godenergi.nu",
    "source": "reply-triage",
-   "age_days": 224
+   "age_days": 228
   },
   {
    "email": "david@theopportunityhub.uk",
    "source": "reply-triage",
-   "age_days": 224
+   "age_days": 228
   },
   {
    "email": "kerrysmith134@gmail.com",
    "source": "reply-triage",
-   "age_days": 227
+   "age_days": 231
   }
  ],
  "thresholds": {
