@@ -70,7 +70,7 @@
    "id": "G7",
    "metric": "社媒发布",
    "target": "≥3 条/周且 0 失败",
-   "current": "本周 3 条",
+   "current": "本周 4 条",
    "owner": "R5",
    "status": "on_track"
   }
