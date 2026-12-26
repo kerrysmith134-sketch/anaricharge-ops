@@ -10,6 +10,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import statistics
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -37,7 +38,18 @@ def build_report(submissions, outbox, audits, lifecycle, days, generated_at=None
         if rec.get("status") in ("saqo", "won")
     )
     human_touched = 0
+    first_response_hours = []
     for rec in scoped_ledger.values():
+        response = rec.get("first_response") or {}
+        if response:
+            try:
+                created = dt.datetime.fromisoformat(str(rec.get("created_at")).replace("Z", "+00:00"))
+                responded = dt.datetime.fromisoformat(str(response.get("responded_at")).replace("Z", "+00:00"))
+                if (created.tzinfo is not None and responded.tzinfo is not None
+                        and responded >= created):
+                    first_response_hours.append((responded - created).total_seconds() / 3600)
+            except (TypeError, ValueError):
+                pass
         events = rec.get("events") or []
         if any(str(event.get("by") or "").lower() not in ("", "sync", "worker", "system")
                for event in events if isinstance(event, dict)):
@@ -68,7 +80,10 @@ def build_report(submissions, outbox, audits, lifecycle, days, generated_at=None
             "status_counts": status_counts,
             "saqo_and_won_pipeline_value_usd": pipeline_value,
             "records_with_operator_event": human_touched,
-            "sales_first_response_evidence": "not_available_as_a_structured_field",
+            "records_with_operator_attested_first_response": len(first_response_hours),
+            "median_first_response_hours": round(statistics.median(first_response_hours), 2)
+                if first_response_hours else None,
+            "sales_first_response_evidence": "operator_attested_reference_hash_not_provider_verified",
         },
         "interpretation": {
             "notification_sent_is_not_sales_first_response": True,
@@ -129,7 +144,10 @@ def main():
             report["lifecycle"]["saqo_and_won_pipeline_value_usd"],
             report["lifecycle"]["records_with_operator_event"],
         ))
-        print("Sales first response: not evidenced by a structured field; notification delivery is not a reply.")
+        print("Operator-attested first response: %s records · median %s hours; not provider-verified." % (
+            report["lifecycle"]["records_with_operator_attested_first_response"],
+            report["lifecycle"]["median_first_response_hours"],
+        ))
     return 0
 
 
