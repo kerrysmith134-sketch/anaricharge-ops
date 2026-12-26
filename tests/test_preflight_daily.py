@@ -24,11 +24,10 @@ class DailyPreflightTests(unittest.TestCase):
         self.assertEqual(end, dt.date(2026, 12, 23))
         self.assertEqual(start, dt.date(2026, 12, 17))
 
-    def test_worker_403_is_not_a_success_condition_in_source(self):
-        with open(SCRIPT, encoding="utf-8") as handle:
-            source = handle.read()
-        self.assertNotIn('wh == 403, "HTTP %s（403=正常）"', source)
-        self.assertIn("blocking=False", source)
+    def test_worker_403_is_not_misreported_as_healthy(self):
+        self.assertTrue(PREFLIGHT.worker_public_health_ok(200))
+        self.assertFalse(PREFLIGHT.worker_public_health_ok(403))
+        self.assertFalse(PREFLIGHT.worker_public_health_ok(0))
 
 
 if __name__ == "__main__":
