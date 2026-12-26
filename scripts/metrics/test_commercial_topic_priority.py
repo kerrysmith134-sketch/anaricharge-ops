@@ -7,6 +7,8 @@ from pathlib import Path
 
 from scripts.metrics import commercial_topic_priority as C
 
+AS_OF = dt.datetime(2026, 12, 16, 12, tzinfo=dt.timezone.utc)
+
 
 class CommercialTopicPriorityTests(unittest.TestCase):
     def setUp(self):
@@ -41,7 +43,7 @@ class CommercialTopicPriorityTests(unittest.TestCase):
         self.page_registry = C.load_json(C.ROOT / "knowledge/attribution/commercial-page-family-registry.json")
 
     def test_direct_content_path_proof_is_top_priority_and_freeze_defers_execution(self):
-        out = C.build_report(self.demand, self.opportunity, self.leads, self.policy)
+        out = C.build_report(self.demand, self.opportunity, self.leads, self.policy, as_of=AS_OF)
         row = out["topics"][0]
         self.assertEqual(row["priority"], "P1_COMMERCIAL_PROOF")
         self.assertEqual(row["commercial_evidence"]["direct_content_totals"]["won"], 1)
@@ -52,7 +54,7 @@ class CommercialTopicPriorityTests(unittest.TestCase):
         demand = {"generated_at": self.demand["generated_at"],
                   "window": self.demand["window"], "source_quality": self.demand["source_quality"],
                   "rows": [self.demand["rows"][1]]}
-        out = C.build_report(demand, None, None, self.policy)
+        out = C.build_report(demand, None, None, self.policy, as_of=AS_OF)
         row = out["topics"][0]
         self.assertEqual(row["priority"], "HOLD_INSUFFICIENT_EVIDENCE")
         self.assertIn("Do not create a new URL", row["recommended_action"])
@@ -60,14 +62,14 @@ class CommercialTopicPriorityTests(unittest.TestCase):
     def test_fail_demand_with_commercial_proof_stays_existing_page_only(self):
         row = dict(self.demand["rows"][0], verdict="FAIL")
         demand = dict(self.demand, rows=[row])
-        out = C.build_report(demand, None, self.leads, self.policy)
+        out = C.build_report(demand, None, self.leads, self.policy, as_of=AS_OF)
         result = out["topics"][0]
         self.assertEqual(result["priority"], "P1_COMMERCIAL_PROOF")
         self.assertIn("Do not create a new URL", result["recommended_action"])
 
     def test_window_mismatch_suppresses_opportunity_value(self):
         opportunity = dict(self.opportunity, window={"start": "2026-11-01", "end": "2026-11-30"})
-        out = C.build_report(self.demand, opportunity, None, self.policy)
+        out = C.build_report(self.demand, opportunity, None, self.policy, as_of=AS_OF)
         row = out["topics"][0]
         self.assertEqual(row["search_opportunity"]["window_alignment"], "mismatch")
         self.assertFalse(row["search_opportunity"]["usable"])
@@ -75,14 +77,14 @@ class CommercialTopicPriorityTests(unittest.TestCase):
 
     def test_missing_opportunity_window_does_not_claim_alignment_or_use_opportunity(self):
         opportunity = dict(self.opportunity, window=None)
-        out = C.build_report(self.demand, opportunity, None, self.policy)
+        out = C.build_report(self.demand, opportunity, None, self.policy, as_of=AS_OF)
         row = out["topics"][0]
         self.assertEqual(row["search_opportunity"]["window_alignment"], "unknown")
         self.assertFalse(row["search_opportunity"]["usable"])
         self.assertIsNone(row["search_opportunity"]["opportunity_clicks_estimate"])
 
     def test_product_and_segment_matches_are_separate_not_added_to_direct_leads(self):
-        out = C.build_report(self.demand, None, self.leads, self.policy)
+        out = C.build_report(self.demand, None, self.leads, self.policy, as_of=AS_OF)
         commercial = out["topics"][0]["commercial_evidence"]
         self.assertEqual(commercial["direct_content_totals"]["records"], 2)
         self.assertEqual(commercial["matched_product_categories"][0]["records"], 2)
@@ -91,7 +93,7 @@ class CommercialTopicPriorityTests(unittest.TestCase):
 
     def test_aggregate_product_or_segment_outcomes_are_not_topic_attribution(self):
         leads = dict(self.leads, content_path_feedback=[])
-        out = C.build_report(self.demand, None, leads, self.policy)
+        out = C.build_report(self.demand, None, leads, self.policy, as_of=AS_OF)
         row = out["topics"][0]
         evidence = row["commercial_evidence"]
         self.assertEqual(row["priority"], "P2_COMMERCIAL_SIGNAL")
@@ -101,21 +103,21 @@ class CommercialTopicPriorityTests(unittest.TestCase):
 
     def test_experiment_page_is_protected_after_freeze(self):
         policy = dict(self.policy, freeze_active=False, freeze_state="inactive")
-        out = C.build_report(self.demand, None, None, policy)
+        out = C.build_report(self.demand, None, None, policy, as_of=AS_OF)
         row = out["topics"][0]
         self.assertTrue(row["experiment_protected"])
         self.assertEqual(row["site_action_status"], "deferred_by_active_experiment")
 
     def test_unmatched_external_url_does_not_join_internal_content_path(self):
         leads = dict(self.leads, content_path_feedback=[{"path": "https://example.com/solutions/cpo", "records": 99}])
-        out = C.build_report(self.demand, None, leads, self.policy)
+        out = C.build_report(self.demand, None, leads, self.policy, as_of=AS_OF)
         self.assertEqual(out["topics"][0]["commercial_evidence"]["direct_content_totals"]["records"], 0)
 
     def test_duplicate_normalized_content_path_fails_closed(self):
         leads = dict(self.leads, content_path_feedback=[{"path": "/solutions/cpo", "records": 1},
                                                         {"path": "https://www.anaricharge.com/solutions/cpo/", "records": 1}])
         with self.assertRaisesRegex(ValueError, "duplicate normalized"):
-            C.build_report(self.demand, None, leads, self.policy)
+            C.build_report(self.demand, None, leads, self.policy, as_of=AS_OF)
 
     def test_commercial_count_fields_reject_fractional_and_non_finite_values(self):
         for bad in (True, 1.5, -1, float("nan"), float("inf")):
@@ -123,7 +125,7 @@ class CommercialTopicPriorityTests(unittest.TestCase):
                 demand = dict(self.demand, rows=[dict(self.demand["rows"][0],
                                                       focused_impressions=bad)])
                 with self.assertRaisesRegex(ValueError, "non-negative integer"):
-                    C.build_report(demand, None, None, self.policy)
+                    C.build_report(demand, None, None, self.policy, as_of=AS_OF)
 
     def test_opportunity_click_estimate_rejects_non_finite_values(self):
         for bad in (float("nan"), float("inf"), float("-inf")):
@@ -133,10 +135,10 @@ class CommercialTopicPriorityTests(unittest.TestCase):
                      "opportunity_clicks": bad}
                 ])
                 with self.assertRaisesRegex(ValueError, "must be finite"):
-                    C.build_report(self.demand, opportunity, None, self.policy)
+                    C.build_report(self.demand, opportunity, None, self.policy, as_of=AS_OF)
 
     def test_missing_reports_remain_explicit(self):
-        out = C.build_report(self.demand, None, None, self.policy)
+        out = C.build_report(self.demand, None, None, self.policy, as_of=AS_OF)
         row = out["topics"][0]
         self.assertEqual(row["commercial_evidence"]["direct_content_totals"]["records"], 0)
         self.assertIsNone(row["search_opportunity"]["opportunity_clicks_estimate"])
@@ -181,7 +183,7 @@ class CommercialTopicPriorityTests(unittest.TestCase):
 
     def test_invalid_freshness_limit_fails_closed(self):
         with self.assertRaisesRegex(ValueError, "non-negative integer"):
-            C.build_report(self.demand, None, self.leads, self.policy, max_lead_report_age_days=-1)
+            C.build_report(self.demand, None, self.leads, self.policy, max_lead_report_age_days=-1, as_of=AS_OF)
 
     def test_freeze_and_cohort_policy_are_loaded_from_config(self):
         with tempfile.TemporaryDirectory() as td:
@@ -198,7 +200,7 @@ class CommercialTopicPriorityTests(unittest.TestCase):
     def test_duplicate_demand_slug_fails_closed(self):
         demand = dict(self.demand, rows=[self.demand["rows"][0], self.demand["rows"][0]])
         with self.assertRaisesRegex(ValueError, "duplicate demand slug"):
-            C.build_report(demand, None, None, self.policy)
+            C.build_report(demand, None, None, self.policy, as_of=AS_OF)
 
     def test_demand_source_rejects_wrong_property_stale_window_and_old_snapshot(self):
         for quality in [
@@ -218,7 +220,7 @@ class CommercialTopicPriorityTests(unittest.TestCase):
         demand = dict(self.demand)
         demand.pop("source_quality")
         with self.assertRaisesRegex(ValueError, "source_quality is required"):
-            C.build_report(demand, None, None, self.policy)
+            C.build_report(demand, None, None, self.policy, as_of=AS_OF)
 
     def test_demand_auth_failure_or_incomplete_window_is_rejected(self):
         for quality in [
@@ -228,12 +230,12 @@ class CommercialTopicPriorityTests(unittest.TestCase):
         ]:
             demand = dict(self.demand, source_quality=quality)
             with self.assertRaises(ValueError):
-                C.build_report(demand, None, None, self.policy)
+                C.build_report(demand, None, None, self.policy, as_of=AS_OF)
 
     def test_demand_report_requires_a_valid_gsc_window(self):
         demand = dict(self.demand, window=None)
         with self.assertRaisesRegex(ValueError, "not usable"):
-            C.build_report(demand, None, None, self.policy)
+            C.build_report(demand, None, None, self.policy, as_of=AS_OF)
 
     def test_opportunity_wrong_property_and_stale_window_are_not_used(self):
         wrong = dict(self.opportunity,
@@ -252,7 +254,7 @@ class CommercialTopicPriorityTests(unittest.TestCase):
     def test_unverified_opportunity_report_is_not_used(self):
         unverified = dict(self.opportunity)
         unverified.pop("source_quality")
-        out = C.build_report(self.demand, unverified, None, self.policy)
+        out = C.build_report(self.demand, unverified, None, self.policy, as_of=AS_OF)
         row = out["topics"][0]
         self.assertEqual(row["search_opportunity"]["window_alignment"], "aligned")
         self.assertFalse(row["search_opportunity"]["usable"])
