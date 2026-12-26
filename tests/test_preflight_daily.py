@@ -17,12 +17,13 @@ class DailyPreflightTests(unittest.TestCase):
         self.assertEqual(PREFLIGHT.WS, expected)
         self.assertNotIn("/Users/", PREFLIGHT.WS)
 
-    def test_gsc_window_is_seven_days_and_ends_at_utc_t_minus_three(self):
-        fixed_now = dt.datetime(2026, 12, 26, 12, 0, tzinfo=dt.timezone.utc)
+    def test_gsc_window_uses_property_timezone_across_utc_date_boundary(self):
+        # 01:00 UTC is still the previous calendar day in Los Angeles (17:00 PST).
+        fixed_now = dt.datetime(2026, 12, 26, 1, 0, tzinfo=dt.timezone.utc)
         start, end = PREFLIGHT.gsc_preflight_window(fixed_now)
         self.assertEqual((end - start).days, 6)
-        self.assertEqual(end, dt.date(2026, 12, 23))
-        self.assertEqual(start, dt.date(2026, 12, 17))
+        self.assertEqual(end, dt.date(2026, 12, 22))
+        self.assertEqual(start, dt.date(2026, 12, 16))
 
     def test_worker_probe_has_healthy_unverified_and_failed_states(self):
         self.assertEqual(PREFLIGHT.worker_public_health_state(200), "healthy")
