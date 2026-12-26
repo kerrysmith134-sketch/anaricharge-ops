@@ -21,8 +21,11 @@ class LeadResponseSlaTests(unittest.TestCase):
                 "created_at": "2026-12-26T10:00:00+00:00",
                 "first_response": {
                     "responded_at": "2026-12-26T11:00:00+00:00",
+                    "recorded_at": "2026-12-26T11:01:00+00:00",
+                    "by": "sales-owner",
                     "channel": "email",
-                    "evidence_ref_sha256": "abc",
+                    "evidence_ref_sha256": "a" * 64,
+                    "evidence_type": "operator_attested_reference",
                 },
             },
             {
@@ -34,7 +37,11 @@ class LeadResponseSlaTests(unittest.TestCase):
                 "created_at": "2026-12-26T08:00:00+00:00",
                 "first_response": {
                     "responded_at": "2026-12-26T10:00:00+00:00",
+                    "recorded_at": "2026-12-26T10:01:00+00:00",
+                    "by": "sales-owner",
                     "channel": "whatsapp",
+                    "evidence_ref_sha256": "b" * 64,
+                    "evidence_type": "operator_attested_reference",
                 },
             },
         ]
@@ -52,16 +59,44 @@ class LeadResponseSlaTests(unittest.TestCase):
         now = dt.datetime(2026, 12, 26, 12, 0, tzinfo=dt.timezone.utc)
         report = SLA.build_report([{
             "created_at": "2026-12-26T08:00:00+00:00",
-            "first_response": {"responded_at": "2026-12-27T09:00:00+00:00"},
+            "first_response": {
+                "responded_at": "2026-12-27T09:00:00+00:00",
+                "recorded_at": "2026-12-27T09:01:00+00:00",
+                "by": "sales-owner", "channel": "email",
+                "evidence_ref_sha256": "c" * 64,
+                "evidence_type": "operator_attested_reference",
+            },
         }], 30, now)
         self.assertEqual(report["invalid_response_records"], 1)
         self.assertEqual(report["operator_attested_first_responses"], 0)
+
+    def test_response_without_operator_attestation_or_full_sha256_is_invalid(self):
+        now = dt.datetime(2026, 12, 26, 12, 0, tzinfo=dt.timezone.utc)
+        report = SLA.build_report([{
+            "created_at": "2026-12-26T08:00:00+00:00",
+            "first_response": {
+                "responded_at": "2026-12-26T09:00:00+00:00",
+                "recorded_at": "2026-12-26T09:01:00+00:00",
+                "by": "sales-owner",
+                "channel": "email",
+                "evidence_ref_sha256": "abc",
+            },
+        }], 30, now)
+        self.assertEqual(report["invalid_response_records"], 1)
+        self.assertEqual(report["operator_attested_first_responses"], 0)
+        self.assertEqual(report["unresponded_or_unrecorded"], 0)
 
     def test_invalid_and_timezone_naive_response_is_not_counted(self):
         now = dt.datetime(2026, 12, 26, 12, 0, tzinfo=dt.timezone.utc)
         report = SLA.build_report([{
             "created_at": "2026-12-26T08:00:00+00:00",
-            "first_response": {"responded_at": "2026-12-26T09:00:00"},
+            "first_response": {
+                "responded_at": "2026-12-26T09:00:00",
+                "recorded_at": "2026-12-26T09:01:00+00:00",
+                "by": "sales-owner", "channel": "email",
+                "evidence_ref_sha256": "d" * 64,
+                "evidence_type": "operator_attested_reference",
+            },
         }], 30, now)
         self.assertEqual(report["invalid_response_records"], 1)
         self.assertEqual(report["operator_attested_first_responses"], 0)
