@@ -29,6 +29,11 @@ class LeadChainAuditTests(unittest.TestCase):
                 "status": "saqo",
                 "pipeline_value": 25000,
                 "events": [{"by": "sales-owner", "to": "saqo"}],
+                "first_response": {
+                    "responded_at": today + "T10:30:00+00:00",
+                    "channel": "email",
+                    "evidence_ref_sha256": "safe-hash",
+                },
                 "email": "must-not-appear@example.com",
             }
         }
@@ -40,8 +45,10 @@ class LeadChainAuditTests(unittest.TestCase):
         self.assertEqual(report["outbox"]["notify:dead"], 1)
         self.assertEqual(report["lifecycle"]["saqo_and_won_pipeline_value_usd"], 25000)
         self.assertEqual(report["lifecycle"]["records_with_operator_event"], 1)
+        self.assertEqual(report["lifecycle"]["records_with_operator_attested_first_response"], 1)
+        self.assertEqual(report["lifecycle"]["median_first_response_hours"], 0.5)
         self.assertEqual(report["lifecycle"]["sales_first_response_evidence"],
-                         "not_available_as_a_structured_field")
+                         "operator_attested_reference_hash_not_provider_verified")
         self.assertNotIn("email", str(report))
         self.assertNotIn("must-not-appear", str(report))
 
