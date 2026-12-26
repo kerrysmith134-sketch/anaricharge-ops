@@ -14,7 +14,16 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-SECRETS = "/Users/kerrychu/Documents/kimi/workspace/.secrets/gsc-oauth.json"
+def gsc_secret_path(environ=None):
+    environ = os.environ if environ is None else environ
+    configured = (environ.get("ANARICHARGE_GSC_OAUTH_FILE") or "").strip()
+    if configured:
+        return os.path.abspath(os.path.expanduser(configured))
+    repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    return os.path.join(repo_root, ".secrets", "gsc-oauth.json")
+
+
+SECRETS = gsc_secret_path()
 GSC_SITE = "sc-domain%3Aanaricharge.com"
 GA4_PROPERTY = "553998974"  # G-MT63H5Q8EV
 # GSC 的日期边界用属性时区（不是本地/北京时区）。2026-11-24 查证：
