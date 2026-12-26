@@ -11,6 +11,8 @@ import json
 import os
 import sys
 from urllib.parse import urlsplit
+from datetime import date, datetime, time, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -153,32 +155,56 @@ def build_bridge(gsc_data, submissions, lifecycle):
     }
 
 
-def collect(gsc_data, days):
+def gsc_window_utc_bounds(gsc_data, property_tz="America/Los_Angeles"):
+    window = gsc_data.get("window") or {
+        "start": gsc_data.get("start"), "end": gsc_data.get("end")
+    }
+    try:
+        start = date.fromisoformat(window["start"])
+        end = date.fromisoformat(window["end"])
+    except (KeyError, TypeError, ValueError):
+        raise ValueError("GSC window start/end must be ISO calendar dates")
+    if end < start:
+        raise ValueError("GSC window end must not precede start")
+    tz = ZoneInfo(property_tz)
+    start_utc = datetime.combine(start, time.min, tzinfo=tz).astimezone(timezone.utc)
+    end_utc = datetime.combine(end + timedelta(days=1), time.min, tzinfo=tz).astimezone(timezone.utc)
+    return start_utc, end_utc
+
+
+def collect(gsc_data, days=None):
     import d1_query
     import lead_lifecycle
 
+    start_utc, end_utc = gsc_window_utc_bounds(gsc_data)
+    start_sql = start_utc.strftime("%Y-%m-%d %H:%M:%S")
+    end_sql = end_utc.strftime("%Y-%m-%d %H:%M:%S")
     submissions = d1_query.query(
         "SELECT submission_id, created_at, attr_first, attr_last, content_path "
-        "FROM submissions WHERE datetime(created_at) >= datetime('now', '-%d days') "
-        "ORDER BY created_at ASC, submission_id ASC" % days
+        "FROM submissions WHERE datetime(created_at) >= datetime('%s') "
+        "AND datetime(created_at) < datetime('%s') "
+        "ORDER BY created_at ASC, submission_id ASC" % (start_sql, end_sql)
     )
     if not isinstance(submissions, list):
         raise RuntimeError("D1 returned a non-list result; refusing partial bridge")
-    return build_bridge(gsc_data, submissions, lead_lifecycle.load())
+    report = build_bridge(gsc_data, submissions, lead_lifecycle.load())
+    report["d1_window_utc"] = {
+        "start_inclusive": start_utc.isoformat(),
+        "end_exclusive": end_utc.isoformat(),
+        "timezone_conversion": "GSC property calendar days converted from America/Los_Angeles to UTC",
+    }
+    return report
 
 
 def main():
     parser = argparse.ArgumentParser(description="Read-only GSC page-query to D1/SAQO bridge")
     parser.add_argument("--gsc-file", required=True,
                         help="page×query JSON export from scripts/knowledge/gsc_page_queries.py")
-    parser.add_argument("--days", type=int, default=365)
     args = parser.parse_args()
-    if args.days < 1 or args.days > 3650:
-        parser.error("--days must be between 1 and 3650")
     try:
         with open(args.gsc_file, encoding="utf-8") as handle:
             gsc_data = json.load(handle)
-        report = collect(gsc_data, args.days)
+        report = collect(gsc_data)
     except Exception as exc:
         print("Keyword/commercial bridge unavailable; no partial result emitted: %s: %s" %
               (type(exc).__name__, str(exc)[:240]), file=sys.stderr)
