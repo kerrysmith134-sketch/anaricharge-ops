@@ -59,9 +59,12 @@ if [ "$MODE" != "site" ]; then
   cd "$OPS"
   # 2026-12-15：compileall 会往 ~/Library/Caches 写 pyc —— 沙箱下 PermissionError。改 py_compile（写工作区内 __pycache__）
   export PYTHONPYCACHEPREFIX="$(mktemp -d)"   # 不然 macOS python 写 ~/Library/Caches 被沙箱拒
-  run "ops: py_compile" 4 python3 -m py_compile scripts/metrics/growth_trend.py scripts/ops/workflow_run.py scripts/metrics/brevo_crm.py scripts/metrics/lead_lifecycle.py scripts/metrics/mission_contract.py
+  run "ops: py_compile" 4 python3 -m py_compile scripts/metrics/keyword_commercial_bridge.py scripts/metrics/growth_trend.py scripts/ops/workflow_run.py scripts/metrics/brevo_crm.py scripts/metrics/lead_lifecycle.py scripts/metrics/mission_contract.py
   run "ops: unittest (growth/workflow/brevo/lead/mission)" 12 \
     python3 -m unittest scripts.metrics.test_growth_trend scripts.ops.test_workflow_run scripts.metrics.test_brevo_crm scripts.metrics.test_lead_lifecycle scripts.metrics.test_mission_contract
+  if [ -d tests ]; then
+    run "ops: supplemental regression tests" 20 python3 -m unittest discover -s tests -p 'test_*.py'
+  fi
 fi
 
 if [ "$MODE" != "ops" ]; then
