@@ -84,7 +84,8 @@ def build_bridge(gsc_data, submissions, lifecycle):
             agg = page_commercial.setdefault(path, {
                 "d1_submissions": 0, "unqualified_or_unmatched": 0,
                 "mql": 0, "sal": 0, "saqo": 0, "won": 0,
-                "lost_or_disqualified": 0, "pipeline_value_usd": 0,
+                "lost_or_disqualified": 0, "other_or_unmapped": 0,
+                "pipeline_value_usd": 0,
             })
             agg["d1_submissions"] += 1
             if status in ("unqualified", "new"):
@@ -93,6 +94,8 @@ def build_bridge(gsc_data, submissions, lifecycle):
                 agg[status] += 1
             elif status in ("lost", "disqualified"):
                 agg["lost_or_disqualified"] += 1
+            else:
+                agg["other_or_unmapped"] += 1
             agg["pipeline_value_usd"] += value
 
     query_rows = {}
@@ -127,7 +130,8 @@ def build_bridge(gsc_data, submissions, lifecycle):
             "page_commercial_evidence": page_commercial.get(page, {
                 "d1_submissions": 0, "unqualified_or_unmatched": 0,
                 "mql": 0, "sal": 0, "saqo": 0, "won": 0,
-                "lost_or_disqualified": 0, "pipeline_value_usd": 0,
+                "lost_or_disqualified": 0, "other_or_unmapped": 0,
+                "pipeline_value_usd": 0,
             }),
             "relationship": "page_association_only_not_query_attribution",
         })
