@@ -623,6 +623,12 @@ def cmd_record_response(a):
         print("--responded-at must include an explicit UTC offset or Z.")
         return 2
     evidence_ref = (a.evidence_ref or "").strip()
+    if not (a.by or "").strip():
+        print("--by must identify the responding operator.")
+        return 2
+    if responded.astimezone(dt.timezone.utc) > dt.datetime.now(dt.timezone.utc):
+        print("--responded-at cannot be in the future.")
+        return 2
     if len(evidence_ref) < 3 or len(evidence_ref) > 512:
         print("--evidence-ref must be a 3–512 character message/ticket reference.")
         return 2
