@@ -70,6 +70,8 @@ def coverage_report(rows, cache):
         reason = "gsc_row_limit_reached_possible_truncation"
     elif int(denominator) <= 0:
         reason = "same_refresh_page_only_denominator_is_zero"
+    elif numerator > int(denominator):
+        reason = "page_query_impressions_exceed_page_only_total"
     else:
         return {
             "status": "matched_refresh",
