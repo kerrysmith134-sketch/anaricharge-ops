@@ -68,6 +68,13 @@ class GscPageQueryCoverageTests(unittest.TestCase):
         self.assertEqual(result["status"], "unknown")
         self.assertIsNone(result["coverage_pct"])
 
+    def test_coverage_is_unknown_when_query_total_exceeds_page_only_total(self):
+        result = GSC_PAGES.coverage_report(
+            [{"impressions": 101}], valid_cache(page_only_impressions=100))
+        self.assertEqual(result["status"], "unknown")
+        self.assertIsNone(result["coverage_pct"])
+        self.assertEqual(result["reason"], "page_query_impressions_exceed_page_only_total")
+
 
 if __name__ == "__main__":
     unittest.main()
