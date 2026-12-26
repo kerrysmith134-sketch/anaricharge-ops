@@ -31,7 +31,7 @@ class RunLogSummaryTests(unittest.TestCase):
             log_path = os.path.join(directory, "run-log.jsonl")
             with open(log_path, "w", encoding="utf-8") as handle:
                 for record in records:
-                    handle.write(json.dumps(record) + "\\n")
+                    handle.write(json.dumps(record) + "\n")
             output = io.StringIO()
             with patch.object(RUN_LOG, "LOG", log_path), contextlib.redirect_stdout(output):
                 self.assertEqual(RUN_LOG.cmd_summary(Namespace(days=30)), 0)
