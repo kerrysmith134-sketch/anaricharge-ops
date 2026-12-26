@@ -147,6 +147,7 @@ def build_bridge(gsc_data, submissions, lifecycle):
             "Page-level D1/SAQO evidence must not be presented as query-level conversion.",
             "GSC query privacy filtering means missing queries are unknown, not zero.",
             "Content-path touch means exposure/visit path evidence, not proof of the last-click cause.",
+            "A submission can touch multiple pages; page-level pipeline values are non-additive and must not be summed across pages.",
             "No pages, titles, metadata, schedules, or production records are changed.",
         ],
     }
