@@ -1,0 +1,85 @@
+# Growth recovery mission — 2026-12-26
+
+## Mission
+- mission_id: MC-20261226-SEARCH-AND-LEAD-RECOVERY
+- owner_pod: R1 Growth Command + R2 Search & AI Discovery + R6 Revenue Operations
+- ICP: B2B CPO / EPC / fleet depot operators / charging infrastructure investors
+- market: global; market allocation not changed in this observation
+- target_surface: existing commercial-intent pages on anaricharge.com; no new pages during R16
+- status: EVIDENCE_CHECK
+- authorization: A0 Observe / A1 Prepare only; no publish, deployment, outbound, public post, budget, production write, or schedule change authorized by this record
+
+## User-approved outcome targets (2026-12-26)
+- Google organic impressions: >= 1,000/day
+- Google organic clicks: >= 20/day
+- D1 submissions: >= 30/month
+- At 1,000 impressions and 20 clicks, implied CTR is 2.0%. This is arithmetic, not a forecast.
+- At 20 clicks/day over a 30-day month, 30 D1 submissions would mathematically require 5% click-to-submission. This is a planning ratio only; current conversion performance is UNKNOWN and must not be inferred from the low D1 sample.
+- North-star quality remains sales-confirmed SAL / SAQO, traceable pipeline and won gross profit. Spam, duplicates and non-project enquiries do not count as qualified outcomes.
+
+## Verified repository inputs
+- anaricharge-ops main: 5967f3dfaa2fc814777927a3f192e908e661fc7c (2026-12-25 14:02:14Z)
+- anaricharge-website main: 8fde47d0dd628c90fcc3020d2450d61ff309177b (2026-12-24 03:05:28Z)
+- Ops AGENTS.md blob: 11eb8e747844679389c50ad9c0db808411d13a8c
+- Ops PLAYBOOK.md blob: de947680b9eaf7e4abf4e1e2e80726ff5fefed0f
+- Ops INDEX.md blob: 3da4e0cf56878067fce313863e8a5e6f4ded08cd
+- Ops STATUS.md blob: ebd292a10df29491e365776204af7ebdb7b59be9
+- Ops FREEZE.json blob: ee6badd3c4fa61a5b5291a94d21b153736c1f95f
+- Ops experiment registry blob: d6c818fc745dd4806dae18b3e47cfacae3ebd32f
+- Ops goal activation blob: 4012b5fe465a0ddc1ad72ab18de810bfa937c5b8
+- Website site/AGENTS.md blob: bca02adaedc72a2daadb3aa9c29bb40ad5c2f48d
+- Website fact-library.json blob: 147f1cf1a8c0e735e23487614ec9746fcf2d16e3
+- Website system-capabilities.json blob: 907795f25419d251a5d8b8ea9d2df8933260183c
+- GSC script blob: 2e5dac384ce24d02d13fa509cc10fc1532445647
+- run_log.py blob: 1c17cd042365098d68827d7d517a61fdb56ce773
+
+## Search evidence and limits
+- Latest committed outcome dashboard snapshot: window 2026-12-14..2026-12-20; 1,999 impressions, 7 clicks, CTR 0.35%, weighted position 23.56; previous window 2026-12-07..2026-12-13: 3,199 impressions, 11 clicks, CTR 0.34%, position 23.19. Snapshot source: ops/goal-activation.json, as_of 2026-12-25. This is not a fresh GSC API pull.
+- Latest ops main commit message (2026-12-25) reports 64 clicks and daily average 421 impressions for 2026-12-21..23; the underlying raw GSC export was not present in the tracked tree during this review. Treat as a repository commit-message claim pending raw export verification; do not merge it with the prior weekly snapshot.
+- Fresh GSC API pull: NOT RUN in this environment. pull_time, dataState, first_incomplete_date, T+2 finality and page rows: UNKNOWN. No query-level conclusions.
+- Current scripts/gsc_pull.py supports standard Search Analytics dimensions and dataState=all/final; code inspection found no scope=generativeAi / type=web implementation. Google AI Search metrics therefore NOT AVAILABLE through this script.
+- No Bing AI Performance account evidence was retrieved. No Ahrefs research is claimed.
+- D1 latest count: repository team-board snapshot says 3; this is not a fresh D1 query. SAL / SAQO / pipeline reconciliation for those 3 records is UNKNOWN.
+- GA4 is not used for lead counts or conversion-rate inference.
+
+## Freeze and experiment controls
+- R16 is active: 2026-12-15 through 2027-01-05.
+- During freeze: no new content/translation/pSEO pages; no bulk title/meta; no migration/merge/delete/301; no template/site-wide asset changes; no homepage edits except emergency bug fixes. Only approved repair classes are allowed.
+- First 11-page experiment: registry status running; window 2026-12-13..2026-12-26; data-ready 2026-12-28; judge 2026-12-28. No early verdict or edits to cohort pages.
+- Second batch: status planned; prerequisite includes freeze release, first experiment completion, clean site and green gates. Not authorized and not executed.
+- No schedule, timezone, automation ID, target session or next-run time was modified.
+
+## Website / lead-capture engineering evidence
+- Current website main includes the D1-first leads Worker. Its source contract describes /nurture (D1 then sales-notification Outbox; marketing Brevo only with consent), /quick-inquiry (D1 + notify Outbox, forced consent=0), and /fallback (email fallback plus D1 backup).
+- Website main commit 8fde47d adds immediate notify-Outbox enqueue on the turnstile_failed path, documented as a root cause of the Korea JINVELOR >10h response delay.
+- This proves source-code behavior only. No live D1 read, Outbox receipt, Brevo delivery receipt, human first-response timestamp, SAL/SAQO, or Pipeline join was obtained in this review.
+- website/ops/system-capabilities.json is generated 2026-10-22 and still describes Web3Forms as primary and HubSpot Relay / nurture as planned. This conflicts with current main source architecture and is stale. Do not silently mark capabilities live from source alone: next capability upgrade should use three attestations (source contract, deployed Worker/version/config, real transaction receipt) and states source_verified / deployed_verified / end_to_end_verified.
+- Canonical company facts remain 22 countries and 100+ customers. No site content was changed.
+
+## Runtime skills and logging
+- Runtime .agents/skills/<skill>/SKILL.md files could not be read through the available GitHub tracked-file interface. Skill status: skill_unavailable / not_verified. No legacy snapshots used as substitutes.
+- scripts/metrics/run_log.py source exposes --cards but not --skills or --methods. Actual local `--help` was not run because no repository checkout/shell was available; CLI source inspection only. Structured skill/method logging is not available on current main.
+- No card IDs claimed as applied in this mission.
+
+## Decision chain
+1. Input facts: severe weekly search decline in the latest stored dashboard; a later commit message reports a partial 12/21..23 rebound but raw export is absent; current site freeze and experiments remain active; system capability inventory is stale.
+2. Commercial judgment: recovering qualified project discovery and preserving lead capture are higher priority than increasing article volume. Measurement truth is currently insufficient for safe content actions.
+3. Decision: OBSERVATION_ONLY for the website; prepare one Ops capability-attestation improvement as the next engineering mission. No site page changes.
+4. Execution: read-only GitHub main tree/files, commit metadata, experiment registry, freeze file, and live automation state. No external publishing, email, budget spend, production writes, or deployment.
+5. Acceptance: repository SHAs and file blob SHAs above verified; freeze/experiment controls read; live daily automation found active. GSC/D1/production deployment/skills remain unverified.
+6. Next step: in an authorized local runtime, run the T+2 GSC page-dimension pull and D1→Outbox→Brevo→Sales lifecycle reconciliation, archive raw outputs, then independently verify deployment SHA. Only after the 2026-12-28 experiment verdict and 2027-01-05 freeze review should any site optimization be proposed.
+
+## Live automation observation
+- The live Anari daily growth automation was read as active; last run recorded 2026-12-26 06:47:30Z and next run 2026-12-27 08:00 Africa/Johannesburg.
+- This live record, not ops/schedule-ids.json, is the source for current schedule status. No changes were made.
+
+## Raw evidence locations
+- GitHub source files are identified by repository + path + blob SHA above.
+- No fresh GSC/D1/GA4/production raw export or local command output was generated in this environment; raw output path: NOT_CREATED.
+- No tests or local CI were run. This report is an evidence/decision record, not a test or deployment receipt.
+
+## Public production-page observation (2026-12-26)
+- Read-only page fetch of https://www.anaricharge.com/ succeeded. The homepage currently exposes the primary commercial routes (CPO/public charging, fleet/depot, EPC/distributor, PV+storage+charging), project quote CTA, ROI calculator, product families, project cases, and current canonical claims (22 countries / 100+ customers). It distinguishes live remote monitoring/N-Tech from pilot design and demand-generation agents; this is preferable to claiming the whole agent ecosystem is live.
+- Read-only page fetch of https://www.anaricharge.com/inquiry succeeded. The form asks for name, work email, country/region and project type first, then optional budget, target power, number of sites, timeline and grid capacity. It provides email and WhatsApp alternatives and states 24-hour response on business days.
+- These are public HTML observations only. No browser interaction, test submission, D1 receipt, notification delivery, page-speed measurement or deployment SHA verification was performed.
+- The web retrieval interface could not read production /sitemap.xml, /robots.txt or /llms.txt. Their production state is UNKNOWN, not failed. No inference about indexing or crawlability is made from those retrieval errors.
