@@ -612,6 +612,77 @@ def cmd_qualify(a):
 
 
 
+def cmd_record_response(a):
+    """Record a manually evidenced human first response; never send a message."""
+    try:
+        responded = dt.datetime.fromisoformat(a.responded_at.replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        print("--responded-at must be an ISO-8601 timestamp with timezone.")
+        return 2
+    if responded.tzinfo is None or responded.utcoffset() is None:
+        print("--responded-at must include an explicit UTC offset or Z.")
+        return 2
+    evidence_ref = (a.evidence_ref or "").strip()
+    if not (a.by or "").strip():
+        print("--by must identify the responding operator.")
+        return 2
+    if responded.astimezone(dt.timezone.utc) > dt.datetime.now(dt.timezone.utc):
+        print("--responded-at cannot be in the future.")
+        return 2
+    if len(evidence_ref) < 3 or len(evidence_ref) > 512:
+        print("--evidence-ref must be a 3–512 character message/ticket reference.")
+        return 2
+
+    with edit_ledger() as (recs, commit):
+        rec = recs.get(a.submission_id)
+        if not rec:
+            print("账本里没有该 submission_id；先 sync 或核对 ID。")
+            return 1
+        if not is_intake_eligible(rec):
+            print("采集状态尚未通过复核；不能记录销售首响。")
+            return 1
+        if rec.get("first_response"):
+            print("first_response 已存在；首次响应记录不可覆盖。")
+            return 1
+        created_raw = rec.get("created_at") or ""
+        try:
+            created = dt.datetime.fromisoformat(created_raw.replace("Z", "+00:00"))
+        except (TypeError, ValueError):
+            print("询盘 created_at 无法解析；拒绝记录响应时长。")
+            return 1
+        if created.tzinfo is None or created.utcoffset() is None:
+            print("询盘 created_at 缺少时区；拒绝记录响应时长。")
+            return 1
+        if responded < created:
+            print("响应时间早于询盘创建时间；拒绝记录。")
+            return 1
+        recorded_at = now()
+        evidence_hash = hashlib.sha256(evidence_ref.encode("utf-8")).hexdigest()
+        rec["first_response"] = {
+            "responded_at": responded.isoformat(),
+            "recorded_at": recorded_at,
+            "by": a.by,
+            "channel": a.channel,
+            "evidence_ref_sha256": evidence_hash,
+            "evidence_type": "operator_attested_reference",
+        }
+        rec.setdefault("events", []).append({
+            "at": recorded_at,
+            "from": rec.get("status"),
+            "to": rec.get("status"),
+            "by": a.by,
+            "reason": "first_response_recorded",
+            "channel": a.channel,
+            "responded_at": responded.isoformat(),
+            "evidence_ref_sha256": evidence_hash,
+        })
+        rec["updated_at"] = recorded_at
+        commit()
+    print("%s: first human response recorded (%s, %s); reference hash stored." %
+          (a.submission_id, a.channel, responded.isoformat()))
+    return 0
+
+
 def cmd_show(a):
     recs = load()
     rec = recs.get(a.submission_id)
@@ -700,6 +771,12 @@ def main():
         p.add_argument("--no-" + k.replace("_", "-"), dest=k, action="store_false", default=None)
     p.add_argument("--by", default=os.environ.get("USER", "unknown"))
     p.add_argument("--note", default="")
+    response = sub.add_parser("record-response", help="记录人工首次响应（只登记，不发送消息）")
+    response.add_argument("submission_id")
+    response.add_argument("--responded-at", required=True, help="实际首次响应时间，ISO-8601 且必须含时区")
+    response.add_argument("--by", required=True)
+    response.add_argument("--channel", required=True, choices=("email", "whatsapp", "phone", "other"))
+    response.add_argument("--evidence-ref", required=True, help="邮件/CRM/工单消息引用；仅保存 SHA-256")
     p = sub.add_parser("show")
     p.add_argument("submission_id")
     p = sub.add_parser("report")
@@ -720,8 +797,8 @@ def main():
     a = ap.parse_args()
     rvb.set_defaults(func=cmd_revert)
     return {"sync": cmd_sync, "list": cmd_list, "review": cmd_review, "set": cmd_set, "qualify": cmd_qualify,
-            "show": cmd_show, "report": cmd_report, "revalue": cmd_revalue,
-            "revert": cmd_revert}[a.cmd](a)
+            "record-response": cmd_record_response, "show": cmd_show, "report": cmd_report,
+            "revalue": cmd_revalue, "revert": cmd_revert}[a.cmd](a)
 
 
 if __name__ == "__main__":
