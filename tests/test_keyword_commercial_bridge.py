@@ -40,6 +40,19 @@ class KeywordCommercialBridgeTests(unittest.TestCase):
         self.assertEqual(first["relationship"], "page_association_only_not_query_attribution")
         self.assertTrue(any("not causally attributed" in x for x in report["limitations"]))
 
+    def test_unmapped_lifecycle_status_is_explicit_not_silently_dropped(self):
+        report = BRIDGE.build_bridge(
+            {"window": {"start": "2026-11-01", "end": "2026-11-30"},
+             "rows": [{"page": "/solutions/fleet", "query": "fleet charging",
+                       "clicks": 0, "impressions": 10, "position": 20}]},
+            [{"submission_id": "sid-unknown",
+              "attr_first": '{"landing":"/solutions/fleet"}'}],
+            {"sid-unknown": {"status": "unexpected-stage"}},
+        )
+        evidence = report["opportunities"][0]["page_commercial_evidence"]
+        self.assertEqual(evidence["d1_submissions"], 1)
+        self.assertEqual(evidence["other_or_unmapped"], 1)
+
     def test_gsc_privacy_missing_queries_are_not_synthesized_as_zero(self):
         report = BRIDGE.build_bridge(
             {"window": {"start": "2026-11-01", "end": "2026-11-30"}, "rows": []},
