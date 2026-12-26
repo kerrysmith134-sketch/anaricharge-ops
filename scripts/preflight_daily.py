@@ -26,6 +26,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 import urllib.request
 from zoneinfo import ZoneInfo
 
@@ -77,6 +78,12 @@ def gsc_preflight_window(now=None, property_tz="America/Los_Angeles"):
     return end_date - dt.timedelta(days=6), end_date
 
 
+def gsc_result_is_healthy(return_code, payload):
+    """Reject stale, auth-failed, and partial GSC outputs as a successful preflight."""
+    return (return_code == 0 and isinstance(payload, dict)
+            and payload.get("auth") == "ok" and not payload.get("gsc_error"))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-browser", action="store_true")
@@ -89,13 +96,26 @@ def main():
 
     # 1) 看板刷新：按 GSC 属性时区取 T-3，避免跨 UTC/属性时区日期边界错位。
     start_date, end_date = gsc_preflight_window()
-    gsc_out = "/tmp/preflight-gsc-%s.json" % end_date.strftime("%Y%m%d")
+    fd, gsc_out = tempfile.mkstemp(prefix="preflight-gsc-", suffix=".json")
+    os.close(fd)
     gsc_cmd = ("python3 scripts/gsc_pull.py --start %s --end %s --out %s"
                % (start_date.isoformat(), end_date.isoformat(), gsc_out))
     code, out = sh(gsc_cmd, timeout=240)
-    ok = code == 0 and os.path.exists(gsc_out)
+    payload = None
+    try:
+        with open(gsc_out, encoding="utf-8") as handle:
+            payload = json.load(handle)
+    except (OSError, ValueError):
+        pass
+    ok = gsc_result_is_healthy(code, payload)
     tail = [l for l in out.splitlines() if l.strip()][-1][:70] if out.strip() else ""
-    add("08:53 看板刷新 · GSC API", ok, tail or "无输出")
+    if not ok and isinstance(payload, dict):
+        tail = str(payload.get("gsc_error") or payload.get("auth") or tail)[:70]
+    add("08:53 看板刷新 · GSC API", ok, tail or "无有效 GSC 结果")
+    try:
+        os.unlink(gsc_out)
+    except OSError:
+        pass
 
     # 2) 每日总结：north-star 可生成
     code, out = sh("python3 scripts/metrics/north_star.py", timeout=240)
