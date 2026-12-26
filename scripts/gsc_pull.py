@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """GSC / GA4 只读数据拉取器（接管后执行用）。
 
-凭证只读引用源目录的 .secrets/gsc-oauth.json，不复制、不回写、不打印密钥。
+凭证只读引用 ANARICHARGE_GSC_OAUTH_FILE；未设置时使用仓库根目录 .secrets/gsc-oauth.json。不复制、不回写、不打印密钥。
 用法:
   python3 scripts/gsc_pull.py --start 2026-10-10 --end 2026-11-06 --out 08-execution/gsc-20261107.json
 """
