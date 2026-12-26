@@ -25,6 +25,7 @@ def build_report(submissions, outbox, audits, lifecycle, days, generated_at=None
         sid: rec for sid, rec in lifecycle.items()
         if str(rec.get("created_at") or "")[:10] >= cutoff
     }
+    scoped_ledger_ids = set(scoped_ledger)
     status_counts = {}
     for rec in scoped_ledger.values():
         status = str(rec.get("status") or "unknown")
@@ -58,7 +59,7 @@ def build_report(submissions, outbox, audits, lifecycle, days, generated_at=None
         "d1": {
             "submissions": len(d1_ids),
             "without_lifecycle_record": len(d1_ids - ledger_ids),
-            "lifecycle_record_without_d1_row": len(ledger_ids - d1_ids),
+            "lifecycle_record_without_d1_row": len(scoped_ledger_ids - d1_ids),
         },
         "outbox": outbox_counts,
         "audit_log": audit_counts,
@@ -82,18 +83,19 @@ def collect(days):
     import d1_query
     import lead_lifecycle
 
-    since = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=days)).strftime("%Y-%m-%d %H:%M:%S")
     submissions = d1_query.query(
         "SELECT submission_id, created_at, form_type, status FROM submissions "
-        "WHERE created_at >= '%s' ORDER BY created_at ASC, submission_id ASC" % since
+        "WHERE datetime(created_at) >= datetime('now', '-%d days') "
+        "ORDER BY created_at ASC, submission_id ASC" % days
     )
     outbox = d1_query.query(
         "SELECT kind, status, COUNT(*) AS n FROM outbox "
-        "WHERE tenant='anari' AND created_at >= '%s' GROUP BY kind, status" % since
+        "WHERE tenant='anari' AND datetime(created_at) >= datetime('now', '-%d days') "
+        "GROUP BY kind, status" % days
     )
     audits = d1_query.query(
         "SELECT action, COUNT(*) AS n FROM audit_log "
-        "WHERE ts >= '%s' GROUP BY action" % since
+        "WHERE datetime(ts) >= datetime('now', '-%d days') GROUP BY action" % days
     )
     if not all(isinstance(rows, list) for rows in (submissions, outbox, audits)):
         raise RuntimeError("D1 returned a non-list result; refusing partial audit")
