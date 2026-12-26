@@ -27,6 +27,7 @@ import os
 import subprocess
 import sys
 import urllib.request
+from zoneinfo import ZoneInfo
 
 WS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UA = {"User-Agent": "AnariGrowthOps-Preflight/1.0"}
@@ -57,10 +58,13 @@ def worker_public_health_state(status):
     return "unhealthy"
 
 
-def gsc_preflight_window(now=None):
-    """Return a conservative seven-day GSC window ending three UTC days ago."""
+def gsc_preflight_window(now=None, property_tz="America/Los_Angeles"):
+    """Return seven complete GSC days ending three days before property-local today."""
     now = now or dt.datetime.now(dt.timezone.utc)
-    end_date = now.astimezone(dt.timezone.utc).date() - dt.timedelta(days=3)
+    if now.tzinfo is None:
+        now = now.replace(tzinfo=dt.timezone.utc)
+    property_today = now.astimezone(ZoneInfo(property_tz)).date()
+    end_date = property_today - dt.timedelta(days=3)
     return end_date - dt.timedelta(days=6), end_date
 
 
@@ -74,8 +78,7 @@ def main():
         rows.append({"name": name, "ok": ok, "detail": detail,
                      "blocking": blocking})
 
-    # 1) 看板刷新：使用 UTC T+3 窗口，避免把尚未完整的最近日期当成零。
-    # GSC 的日期边界仍按 Search Console 属性时区解释；这里仅用于保守预检。
+    # 1) 看板刷新：按 GSC 属性时区取 T-3，避免跨 UTC/属性时区日期边界错位。
     start_date, end_date = gsc_preflight_window()
     gsc_out = "/tmp/preflight-gsc-%s.json" % end_date.strftime("%Y%m%d")
     gsc_cmd = ("python3 scripts/gsc_pull.py --start %s --end %s --out %s"
