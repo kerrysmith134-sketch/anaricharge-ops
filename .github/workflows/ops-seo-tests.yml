@@ -25,6 +25,9 @@ on:
       - "scripts/metrics/mission_contract.py"
       - "scripts/metrics/test_mission_contract.py"
       - "ops/schema/mission.schema.json"
+      - "scripts/knowledge/gsc_page_queries.py"
+      - "tests/test_gsc_page_queries_coverage.py"
+      - "tests/test_gsc_page_queries_paths.py"
       - ".github/workflows/ops-seo-tests.yml"
 
 permissions:
@@ -36,7 +39,7 @@ concurrency:
 
 jobs:
   regression:
-    name: Python ${{ matrix.python-version }} — growth + workflow + mission contracts
+    name: Python ${{ matrix.python-version }} — growth + workflow + mission + GSC contracts
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
