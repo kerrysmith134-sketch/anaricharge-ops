@@ -1,6 +1,9 @@
 import importlib.util
 import os
+import sys
+import tempfile
 import unittest
+from unittest import mock
 
 
 SCRIPT = os.path.join(os.path.dirname(os.path.dirname(__file__)),
@@ -26,6 +29,25 @@ def valid_cache(**overrides):
 
 
 class GscPageQueryCoverageTests(unittest.TestCase):
+    def test_refresh_supports_relative_output_filename(self):
+        with tempfile.TemporaryDirectory() as root:
+            old_cwd = os.getcwd()
+            old_argv = sys.argv
+            try:
+                os.chdir(root)
+                sys.argv = ["gsc_page_queries.py", "--refresh", "--out", "report.json", "--page", "/"]
+                with mock.patch.object(GSC_PAGES, "fetch", return_value=[
+                    {"page": "/", "query": "ev charger", "impressions": 4,
+                     "clicks": 1, "position": 3.0}
+                ]), mock.patch.object(GSC_PAGES, "fetch_page_only", return_value=[
+                    {"impressions": 5}
+                ]):
+                    self.assertEqual(GSC_PAGES.main(), 0)
+                self.assertTrue(os.path.isfile(os.path.join(root, "report.json")))
+            finally:
+                os.chdir(old_cwd)
+                sys.argv = old_argv
+
     def test_coverage_uses_page_only_denominator_from_same_refresh(self):
         result = GSC_PAGES.coverage_report(
             [{"impressions": 44}], valid_cache())
