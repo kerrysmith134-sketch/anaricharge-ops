@@ -13,7 +13,12 @@ on:
       - "scripts/knowledge/gsc_page_queries.py"
       - "scripts/knowledge/attribution_ledger.py"
       - "scripts/metrics/keyword_commercial_bridge.py"
+      - "scripts/metrics/response_evidence.py"
+      - "scripts/metrics/lead_response_sla.py"
+      - "scripts/metrics/lead_chain_audit.py"
       - "tests/test_gsc_page_queries_coverage.py"
+      - "tests/test_lead_response_sla.py"
+      - "tests/test_lead_chain_audit.py"
       - "tests/test_keyword_commercial_bridge.py"
       - "tests/test_attribution_ledger.py"
       - "tests/test_gsc_page_queries_paths.py"
@@ -72,7 +77,10 @@ jobs:
             scripts/metrics/mission_contract.py \
             scripts/knowledge/gsc_page_queries.py \
             scripts/knowledge/attribution_ledger.py \
-            scripts/metrics/keyword_commercial_bridge.py
+            scripts/metrics/keyword_commercial_bridge.py \
+            scripts/metrics/response_evidence.py \
+            scripts/metrics/lead_response_sla.py \
+            scripts/metrics/lead_chain_audit.py
       - name: Run full Ops regression suite
         run: |
           python -m unittest -v \
