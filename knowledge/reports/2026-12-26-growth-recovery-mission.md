@@ -77,3 +77,9 @@
 - GitHub source files are identified by repository + path + blob SHA above.
 - No fresh GSC/D1/GA4/production raw export or local command output was generated in this environment; raw output path: NOT_CREATED.
 - No tests or local CI were run. This report is an evidence/decision record, not a test or deployment receipt.
+
+## Public production-page observation (2026-12-26)
+- Read-only page fetch of https://www.anaricharge.com/ succeeded. The homepage currently exposes the primary commercial routes (CPO/public charging, fleet/depot, EPC/distributor, PV+storage+charging), project quote CTA, ROI calculator, product families, project cases, and current canonical claims (22 countries / 100+ customers). It distinguishes live remote monitoring/N-Tech from pilot design and demand-generation agents; this is preferable to claiming the whole agent ecosystem is live.
+- Read-only page fetch of https://www.anaricharge.com/inquiry succeeded. The form asks for name, work email, country/region and project type first, then optional budget, target power, number of sites, timeline and grid capacity. It provides email and WhatsApp alternatives and states 24-hour response on business days.
+- These are public HTML observations only. No browser interaction, test submission, D1 receipt, notification delivery, page-speed measurement or deployment SHA verification was performed.
+- The web retrieval interface could not read production /sitemap.xml, /robots.txt or /llms.txt. Their production state is UNKNOWN, not failed. No inference about indexing or crawlability is made from those retrieval errors.
