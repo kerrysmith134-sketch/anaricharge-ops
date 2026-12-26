@@ -265,3 +265,12 @@ docs_links 全存在 · date_consistency 52 文件 0 漂移 · 周检 **45 项**
 - v8：12-14~12-20 周 1,999 展示 <2,500 止损线 → O1/O2/O4 breached（但该周跨 rollout）
 - **结论：止跌未确认（数据不足）→ 继续观察 01-05；暂不执行 quality sprint；暂不按止损线转渠道**；/blog 回升（点击 2→9，位次 22.5→17.1）。
 - 报告：`08-execution/growth/2026-12-25-post-rollout-review.md`
+
+## 2026-12-26 · P0–P2 代码线合并 + 真实数据回放（Lead）
+- **PR #23–#28 全部验收合并**（另 #29 测试时钟修复）：#29 (test clock) → #24 (preflight portable) → #23 (run_log QA) → #25 (P0 lead chain audit) → #27 (P1 skill hash) → #26 (P2 keyword bridge) → #28 (P0 human first response)。main `081f213`。
+- **PR #28 CI 失败根因**：非功能回归 — 3 个测试模块用 12-16 的 GSC fixture 但 build_report/latest_gsc/load_gsc 未传 as_of/now，12-26 被判 stale。已 pin 时钟（#29）+ 修 #28 的 LEADS.load 缩进（3 errors）。CI 3.12/3.13 全绿，145 tests OK。
+- **P0 对账（30d）**：D1 1 · lifecycle 缺漏 0 · outbox notify:sent 3/brevo:sent 1 · notify_dead 2=测试（test+cro1224*，turnstile_rejected，不在 D1）· 唯一真实询盘 a65affb2 无 outbox notify（turnstile_failed）、**无首响证据（coverage 0%）**。
+- **P2 回放（2026-11-01~11-30）**：894 行 page×query → 848 机会；仅 `/inquiry` 有页面商业证据（2 询盘 / sal 1 / saqo 1 / $80k）；其余 847 行 0 → 搜索→页面→询盘归因仍断链（首触 content_path 空）。
+- ⚠️ 发现口径 bug：`gsc_page_queries.py` 覆盖率警告分母窗口不一致 → 报 177%（不采信）。
+- **P1 接线**：run_log 已含 `skill_file_evidence` 2 条 verified + `method_file_evidence` 3 条 verified（sha256）。
+- 报告：`08-execution/reports/2026-12-26-p0-p2-replay.md`
