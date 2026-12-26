@@ -15,12 +15,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-
-def parse_aware(value):
-    parsed = dt.datetime.fromisoformat(str(value).replace("Z", "+00:00"))
-    if parsed.tzinfo is None or parsed.utcoffset() is None:
-        raise ValueError("timestamp has no timezone")
-    return parsed.astimezone(dt.timezone.utc)
+from response_evidence import parse_aware, validate_operator_first_response
 
 
 def percentile(values, p):
@@ -53,11 +48,7 @@ def build_report(records, days, now=None):
         if not response:
             continue
         try:
-            responded = parse_aware(response.get("responded_at"))
-            if responded < created:
-                raise ValueError("response precedes submission")
-            if responded > now.astimezone(dt.timezone.utc):
-                raise ValueError("response timestamp is in the future")
+            responded = validate_operator_first_response(response, created, now)
             hours = (responded - created).total_seconds() / 3600
         except (AttributeError, TypeError, ValueError):
             invalid += 1
