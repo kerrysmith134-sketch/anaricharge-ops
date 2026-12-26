@@ -21,14 +21,15 @@
 退出码：有阻塞（FAIL）返回 1；只有警告返回 0。
 """
 import argparse
+import datetime as dt
 import json
 import os
 import subprocess
 import sys
 import urllib.request
 
-WS = "/Users/kerrychu/anari-charge-website"
-UA = {"User-Agent": "Mozilla/5.0 (Macintosh) anari-preflight"}
+WS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+UA = {"User-Agent": "AnariGrowthOps-Preflight/1.0"}
 
 
 def sh(cmd, timeout=180):
@@ -57,10 +58,15 @@ def main():
         rows.append({"name": name, "ok": ok, "detail": detail,
                      "blocking": blocking})
 
-    # 1) 看板刷新：GSC 拉数
-    code, out = sh("python3 scripts/gsc_pull.py --start 2026-10-11 --end 2026-11-06 "
-                   "--out /tmp/preflight-gsc.json", timeout=240)
-    ok = code == 0 and os.path.exists("/tmp/preflight-gsc.json")
+    # 1) 看板刷新：使用 UTC T+3 窗口，避免把尚未完整的最近日期当成零。
+    # GSC 的日期边界仍按 Search Console 属性时区解释；这里仅用于保守预检。
+    end_date = dt.datetime.now(dt.timezone.utc).date() - dt.timedelta(days=3)
+    start_date = end_date - dt.timedelta(days=6)
+    gsc_out = "/tmp/preflight-gsc-%s.json" % end_date.strftime("%Y%m%d")
+    gsc_cmd = ("python3 scripts/gsc_pull.py --start %s --end %s --out %s"
+               % (start_date.isoformat(), end_date.isoformat(), gsc_out))
+    code, out = sh(gsc_cmd, timeout=240)
+    ok = code == 0 and os.path.exists(gsc_out)
     tail = [l for l in out.splitlines() if l.strip()][-1][:70] if out.strip() else ""
     add("08:53 看板刷新 · GSC API", ok, tail or "无输出")
 
@@ -87,7 +93,12 @@ def main():
     code, out = sh("python3 scripts/metrics/d1_query.py counts", timeout=120)
     add("22:17 表单监控 · D1 计数", code == 0, (out.strip().splitlines() or [""])[-1][:60])
     wh = http("https://api.anaricharge.com/health")
-    add("22:17 表单监控 · Worker", wh == 403, "HTTP %s（403=正常）" % wh)
+    # An unauthenticated 403 proves only that access is restricted, not that the
+    # Worker is healthy. Until an authenticated health probe exists, report it
+    # as non-blocking/unverified instead of a false green.
+    add("22:17 表单监控 · Worker", wh == 200,
+        "HTTP %s（仅 200 可视为公开健康探测通过；其他状态需鉴权探测）" % wh,
+        blocking=False)
     bad = [u for u in ("/inquiry", "/ru/inquiry", "/es/inquiry")
            if http("https://www.anaricharge.com" + u) != 200]
     add("22:17 表单监控 · 三语询盘页", not bad, "全部 200" if not bad else "异常: " + ", ".join(bad))
