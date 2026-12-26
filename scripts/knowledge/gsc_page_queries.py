@@ -2,13 +2,14 @@
 # -*- coding: utf-8 -*-
 """Export GSC page×query rows and report privacy-filtering coverage safely."""
 import argparse
-import glob
 import json
 import os
 import sys
 
 OPS_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SITE_WS_ENV = "ANARICHARGE_SITE_WORKSPACE"
+ROW_LIMIT = 20000
+DATA_STATE = "all"
 
 
 def site_workspace_from_env(environ=None):
@@ -29,7 +30,8 @@ import gsc_pull  # noqa: E402
 
 
 def fetch(start, end):
-    rows = gsc_pull.gsc(["page", "query"], start, end, row_limit=20000)
+    rows = gsc_pull.gsc(["page", "query"], start, end,
+                        row_limit=ROW_LIMIT, data_state=DATA_STATE)
     out = []
     for row in rows:
         keys = row.get("keys") or []
@@ -43,54 +45,51 @@ def fetch(start, end):
     return out
 
 
-def _window(document):
-    window = document.get("window") or {
-        "start": document.get("start"), "end": document.get("end")
-    }
-    return (window.get("start"), window.get("end"))
+def fetch_page_only(start, end):
+    return gsc_pull.gsc(["page"], start, end,
+                        row_limit=ROW_LIMIT, data_state=DATA_STATE)
 
 
-def coverage_report(rows, start, end, site_workspace):
-    """Only compare snapshots with identical date window, timezone and data state."""
-    expected_tz = getattr(gsc_pull, "PROPERTY_TZ", "America/Los_Angeles")
-    expected_state = "all"
-    matches = []
-    pattern = os.path.join(site_workspace, "08-execution", "daily", "gsc-2*.json")
-    for candidate in glob.glob(pattern):
-        try:
-            with open(candidate, encoding="utf-8") as handle:
-                document = json.load(handle)
-        except (OSError, ValueError):
-            continue
-        method = document.get("method") or {}
-        if (_window(document) == (start, end)
-                and method.get("property_tz") == expected_tz
-                and method.get("data_state") == expected_state
-                and document.get("auth") == "ok"
-                and not document.get("gsc_error")):
-            matches.append((os.path.getmtime(candidate), candidate, document))
-
+def coverage_report(rows, cache):
+    """Compare page-only and page×query totals from the same refresh and API limits."""
     numerator = sum(max(0, int(row.get("impressions") or 0)) for row in rows)
-    if not matches:
-        return {"status": "unknown",
-                "reason": "no_site_snapshot_with_matching_window_timezone_and_data_state",
-                "numerator_impressions": numerator, "denominator_impressions": None,
-                "coverage_pct": None}
-
-    _, source, document = max(matches, key=lambda item: item[0])
-    denominator = (document.get("page_totals") or {}).get("impressions")
-    if denominator is None:
-        denominator = sum(max(0, int(page.get("impressions") or 0))
-                          for page in (document.get("pages") or []))
-    if not denominator:
-        return {"status": "unknown", "reason": "matching_site_snapshot_has_no_page_impressions",
-                "numerator_impressions": numerator, "denominator_impressions": denominator,
-                "coverage_pct": None, "source": os.path.basename(source)}
-    return {"status": "matched_window", "reason": None,
-            "numerator_impressions": numerator, "denominator_impressions": denominator,
-            "coverage_pct": round(numerator / denominator * 100, 1),
-            "source": os.path.basename(source), "window": {"start": start, "end": end},
-            "property_tz": expected_tz, "data_state": expected_state}
+    denominator = cache.get("page_only_impressions")
+    page_count = cache.get("page_rows_count")
+    query_count = cache.get("query_rows_count", len(rows))
+    metadata_ok = (
+        cache.get("property_tz") == gsc_pull.PROPERTY_TZ
+        and cache.get("data_state") == DATA_STATE
+        and cache.get("row_limit") == ROW_LIMIT
+        and bool(cache.get("start")) and bool(cache.get("end"))
+    )
+    if not metadata_ok:
+        reason = "cache_missing_or_mismatched_window_timezone_data_state_or_row_limit"
+    elif denominator is None or page_count is None:
+        reason = "same_refresh_page_only_denominator_missing"
+    elif page_count >= ROW_LIMIT or query_count >= ROW_LIMIT:
+        reason = "gsc_row_limit_reached_possible_truncation"
+    elif int(denominator) <= 0:
+        reason = "same_refresh_page_only_denominator_is_zero"
+    else:
+        return {
+            "status": "matched_refresh",
+            "reason": None,
+            "numerator_impressions": numerator,
+            "denominator_impressions": int(denominator),
+            "coverage_pct": round(numerator / int(denominator) * 100, 1),
+            "window": {"start": cache["start"], "end": cache["end"]},
+            "property_tz": cache["property_tz"],
+            "data_state": cache["data_state"],
+            "row_limit": ROW_LIMIT,
+            "page_rows_count": page_count,
+            "query_rows_count": query_count,
+        }
+    return {
+        "status": "unknown", "reason": reason,
+        "numerator_impressions": numerator,
+        "denominator_impressions": denominator, "coverage_pct": None,
+        "window": {"start": cache.get("start"), "end": cache.get("end")},
+    }
 
 
 def main():
@@ -102,33 +101,44 @@ def main():
     parser.add_argument("--refresh", action="store_true")
     parser.add_argument("--out", default="", help="输出 JSON 路径；默认写入工作区缓存")
     args = parser.parse_args()
-    cache = cache_path(args.out or None)
+    cache_file = cache_path(args.out or None)
 
-    if args.refresh or not os.path.exists(cache):
+    if args.refresh or not os.path.exists(cache_file):
         import datetime as dt
         end = args.end or (dt.date.today() - dt.timedelta(days=2)).isoformat()
         start = args.start or (dt.date.today() - dt.timedelta(days=30)).isoformat()
-        print(f"  拉取 page×query 维度 {start} ~ {end} …")
+        print(f"  拉取 page×query 与 page-only 维度 {start} ~ {end} …")
         rows = fetch(start, end)
-        os.makedirs(os.path.dirname(cache), exist_ok=True)
-        with open(cache, "w", encoding="utf-8") as handle:
-            json.dump({"start": start, "end": end, "property_tz": gsc_pull.PROPERTY_TZ,
-                       "data_state": "all", "rows": rows}, handle, ensure_ascii=False)
-        print(f"  ✅ 缓存 {len(rows)} 行 → {cache}")
+        page_rows = fetch_page_only(start, end)
+        page_only_impressions = sum(max(0, int(row.get("impressions") or 0))
+                                    for row in page_rows)
+        cache = {
+            "start": start, "end": end,
+            "property_tz": gsc_pull.PROPERTY_TZ,
+            "data_state": DATA_STATE, "row_limit": ROW_LIMIT,
+            "page_only_impressions": page_only_impressions,
+            "page_rows_count": len(page_rows),
+            "query_rows_count": len(rows),
+            "rows": rows,
+        }
+        os.makedirs(os.path.dirname(cache_file), exist_ok=True)
+        with open(cache_file, "w", encoding="utf-8") as handle:
+            json.dump(cache, handle, ensure_ascii=False)
+        print(f"  ✅ 缓存 {len(rows)} 行 page×query、{len(page_rows)} 行 page-only → {cache_file}")
     else:
-        with open(cache, encoding="utf-8") as handle:
-            cached = json.load(handle)
-        rows = cached["rows"]
-        start, end = cached.get("start"), cached.get("end")
+        with open(cache_file, encoding="utf-8") as handle:
+            cache = json.load(handle)
+        rows = cache["rows"]
         print(f"  使用缓存（{len(rows)} 行）；加 --refresh 重新拉")
 
-    coverage = coverage_report(rows, start, end, site_workspace_from_env())
-    if coverage["status"] == "matched_window":
-        print("  ⚠️ page×query 同窗口展示覆盖率 {coverage_pct:.1f}% "
+    coverage = coverage_report(rows, cache)
+    if coverage["status"] == "matched_refresh":
+        print("  ⚠️ 同次刷新 page×query 展示覆盖率 {coverage_pct:.1f}% "
               "（{numerator_impressions}/{denominator_impressions} impressions；"
+              "page rows={page_rows_count}, query rows={query_rows_count}；"
               "GSC 隐私过滤）→ 未出现的查询仍属 unknown".format(**coverage))
     else:
-        print("  ⚠️ page×query 覆盖率 unknown（未找到窗口、属性时区和 dataState 均一致的全站快照）")
+        print(f"  ⚠️ page×query 覆盖率 unknown（{coverage['reason']}）")
 
     by_page = {}
     for row in rows:
