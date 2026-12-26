@@ -48,6 +48,11 @@ def http(url, timeout=25, method="GET"):
         return 0
 
 
+def worker_public_health_ok(status):
+    """Only an explicit public 200 is a positive unauthenticated health signal."""
+    return status == 200
+
+
 def gsc_preflight_window(now=None):
     """Return a conservative seven-day GSC window ending three UTC days ago."""
     now = now or dt.datetime.now(dt.timezone.utc)
@@ -102,7 +107,7 @@ def main():
     # An unauthenticated 403 proves only that access is restricted, not that the
     # Worker is healthy. Until an authenticated health probe exists, report it
     # as non-blocking/unverified instead of a false green.
-    add("22:17 表单监控 · Worker", wh == 200,
+    add("22:17 表单监控 · Worker", worker_public_health_ok(wh),
         "HTTP %s（仅 200 可视为公开健康探测通过；其他状态需鉴权探测）" % wh,
         blocking=False)
     bad = [u for u in ("/inquiry", "/ru/inquiry", "/es/inquiry")
