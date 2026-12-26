@@ -61,6 +61,14 @@ class GscPageQueryCoverageTests(unittest.TestCase):
         self.assertEqual(result["status"], "unknown")
         self.assertIsNone(result["coverage_pct"])
 
+    def test_coverage_is_unknown_when_data_state_differs(self):
+        with tempfile.TemporaryDirectory() as root:
+            self._site_snapshot(root, "gsc-20261226.json", data_state="final")
+            result = GSC_PAGES.coverage_report(
+                [{"impressions": 44}], "2026-11-01", "2026-11-30", root)
+        self.assertEqual(result["status"], "unknown")
+        self.assertIsNone(result["coverage_pct"])
+
     def test_coverage_is_unknown_when_matching_denominator_is_zero(self):
         with tempfile.TemporaryDirectory() as root:
             self._site_snapshot(root, "gsc-20261226.json", page_impressions=0)
