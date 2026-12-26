@@ -48,6 +48,13 @@ def http(url, timeout=25, method="GET"):
         return 0
 
 
+def gsc_preflight_window(now=None):
+    """Return a conservative seven-day GSC window ending three UTC days ago."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    end_date = now.astimezone(dt.timezone.utc).date() - dt.timedelta(days=3)
+    return end_date - dt.timedelta(days=6), end_date
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-browser", action="store_true")
@@ -60,8 +67,7 @@ def main():
 
     # 1) 看板刷新：使用 UTC T+3 窗口，避免把尚未完整的最近日期当成零。
     # GSC 的日期边界仍按 Search Console 属性时区解释；这里仅用于保守预检。
-    end_date = dt.datetime.now(dt.timezone.utc).date() - dt.timedelta(days=3)
-    start_date = end_date - dt.timedelta(days=6)
+    start_date, end_date = gsc_preflight_window()
     gsc_out = "/tmp/preflight-gsc-%s.json" % end_date.strftime("%Y%m%d")
     gsc_cmd = ("python3 scripts/gsc_pull.py --start %s --end %s --out %s"
                % (start_date.isoformat(), end_date.isoformat(), gsc_out))
