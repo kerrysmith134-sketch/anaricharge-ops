@@ -22,7 +22,8 @@ from response_evidence import parse_aware, validate_operator_first_response
 def build_report(submissions, outbox, audits, lifecycle, days, generated_at=None):
     d1_ids = {str(r["submission_id"]) for r in submissions if r.get("submission_id")}
     ledger_ids = set(lifecycle)
-    cutoff = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=days)).date().isoformat()
+    audit_now = parse_aware(generated_at) if generated_at else dt.datetime.now(dt.timezone.utc)
+    cutoff = (audit_now - dt.timedelta(days=days)).date().isoformat()
 
     scoped_ledger = {
         sid: rec for sid, rec in lifecycle.items()
@@ -42,7 +43,6 @@ def build_report(submissions, outbox, audits, lifecycle, days, generated_at=None
     human_touched = 0
     first_response_hours = []
     invalid_first_response_evidence = 0
-    audit_now = dt.datetime.now(dt.timezone.utc)
     for rec in scoped_ledger.values():
         response = rec.get("first_response")
         if response:
@@ -67,7 +67,7 @@ def build_report(submissions, outbox, audits, lifecycle, days, generated_at=None
     }
 
     return {
-        "generated_at": generated_at or dt.datetime.now(dt.timezone.utc).isoformat(),
+        "generated_at": generated_at or audit_now.isoformat(),
         "window_days": days,
         "source_scope": "aggregate_only_no_pii",
         "d1": {
