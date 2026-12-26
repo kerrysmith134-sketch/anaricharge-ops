@@ -27,7 +27,7 @@ import os
 import sys
 import tempfile
 
-OPS_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OPS_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 WORKSPACE_ENV = "ANARICHARGE_OPS_WORKSPACE"
 
 
