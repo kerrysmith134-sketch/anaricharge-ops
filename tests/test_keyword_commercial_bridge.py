@@ -1,0 +1,58 @@
+import importlib.util
+import os
+import unittest
+
+
+SCRIPT = os.path.join(os.path.dirname(os.path.dirname(__file__)),
+                      "scripts", "metrics", "keyword_commercial_bridge.py")
+SPEC = importlib.util.spec_from_file_location("keyword_commercial_bridge", SCRIPT)
+BRIDGE = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(BRIDGE)
+
+
+class KeywordCommercialBridgeTests(unittest.TestCase):
+    def test_joins_query_to_page_and_page_to_saqo_without_claiming_query_attribution(self):
+        gsc = {
+            "window": {"start": "2026-11-01", "end": "2026-11-30"},
+            "rows": [
+                {"page": "https://www.anaricharge.com/solutions/fleet/",
+                 "query": "fleet EV charging solution", "clicks": 4,
+                 "impressions": 100, "position": 8.0},
+                {"page": "/solutions/fleet", "query": "fleet depot charger",
+                 "clicks": 1, "impressions": 20, "position": 12.0},
+            ],
+        }
+        submissions = [{
+            "submission_id": "sid-1",
+            "attr_first": '{"landing":"https://www.anaricharge.com/solutions/fleet?utm_source=google"}',
+            "attr_last": None,
+            "content_path": '["/products/dc-fast-charger","/solutions/fleet/"]',
+        }]
+        lifecycle = {
+            "sid-1": {"status": "saqo", "pipeline_value": 80000},
+        }
+        report = BRIDGE.build_bridge(gsc, submissions, lifecycle)
+        self.assertEqual(len(report["opportunities"]), 2)
+        first = report["opportunities"][0]
+        self.assertEqual(first["page"], "/solutions/fleet")
+        self.assertEqual(first["page_commercial_evidence"]["saqo"], 1)
+        self.assertEqual(first["page_commercial_evidence"]["pipeline_value_usd"], 80000)
+        self.assertEqual(first["relationship"], "page_association_only_not_query_attribution")
+        self.assertTrue(any("not causally attributed" in x for x in report["limitations"]))
+
+    def test_gsc_privacy_missing_queries_are_not_synthesized_as_zero(self):
+        report = BRIDGE.build_bridge(
+            {"window": {"start": "2026-11-01", "end": "2026-11-30"}, "rows": []},
+            [], {},
+        )
+        self.assertEqual(report["gsc_rows_received"], 0)
+        self.assertEqual(report["opportunities"], [])
+        self.assertTrue(any("unknown, not zero" in x for x in report["limitations"]))
+
+    def test_requires_explicit_gsc_window(self):
+        with self.assertRaises(ValueError):
+            BRIDGE.build_bridge({"rows": []}, [], {})
+
+
+if __name__ == "__main__":
+    unittest.main()
