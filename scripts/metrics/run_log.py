@@ -111,15 +111,19 @@ def cmd_summary(a):
     agg = {}
     for r in rows:
         k = r["agent"]
-        d = agg.setdefault(k, {"runs": 0, "pass": 0, "fail": 0, "unknown": 0, "outputs": 0})
+        d = agg.setdefault(k, {"runs": 0, "pass": 0, "fail": 0, "skipped": 0, "unknown": 0, "outputs": 0})
         d["runs"] += 1
         qa = r.get("qa")
-        d["pass" if qa == "pass" else ("unknown" if qa == "unknown" else "fail")] += 1
+        # "skipped" is an intentional non-execution state, not a QA failure.
+        # Missing or unrecognised legacy values remain unknown rather than being
+        # silently counted as failures.
+        bucket = qa if qa in ("pass", "fail", "skipped", "unknown") else "unknown"
+        d[bucket] += 1
         if r.get("outputs"):
             d["outputs"] += 1
-    print(f"{'agent':<20} {'runs':>5} {'pass':>5} {'fail':>5} {'unknown':>8} {'有产出':>7}")
+    print(f"{'agent':<20} {'runs':>5} {'pass':>5} {'fail':>5} {'skipped':>7} {'unknown':>8} {'有产出':>7}")
     for k, v in sorted(agg.items(), key=lambda kv: -kv[1]["runs"]):
-        print(f"{k[:20]:<20} {v['runs']:>5} {v['pass']:>5} {v['fail']:>5} {v['unknown']:>8} {v['outputs']:>7}")
+        print(f"{k[:20]:<20} {v['runs']:>5} {v['pass']:>5} {v['fail']:>5} {v['skipped']:>7} {v['unknown']:>8} {v['outputs']:>7}")
     print("\nunknown = 从产物反推的记录（不知道 QA 结果，不假装知道）")
     return 0
 
