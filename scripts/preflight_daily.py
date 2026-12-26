@@ -30,11 +30,20 @@ import urllib.request
 from zoneinfo import ZoneInfo
 
 WS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE_WS_ENV = "ANARICHARGE_SITE_WORKSPACE"
+
+
+def site_workspace_from_env(environ=None):
+    environ = os.environ if environ is None else environ
+    value = (environ.get(SITE_WS_ENV) or "").strip()
+    return os.path.abspath(os.path.expanduser(value)) if value else None
+
+
 UA = {"User-Agent": "AnariGrowthOps-Preflight/1.0"}
 
 
-def sh(cmd, timeout=180):
-    r = subprocess.run(cmd, shell=True, cwd=WS, capture_output=True, text=True, timeout=timeout)
+def sh(cmd, timeout=180, env=None):
+    r = subprocess.run(cmd, shell=True, cwd=WS, env=env, capture_output=True, text=True, timeout=timeout)
     return r.returncode, (r.stdout or "") + (r.stderr or "")
 
 
@@ -108,8 +117,16 @@ def main():
     add("21:30 每日总结 · 审批队列", code == 0, (out.strip().splitlines() or [""])[-1][:60])
 
     # 4) 表单监控：D1 + Worker + 三语页面
-    code, out = sh("python3 scripts/metrics/d1_query.py counts", timeout=120)
-    add("22:17 表单监控 · D1 计数", code == 0, (out.strip().splitlines() or [""])[-1][:60])
+    site_ws = site_workspace_from_env()
+    if site_ws and os.path.isdir(site_ws):
+        d1_env = os.environ.copy()
+        d1_env[SITE_WS_ENV] = site_ws
+        code, out = sh("python3 scripts/metrics/d1_query.py counts", timeout=120, env=d1_env)
+        add("22:17 表单监控 · D1 计数", code == 0,
+            (out.strip().splitlines() or [""])[-1][:60])
+    else:
+        add("22:17 表单监控 · D1 计数", False,
+            "未配置有效的 ANARICHARGE_SITE_WORKSPACE；D1 状态未验证", blocking=False)
     wh = http("https://api.anaricharge.com/health")
     # An unauthenticated 403 proves only that access is restricted, not that the
     # Worker is healthy. Auth responses are unverified/non-blocking until an
@@ -127,13 +144,17 @@ def main():
     add("22:17 表单监控 · 三语询盘页", not bad, "全部 200" if not bad else "异常: " + ", ".join(bad))
 
     # 5) 社媒内容源
-    base = os.path.join(WS, "06-site", "anari-new-site", "site")
-    counts = {}
-    for d in ("blog", "cases", "data"):
-        p = os.path.join(base, d)
-        counts[d] = len([f for f in os.listdir(p) if f.endswith(".html")]) if os.path.isdir(p) else 0
-    add("16:30 社媒 P6 · 内容源", sum(counts.values()) >= 30,
-        "blog %d / cases %d / data %d" % (counts["blog"], counts["cases"], counts["data"]))
+    base = (os.path.join(site_ws, "06-site", "anari-new-site", "site") if site_ws else "")
+    if base and os.path.isdir(base):
+        counts = {}
+        for d in ("blog", "cases", "data"):
+            p = os.path.join(base, d)
+            counts[d] = len([f for f in os.listdir(p) if f.endswith(".html")]) if os.path.isdir(p) else 0
+        add("16:30 社媒 P6 · 内容源", sum(counts.values()) >= 30,
+            "blog %d / cases %d / data %d" % (counts["blog"], counts["cases"], counts["data"]))
+    else:
+        add("16:30 社媒 P6 · 内容源", False,
+            "网站工作区未配置或目录不存在；内容源状态未验证", blocking=False)
 
     # 6) 社区档位：浏览器搜索（可选）
     if a.no_browser:
