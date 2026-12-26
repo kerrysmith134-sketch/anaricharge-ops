@@ -11,7 +11,11 @@ on:
       - "scripts/metrics/test_mission_contract.py"
       - "ops/schema/mission.schema.json"
       - "scripts/knowledge/gsc_page_queries.py"
+      - "scripts/knowledge/attribution_ledger.py"
+      - "scripts/metrics/keyword_commercial_bridge.py"
       - "tests/test_gsc_page_queries_coverage.py"
+      - "tests/test_keyword_commercial_bridge.py"
+      - "tests/test_attribution_ledger.py"
       - "tests/test_gsc_page_queries_paths.py"
       - ".github/workflows/ops-seo-tests.yml"
   push:
@@ -26,7 +30,11 @@ on:
       - "scripts/metrics/test_mission_contract.py"
       - "ops/schema/mission.schema.json"
       - "scripts/knowledge/gsc_page_queries.py"
+      - "scripts/knowledge/attribution_ledger.py"
+      - "scripts/metrics/keyword_commercial_bridge.py"
       - "tests/test_gsc_page_queries_coverage.py"
+      - "tests/test_keyword_commercial_bridge.py"
+      - "tests/test_attribution_ledger.py"
       - "tests/test_gsc_page_queries_paths.py"
       - ".github/workflows/ops-seo-tests.yml"
 
