@@ -1,6 +1,6 @@
 # AnariCharge 增长运营章程（North Star）
 
-> 版本：2026-12-14。适用范围：anaricharge-website（网站）与 anaricharge-ops（SEO/GEO/内容/增长团队）。
+> 版本：2026-12-17（根因审计增补）。适用范围：anaricharge-website（网站）与 anaricharge-ops（SEO/GEO/内容/增长团队）。
 > 本章程是当前运营决策框架；历史交接和历史 KPI 仅作审计记录，不覆盖本文最新口径。
 
 ## 1. 唯一北极星：持续产生高质量 B2B 项目机会
@@ -103,7 +103,7 @@ GEO 以可检索、可核验、易引用的原创资料为基础；按不同引�
 - 所有 SEO/CRO/GEO 干预必须先登记假设、对照、主指标、观察窗、污染规则和失败/无结论条件。
 - **第一批 11 页标题/摘要实验**：2026-12-13 已执行上线，窗口 2026-12-13 至 2026-12-26；12-20 只能看方向，12-28 按预注册规则判定。窗口内不得重复修改受测页面。
 - **第二批 6 页 CTR 实验**：登记状态仍为 planned；按操作卡检查冻结解除、草案门禁、页面污染和发布前置条件。不得因计划日期到达就默认可以发布。页面污染必须从主判剔除。
-- PR #56（网站首页旧 AC wallbox 文案修正）截至 2026-12-14 仍为 Draft，尚未合并；Site Gates、Browser Audit 均显示失败，Cloudflare bot 报部署失败。没有可用的作业步骤/日志时不得猜测失败原因，也不得描述为已上线。
+- PR #56（网站首页 AC wallbox 事实修正）已于 2026-12-15 合并；PR #59（D1-first Lead Chat）与 PR #60（noindex generator guard）也已合并。历史 CI 失败记录不得作为当前 main 状态；生产部署 SHA 与线上抽查仍需独立核验。
 - 网站发布严格遵守网站 site/AGENTS.md、scripts/tools/publish.sh、事实门禁、测试、部署同步检查和线上抽查。不得直接 push main、绕过门禁或替并行团队提交未完成改动。
 - 公开发帖、外联发信、删除数据、改变排期、改营销预算/投放，都必须有明确授权。
 
@@ -120,3 +120,12 @@ GEO 以可检索、可核验、易引用的原创资料为基础；按不同引�
 - 是否污染现有实验、后续判定时间。
 
 **禁止：** 虚构搜索量、排名、客户证据、AI 引用、测试结果或部署状态；将文章数、技能卡数、社媒发送数直接描述为业务成果；把低样本波动写成增长结论。
+
+
+## 2026-12-17 增补：搜索与商业反馈治理
+- 搜索下滑报告中 12-02～08 至 12-09～15：点击 21→8、展示 4,008→2,887、CTR 0.52%→0.28%、加权位次 21.06→26.07。历史报告缺完整 pull timestamp/dataState/raw JSON，本轮未重新拉 API，不作为 fresh T+2 声明。
+- 12-15 的 105 页零展示 noindex 清理包含多语言产品、成本、经销合作、解决方案、案例、工具和询盘资产。零展示不得成为 noindex 充分条件；必须逐页审查 28/90 日 GSC、ICP/业务角色、D1/SAL/SAQO/Pipeline、内链、hreflang、索引历史和原创证据，并人工批准。
+- December Core Update 于 12-02 开始、最长约 3 周 rollout；与下滑观察期重叠，不能视为已证实唯一原因。105 页清理发生在初始下滑之后，不是始发原因。
+- 12-16 smoke 的 15 个商业主题 P1_COMMERCIAL_PROOF=0；SAL path /products/aquila 未进入 topic coverage，SAQO path unknown。Ops PR #9 增加 unmatched/unknown path 诊断，不能自动归因；Python 3.12/3.13 各 105 tests 通过，生产数据回放待验证。
+- 结果 KPI（SAL/SAQO/verified Pipeline 与 GSC clicks/impressions/CTR/position）必须优先于文章数、Agent runs 和任务完成数。
+- Site Gates/Browser Audit 必须是真实执行且 success；runner_id=0、steps=[]、skipped/cancelled 或仅 Cloudflare Build success 均不算通过。管理员事项：Ops Issue #10、Website Issue #61；商业反馈事项：Ops Issue #8。
