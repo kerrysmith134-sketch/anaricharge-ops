@@ -109,8 +109,8 @@ def main():
     add("22:17 表单监控 · D1 计数", code == 0, (out.strip().splitlines() or [""])[-1][:60])
     wh = http("https://api.anaricharge.com/health")
     # An unauthenticated 403 proves only that access is restricted, not that the
-    # Worker is healthy. Until an authenticated health probe exists, report it
-    # as non-blocking/unverified instead of a false green.
+    # Worker is healthy. Auth responses are unverified/non-blocking until an
+    # authenticated probe exists; network and server failures remain blocking.
     worker_state = worker_public_health_state(wh)
     worker_detail = {
         "healthy": "HTTP 200（公开健康探测通过）",
