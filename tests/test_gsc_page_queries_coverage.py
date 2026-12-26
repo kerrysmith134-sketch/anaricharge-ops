@@ -48,6 +48,20 @@ class GscPageQueryCoverageTests(unittest.TestCase):
                 os.chdir(old_cwd)
                 sys.argv = old_argv
 
+    def test_both_gsc_dimensions_use_identical_window_state_and_row_limit(self):
+        calls = []
+        def fake_gsc(dimensions, start, end, **kwargs):
+            calls.append((dimensions, start, end, kwargs))
+            return []
+        with mock.patch.object(GSC_PAGES.gsc_pull, "gsc", side_effect=fake_gsc):
+            GSC_PAGES.fetch("2026-11-01", "2026-11-30")
+            GSC_PAGES.fetch_page_only("2026-11-01", "2026-11-30")
+        self.assertEqual([call[0] for call in calls], [["page", "query"], ["page"]])
+        for _, start, end, kwargs in calls:
+            self.assertEqual((start, end), ("2026-11-01", "2026-11-30"))
+            self.assertEqual(kwargs["row_limit"], 20000)
+            self.assertEqual(kwargs["data_state"], "all")
+
     def test_coverage_uses_page_only_denominator_from_same_refresh(self):
         result = GSC_PAGES.coverage_report(
             [{"impressions": 44}], valid_cache())
