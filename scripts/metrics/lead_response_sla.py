@@ -56,6 +56,8 @@ def build_report(records, days, now=None):
             responded = parse_aware(response.get("responded_at"))
             if responded < created:
                 raise ValueError("response precedes submission")
+            if responded > now.astimezone(dt.timezone.utc):
+                raise ValueError("response timestamp is in the future")
             hours = (responded - created).total_seconds() / 3600
         except (AttributeError, TypeError, ValueError):
             invalid += 1
