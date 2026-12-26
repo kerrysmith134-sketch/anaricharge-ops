@@ -2,6 +2,7 @@ import datetime as dt
 import importlib.util
 import os
 import unittest
+from unittest.mock import patch
 
 
 SCRIPT = os.path.join(os.path.dirname(os.path.dirname(__file__)),
@@ -16,6 +17,11 @@ class DailyPreflightTests(unittest.TestCase):
         expected = os.path.dirname(os.path.dirname(os.path.abspath(SCRIPT)))
         self.assertEqual(PREFLIGHT.WS, expected)
         self.assertNotIn("/Users/", PREFLIGHT.WS)
+
+    def test_site_workspace_must_be_explicit_and_is_normalized(self):
+        self.assertIsNone(PREFLIGHT.site_workspace_from_env({}))
+        path = PREFLIGHT.site_workspace_from_env({"ANARICHARGE_SITE_WORKSPACE": "~/anari-workspace"})
+        self.assertTrue(path.endswith(os.path.join("anari-workspace")))
 
     def test_gsc_window_uses_property_timezone_across_utc_date_boundary(self):
         # 01:00 UTC is still the previous calendar day in Los Angeles (17:00 PST).
