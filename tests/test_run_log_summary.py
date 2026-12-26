@@ -38,10 +38,8 @@ class RunLogSummaryTests(unittest.TestCase):
 
         rendered = output.getvalue()
         self.assertIn("skipped", rendered)
-        self.assertIn("    5", rendered)
-        self.assertIn("    1", rendered)
-        # A skipped run and legacy rows without a QA value must not inflate failures.
-        self.assertIn("    1", rendered)
+        # pass=1, fail=1, skipped=1, unknown=2, outputs=1
+        self.assertRegex(rendered, r"R2\\s+5\\s+1\\s+1\\s+1\\s+2\\s+1")
 
     def test_empty_log_reports_no_records(self):
         with tempfile.TemporaryDirectory() as directory:
