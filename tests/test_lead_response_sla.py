@@ -48,6 +48,15 @@ class LeadResponseSlaTests(unittest.TestCase):
         self.assertNotIn("private@example.com", str(report))
         self.assertNotIn("secret-id", str(report))
 
+    def test_future_response_timestamp_is_not_counted(self):
+        now = dt.datetime(2026, 12, 26, 12, 0, tzinfo=dt.timezone.utc)
+        report = SLA.build_report([{
+            "created_at": "2026-12-26T08:00:00+00:00",
+            "first_response": {"responded_at": "2026-12-27T09:00:00+00:00"},
+        }], 30, now)
+        self.assertEqual(report["invalid_response_records"], 1)
+        self.assertEqual(report["operator_attested_first_responses"], 0)
+
     def test_invalid_and_timezone_naive_response_is_not_counted(self):
         now = dt.datetime(2026, 12, 26, 12, 0, tzinfo=dt.timezone.utc)
         report = SLA.build_report([{
