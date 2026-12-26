@@ -48,9 +48,13 @@ def http(url, timeout=25, method="GET"):
         return 0
 
 
-def worker_public_health_ok(status):
-    """Only an explicit public 200 is a positive unauthenticated health signal."""
-    return status == 200
+def worker_public_health_state(status):
+    """Classify unauthenticated probe results without treating auth as health."""
+    if status == 200:
+        return "healthy"
+    if status in (401, 403):
+        return "unverified"
+    return "unhealthy"
 
 
 def gsc_preflight_window(now=None):
@@ -107,9 +111,14 @@ def main():
     # An unauthenticated 403 proves only that access is restricted, not that the
     # Worker is healthy. Until an authenticated health probe exists, report it
     # as non-blocking/unverified instead of a false green.
-    add("22:17 表单监控 · Worker", worker_public_health_ok(wh),
-        "HTTP %s（仅 200 可视为公开健康探测通过；其他状态需鉴权探测）" % wh,
-        blocking=False)
+    worker_state = worker_public_health_state(wh)
+    worker_detail = {
+        "healthy": "HTTP 200（公开健康探测通过）",
+        "unverified": "HTTP %s（鉴权响应，健康状态未知）" % wh,
+        "unhealthy": "HTTP %s（公开探测失败）" % wh,
+    }[worker_state]
+    add("22:17 表单监控 · Worker", worker_state == "healthy", worker_detail,
+        blocking=worker_state == "unhealthy")
     bad = [u for u in ("/inquiry", "/ru/inquiry", "/es/inquiry")
            if http("https://www.anaricharge.com" + u) != 200]
     add("22:17 表单监控 · 三语询盘页", not bad, "全部 200" if not bad else "异常: " + ", ".join(bad))
