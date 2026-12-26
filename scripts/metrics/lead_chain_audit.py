@@ -39,6 +39,7 @@ def build_report(submissions, outbox, audits, lifecycle, days, generated_at=None
     )
     human_touched = 0
     first_response_hours = []
+    audit_now = dt.datetime.now(dt.timezone.utc)
     for rec in scoped_ledger.values():
         response = rec.get("first_response") or {}
         if response:
@@ -46,7 +47,8 @@ def build_report(submissions, outbox, audits, lifecycle, days, generated_at=None
                 created = dt.datetime.fromisoformat(str(rec.get("created_at")).replace("Z", "+00:00"))
                 responded = dt.datetime.fromisoformat(str(response.get("responded_at")).replace("Z", "+00:00"))
                 if (created.tzinfo is not None and responded.tzinfo is not None
-                        and responded >= created):
+                        and responded >= created
+                        and responded <= audit_now):
                     first_response_hours.append((responded - created).total_seconds() / 3600)
             except (TypeError, ValueError):
                 pass
