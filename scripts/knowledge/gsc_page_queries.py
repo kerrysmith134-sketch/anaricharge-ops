@@ -16,9 +16,24 @@ GSC 常规拉取把 page 与 query 分成两份数据，**本地无法把查询�
 """
 import argparse, json, os, sys
 
-WS = "/Users/kerrychu/anari-charge-website"
-CACHE = os.path.join(WS, "08-execution/daily/gsc-page-queries.json")
-sys.path.insert(0, os.path.join(WS, "scripts"))
+OPS_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+SITE_WS_ENV = "ANARICHARGE_SITE_WORKSPACE"
+
+
+def site_workspace_from_env(environ=None):
+    environ = os.environ if environ is None else environ
+    value = (environ.get(SITE_WS_ENV) or "").strip()
+    return os.path.abspath(os.path.expanduser(value)) if value else OPS_ROOT
+
+
+def cache_path(output=None, environ=None):
+    if output:
+        return os.path.abspath(os.path.expanduser(output))
+    return os.path.join(site_workspace_from_env(environ), "08-execution", "daily",
+                        "gsc-page-queries.json")
+
+
+sys.path.insert(0, os.path.join(OPS_ROOT, "scripts"))
 import gsc_pull  # noqa: E402
 
 
@@ -44,27 +59,30 @@ def main():
     ap.add_argument("--start", default="")
     ap.add_argument("--end", default="")
     ap.add_argument("--refresh", action="store_true")
+    ap.add_argument("--out", default="", help="输出 JSON 路径；默认写入工作区缓存")
     a = ap.parse_args()
+    cache = cache_path(a.out or None)
 
-    if a.refresh or not os.path.exists(CACHE):
+    if a.refresh or not os.path.exists(cache):
         import datetime as dt
         end = a.end or (dt.date.today() - dt.timedelta(days=2)).isoformat()
         start = a.start or (dt.date.today() - dt.timedelta(days=30)).isoformat()
         print(f"  拉取 page×query 维度 {start} ~ {end} …")
         rows = fetch(start, end)
-        os.makedirs(os.path.dirname(CACHE), exist_ok=True)
-        json.dump({"start": start, "end": end, "rows": rows}, open(CACHE, "w", encoding="utf-8"),
+        os.makedirs(os.path.dirname(cache), exist_ok=True)
+        json.dump({"start": start, "end": end, "rows": rows}, open(cache, "w", encoding="utf-8"),
                   ensure_ascii=False)
-        print(f"  ✅ 缓存 {len(rows)} 行 → {CACHE}")
+        print(f"  ✅ 缓存 {len(rows)} 行 → {cache}")
     else:
-        rows = json.load(open(CACHE, encoding="utf-8"))["rows"]
+        rows = json.load(open(cache, encoding="utf-8"))["rows"]
         print(f"  使用缓存（{len(rows)} 行）；加 --refresh 重新拉")
 
     # 2026-12-06：page×query 维度被 GSC 隐私阈值过滤（实测只覆盖总展示的 ~44%、点击 6/70）
     # → 对低流量页可能只看到一小部分，判读必须带这个警告，否则会误判"没有点击机会"。
     cov = None
     latest = None
-    for f in sorted(__import__("glob").glob(os.path.join(WS, "08-execution/daily/gsc-2*.json")),
+    site_ws = site_workspace_from_env()
+    for f in sorted(__import__("glob").glob(os.path.join(site_ws, "08-execution/daily/gsc-2*.json")),
                     key=os.path.getmtime):
         latest = f
     if latest:
