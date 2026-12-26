@@ -85,7 +85,7 @@ def build_bridge(gsc_data, submissions, lifecycle):
                 "lost_or_disqualified": 0, "pipeline_value_usd": 0,
             })
             agg["d1_submissions"] += 1
-            if status == "unqualified":
+            if status in ("unqualified", "new"):
                 agg["unqualified_or_unmatched"] += 1
             elif status in ("mql", "sal", "saqo", "won"):
                 agg[status] += 1
