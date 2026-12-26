@@ -41,7 +41,7 @@ class LeadChainAuditTests(unittest.TestCase):
             }
         }
         report = AUDIT.build_report(submissions, outbox, audits, lifecycle, 30,
-                                    generated_at="2026-12-26T00:00:00+00:00")
+                                    generated_at=today + "T12:00:00+00:00")
         self.assertEqual(report["d1"]["submissions"], 2)
         self.assertEqual(report["d1"]["without_lifecycle_record"], 1)
         self.assertEqual(report["d1"]["lifecycle_record_without_d1_row"], 0)
