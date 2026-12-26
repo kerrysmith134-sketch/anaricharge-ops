@@ -2,7 +2,6 @@ import datetime as dt
 import importlib.util
 import os
 import unittest
-from unittest.mock import patch
 
 
 SCRIPT = os.path.join(os.path.dirname(os.path.dirname(__file__)),
