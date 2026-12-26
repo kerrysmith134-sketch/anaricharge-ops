@@ -65,7 +65,7 @@ class FirstResponseEvidenceTests(unittest.TestCase):
             path = self._ledger(directory, self._record(first_response={"responded_at": "existing"}))
             with patch.object(LEADS, "LEDGER", path), contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(LEADS.cmd_record_response(self._args()), 1)
-            saved = LEADS.load()["sid-1"]
+                saved = LEADS.load()["sid-1"]
         self.assertEqual(saved["first_response"]["responded_at"], "existing")
 
     def test_rejects_timezone_naive_or_pre_submission_timestamp(self):
@@ -76,14 +76,14 @@ class FirstResponseEvidenceTests(unittest.TestCase):
                     self._args(responded_at="2026-12-26T10:30:00")), 2)
                 self.assertEqual(LEADS.cmd_record_response(
                     self._args(responded_at="2026-12-26T09:00:00+00:00")), 1)
-            self.assertNotIn("first_response", LEADS.load()["sid-1"])
+                self.assertNotIn("first_response", LEADS.load()["sid-1"])
 
     def test_requires_intake_review_before_response_recording(self):
         with tempfile.TemporaryDirectory() as directory:
             path = self._ledger(directory, self._record(intake_review="pending"))
             with patch.object(LEADS, "LEDGER", path), contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(LEADS.cmd_record_response(self._args()), 1)
-            self.assertNotIn("first_response", LEADS.load()["sid-1"])
+                self.assertNotIn("first_response", LEADS.load()["sid-1"])
 
 
 if __name__ == "__main__":
