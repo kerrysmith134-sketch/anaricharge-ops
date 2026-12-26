@@ -30,6 +30,13 @@ class DailyPreflightTests(unittest.TestCase):
         self.assertEqual(end, dt.date(2026, 12, 22))
         self.assertEqual(start, dt.date(2026, 12, 16))
 
+    def test_gsc_result_requires_auth_and_no_partial_error(self):
+        self.assertTrue(PREFLIGHT.gsc_result_is_healthy(0, {"auth": "ok", "pages": []}))
+        self.assertFalse(PREFLIGHT.gsc_result_is_healthy(0, {"auth": "failed"}))
+        self.assertFalse(PREFLIGHT.gsc_result_is_healthy(0, {"auth": "ok", "gsc_error": "HTTP 403"}))
+        self.assertFalse(PREFLIGHT.gsc_result_is_healthy(1, {"auth": "ok"}))
+        self.assertFalse(PREFLIGHT.gsc_result_is_healthy(0, None))
+
     def test_worker_probe_has_healthy_unverified_and_failed_states(self):
         self.assertEqual(PREFLIGHT.worker_public_health_state(200), "healthy")
         self.assertEqual(PREFLIGHT.worker_public_health_state(403), "unverified")
