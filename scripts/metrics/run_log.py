@@ -20,8 +20,10 @@
 """
 import argparse
 import datetime as dt
+import hashlib
 import json
 import os
+import re
 import uuid
 
 WS = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -49,6 +51,63 @@ def _auto_slot(agent):
         return ""
 
 
+
+def _sha256_file(path):
+    digest = hashlib.sha256()
+    with open(path, "rb") as handle:
+        for chunk in iter(lambda: handle.read(65536), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def resolve_skill_file_evidence(names, root=None):
+    """Hash exact runtime SKILL.md files; never substitute historical snapshots."""
+    root = os.path.realpath(root or os.environ.get(
+        "ANARI_SKILLS_ROOT", os.path.join(WS, ".agents", "skills")))
+    evidence = []
+    for name in sorted(set(x.strip() for x in names.split(",") if x.strip())):
+        if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9._-]{0,100}", name):
+            evidence.append({"name": name, "path": ".agents/skills/<invalid>/SKILL.md",
+                             "file_status": "invalid_path", "sha256": None,
+                             "usage_attestation": "caller_declared"})
+            continue
+        relative = os.path.join(name, "SKILL.md")
+        path = os.path.realpath(os.path.join(root, relative))
+        if os.path.commonpath([root, path]) != root or not os.path.isfile(path):
+            evidence.append({"name": name, "path": ".agents/skills/" + relative.replace(os.sep, "/"),
+                             "file_status": "not_verified", "sha256": None,
+                             "usage_attestation": "caller_declared"})
+            continue
+        evidence.append({"name": name, "path": ".agents/skills/" + relative.replace(os.sep, "/"),
+                         "file_status": "verified", "sha256": _sha256_file(path),
+                         "usage_attestation": "caller_declared"})
+    return evidence
+
+
+def resolve_method_file_evidence(paths, root=None):
+    """Hash only files beneath knowledge/methods; reject absolute/traversal paths."""
+    root = os.path.realpath(root or os.path.join(WS, "knowledge", "methods"))
+    evidence = []
+    for raw in sorted(set(x.strip() for x in paths.split(",") if x.strip())):
+        rel = raw.replace("\\", "/")
+        prefix = "knowledge/methods/"
+        if rel.startswith(prefix):
+            rel = rel[len(prefix):]
+        parts = rel.split("/")
+        if rel.startswith("/") or any(part in ("", ".", "..") for part in parts) or not rel.endswith(".md"):
+            evidence.append({"path": raw, "file_status": "invalid_path", "sha256": None,
+                             "usage_attestation": "caller_declared"})
+            continue
+        path = os.path.realpath(os.path.join(root, *parts))
+        if os.path.commonpath([root, path]) != root or not os.path.isfile(path):
+            evidence.append({"path": prefix + rel, "file_status": "not_verified", "sha256": None,
+                             "usage_attestation": "caller_declared"})
+            continue
+        evidence.append({"path": prefix + rel, "file_status": "verified",
+                         "sha256": _sha256_file(path), "usage_attestation": "caller_declared"})
+    return evidence
+
+
 def append(a):
     rec = {
         "run_id": a.run_id or uuid.uuid4().hex[:12],
@@ -67,6 +126,8 @@ def append(a):
         "slot_id": getattr(a, "slot", "") or _auto_slot(a.agent),
         # 2026-12-15：学习机制采用度 —— 本次工作引用了哪些 knowledge 卡片 id
         "cards_cited": [x.strip() for x in (getattr(a, "cards", "") or "").split(",") if x.strip()],
+        "skill_file_evidence": resolve_skill_file_evidence(getattr(a, "skills", "") or ""),
+        "method_file_evidence": resolve_method_file_evidence(getattr(a, "methods", "") or ""),
     }
     os.makedirs(os.path.dirname(LOG), exist_ok=True)
     with open(LOG, "a", encoding="utf-8") as f:
@@ -111,16 +172,20 @@ def cmd_summary(a):
     agg = {}
     for r in rows:
         k = r["agent"]
-        d = agg.setdefault(k, {"runs": 0, "pass": 0, "fail": 0, "unknown": 0, "outputs": 0})
+        d = agg.setdefault(k, {"runs": 0, "pass": 0, "fail": 0, "skipped": 0, "unknown": 0, "outputs": 0})
         d["runs"] += 1
         qa = r.get("qa")
-        d["pass" if qa == "pass" else ("unknown" if qa == "unknown" else "fail")] += 1
+        # "skipped" is an intentional non-execution state, not a QA failure.
+        # Missing or unrecognised legacy values remain unknown rather than being
+        # silently counted as failures.
+        bucket = qa if qa in ("pass", "fail", "skipped", "unknown") else "unknown"
+        d[bucket] += 1
         if r.get("outputs"):
             d["outputs"] += 1
-    print(f"{'agent':<20} {'runs':>5} {'pass':>5} {'fail':>5} {'unknown':>8} {'有产出':>7}")
+    print(f"{'agent':<20} {'runs':>5} {'pass':>5} {'fail':>5} {'skipped':>7} {'unknown':>8} {'有产出':>7}")
     for k, v in sorted(agg.items(), key=lambda kv: -kv[1]["runs"]):
-        print(f"{k[:20]:<20} {v['runs']:>5} {v['pass']:>5} {v['fail']:>5} {v['unknown']:>8} {v['outputs']:>7}")
-    print("\nunknown = 从产物反推的记录（不知道 QA 结果，不假装知道）")
+        print(f"{k[:20]:<20} {v['runs']:>5} {v['pass']:>5} {v['fail']:>5} {v['skipped']:>7} {v['unknown']:>8} {v['outputs']:>7}")
+    print("\nunknown = QA 缺失/无法识别，或从产物反推但没有 QA 结果；不假装知道")
     return 0
 
 
@@ -143,6 +208,8 @@ def main():
     # 2026-12-09：记录排期 id，解决「排期标题 ↔ run log 无映射」导致沉默/健康判定不可靠的问题
     p.add_argument("--slot", default="")
     p.add_argument("--cards", default="", help="本次用到的 knowledge 卡片 id（逗号分隔）")
+    p.add_argument("--skills", default="", help="本次声明使用的 runtime skill 名称（逗号分隔；读取 .agents/skills/*/SKILL.md 并记录 SHA-256）")
+    p.add_argument("--methods", default="", help="本次声明使用的 knowledge/methods/*.md 文件名（逗号分隔；记录 SHA-256）")
     p = sub.add_parser("list"); p.add_argument("--days", type=int, default=7); p.add_argument("--limit", type=int, default=40)
     p = sub.add_parser("summary"); p.add_argument("--days", type=int, default=30)
     a = ap.parse_args()
