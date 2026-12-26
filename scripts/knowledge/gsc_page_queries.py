@@ -123,7 +123,7 @@ def main():
             "query_rows_count": len(rows),
             "rows": rows,
         }
-        os.makedirs(os.path.dirname(cache_file), exist_ok=True)
+        os.makedirs(os.path.dirname(cache_file) or ".", exist_ok=True)
         with open(cache_file, "w", encoding="utf-8") as handle:
             json.dump(cache, handle, ensure_ascii=False)
         print(f"  ✅ 缓存 {len(rows)} 行 page×query、{len(page_rows)} 行 page-only → {cache_file}")
