@@ -24,10 +24,12 @@ class DailyPreflightTests(unittest.TestCase):
         self.assertEqual(end, dt.date(2026, 12, 23))
         self.assertEqual(start, dt.date(2026, 12, 17))
 
-    def test_worker_403_is_not_misreported_as_healthy(self):
-        self.assertTrue(PREFLIGHT.worker_public_health_ok(200))
-        self.assertFalse(PREFLIGHT.worker_public_health_ok(403))
-        self.assertFalse(PREFLIGHT.worker_public_health_ok(0))
+    def test_worker_probe_has_healthy_unverified_and_failed_states(self):
+        self.assertEqual(PREFLIGHT.worker_public_health_state(200), "healthy")
+        self.assertEqual(PREFLIGHT.worker_public_health_state(403), "unverified")
+        self.assertEqual(PREFLIGHT.worker_public_health_state(401), "unverified")
+        self.assertEqual(PREFLIGHT.worker_public_health_state(503), "unhealthy")
+        self.assertEqual(PREFLIGHT.worker_public_health_state(0), "unhealthy")
 
 
 if __name__ == "__main__":
