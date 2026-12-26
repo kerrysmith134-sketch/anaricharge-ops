@@ -70,7 +70,9 @@ jobs:
             scripts/metrics/brevo_crm.py \
             scripts/metrics/lead_lifecycle.py \
             scripts/metrics/mission_contract.py \
-            scripts/knowledge/gsc_page_queries.py
+            scripts/knowledge/gsc_page_queries.py \
+            scripts/knowledge/attribution_ledger.py \
+            scripts/metrics/keyword_commercial_bridge.py
       - name: Run full Ops regression suite
         run: |
           python -m unittest -v \
