@@ -49,6 +49,19 @@ class KeywordCommercialBridgeTests(unittest.TestCase):
         self.assertEqual(report["opportunities"], [])
         self.assertTrue(any("unknown, not zero" in x for x in report["limitations"]))
 
+    def test_d1_window_uses_gsc_property_dates_and_dst_offset(self):
+        start, end = BRIDGE.gsc_window_utc_bounds({
+            "window": {"start": "2026-03-08", "end": "2026-03-08"}
+        })
+        self.assertEqual(start.isoformat(), "2026-03-08T08:00:00+00:00")
+        self.assertEqual(end.isoformat(), "2026-03-09T07:00:00+00:00")
+
+    def test_invalid_or_reversed_gsc_window_is_rejected(self):
+        with self.assertRaises(ValueError):
+            BRIDGE.gsc_window_utc_bounds({"window": {"start": "bad", "end": "2026-03-08"}})
+        with self.assertRaises(ValueError):
+            BRIDGE.gsc_window_utc_bounds({"window": {"start": "2026-03-09", "end": "2026-03-08"}})
+
     def test_requires_explicit_gsc_window(self):
         with self.assertRaises(ValueError):
             BRIDGE.build_bridge({"rows": []}, [], {})
