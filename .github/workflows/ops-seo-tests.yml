@@ -10,6 +10,9 @@ on:
       - "scripts/metrics/mission_contract.py"
       - "scripts/metrics/test_mission_contract.py"
       - "ops/schema/mission.schema.json"
+      - "scripts/knowledge/gsc_page_queries.py"
+      - "tests/test_gsc_page_queries_coverage.py"
+      - "tests/test_gsc_page_queries_paths.py"
       - ".github/workflows/ops-seo-tests.yml"
   push:
     branches:
@@ -51,10 +54,12 @@ jobs:
           python -m compileall -q \
             scripts/metrics/growth_trend.py \
             scripts/ops/workflow_run.py \
-            scripts/metrics/mission_contract.py
+            scripts/metrics/mission_contract.py \
+            scripts/knowledge/gsc_page_queries.py
       - name: Run regression tests
         run: |
           python -m unittest -v \
             scripts.metrics.test_growth_trend \
             scripts.ops.test_workflow_run \
             scripts.metrics.test_mission_contract
+          python -m unittest discover -s tests -p 'test_gsc_page_queries_*.py' -v
