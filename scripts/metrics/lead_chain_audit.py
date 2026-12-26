@@ -16,11 +16,14 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
+from response_evidence import parse_aware, validate_operator_first_response
+
 
 def build_report(submissions, outbox, audits, lifecycle, days, generated_at=None):
     d1_ids = {str(r["submission_id"]) for r in submissions if r.get("submission_id")}
     ledger_ids = set(lifecycle)
-    cutoff = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=days)).date().isoformat()
+    audit_now = parse_aware(generated_at) if generated_at else dt.datetime.now(dt.timezone.utc)
+    cutoff = (audit_now - dt.timedelta(days=days)).date().isoformat()
 
     scoped_ledger = {
         sid: rec for sid, rec in lifecycle.items()
@@ -39,19 +42,16 @@ def build_report(submissions, outbox, audits, lifecycle, days, generated_at=None
     )
     human_touched = 0
     first_response_hours = []
-    audit_now = dt.datetime.now(dt.timezone.utc)
+    invalid_first_response_evidence = 0
     for rec in scoped_ledger.values():
-        response = rec.get("first_response") or {}
+        response = rec.get("first_response")
         if response:
             try:
-                created = dt.datetime.fromisoformat(str(rec.get("created_at")).replace("Z", "+00:00"))
-                responded = dt.datetime.fromisoformat(str(response.get("responded_at")).replace("Z", "+00:00"))
-                if (created.tzinfo is not None and responded.tzinfo is not None
-                        and responded >= created
-                        and responded <= audit_now):
-                    first_response_hours.append((responded - created).total_seconds() / 3600)
+                created = parse_aware(rec.get("created_at"))
+                responded = validate_operator_first_response(response, created, audit_now)
+                first_response_hours.append((responded - created).total_seconds() / 3600)
             except (TypeError, ValueError):
-                pass
+                invalid_first_response_evidence += 1
         events = rec.get("events") or []
         if any(str(event.get("by") or "").lower() not in ("", "sync", "worker", "system")
                for event in events if isinstance(event, dict)):
@@ -67,7 +67,7 @@ def build_report(submissions, outbox, audits, lifecycle, days, generated_at=None
     }
 
     return {
-        "generated_at": generated_at or dt.datetime.now(dt.timezone.utc).isoformat(),
+        "generated_at": generated_at or audit_now.isoformat(),
         "window_days": days,
         "source_scope": "aggregate_only_no_pii",
         "d1": {
@@ -83,6 +83,7 @@ def build_report(submissions, outbox, audits, lifecycle, days, generated_at=None
             "saqo_and_won_pipeline_value_usd": pipeline_value,
             "records_with_operator_event": human_touched,
             "records_with_operator_attested_first_response": len(first_response_hours),
+            "invalid_operator_first_response_evidence_records": invalid_first_response_evidence,
             "median_first_response_hours": round(statistics.median(first_response_hours), 2)
                 if first_response_hours else None,
             "sales_first_response_evidence": "operator_attested_reference_hash_not_provider_verified",

@@ -10,6 +10,19 @@ on:
       - "scripts/metrics/mission_contract.py"
       - "scripts/metrics/test_mission_contract.py"
       - "ops/schema/mission.schema.json"
+      - "scripts/knowledge/gsc_page_queries.py"
+      - "scripts/knowledge/attribution_ledger.py"
+      - "scripts/metrics/keyword_commercial_bridge.py"
+      - "scripts/metrics/response_evidence.py"
+      - "scripts/metrics/lead_response_sla.py"
+      - "scripts/metrics/lead_chain_audit.py"
+      - "scripts/tools/local_ci.sh"
+      - "tests/test_gsc_page_queries_coverage.py"
+      - "tests/test_lead_response_sla.py"
+      - "tests/test_lead_chain_audit.py"
+      - "tests/test_keyword_commercial_bridge.py"
+      - "tests/test_attribution_ledger.py"
+      - "tests/test_gsc_page_queries_paths.py"
       - ".github/workflows/ops-seo-tests.yml"
   push:
     branches:
@@ -22,6 +35,19 @@ on:
       - "scripts/metrics/mission_contract.py"
       - "scripts/metrics/test_mission_contract.py"
       - "ops/schema/mission.schema.json"
+      - "scripts/knowledge/gsc_page_queries.py"
+      - "scripts/knowledge/attribution_ledger.py"
+      - "scripts/metrics/keyword_commercial_bridge.py"
+      - "scripts/metrics/response_evidence.py"
+      - "scripts/metrics/lead_response_sla.py"
+      - "scripts/metrics/lead_chain_audit.py"
+      - "scripts/tools/local_ci.sh"
+      - "tests/test_gsc_page_queries_coverage.py"
+      - "tests/test_lead_response_sla.py"
+      - "tests/test_lead_chain_audit.py"
+      - "tests/test_keyword_commercial_bridge.py"
+      - "tests/test_attribution_ledger.py"
+      - "tests/test_gsc_page_queries_paths.py"
       - ".github/workflows/ops-seo-tests.yml"
 
 permissions:
@@ -33,7 +59,7 @@ concurrency:
 
 jobs:
   regression:
-    name: Python ${{ matrix.python-version }} — growth + workflow + mission contracts
+    name: Python ${{ matrix.python-version }} — full Ops CI + GSC contracts
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -46,15 +72,28 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Compile touched modules
+      - name: Compile Ops CI modules
         run: |
-          python -m compileall -q \
+          python -m py_compile \
+            scripts/preflight_daily.py \
+            scripts/gsc_pull.py \
             scripts/metrics/growth_trend.py \
             scripts/ops/workflow_run.py \
-            scripts/metrics/mission_contract.py
-      - name: Run regression tests
+            scripts/metrics/brevo_crm.py \
+            scripts/metrics/lead_lifecycle.py \
+            scripts/metrics/mission_contract.py \
+            scripts/knowledge/gsc_page_queries.py \
+            scripts/knowledge/attribution_ledger.py \
+            scripts/metrics/keyword_commercial_bridge.py \
+            scripts/metrics/response_evidence.py \
+            scripts/metrics/lead_response_sla.py \
+            scripts/metrics/lead_chain_audit.py
+      - name: Run full Ops regression suite
         run: |
           python -m unittest -v \
             scripts.metrics.test_growth_trend \
             scripts.ops.test_workflow_run \
+            scripts.metrics.test_brevo_crm \
+            scripts.metrics.test_lead_lifecycle \
             scripts.metrics.test_mission_contract
+          python -m unittest discover -s tests -p 'test_*.py' -v

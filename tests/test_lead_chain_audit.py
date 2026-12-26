@@ -31,14 +31,17 @@ class LeadChainAuditTests(unittest.TestCase):
                 "events": [{"by": "sales-owner", "to": "saqo"}],
                 "first_response": {
                     "responded_at": today + "T10:30:00+00:00",
+                    "recorded_at": today + "T10:31:00+00:00",
+                    "by": "sales-owner",
                     "channel": "email",
-                    "evidence_ref_sha256": "safe-hash",
+                    "evidence_ref_sha256": "a" * 64,
+                    "evidence_type": "operator_attested_reference",
                 },
                 "email": "must-not-appear@example.com",
             }
         }
         report = AUDIT.build_report(submissions, outbox, audits, lifecycle, 30,
-                                    generated_at="2026-12-26T00:00:00+00:00")
+                                    generated_at=today + "T12:00:00+00:00")
         self.assertEqual(report["d1"]["submissions"], 2)
         self.assertEqual(report["d1"]["without_lifecycle_record"], 1)
         self.assertEqual(report["d1"]["lifecycle_record_without_d1_row"], 0)
@@ -51,6 +54,27 @@ class LeadChainAuditTests(unittest.TestCase):
                          "operator_attested_reference_hash_not_provider_verified")
         self.assertNotIn("email", str(report))
         self.assertNotIn("must-not-appear", str(report))
+
+    def test_incomplete_first_response_evidence_is_not_counted_as_human_response(self):
+        today = dt.datetime.now(dt.timezone.utc).date().isoformat()
+        report = AUDIT.build_report(
+            [{"submission_id": "sid-1"}], [], [],
+            {"sid-1": {
+                "created_at": today + "T08:00:00+00:00",
+                "status": "new",
+                "first_response": {
+                    "responded_at": today + "T08:30:00+00:00",
+                    "recorded_at": today + "T08:31:00+00:00",
+                    "by": "sales-owner",
+                    "channel": "email",
+                    "evidence_ref_sha256": "short-hash",
+                },
+            }},
+            30,
+        )
+        self.assertEqual(report["lifecycle"]["records_with_operator_attested_first_response"], 0)
+        self.assertEqual(report["lifecycle"]["invalid_operator_first_response_evidence_records"], 1)
+        self.assertIsNone(report["lifecycle"]["median_first_response_hours"])
 
     def test_out_of_window_ledger_records_are_not_counted_as_orphans(self):
         old = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=60)).date().isoformat()
