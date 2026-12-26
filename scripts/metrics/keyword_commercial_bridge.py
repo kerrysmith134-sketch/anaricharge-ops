@@ -29,12 +29,29 @@ def parse_json_value(value, default):
         return default
 
 
+ALLOWED_SITE_HOSTS = {"anaricharge.com", "www.anaricharge.com"}
+
+
 def normalize_path(value):
+    """Return a first-party site path; reject external or ambiguous URL values."""
     if not isinstance(value, str) or not value.strip():
         return None
     value = value.strip()
     try:
-        path = urlsplit(value).path
+        parsed = urlsplit(value)
+        if parsed.scheme or parsed.netloc:
+            if parsed.scheme and parsed.scheme.lower() not in ("http", "https"):
+                return None
+            if not parsed.netloc:
+                return None
+            host = parsed.hostname
+            port = parsed.port
+            if (host not in ALLOWED_SITE_HOSTS or parsed.username or parsed.password
+                    or port not in (None, 80, 443)):
+                return None
+        elif not value.startswith("/"):
+            return None
+        path = parsed.path
     except ValueError:
         return None
     if not path:
@@ -76,6 +93,8 @@ def build_bridge(gsc_data, submissions, lifecycle):
         sid = str(submission.get("submission_id") or "")
         if not sid:
             continue
+        if sid in d1_by_id:
+            raise ValueError("D1 input contains duplicate submission_id values")
         d1_by_id[sid] = submission
         rec = lifecycle.get(sid) or {}
         status = str(rec.get("status") or "unqualified")
