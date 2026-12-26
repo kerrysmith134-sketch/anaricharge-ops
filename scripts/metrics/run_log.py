@@ -124,7 +124,7 @@ def cmd_summary(a):
     print(f"{'agent':<20} {'runs':>5} {'pass':>5} {'fail':>5} {'skipped':>7} {'unknown':>8} {'有产出':>7}")
     for k, v in sorted(agg.items(), key=lambda kv: -kv[1]["runs"]):
         print(f"{k[:20]:<20} {v['runs']:>5} {v['pass']:>5} {v['fail']:>5} {v['skipped']:>7} {v['unknown']:>8} {v['outputs']:>7}")
-    print("\nunknown = 从产物反推的记录（不知道 QA 结果，不假装知道）")
+    print("\nunknown = QA 缺失/无法识别，或从产物反推但没有 QA 结果；不假装知道")
     return 0
 
 
