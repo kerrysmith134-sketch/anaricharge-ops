@@ -64,7 +64,8 @@ jobs:
             scripts/metrics/growth_trend.py \
             scripts/ops/workflow_run.py \
             scripts/metrics/mission_contract.py \
-            scripts/metrics/source_capture.py
+            scripts/metrics/source_capture.py \
+            scripts/metrics/source_capture_ingest.py
       - name: Run regression tests
         run: |
           python -m unittest -v \
