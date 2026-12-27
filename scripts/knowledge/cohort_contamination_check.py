@@ -37,6 +37,40 @@ def git_boundary(day, end_of_day=False):
     return dt.datetime.combine(value, clock, tzinfo=ZoneInfo("America/Los_Angeles")).isoformat()
 
 
+def site_repo_preflight(site):
+    """Return a blocking reason unless this is the expected, complete, clean site checkout."""
+    if not os.path.isdir(site):
+        return f"site workspace missing: {site}"
+    rev = subprocess.run(
+        ["git", "-C", site, "rev-parse", "--is-inside-work-tree"],
+        capture_output=True, text=True,
+    )
+    if rev.returncode != 0 or rev.stdout.strip() != "true":
+        return "site path is not an accessible Git worktree"
+    remote = subprocess.run(
+        ["git", "-C", site, "remote", "get-url", "origin"],
+        capture_output=True, text=True,
+    )
+    remote_url = (remote.stdout or "").strip().lower()
+    if remote.returncode != 0 or "kerrysmith134-sketch" not in remote_url or "anaricharge-website" not in remote_url:
+        return f"origin remote is not the expected AnariCharge website repository: {remote_url[:180]}"
+    shallow = subprocess.run(
+        ["git", "-C", site, "rev-parse", "--is-shallow-repository"],
+        capture_output=True, text=True,
+    )
+    if shallow.returncode != 0 or shallow.stdout.strip() != "false":
+        return "site Git history is shallow or cannot be verified"
+    status = subprocess.run(
+        ["git", "-C", site, "status", "--porcelain", "--untracked-files=all"],
+        capture_output=True, text=True,
+    )
+    if status.returncode != 0:
+        return "site Git working-tree status cannot be verified"
+    if (status.stdout or "").strip():
+        return "site Git working tree is dirty; uncommitted changes make contamination UNKNOWN"
+    return None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--since", default="2026-12-13")
@@ -46,8 +80,9 @@ def main():
     if not os.path.isfile(COHORT):
         print(f"  ⛔ 队列文件不存在：{COHORT}；污染状态 UNKNOWN")
         return 2
-    if not os.path.isdir(SITE):
-        print(f"  ⛔ 站点工作区不存在：{SITE}；污染状态 UNKNOWN")
+    preflight_error = site_repo_preflight(SITE)
+    if preflight_error:
+        print(f"  ⛔ {preflight_error}；污染状态 UNKNOWN")
         return 2
     try:
         if dt.date.fromisoformat(a.since) > dt.date.fromisoformat(a.until):
@@ -62,14 +97,6 @@ def main():
              if p.get("patch") and not p.get("excluded")]
     if not files:
         print("  ⛔ 队列没有可检查的 patch 文件；污染状态 UNKNOWN")
-        return 2
-
-    rev = subprocess.run(
-        ["git", "-C", SITE, "rev-parse", "--is-inside-work-tree"],
-        capture_output=True, text=True,
-    )
-    if rev.returncode != 0 or rev.stdout.strip() != "true":
-        print(f"  ⛔ 站点路径不是可访问的 Git 工作树；污染状态 UNKNOWN：{rev.stderr.strip()[:300]}")
         return 2
 
     since = git_boundary(a.since)
