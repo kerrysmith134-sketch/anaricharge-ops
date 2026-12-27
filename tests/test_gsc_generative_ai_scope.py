@@ -75,7 +75,7 @@ class GscGenerativeAiScopeTests(unittest.TestCase):
             calls = []
 
             def fake_gsc(dimensions, start, end, row_limit, at, **kwargs):
-                calls.append((dimensions, kwargs))
+                calls.append((dimensions, row_limit, kwargs))
                 if dimensions == ["page"]:
                     return {
                         "rows": [{
@@ -115,8 +115,8 @@ class GscGenerativeAiScopeTests(unittest.TestCase):
                 result = json.load(handle)
 
             self.assertEqual([call[0] for call in calls], [["page"], ["date"]])
-            self.assertEqual(calls[0][1]["row_limit"], GSC.GSC_MAX_ROW_LIMIT)
-            for _, kwargs in calls:
+            self.assertEqual(calls[0][1], GSC.GSC_MAX_ROW_LIMIT)
+            for _, _, kwargs in calls:
                 self.assertEqual(kwargs["scope"], "generativeAi")
                 self.assertEqual(kwargs["search_type"], "web")
                 self.assertTrue(kwargs["return_response"])
