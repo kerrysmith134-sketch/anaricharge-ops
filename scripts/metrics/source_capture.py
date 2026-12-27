@@ -79,7 +79,7 @@ def _has_symlink_component(path: Path) -> bool:
     return False
 
 
-def _read_artifact(root: Path, relative: Any) -> bytes | None:
+def _read_artifact(root: Path, relative: Any) -> tuple[bytes | None, bool]:
     """Read a regular artifact through pinned directory descriptors.
 
     Every path component is opened relative to an already-open directory with
@@ -87,12 +87,12 @@ def _read_artifact(root: Path, relative: Any) -> bytes | None:
     and reading. Platforms without the required POSIX flags fail closed.
     """
     if not isinstance(relative, str) or not relative or len(relative) > 512 or relative != relative.strip() or chr(92) in relative or chr(0) in relative:
-        return None
+        return None, False
     rel = Path(relative)
     if rel.is_absolute() or any(part in {"", ".", ".."} for part in rel.parts):
-        return None
+        return None, False
     if not hasattr(os, "O_NOFOLLOW") or not hasattr(os, "O_DIRECTORY"):
-        return None
+        return None, False
 
     directory_flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
     file_flags = os.O_RDONLY | os.O_NOFOLLOW
@@ -117,7 +117,7 @@ def _read_artifact(root: Path, relative: Any) -> bytes | None:
         try:
             metadata = os.fstat(artifact_fd)
             if not stat.S_ISREG(metadata.st_mode) or metadata.st_size > MAX_BYTES:
-                return b"" if metadata.st_size > MAX_BYTES else None
+                return None, metadata.st_size > MAX_BYTES
             chunks: list[bytes] = []
             remaining = MAX_BYTES + 1
             while remaining:
@@ -127,11 +127,11 @@ def _read_artifact(root: Path, relative: Any) -> bytes | None:
                 chunks.append(chunk)
                 remaining -= len(chunk)
             raw = b"".join(chunks)
-            return raw if len(raw) <= MAX_BYTES else b""
+            return (raw, False) if len(raw) <= MAX_BYTES else (None, True)
         finally:
             os.close(artifact_fd)
     except (OSError, ValueError, TypeError):
-        return None
+        return None, False
     finally:
         for fd in reversed(opened_fds):
             try:
@@ -222,14 +222,11 @@ def validate_manifest(document: Any, artifact_root: Path) -> list[dict[str, str]
                 issue(path + ".artifact_path", "duplicate_artifact_path")
             else:
                 seen_artifact_paths.add(artifact_path)
-        raw = _read_artifact(artifact_root, artifact_path)
-        if raw is None:
+        raw, oversized = _read_artifact(artifact_root, artifact_path)
+        if oversized:
+            issue(path + ".byte_length", "artifact_exceeds_maximum_size")
+        elif raw is None:
             issue(path + ".artifact_path", "unsafe_or_missing_artifact")
-        elif len(raw) == 0:
-            # Empty source artifacts are invalid; an oversized file is also
-            # represented by this sentinel so it cannot be hash-validated.
-            issue(path + ".byte_length", "artifact_empty_or_exceeds_maximum_size")
-            raw = None
         if raw is not None:
             if isinstance(length, int) and not isinstance(length, bool) and len(raw) != length:
                 issue(path + ".byte_length", "byte_length_mismatch")
