@@ -74,7 +74,8 @@ def main():
                 out.append(line.rstrip())
         return "\n".join(out) if out else "（无输出）"
 
-    body = f"""# 队列 14 天判定（{dt.datetime.now(ZoneInfo("America/Los_Angeles")).date().isoformat()}）
+    report_date = dt.datetime.now(ZoneInfo("America/Los_Angeles")).date().isoformat()
+    body = f"""# 队列 14 天判定（{report_date}）
 
 > 由 `verdict_report.py` 生成骨架；**结论与措辞由人写，脚本不生成结论**。
 
