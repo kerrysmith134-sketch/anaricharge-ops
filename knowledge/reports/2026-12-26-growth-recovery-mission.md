@@ -145,6 +145,6 @@ Read-only audit of website main `8fde47d0dd628c90fcc3020d2450d61ff309177b` is re
 
 ## Adjacent channel acquisition signal — 2026-12-27
 
-The Senegal pilot uncovered a separate local EPC/channel route through SENELEC's official Guichet Unique provider list. LSE, SICOTAME and SAHE have public electrical-infrastructure capability and contact evidence, so they are now documented in `ops/research/senegal/2026-12-27-channel-partner-watchlist-v1.json` and `knowledge/reports/2026-12-27-senegal-channel-partner-watchlist.md`.
+The Senegal pilot uncovered a separate local EPC/channel route through SENELEC's official Guichet Unique provider list, which also states a seven-day approval response period and provides a public project contact. LSE, SICOTAME and SAHE have public electrical-infrastructure capability and contact evidence, so they are now documented in `ops/research/senegal/2026-12-27-channel-partner-watchlist-v1.json` and `knowledge/reports/2026-12-27-senegal-channel-partner-watchlist.md`.
 
 These three are not added to the 28 CPO/buyer candidates. No EV-charger-specific deployment evidence was found; all remain unverified partner hypotheses. This is a potential channel route, not a recovered inquiry or sales pipeline.
