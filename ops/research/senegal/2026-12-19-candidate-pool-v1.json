@@ -43,7 +43,7 @@
     "candidate_count": 28,
     "human_verified_dossiers": 0,
     "validated_mission_drafts": 0,
-    "candidate_research_sources": 30
+    "candidate_research_sources": 32
   },
   "source_grading": {
     "A": "Primary official procurement, government, regulator, utility, public authority or development-agency source.",
@@ -354,6 +354,18 @@
       "status": "active_public_investor_grid_connection_route",
       "proves": "SENELEC's official website publishes a Guichet Unique / Département Grands Comptes route for investors seeking grid connection, approval, works acceptance and commissioning; it states a seven-day study/response period for approval requests and publishes the Guichet contact.",
       "limitations": "This is a grid-connection service route, not evidence of EV charger procurement, an EV-specific buyer mandate or a charger tender."
+    },
+    {
+      "source_id": "SEN-E32",
+      "title": "UNDP Senegal PISTA e-taxi scale-up integrated technical and impact study RFP",
+      "url": "https://procurement-notices.undp.org/view_negotiation.cfm?nego_id=52315",
+      "grade": "A",
+      "published_on": "2026-12-02",
+      "deadline_metadata": "2027-01-11T11:10:00-04:00",
+      "status": "published_consultancy_rfp_deadline_conflict_requires_portal_confirmation",
+      "procurement_type": "consulting_services_not_charger_hardware",
+      "proves": "Official UNDP procurement notice UNDP-SEN-00644 seeks a firm for an integrated technical and impact study for scaling electric taxis (PISTA) in Senegal; it identifies UNDP-SEN as the issuing office and gives the supplier portal route.",
+      "limitations": "The UNDP/UNGM notice metadata gives 11 January 2027 at 11:10 New York time, while the body text states 21 December 2026. The procurement is for consultancy services, not charger supply. Verify the live Quantum negotiation and amendments before treating the deadline as open. No tender document bytes or award status captured in this research update."
     }
   ],
   "candidates": [
@@ -410,11 +422,12 @@
       "commercial_stage": "unknown",
       "source_ids": [
         "SEN-E01",
-        "SEN-E02"
+        "SEN-E02",
+        "SEN-E32"
       ],
-      "signal": "Two 2026 Senegal public EV charging-hub procurements, including a second-site specification for four 100kW DC units.",
-      "caveat": "Both notices are expired. Do not treat as a currently actionable tender or claim award status.",
-      "next_step": "Monitor award notice / project commissioning and future replication opportunities through official procurement notices."
+      "signal": "Two expired UNDP public charging-hub hardware procurements plus a new PISTA e-taxi scale-up consultancy RFP; current hardware procurement is not evidenced.",
+      "caveat": "Site #2 charger procurement expired 2026-11-20. PISTA is a consultancy RFP, not charger procurement, and its official notice has conflicting deadline fields (2027-01-11 metadata vs 2026-12-21 body). Confirm Quantum portal status; no award or future hardware package is evidenced.",
+      "next_step": "Verify PISTA deadline and amendments in UNDP Quantum; monitor the study award, project design outputs, future funded charger packages and the award/commissioning status of Site #2."
     },
     {
       "id": "SEN-003",
