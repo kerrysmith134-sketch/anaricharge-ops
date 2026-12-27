@@ -34,7 +34,16 @@ from zoneinfo import ZoneInfo
 # but allow Linux/CI/other operators to provide the workspace explicitly.
 WORKSPACE_ENV = "ANARI_WEBSITE_WORKSPACE"
 DEFAULT_WORKSPACE = Path("/Users/kerrychu/anari-charge-website")
-WS = Path(os.environ.get(WORKSPACE_ENV, str(DEFAULT_WORKSPACE))).expanduser()
+
+
+def resolve_workspace(environ=None) -> Path:
+    """Resolve the website workspace from an explicit environment override."""
+    environ = os.environ if environ is None else environ
+    configured = (environ.get(WORKSPACE_ENV) or "").strip()
+    return Path(configured).expanduser() if configured else DEFAULT_WORKSPACE
+
+
+WS = resolve_workspace()
 SITE = WS / "06-site/anari-new-site"
 DAILY = WS / "08-execution/daily"
 OUT_MD = WS / "08-execution/tech/trend/growth-trend.md"
@@ -68,6 +77,11 @@ def validate_workspace() -> None:
         "knowledge/cohorts/2026-12.json": COHORT_FILE,
         "ops/FREEZE.json": FREEZE_FILE,
     }
+    configured = os.environ.get(WORKSPACE_ENV, "").strip()
+    if configured and not WS.is_absolute():
+        raise DataQualityError(
+            f"{WORKSPACE_ENV} must be an absolute path; received {configured!r}"
+        )
     missing = [
         label for label, path in required.items()
         if not (path.is_file() if label.endswith(".py") or label.endswith(".json") else path.is_dir())
