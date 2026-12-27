@@ -267,23 +267,36 @@ def main():
     # 但脚本原来直接出 PASS/FAIL —— 规则只在文档里。
     try:
         import subprocess as _sp
-        _ea = _sp.run(["python3", "scripts/knowledge/execution_audit.py"], cwd=WS,
-                      capture_output=True, text=True, timeout=180).stdout
+        _ea_result = _sp.run(
+            ["python3", "scripts/knowledge/execution_audit.py"],
+            cwd=WS, capture_output=True, text=True, timeout=180,
+        )
+        _ea = (_ea_result.stdout or "") + (_ea_result.stderr or "")
+        if _ea_result.returncode != 0:
+            print("  ⛔ 执行证据审计运行失败；本次不出 PASS/FAIL。")
+            print(_ea[-1000:])
+            return 2
         import re as _re
-        _m = _re.search(r"队列补丁已落地：(\d+)/(\d+) 页", _ea)
-        _executed, _expected = (int(_m.group(1)), int(_m.group(2))) if _m else (0, 0)
-        print(f"\n  == 执行证据 ==")
+        _m = _re.search(r"队列补丁已落地：([0-9]+)/([0-9]+) 页", _ea)
+        if not _m:
+            print("  ⛔ 执行证据输出无法解析；本次不出 PASS/FAIL。")
+            print(_ea[-1000:])
+            return 2
+        _executed, _expected = int(_m.group(1)), int(_m.group(2))
+        print("\n  == 执行证据 ==")
         print(f"   队列补丁落地 {_executed}/{_expected} 页")
-        if _expected and _executed < _expected:
+        if _expected <= 0:
+            print("  ⛔ 执行证据分母为 0；本次不出 PASS/FAIL。")
+            return 2
+        if _executed != _expected:
             if getattr(a, "ignore_execution", False):
                 print(f"  （测试模式：忽略执行证据 {_executed}/{_expected}，仅演练判定逻辑）")
             else:
-                print(f"  ⛔ 执行证据不足（{_executed}/{_expected}）：**本次不出 PASS/FAIL**。")
-                print("     预注册：没执行就不能判失败。先确认 12-13 是否真的执行过；"
-                      "合成数据演练请加 --ignore-execution。")
+                print(f"  ⛔ 执行证据不完整（{_executed}/{_expected}）：**本次不出 PASS/FAIL**。")
                 return 0
     except Exception as _e:
-        print(f"  ⚠️ 执行证据检查失败（{str(_e)[:40]}）——继续判定，但结论需注明")
+        print(f"  ⛔ 执行证据审计失败（{str(_e)[:120]}）——本次不出 PASS/FAIL")
+        return 2
 
     # 2026-12-04：若判定落在「阈值下一档」且统计力不足（7 页/396 曝光，假阴 45%），
     # 按预注册五之三判「数据不足」，不判 PASS。
