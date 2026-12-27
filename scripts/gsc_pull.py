@@ -7,7 +7,7 @@
   python3 scripts/gsc_pull.py --start 2026-11-01 --end 2026-11-30 --scope generativeAi --search-type web --out 08-execution/gsc-ai-202611.json
 
 generativeAi scope 只返回 AI 功能的 clicks / impressions / CTR，不提供 query 维度或平均排名；
-无匹配展示时 API 可合法返回空 rows。普通 overall 查询保持原有默认行为。
+无匹配展示时 API 可合法返回空 rows。overall 已包含生成式 AI，不得把两者相加。
 """
 import argparse
 import datetime as dt
@@ -34,6 +34,7 @@ GA4_PROPERTY = "553998974"  # G-MT63H5Q8EV
 # 线上 Performance 页默认区间是"最近 3 个月"，且包含未定稿的 fresh 数据；
 # API 不传 dataState 时默认只返回 final（比网页少最近 2-3 天）。
 PROPERTY_TZ = "America/Los_Angeles"
+GSC_MAX_ROW_LIMIT = 25000
 
 
 def _load():
@@ -73,11 +74,13 @@ def build_gsc_request_body(dimensions, start, end, row_limit=1000, filters=None,
 
 
 def validate_gsc_scope(scope, search_type):
-    """Reject Search Console generative-AI combinations Google does not support."""
+    """Reject Search Console scope/type combinations this CLI does not implement."""
     if scope == "generativeAi" and search_type not in {"web", "webMultimodal", "discover"}:
         raise ValueError(
             "scope=generativeAi supports only type=web, webMultimodal, or discover"
         )
+    if scope == "overall" and search_type != "web":
+        raise ValueError("--search-type is only supported with --scope generativeAi")
 
 
 def gsc(dimensions, start, end, row_limit=1000, at=None, filters=None, data_state="all",
@@ -174,7 +177,7 @@ def main():
         if is_ai:
             # Google's generative-AI report supports page/date (plus country/device
             # where appropriate), but never query or average-position dimensions.
-            page_response = gsc(["page"], a.start, a.end, 1000, at,
+            page_response = gsc(["page"], a.start, a.end, GSC_MAX_ROW_LIMIT, at,
                                 data_state=ds, search_type=request_type,
                                 scope=request_scope, return_response=True)
             date_response = gsc(["date"], a.start, a.end, 1000, at,
@@ -191,12 +194,18 @@ def main():
             result["generative_ai"] = {
                 "status": "rows_returned" if rp else "no_rows_returned",
                 "page_row_count": len(rp),
+                "page_row_limit": GSC_MAX_ROW_LIMIT,
+                "page_row_limit_reached": len(rp) >= GSC_MAX_ROW_LIMIT,
+                "page_totals_scope": "returned_page_rows_only",
                 "query_level_available": False,
                 "average_position_available": False,
                 "note": (
                     "Google returns no rows when there are no matching generative-AI "
                     "impressions for the requested period; this is a valid empty response, "
-                    "not an API failure. Query-level breakdown and average position are unavailable."
+                    "not an API failure. Query-level breakdown and average position are unavailable. "
+                    "Page totals sum returned rows only; Search Analytics does not guarantee all rows. "
+                    "The overall scope already includes generative-AI performance, so do not add "
+                    "this subset to overall totals."
                 ),
             }
             result["gsc_response"] = {
@@ -205,7 +214,7 @@ def main():
             }
             if a.compare_start and a.compare_end:
                 compare_response = gsc(
-                    ["page"], a.compare_start, a.compare_end, 1000, at,
+                    ["page"], a.compare_start, a.compare_end, GSC_MAX_ROW_LIMIT, at,
                     data_state=ds, search_type=request_type,
                     scope=request_scope, return_response=True,
                 )
