@@ -362,10 +362,17 @@
       "grade": "A",
       "published_on": "2026-12-02",
       "deadline_metadata": "2027-01-11T11:10:00-04:00",
-      "status": "published_consultancy_rfp_deadline_conflict_requires_portal_confirmation",
+      "status": "published_metadata_deadline_2027_01_11_body_text_stale_quantum_confirmation_pending",
       "procurement_type": "consulting_services_not_charger_hardware",
       "proves": "Official UNDP procurement notice UNDP-SEN-00644 seeks a firm for an integrated technical and impact study for scaling electric taxis (PISTA) in Senegal; it identifies UNDP-SEN as the issuing office and gives the supplier portal route.",
-      "limitations": "The UNDP/UNGM notice metadata gives 11 January 2027 at 11:10 New York time, while the body text states 21 December 2026. The procurement is for consultancy services, not charger supply. Verify the live Quantum negotiation and amendments before treating the deadline as open. No tender document bytes or award status captured in this research update."
+      "limitations": "The current UNGM listing metadata shows 11 January 2027 at 11:10 New York time. The notice body still displays the original 21 December 2026 date; third-party tender trackers report a deadline amendment on 11 December 2026. Treat 11 January as the currently published deadline metadata, but verify the formal corrigendum and live Quantum negotiation before relying on it. This is a consultancy procurement, not charger supply. No solicitation bytes or award status captured.",
+      "deadline_amendment_signal": {
+        "date": "2026-12-11",
+        "source_url": "https://freetender.net/tender/recrutement-d-un-cabinet-pour-l-etude-technique-et-d-impact-integree-des-e-taxis-324538",
+        "grade": "C",
+        "observation": "Third-party tender tracker records deadline changed from 2026-12-21 to 2027-01-11; current UNGM listing metadata also shows 2027-01-11, while the French notice body still contains the original 2026-12-21 date.",
+        "limitation": "Secondary tracker is not the procurement authority and does not replace the signed corrigendum or live Quantum negotiation. Exact corrigendum bytes and portal status not independently captured."
+      }
     }
   ],
   "candidates": [
@@ -406,7 +413,7 @@
       "domain": "undp.org",
       "segment": "PROJECT_OWNER",
       "motion": "public_procurement_issuer",
-      "priority": "P2_closed_tender_watch",
+      "priority": "P2_active_consultancy_watch_not_hardware",
       "score": {
         "segment_fit": 2,
         "market_fit": 3,
@@ -425,9 +432,9 @@
         "SEN-E02",
         "SEN-E32"
       ],
-      "signal": "Two expired UNDP public charging-hub hardware procurements plus a new PISTA e-taxi scale-up consultancy RFP; current hardware procurement is not evidenced.",
-      "caveat": "Site #2 charger procurement expired 2026-11-20. PISTA is a consultancy RFP, not charger procurement, and its official notice has conflicting deadline fields (2027-01-11 metadata vs 2026-12-21 body). Confirm Quantum portal status; no award or future hardware package is evidenced.",
-      "next_step": "Verify PISTA deadline and amendments in UNDP Quantum; monitor the study award, project design outputs, future funded charger packages and the award/commissioning status of Site #2."
+      "signal": "Two expired UNDP public charging-hub hardware procurements plus a PISTA e-taxi scale-up consultancy RFP whose current UNGM deadline metadata is 2027-01-11; the notice body retains the original 2026-12-21 date.",
+      "caveat": "Site #2 charger procurement expired 2026-11-20. PISTA is a consultancy RFP, not charger procurement. UNGM listing metadata now shows 2027-01-11, and third-party trackers report a 2026-12-11 amendment, but the French body still states 2026-12-21. Formal corrigendum and live Quantum status remain to be checked.",
+      "next_step": "Obtain the formal corrigendum and verify the live UNDP Quantum negotiation status; monitor the study award, project design outputs, future funded charger packages and the award/commissioning status of Site #2."
     },
     {
       "id": "SEN-003",
