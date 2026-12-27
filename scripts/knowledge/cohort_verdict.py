@@ -34,6 +34,13 @@ WS = str(resolve_workspace())
 COHORT = os.path.join(WS, "knowledge/cohorts/2026-12.json")
 
 
+def test_bypasses_enabled(environ=None):
+    """Unsafe verdict bypasses are disabled unless an explicit test-only opt-in is set."""
+    import os as _os
+    env = _os.environ if environ is None else environ
+    return env.get("ANARI_ENABLE_TEST_VERDICT_BYPASSES") == "1"
+
+
 def ctr(clicks, imp):
     return (clicks / imp) if imp else 0.0
 
@@ -126,6 +133,12 @@ def main():
     ap.add_argument("--acknowledge-contamination", action="store_true",
                     help="人工确认并在报告披露窗口内的 title/meta/og/h1 污染")
     a = ap.parse_args()
+
+    if (a.ignore_contamination or a.ignore_execution) and not test_bypasses_enabled():
+        ap.error(
+            "--ignore-contamination/--ignore-execution are test-only; "
+            "set ANARI_ENABLE_TEST_VERDICT_BYPASSES=1 only for synthetic test data"
+        )
 
     if not os.path.isfile(COHORT):
         print(f"  ⛔ 队列文件不存在：{COHORT}；不能判定")
