@@ -15,13 +15,13 @@ SPEC.loader.exec_module(GSC)
 
 
 class GscGenerativeAiScopeTests(unittest.TestCase):
-    def test_all_data_window_is_not_kpi_eligible_when_incomplete_date_reaches_end(self):
+    def test_all_data_window_reports_incomplete_when_metadata_reaches_end(self):
         result = GSC.classify_window_completeness(
             "all", "2026-12-20", "2026-12-19"
         )
         self.assertEqual(result["status"], "incomplete_on_or_before_window_end")
 
-    def test_all_data_window_is_kpi_eligible_only_when_incomplete_date_is_after_end(self):
+    def test_all_data_window_reports_complete_when_metadata_is_after_end(self):
         result = GSC.classify_window_completeness(
             "all", "2026-12-20", "2026-12-21"
         )
@@ -144,6 +144,7 @@ class GscGenerativeAiScopeTests(unittest.TestCase):
             self.assertNotIn("last_day_queries", result)
             self.assertNotIn("avg_position_weighted", result["page_totals"])
             self.assertEqual(result["method"]["first_incomplete_date"], "2026-12-21")
+            self.assertEqual(result["method"]["window_completeness"]["status"], "complete_through_window_end")
             self.assertEqual(result["generative_ai"]["historical_data_start"], "2026-05-18")
             self.assertTrue(result["method"]["overall_scope_includes_generative_ai"])
             self.assertFalse(result["method"]["query_level_available"])
