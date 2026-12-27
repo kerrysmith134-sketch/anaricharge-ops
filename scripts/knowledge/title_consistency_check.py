@@ -77,6 +77,9 @@ def main():
     ap.add_argument("--cohort", action="store_true")
     ap.add_argument("--strict", action="store_true")
     a = ap.parse_args()
+    if not os.path.isdir(SITE):
+        print(f"  ⛔ 站点目录不存在：{SITE}；不能验证标题一致性")
+        return 2
     pages = a.pages or (cohort_pages() if a.cohort else [])
     if not pages:
         print("  需要 --pages 或 --cohort"); return 2
@@ -84,7 +87,9 @@ def main():
     for p in pages:
         r = check(p)
         if r is None:
-            print(f"  ⚠️ {p}: 本地无文件"); continue
+            print(f"  ⛔ {p}: 本地无文件")
+            bad += 1
+            continue
         tag = "✅" if not r["flags"] else "⚠️"
         print(f"  {tag} {p}")
         print(f"      title : {r['title'][:78]}")
