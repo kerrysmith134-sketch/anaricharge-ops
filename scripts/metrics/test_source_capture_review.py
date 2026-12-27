@@ -33,7 +33,10 @@ class SourceCaptureReviewTests(unittest.TestCase):
             "tool_name": "operator-browser-export",
             "tool_version": "1.0",
             "redirect_chain": [],
-            "claims": [{"claim_id": "CLAIM-SEN-E02-SITES", "excerpt": "12 DC charging sites"}],
+            "claims": [
+                {"claim_id": "CLAIM-SEN-E02-SITES", "excerpt": "12 DC charging sites"},
+                {"claim_id": "CLAIM-SEN-E02-PLAN", "excerpt": "project plans"},
+            ],
         }), encoding="utf-8")
         ingest_capture(self.source, self.sidecar, self.artifact_root, self.manifest)
         self.args = (
@@ -105,23 +108,23 @@ class SourceCaptureReviewTests(unittest.TestCase):
             append_review(*self.args)
 
     def test_review_ledger_chain_is_verified_across_multiple_claims(self):
-        second_source = self.root / "second.txt"
-        second_sidecar = self.root / "second.json"
-        second_source.write_text("Fleet depot planned for 4 chargers.", encoding="utf-8")
-        meta = json.loads(self.sidecar.read_text(encoding="utf-8"))
-        meta["capture_id"] = "CAP-SEN-E02-002"
-        meta["claims"] = [{"claim_id": "CLAIM-SEN-E02-DEPOT", "excerpt": "Fleet depot"}]
-        second_sidecar.write_text(json.dumps(meta), encoding="utf-8")
-        ingest_capture(second_source, second_sidecar, self.artifact_root, self.manifest)
         append_review(*self.args)
         append_review(
-            self.manifest, self.artifact_root, self.ledger, "CAP-SEN-E02-002",
-            "CLAIM-SEN-E02-DEPOT", "rejected", "reviewer:bob",
-            "2026-12-27T12:05:00Z", "The excerpt does not establish a funded procurement.",
+            self.manifest, self.artifact_root, self.ledger, "CAP-SEN-E02-001",
+            "CLAIM-SEN-E02-PLAN", "rejected", "reviewer:bob",
+            "2026-12-27T12:05:00Z", "The wording does not establish a funded procurement.",
         )
         result = verify_ledger(self.manifest, self.artifact_root, self.ledger)
         self.assertEqual(result["event_count"], 2)
         self.assertEqual(result["reviewed_claim_count"], 2)
+
+    def test_malformed_event_reference_type_fails_closed(self):
+        append_review(*self.args)
+        event = json.loads(self.ledger.read_text(encoding="utf-8"))
+        event["capture_id"] = ["not", "a", "string"]
+        self.ledger.write_text(json.dumps(event) + "\\n", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "invalid_review_reference_capture_id"):
+            verify_ledger(self.manifest, self.artifact_root, self.ledger)
 
     def test_ledger_without_final_newline_is_rejected(self):
         self.ledger.write_bytes(b'{"partial":true}')
