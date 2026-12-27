@@ -21,8 +21,11 @@ Added the existing UNDP Senegal account (candidate `SEN-002`) to the dossier rev
 - Reference: `UNDP-SEN-00644`
 - Published: 2026-12-02
 - Procurement type: RFP for an integrated technical and impact study for scaling electric taxis (PISTA); this is consulting services, not charger equipment.
-- Deadline conflict: the official notice metadata shows 2027-01-11 at 11:10 New York time, while the notice body states 2026-12-21. The UNGM mirror reproduces the same conflict.
-- Commercial interpretation: strategic downstream demand signal for fleet and charging-network planning, not a hardware purchase signal. Treat deadline and current status as UNKNOWN until checked in the live UNDP Quantum negotiation and any amendments.
+- Current UNGM notice listing: https://www.ungm.org/Public/Notice/324538
+- Current listing metadata: 2027-01-11 at 11:10 (GMT-4 / New York time).
+- The French notice body still states the original 2026-12-21 deadline. Two third-party tender trackers report that the deadline was amended on 2026-12-11 from 2026-12-21 to 2027-01-11. This supports an amendment explanation, but the formal corrigendum bytes and live Quantum negotiation have not been independently retrieved.
+- Current interpretation: 2027-01-11 is the currently published listing deadline metadata, not yet independently verified against the live negotiation. Do not use the stale body date as the current deadline, and do not treat third-party tracker data as the binding solicitation.
+- Commercial interpretation: strategic downstream demand signal for fleet and charging-network planning, not a hardware purchase signal. The RFP procures consulting services, not charger equipment.
 
 ## Account treatment
 
@@ -39,7 +42,7 @@ This update records public-source discovery metadata and exact source URLs. It d
 
 ## Next evidence required
 
-1. Confirm the PISTA deadline, amendments and live negotiation status in UNDP Quantum.
+1. Retrieve the formal 2026-12-11 corrigendum and verify the current close timestamp/status in UNDP Quantum.
 2. Obtain the actual solicitation documents and capture their original bytes with a real timestamp.
 3. Identify Site #2 awardee, asset owner/operator and commissioning status.
 4. Determine whether PISTA produces funded charging-equipment work packages, who owns procurement, and the local implementation model.
