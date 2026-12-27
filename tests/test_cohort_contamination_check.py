@@ -73,7 +73,7 @@ class CohortContaminationCheckTests(unittest.TestCase):
                 CONTAMINATION.subprocess,
                 "run",
                 side_effect=[
-                    mock.Mock(returncode=0, stdout=f"{sha}\\tHEAD\\n", stderr=""),
+                    mock.Mock(returncode=0, stdout=f"{sha}\tHEAD\n", stderr=""),
                     mock.Mock(returncode=0, stdout="", stderr=""),
                     mock.Mock(returncode=0, stdout="", stderr=""),
                 ],
@@ -87,7 +87,7 @@ class CohortContaminationCheckTests(unittest.TestCase):
                 CONTAMINATION.subprocess,
                 "run",
                 side_effect=[
-                    mock.Mock(returncode=0, stdout=f"{sha}\\tHEAD\\n", stderr=""),
+                    mock.Mock(returncode=0, stdout=f"{sha}\tHEAD\n", stderr=""),
                     mock.Mock(returncode=1, stdout="", stderr="missing"),
                 ],
             ):
@@ -103,7 +103,7 @@ class CohortContaminationCheckTests(unittest.TestCase):
                 CONTAMINATION.subprocess,
                 "run",
                 side_effect=[
-                    mock.Mock(returncode=0, stdout=f"{sha}\\tHEAD\\n", stderr=""),
+                    mock.Mock(returncode=0, stdout=f"{sha}\tHEAD\n", stderr=""),
                     mock.Mock(returncode=0, stdout="", stderr=""),
                     mock.Mock(returncode=1, stdout="", stderr="not ancestor"),
                 ],
