@@ -344,6 +344,16 @@
       "status": "investment_protocol_reported_project_execution_unverified",
       "proves": "Zaman Capital publicly stated that it and an investor consortium signed an investment protocol with Africa Green Transport on 21 November 2024 to co-develop an EV charging network; it says AGT E-MOTORS was created to lead the project. The post also references fuel-station partnerships under EV-PETRODIS and a protocol concerning replacement of 500 AIBD taxis.",
       "limitations": "Investor/company announcement, not a closing statement or audited project record. No investment amount, capital drawdown, binding procurement, commissioned station inventory, charger OEM/power list or proof of execution of the taxi programme is provided."
+    },
+    {
+      "source_id": "SEN-E31",
+      "title": "SENELEC official Guichet Unique / Grandes Comptes grid-connection route",
+      "url": "https://www.senelec.sn/informations/guichet-unique/",
+      "grade": "A",
+      "published_on": null,
+      "status": "active_public_investor_grid_connection_route",
+      "proves": "SENELEC's official website publishes a Guichet Unique / Département Grands Comptes route for investors seeking grid connection, approval, works acceptance and commissioning.",
+      "limitations": "This is a grid-connection service route, not evidence of EV charger procurement, an EV-specific buyer mandate or a charger tender."
     }
   ],
   "candidates": [
@@ -371,11 +381,12 @@
         "SEN-E01",
         "SEN-E02",
         "SEN-E03",
-        "SEN-E26"
+        "SEN-E26",
+        "SEN-E31"
       ],
-      "signal": "SENELEC partnered on two UNDP public charging-hub procurement notices and separately commissioned an EV-mobility master-plan consultancy. A secondary result page reports a provisional award to EDF International–Tactis on 2026-10-22.",
-      "caveat": "The two hub tenders are closed. The master-plan procurement was for consulting, not charger hardware; provisional consultant award needs official confirmation. Future SENELEC equipment demand, buyer unit and vendor route remain unknown.",
-      "next_step": "Confirm the hub award/outcome and identify who owns the charging hub assets, rollout capex and vendor registration; verify whether EDF International–Tactis is the final consultant."
+      "signal": "SENELEC partnered on two UNDP public charging-hub procurement notices and separately commissioned an EV-mobility master-plan consultancy. Its official website also exposes a Guichet Unique / Grandes Comptes route for grid-connection projects.",
+      "caveat": "The two hub tenders are closed. The master-plan procurement was for consulting, not charger hardware; provisional consultant award needs official confirmation. The Guichet Unique is a grid-connection service route, not an EV charger procurement signal. Future SENELEC equipment demand and asset owner remain unknown.",
+      "next_step": "Use the public Guichet Unique route to understand grid-connection process, while separately confirming hub award/outcome, asset owner, rollout capex, vendor registration and whether EDF International–Tactis is the final consultant."
     },
     {
       "id": "SEN-002",
