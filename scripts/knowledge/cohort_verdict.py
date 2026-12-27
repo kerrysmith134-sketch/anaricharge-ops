@@ -100,7 +100,7 @@ def main():
     ap.add_argument("--directional", action="store_true", help="未到判定日时只看方向（不带 PASS/FAIL）")
     ap.add_argument("--force", action="store_true", help="未到判定日强行出结论（会在输出标注预览）")
     ap.add_argument("--ignore-contamination", action="store_true",
-                    help="测试用：跳过窗口污染与主判页数检查")
+                    help="测试用：仅跳过主判页数不足检查；不会跳过窗口污染检查")
     ap.add_argument("--ignore-execution", action="store_true",
                     help="测试用：跳过执行证据检查（仅合成数据演练）")
     ap.add_argument("--acknowledge-contamination", action="store_true",
