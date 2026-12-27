@@ -28,8 +28,7 @@ def run(cmd, timeout=300, acceptable_returncodes=(0,)):
     output = (r.stdout or "") + (r.stderr or "")
     if r.returncode not in acceptable_returncodes:
         raise RuntimeError(
-            f"Command failed ({r.returncode}): {' '.join(cmd)}\
-{output[-1200:]}"
+            f"Command failed ({r.returncode}): {' '.join(cmd)}\n{output[-1200:]}"
         )
     return output
 
