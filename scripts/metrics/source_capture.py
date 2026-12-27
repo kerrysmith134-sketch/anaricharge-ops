@@ -43,10 +43,11 @@ def _reject_constant(value: str) -> None:
 
 
 def _is_http_url(value: Any) -> bool:
-    if not isinstance(value, str) or value != value.strip():
+    if not isinstance(value, str) or value != value.strip() or any(ch.isspace() for ch in value):
         return False
     try:
         parsed = urlsplit(value)
+        _ = parsed.port  # Force validation of malformed port syntax.
         return parsed.scheme in {"http", "https"} and bool(parsed.hostname) and parsed.username is None and parsed.password is None
     except ValueError:
         return False
@@ -150,6 +151,10 @@ def validate_manifest(document: Any, artifact_root: Path) -> list[dict[str, str]
             issue(path + ".artifact_path", "unsafe_or_missing_artifact")
             continue
         try:
+            stat_size = artifact.stat().st_size
+            if stat_size > MAX_BYTES:
+                issue(path + ".byte_length", "artifact_exceeds_maximum_size")
+                continue
             raw = artifact.read_bytes()
         except OSError:
             issue(path + ".artifact_path", "artifact_unreadable")
