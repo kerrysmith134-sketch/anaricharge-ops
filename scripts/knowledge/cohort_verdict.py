@@ -149,16 +149,18 @@ def main():
     d = json.load(open(a.gsc, encoding="utf-8"))
     _wen = (c.get("window") or {}).get("window_end")
     _wst = (c.get("window") or {}).get("starts_at")
-    if _wen and _wst:
-        reason = validate_gsc_evidence(
-            d, _wst, _wen, directional=getattr(a, "directional", False)
-        )
-        if reason:
-            print(f"  ⛔ GSC evidence rejected: {reason}")
-            return 2
-        if getattr(a, "directional", False):
-            actual_end = (d.get("window") or {}).get("end")
-            print(f"  📐 方向读数：{_wst}~{actual_end}（非完整 14 天窗口）——**不是判定**，只作趋势参考")
+    if not _wen or not _wst:
+        print("  ⛔ cohort preregistration is missing its exact observation window")
+        return 2
+    reason = validate_gsc_evidence(
+        d, _wst, _wen, directional=getattr(a, "directional", False)
+    )
+    if reason:
+        print(f"  ⛔ GSC evidence rejected: {reason}")
+        return 2
+    if getattr(a, "directional", False):
+        actual_end = (d.get("window") or {}).get("end")
+        print(f"  📐 方向读数：{_wst}~{actual_end}（非完整 14 天窗口）——**不是判定**，只作趋势参考")
     cur = {r["page"].replace("https://www.anaricharge.com", ""): r
            for r in d.get("pages", []) if r.get("page")}
     # 兼容带 / 前缀的键
