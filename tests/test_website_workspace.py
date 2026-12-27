@@ -3,6 +3,7 @@ import os
 import unittest
 from pathlib import Path
 from unittest import mock
+from unittest import mock
 
 
 MODULE_PATH = Path(__file__).resolve().parents[1] / "scripts" / "workspace_config.py"
@@ -17,7 +18,7 @@ class WebsiteWorkspaceTests(unittest.TestCase):
         self.assertEqual(WORKSPACE.resolve_workspace({}), expected)
 
     def test_absolute_environment_override_is_expanded_and_resolved(self):
-        with unittest.mock.patch.dict(
+        with mock.patch.dict(
             os.environ, {"ANARI_WEBSITE_WORKSPACE": "/tmp/anari-workspace"}
         ):
             self.assertEqual(
