@@ -17,6 +17,8 @@ on:
       - "scripts/metrics/lead_response_sla.py"
       - "scripts/metrics/lead_chain_audit.py"
       - "scripts/tools/local_ci.sh"
+      - "scripts/tools/gsc_resubmit_sitemap.py"
+      - "tests/test_gsc_resubmit_sitemap.py"
       - "tests/test_gsc_page_queries_coverage.py"
       - "tests/test_lead_response_sla.py"
       - "tests/test_lead_chain_audit.py"
@@ -42,6 +44,8 @@ on:
       - "scripts/metrics/lead_response_sla.py"
       - "scripts/metrics/lead_chain_audit.py"
       - "scripts/tools/local_ci.sh"
+      - "scripts/tools/gsc_resubmit_sitemap.py"
+      - "tests/test_gsc_resubmit_sitemap.py"
       - "tests/test_gsc_page_queries_coverage.py"
       - "tests/test_lead_response_sla.py"
       - "tests/test_lead_chain_audit.py"
@@ -77,6 +81,7 @@ jobs:
           python -m py_compile \
             scripts/preflight_daily.py \
             scripts/gsc_pull.py \
+            scripts/tools/gsc_resubmit_sitemap.py \
             scripts/metrics/growth_trend.py \
             scripts/ops/workflow_run.py \
             scripts/metrics/brevo_crm.py \
