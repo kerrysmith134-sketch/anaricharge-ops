@@ -88,6 +88,20 @@ class SourceCaptureTests(unittest.TestCase):
         codes = {item["code"] for item in S.validate_manifest(self.document, self.root)}
         self.assertIn("duplicate_capture_id", codes)
 
+    def test_urls_with_whitespace_or_invalid_ports_are_rejected(self):
+        for value in ("https://example.org/a b", "https://example.org:bad/tender"):
+            with self.subTest(value=value):
+                self.row["final_url"] = value
+                codes = {item["code"] for item in S.validate_manifest(self.document, self.root)}
+                self.assertIn("invalid_http_url", codes)
+
+    def test_oversized_artifact_is_rejected_before_read(self):
+        artifact = self.root / "capture.json"
+        with artifact.open("wb") as handle:
+            handle.truncate(S.MAX_BYTES + 1)
+        codes = {item["code"] for item in S.validate_manifest(self.document, self.root)}
+        self.assertIn("artifact_exceeds_maximum_size", codes)
+
     def test_non_http_urls_are_rejected(self):
         self.row["final_url"] = "file:///etc/passwd"
         codes = {item["code"] for item in S.validate_manifest(self.document, self.root)}
