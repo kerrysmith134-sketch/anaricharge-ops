@@ -98,6 +98,14 @@ class SourceCapturePackTests(unittest.TestCase):
         self.assertTrue(lock.exists())
         self.assertFalse(self.pack_a.exists())
 
+    def test_oversized_source_manifest_is_rejected_before_json_parse(self):
+        oversized = self.root / "oversized-manifest.json"
+        with oversized.open("wb") as handle:
+            handle.truncate(16 * 1024 * 1024 + 1)
+        with self.assertRaisesRegex(ValueError, "source_manifest_exceeds"):
+            build_pack(oversized, self.artifact_root, self.pack_a)
+        self.assertFalse(self.pack_a.exists())
+
     def test_manifest_artifact_mismatch_is_rejected_during_build(self):
         broken = json.loads(self.manifest.read_text(encoding="utf-8"))
         broken["captures"][0]["artifact_path"] = "../outside.bin"
