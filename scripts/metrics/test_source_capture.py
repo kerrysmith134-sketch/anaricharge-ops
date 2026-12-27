@@ -126,6 +126,10 @@ class SourceCaptureTests(unittest.TestCase):
         self.row["final_url"] = "file:///etc/passwd"
         self.assertIn("invalid_http_url", self.codes())
 
+    def test_url_length_matches_schema_maximum(self):
+        self.row["final_url"] = "https://example.org/" + ("a" * 2048)
+        self.assertIn("invalid_http_url", self.codes())
+
     def test_non_2xx_response_is_not_accepted_as_a_capture(self):
         self.row["http_status"] = 404
         self.assertIn("non_success_http_status", self.codes())
