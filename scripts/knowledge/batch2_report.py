@@ -40,6 +40,11 @@ def main():
     ap.add_argument("--prereg", default="knowledge/preregistration-batch2-2026-12.md")
     a = ap.parse_args()
 
+    if not os.path.isabs(a.gsc):
+        a.gsc = os.path.join(WS, a.gsc)
+    if not os.path.isfile(a.gsc):
+        ap.error(f"GSC evidence file does not exist: {a.gsc}")
+
     d = json.load(open(a.gsc, encoding="utf-8"))
     rows = {r["page"].replace("https://www.anaricharge.com", ""): r for r in (d.get("pages") or [])}
     win = d.get("window") or {}
