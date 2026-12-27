@@ -69,6 +69,10 @@ class SourceCaptureTests(unittest.TestCase):
         self.row["captured_at"] = "2026-12-27T10:00:00"
         self.assertIn("invalid_rfc3339_timestamp", self.codes())
 
+    def test_fractional_seconds_are_accepted(self):
+        self.row["captured_at"] = "2026-12-27T10:00:00.123456+08:00"
+        self.assertEqual(S.validate_manifest(self.document, self.root), [])
+
     def test_paths_cannot_escape_artifact_root(self):
         self.row["artifact_path"] = "../outside.txt"
         self.assertIn("unsafe_or_missing_artifact", self.codes())
