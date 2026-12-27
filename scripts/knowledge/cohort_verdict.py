@@ -236,24 +236,32 @@ def main():
         _wst = (c.get("window") or {}).get("starts_at")
         _wen = (c.get("window") or {}).get("window_end")
         if _wst and _wen:
-            _cc = _sp2.run(["python3", "scripts/knowledge/cohort_contamination_check.py",
-                            "--since", _wst, "--until", _wen],
-                           cwd=WS, capture_output=True, text=True, timeout=180).stdout
-            _dirty = _cc.count("改了 title/meta")
+            _cc_result = _sp2.run(
+                ["python3", "scripts/knowledge/cohort_contamination_check.py",
+                 "--since", _wst, "--until", _wen],
+                cwd=WS, capture_output=True, text=True, timeout=180,
+            )
+            _cc = (_cc_result.stdout or "") + (_cc_result.stderr or "")
+            if _cc_result.returncode not in (0, 1):
+                print("  ⛔ 污染检查不可验证；本次不出 PASS/FAIL。")
+                print(_cc[-1000:])
+                return 2
+            _dirty = _cc.count("改了 title/meta/og/h1")
             print("\n  == 窗口内变更登记 ==")
             if _dirty:
-                print(f"   ⛔ 有 {_dirty} 个提交改过队列页的 title/meta —— 按预注册需**先剔除该页再判定**")
+                print(f"   ⛔ 有 {_dirty} 个提交改过 title/meta/og/h1 —— 按预注册需**先评估污染**")
                 for _l in _cc.splitlines():
-                    if "改了 title/meta" in _l:
+                    if "改了 title/meta/og/h1" in _l:
                         print("     " + _l.strip()[:110])
                 if not getattr(a, "acknowledge_contamination", False):
-                    print("     手工剔除后重跑；若确认可忽略（例如改动在窗口开始前），加 --acknowledge-contamination")
+                    print("     未提供 --acknowledge-contamination；本次不出 PASS/FAIL")
                     return 0
-                print("     （已 --acknowledge-contamination：继续判定，但报告必须写明污染页）")
+                print("     （已人工确认污染；报告必须披露具体页面与提交）")
             else:
-                print("   ✅ 窗口内无 title/meta 改动（其它改动不算强污染）")
+                print("   ✅ 窗口内无 title/meta/og/h1 改动（其它改动需在报告里说明）")
     except Exception as _e2:
-        print(f"  ⚠️ 污染检查失败（{str(_e2)[:40]}）——继续，但结论需注明未核")
+        print(f"  ⛔ 污染检查运行失败（{str(_e2)[:120]}）——本次不出 PASS/FAIL")
+        return 2
 
     # 2026-12-04（第 261 轮）：先验执行证据。预注册写明「没执行就不能判失败」，
     # 但脚本原来直接出 PASS/FAIL —— 规则只在文档里。
