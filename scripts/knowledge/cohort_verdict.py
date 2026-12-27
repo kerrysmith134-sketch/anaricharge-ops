@@ -7,7 +7,7 @@
 已经写死的规则（primary 组、阈值、分段、分组）实现成机械判定：输入数据，输出结论，不改规则。
 
 ## 规则（全部从 cohort JSON 读，不在这里硬编码）
-- primary_group.criteria.clicks_min_14d：主判点击阈值（当前 ≥4）
+- success_criteria.cohort_clicks_min：主判点击阈值（从 cohort JSON 读取；当前 ≥6）
 - brand_query_group：单独报告，不参与 PASS/FAIL
 - question_evidence：known / impressions_only 分组诊断
 - 位置分段：4–7 / 8–15 / 其他
@@ -47,6 +47,50 @@ def summarize(pages, cur):
     return {"pages": len(pages), "impressions": imp, "clicks": clicks, "ctr": ctr(clicks, imp)}
 
 
+def validate_gsc_evidence(data, expected_start, expected_end, directional=False):
+    """Return a blocking reason unless the GSC file matches the preregistered evidence contract."""
+    if data.get("auth") != "ok":
+        return "GSC authentication is not verified"
+    if data.get("gsc_error"):
+        return "GSC pull contains an API error: " + str(data["gsc_error"])[:180]
+    if data.get("property") != "sc-domain:anaricharge.com":
+        return "GSC property does not match sc-domain:anaricharge.com"
+    method = data.get("method") or {}
+    if method.get("property_tz") != "America/Los_Angeles":
+        return "GSC property timezone must be America/Los_Angeles"
+    if method.get("data_state") != "all":
+        return "GSC dataState must be all for the preregistered experiment"
+    scope = method.get("scope", data.get("scope"))
+    if scope not in (None, "overall"):
+        return "GSC scope must be overall, not a generative-AI subset"
+    search_type = method.get("search_type", data.get("search_type"))
+    if search_type not in (None, "web"):
+        return "GSC search type must be web"
+    window = data.get("window") or {}
+    start, end = window.get("start"), window.get("end")
+    if not start or not end:
+        return "GSC window metadata is missing"
+    if directional:
+        try:
+            days = (dt.date.fromisoformat(end) - dt.date.fromisoformat(start)).days + 1
+        except ValueError:
+            return "GSC window dates are invalid"
+        if start != expected_start or end > expected_end or days < 5:
+            return "directional GSC window must start at the preregistered start and end within the 14-day window"
+    elif start != expected_start or end != expected_end:
+        return (
+            f"GSC window must exactly match {expected_start}~{expected_end}; "
+            f"received {start}~{end}"
+        )
+    first_incomplete = method.get("first_incomplete_date")
+    if first_incomplete and first_incomplete <= end:
+        return (
+            f"GSC contains incomplete data from {first_incomplete}, "
+            f"which overlaps the requested end date {end}"
+        )
+    return None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--gsc", default="")
@@ -59,7 +103,18 @@ def main():
                     help="测试用：跳过窗口污染与主判页数检查")
     ap.add_argument("--ignore-execution", action="store_true",
                     help="测试用：跳过执行证据检查（仅合成数据演练）")
+    ap.add_argument("--acknowledge-contamination", action="store_true",
+                    help="人工确认并在报告披露窗口内的 title/meta/og/h1 污染")
     a = ap.parse_args()
+
+    if not os.path.isfile(COHORT):
+        print(f"  ⛔ 队列文件不存在：{COHORT}；不能判定")
+        return 2
+    if a.gsc and not os.path.isabs(a.gsc):
+        a.gsc = os.path.join(WS, a.gsc)
+    if a.gsc and not os.path.isfile(a.gsc):
+        print(f"  ⛔ GSC 数据文件不存在：{a.gsc}；不能判定")
+        return 2
 
     c = json.load(open(COHORT, encoding="utf-8"))
     # 2026-12-02 加：判定窗口守卫（预注册要求「窗口不缩」）。
@@ -67,7 +122,8 @@ def main():
     sched = c.get("verdict_schedule") or {}
     verdict_day = sched.get("verdict_14d")
     if verdict_day and a.gsc and not (getattr(a, "force", False) or getattr(a, "directional", False)):
-        today = dt.date.today()
+        from zoneinfo import ZoneInfo
+        today = dt.datetime.now(ZoneInfo("America/Los_Angeles")).date()
         if today < dt.date.fromisoformat(verdict_day):
             print(f"  ⛔ 未到判定日：{verdict_day}（今天 {today}，还差 {(dt.date.fromisoformat(verdict_day)-today).days} 天）")
             print("     预注册规定「窗口不缩」——提前判定会让结论无效。")
@@ -85,27 +141,18 @@ def main():
         return 0
 
     d = json.load(open(a.gsc, encoding="utf-8"))
-    # 2026-12-02 加：数据文件必须覆盖完整观察窗口（12-13~12-26），
-    # 否则有人拿 5 天数据也能出 PASS/FAIL。
     _wen = (c.get("window") or {}).get("window_end")
     _wst = (c.get("window") or {}).get("starts_at")
     if _wen and _wst:
-        w = d.get("window") or {}
-        s = w.get("start") or ""
-        e = w.get("end") or ""
-        if s and e and not (s <= _wst and e >= _wen):
-            # 2026-12-04：--directional 是 12-20 的「7 天方向读数」，本就拿不到完整 14 天窗口。
-            # 只要求：起点不晚于窗口开始，且至少覆盖 5 天；否则仍拒绝（防拿 2 天数据看方向）。
-            try:
-                _d = (dt.date.fromisoformat(e) - dt.date.fromisoformat(max(s, _wst))).days + 1
-            except Exception:
-                _d = 0
-            if getattr(a, "directional", False) and s <= _wst and _d >= 5:
-                print(f"  📐 方向读数：仅覆盖 {s}~{e}（{_d} 天，未到 {_wen}）——**不是判定**，只作趋势参考")
-            else:
-                print(f"  ⛔ window_coverage 不足：需要覆盖 {_wst}~{_wen}，该文件是 {s}~{e}")
-                print("     用 gsc_pull.py 拉完整窗口后再判定；--force 只能跳过日期守卫，不能跳过数据缺口")
-                return 0
+        reason = validate_gsc_evidence(
+            d, _wst, _wen, directional=getattr(a, "directional", False)
+        )
+        if reason:
+            print(f"  ⛔ GSC evidence rejected: {reason}")
+            return 2
+        if getattr(a, "directional", False):
+            actual_end = (d.get("window") or {}).get("end")
+            print(f"  📐 方向读数：{_wst}~{actual_end}（非完整 14 天窗口）——**不是判定**，只作趋势参考")
     cur = {r["page"].replace("https://www.anaricharge.com", ""): r
            for r in d.get("pages", []) if r.get("page")}
     # 兼容带 / 前缀的键
