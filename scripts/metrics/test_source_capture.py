@@ -85,6 +85,29 @@ class SourceCaptureTests(unittest.TestCase):
         self.row["artifact_path"] = str((self.root / "capture.txt").resolve())
         self.assertIn("unsafe_or_missing_artifact", self.codes())
 
+    def test_symlinked_artifact_root_is_rejected(self):
+        real_root = Path(self.temp.name) / "real-artifacts"
+        self.root.rename(real_root)
+        self.root.symlink_to(real_root, target_is_directory=True)
+        self.assertIn(
+            "unsafe_or_missing_artifact",
+            {item["code"] for item in S.validate_manifest(self.document, self.root)},
+        )
+
+    def test_artifact_root_with_symlinked_parent_is_rejected(self):
+        real_parent = Path(self.temp.name) / "real-parent"
+        real_parent.mkdir()
+        real_root = real_parent / "artifacts"
+        real_root.mkdir()
+        (real_root / "capture.txt").write_bytes(self.payload)
+        linked_parent = Path(self.temp.name) / "linked-parent"
+        linked_parent.symlink_to(real_parent, target_is_directory=True)
+        linked_root = linked_parent / "artifacts"
+        self.assertIn(
+            "unsafe_or_missing_artifact",
+            {item["code"] for item in S.validate_manifest(self.document, linked_root)},
+        )
+
     def test_symlink_artifacts_are_rejected(self):
         target = Path(self.temp.name) / "outside.txt"
         target.write_bytes(self.payload)
