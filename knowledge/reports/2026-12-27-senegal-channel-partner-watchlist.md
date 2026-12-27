@@ -6,7 +6,7 @@
 
 SENELEC's official [Guichet Unique](https://www.senelec.sn/informations/guichet-unique/) page describes a grid-connection route for investors and lists service providers authorized for HTA/BT or HTB/HTA/BT work. The same page explains technical-document requirements, approval, inspection, equipment reception and commissioning. It names LSE, SICOTAME and SAHE among the listed providers. The list has no visible publication date, so current approval status must be reconfirmed.
 
-The page is especially relevant to high-power charging sites because it requires project plans, power-supply plans, electrical/mechanical calculations, civil works drawings, equipment data sheets, protection/control plans and a commissioning/reception process. This creates a credible partner-discovery route for local electrical EPCs, but it does not make SENELEC or the listed contractors charger buyers.
+The page is especially relevant to high-power charging sites because it requires project plans, power-supply plans, electrical/mechanical calculations, civil works drawings, equipment data sheets, protection/control plans and a commissioning/reception process. SENELEC states a seven-day study/response period for approval requests and says the approval committee meets every Wednesday; treat this as a published process description, not a guaranteed SLA, and confirm current applicability. The public Guichet contact is guichetunique@senelec.sn / +221 33 865 01 12 (weekdays 08:00–15:30). This creates a credible partner-discovery route for local electrical EPCs, but it does not make SENELEC or the listed contractors charger buyers.
 
 ## Candidate partner shortlist
 
