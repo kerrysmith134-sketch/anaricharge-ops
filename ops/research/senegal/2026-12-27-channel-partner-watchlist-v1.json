@@ -99,5 +99,34 @@
     "No EV charger project evidence was found for any of the three in the reviewed official pages.",
     "Do not classify them as direct charger buyers; treat them as possible EPC / installer / maintenance channels.",
     "No outreach, CRM record, Mission or outbound action has been created."
-  ]
+  ],
+  "senelec_guichet_unique": {
+    "source_url": "https://www.senelec.sn/informations/guichet-unique/",
+    "public_contact": {
+      "email": "guichetunique@senelec.sn",
+      "phone": "+221 33 865 01 12",
+      "hours": "Monday-Friday, 08:00-15:30",
+      "address": "Département Grands Comptes, Sacré-Cœur Pyrotechnique, vers la Boulangerie Jaune, Ancienne Piste Dakar, Senegal"
+    },
+    "published_process": {
+      "stated_approval_response": "7 days",
+      "committee_schedule": "Every Wednesday",
+      "result_timing": "For a file submitted in week S, the page states responses are available Thursday of week S+1.",
+      "required_technical_documents": [
+        "Five copies of the technical dossier",
+        "Project location plan",
+        "HTB/HTA/BT/EP supply plan",
+        "Electrical and mechanical calculation notes",
+        "Civil engineering plans for the substation",
+        "Electrical equipment plans",
+        "Protection and control plans",
+        "Datasheets for proposed equipment"
+      ]
+    },
+    "limitations": [
+      "Published process statement; not a guaranteed SLA for every project.",
+      "Confirm current processing time, fees and applicability directly with SENELEC.",
+      "Grid-connection route does not establish EV charger procurement or buyer authority."
+    ]
+  }
 }
