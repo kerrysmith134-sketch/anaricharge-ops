@@ -14,7 +14,12 @@
 """
 import argparse, datetime as dt, json, os, subprocess, sys
 
-WS = "/Users/kerrychu/anari-charge-website"
+SCRIPT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, SCRIPT_DIR)
+from workspace_config import resolve_workspace  # noqa: E402
+
+WS = str(resolve_workspace())
 
 
 def run(cmd, timeout=300):
