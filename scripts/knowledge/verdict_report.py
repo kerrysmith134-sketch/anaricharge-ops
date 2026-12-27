@@ -54,15 +54,15 @@ def main():
 
     # 默认排除不可判页（/products/fora：top 查询是我们自己的功率区间串、无购买意图），
     # 判定脚本会同时打印「含不可判页的原始口径」，报数写「7 页队列 / 6 页可判」。
-    verdict_out = run(["python3", "scripts/knowledge/cohort_verdict.py", "--gsc", a.gsc,
+    verdict_out = run(["python3", os.path.join(SCRIPT_DIR, "knowledge/cohort_verdict.py"), "--gsc", a.gsc,
                        "--exclude", "/products/fora"])
-    audit_out = run(["python3", "scripts/knowledge/execution_audit.py"])
-    contam_out = run(["python3", "scripts/knowledge/cohort_contamination_check.py",
+    audit_out = run(["python3", os.path.join(SCRIPT_DIR, "knowledge/execution_audit.py")])
+    contam_out = run(["python3", os.path.join(SCRIPT_DIR, "knowledge/cohort_contamination_check.py"),
                       "--since", win["starts_at"], "--until", win["window_end"]],
                      acceptable_returncodes=(0, 1))
     qmix = ""
     if "判定：**FAIL" in verdict_out or "INSUFFICIENT" in verdict_out:
-        qmix = run(["python3", "scripts/knowledge/cohort_query_mix.py",
+        qmix = run(["python3", os.path.join(SCRIPT_DIR, "knowledge/cohort_query_mix.py"),
                     "--start", win["starts_at"], "--end", win["window_end"]], timeout=420)
 
     def pick(txt, keys):
