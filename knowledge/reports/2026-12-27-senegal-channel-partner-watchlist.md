@@ -94,5 +94,5 @@ Sources: [SENELEC provider list](https://www.senelec.sn/informations/guichet-uni
 
 **Anari fit:** a potentially strong integrator for charging depots combining DC chargers, PV/BESS, telemetry, fleet operations and maintenance. No EV-charger-specific installation reference was found on the reviewed site; all service/coverage claims are company-published and require human verification.
 
-Sources: [SODER official site](https://www.sodersarl.com/), [solutions](https://www.sodersarl.com/solutions), [solar](https://www.sodersarl.com/solaire).
+Source: [SODER official site](https://www.sodersarl.com/).
 
