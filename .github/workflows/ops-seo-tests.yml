@@ -118,7 +118,7 @@ jobs:
             scripts/knowledge/cohort_query_mix.py \
             scripts/knowledge/cohort_patch_check.py \
             scripts/knowledge/title_consistency_check.py \
-            scripts/knowledge/batch2_report.py
+            scripts/knowledge/batch2_report.py \\
             scripts/metrics/keyword_commercial_bridge.py \
             scripts/metrics/response_evidence.py \
             scripts/metrics/lead_response_sla.py \
