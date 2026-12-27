@@ -147,6 +147,94 @@
       }
     },
     {
+      "candidate_id": "SEN-002",
+      "account_name": "UNDP Senegal Country Office",
+      "domain": "undp.org",
+      "segment": "PROJECT_OWNER",
+      "entity_resolution": {
+        "status": "unverified",
+        "legal_name": "United Nations Development Programme — Senegal Country Office",
+        "parent_or_related_entities": [
+          "UNDP ITM Green Energy Team",
+          "SENELEC",
+          "SENTER"
+        ],
+        "domain_status": "official UNDP procurement notice domain; local legal/contracting entity and procurement authority not independently archived in this pilot"
+      },
+      "fit_rationale": "UNDP Senegal has issued two public EV charging-hub procurements that explicitly included DC charger supply, installation, commissioning and grid integration, and has published a further e-taxi scale-up study RFP. This establishes a relevant public-project owner and repeatable procurement route, but the hardware tenders are expired and the newer RFP is consultancy services rather than equipment procurement.",
+      "buyer_roles_to_confirm": [
+        "UNDP Senegal procurement / Quantum negotiation owner",
+        "UNDP ITM Green Energy Team / e-mobility programme owner",
+        "Project technical lead for public charging hubs",
+        "Local implementing and asset-owning partner"
+      ],
+      "trigger": {
+        "type": "two_public_charging_hub_hardware_tenders_plus_e_taxi_scale_up_study",
+        "date": "2026-12-02",
+        "date_basis": "Official UNDP notice publication date for UNDP-SEN-00644; Site #2 hardware notice published 2026-11-06",
+        "status": "site_2_hardware_tender_expired; PISTA_consultancy_deadline_conflict_requires_portal_confirmation",
+        "summary": "UNDP's Site #2 RFQ specified four 100kW DC chargers plus AC charging, turnkey installation, UAT, commissioning, SENELEC integration, maintenance and training. A separate PISTA RFP concerns an integrated technical and impact study for scaling e-taxis, not charger supply."
+      },
+      "buyer_need_hypotheses": [
+        "Future replication of public DC charging hubs after Site #1 and Site #2",
+        "Future charger and charging-network work packages arising from the PISTA e-taxi study",
+        "Local implementation, integration, maintenance and training partners for public charging infrastructure"
+      ],
+      "public_route": {
+        "type": "official UNDP procurement notices and Quantum supplier portal",
+        "url": "https://procurement-notices.undp.org/view_negotiation.cfm?nego_id=52315",
+        "status": "official UNDP notice and supplier portal route published",
+        "note": "Use institutional procurement channels only. No personal contact or outreach is authorized."
+      },
+      "primary_unknowns": [
+        "Whether the PISTA RFP deadline is 2026-12-21 or 2027-01-11; official notice metadata and body conflict",
+        "Current live status and amendments in UNDP Quantum",
+        "Awarded supplier and commissioning status of Site #2",
+        "Who owns and operates the completed hub assets",
+        "Whether PISTA outputs lead to funded charger equipment packages and who controls their procurement",
+        "Local partner eligibility and supplier registration requirements"
+      ],
+      "evidence": [
+        {
+          "source_id": "SEN-E01",
+          "grade": "A",
+          "verification_status": "unverified",
+          "captured_at": null,
+          "sha256": null
+        },
+        {
+          "source_id": "SEN-E02",
+          "grade": "A",
+          "verification_status": "unverified",
+          "captured_at": null,
+          "sha256": null
+        },
+        {
+          "source_id": "SEN-E32",
+          "grade": "A",
+          "verification_status": "unverified",
+          "captured_at": null,
+          "sha256": null
+        }
+      ],
+      "mission_readiness": "not_ready_requires_human_verification",
+      "reviewer_decision": "pending",
+      "evidence_status": "unverified",
+      "verified_by": null,
+      "verified_at": null,
+      "commercial_stage": "unknown",
+      "commercial_qualification_gate": {
+        "role": "public_project_owner_and_development_agency_procurement_issuer",
+        "hardware_purchase_signal": "expired_hardware_tender_plus_consultancy_not_current_hardware_buy",
+        "basis": "UNDP Site #2 was a direct DC charger procurement but closed on 2026-11-20. PISTA UNDP-SEN-00644 is a study/consultancy RFP; the official notice gives conflicting deadline fields (11-Jan-2027 metadata vs 21-Dec-2026 body).",
+        "next_evidence": "Verify the PISTA live negotiation and amendments in Quantum; identify Site #2 awardee and asset operator; locate a funded future charger equipment procurement and responsible procurement owner.",
+        "mission_gate": "Do not create a qualified sales Mission or assign pipeline value until a human reviewer confirms an active or formally approved hardware package, buyer authority, budget/funding, technical specifications, local implementation route and auditable primary source capture.",
+        "review_status": "research_hypothesis_only",
+        "verified_by": null,
+        "verified_at": null
+      }
+    },
+    {
       "candidate_id": "SEN-004",
       "account_name": "Arco Mobility",
       "domain": "arco.sn",
@@ -953,5 +1041,5 @@
       }
     ]
   },
-  "last_updated_on": "2026-12-19"
+  "last_updated_on": "2026-12-27"
 }
