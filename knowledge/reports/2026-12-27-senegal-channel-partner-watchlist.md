@@ -65,6 +65,34 @@ Before promoting any of these to a verified partner, the Anari owner should conf
 
 ## Recommendation
 
-Use LSE, SICOTAME and SAHE as a separate human-review queue for local EPC/channel partnerships. Prioritize LSE and SICOTAME for first technical review based on their documented grid/electrical capabilities and SENELEC references; review SAHE for civil/electromechanical and solar-energy fit.
+Use SIREL, SODER, LSE, SICOTAME and SAHE as a separate human-review queue for local EPC/channel partnerships. Prioritize SIREL for HTB/HTA protection and audited SENELEC references, SODER for telecontrol/solar/storage/fleet integration, then LSE and SICOTAME for network/EPC work; review SAHE for civil/electromechanical and solar-energy fit.
 
 **Evidence state:** all three remain unverified. The SENELEC list is a public reference, not proof of current approval. No CRM/D1 records, Missions or outbound actions were created.
+
+
+### 4. SIREL — Société d'Ingénierie et de Réalisation Electrique
+
+**Partner fit: strong high-voltage EPC / protection / commissioning**
+
+- SENELEC lists SIREL for HTB/HTA/BT work.
+- Coface's current Quality Label record lists the Senegal company and a certification period from 2026-07-21 through 2027-07-20; it describes low-, medium- and high-voltage engineering, studies, installation and maintenance.
+- A definitive SENELEC procurement audit for management year 2023 reports a contract awarded to SIREL for supply/replacement of control-command and protection cabinets at the Thiona, Malicounda and Mbao substations, value FCFA 793,061,947.
+- No current official company contact page was verified. Use SENELEC's Guichet Unique to request the current legal entity/contact rather than guessing.
+
+**Anari fit:** strong technical EPC hypothesis for high-voltage connection, protection, substation and commissioning work. The audited SENELEC project is a 2023 electrical-infrastructure reference, not an EV charger reference or current procurement signal.
+
+Sources: [SENELEC provider list](https://www.senelec.sn/informations/guichet-unique/), [Coface certification record](https://www.coface.ma/entreprises-certifiees-quality-label/societe-d-ingenierie-et-de-realisation-electrique), [SENELEC 2023 procurement audit](https://www.vie-publique.sn/docs/26f7b85b-3f65-47c1-a5cb-1622a60a5184/revue-independante-passation-marches-senelec-gestion-2023-arcop.pdf).
+
+### 5. SODER SARL — electrical engineering, telecontrol and energy integration
+
+**Partner fit: strong systems-integration hypothesis**
+
+- Official website: https://www.sodersarl.com/
+- SODER describes electrical engineering, telecontrol, solar, maintenance/audit and fleet geolocation services.
+- It lists HTA/BT substation maintenance, solar/JANT ENERGY, fleet geolocation, 24/7 on-call service and company-stated coverage in 12 of Senegal's 14 regions.
+- Public business contact: contact@sodersarl.com, +221 33 825 80 80, Ouest Foire, Cité SAGEF, Dakar.
+
+**Anari fit:** a potentially strong integrator for charging depots combining DC chargers, PV/BESS, telemetry, fleet operations and maintenance. No EV-charger-specific installation reference was found on the reviewed site; all service/coverage claims are company-published and require human verification.
+
+Sources: [SODER official site](https://www.sodersarl.com/), [solutions](https://www.sodersarl.com/solutions), [solar](https://www.sodersarl.com/solaire).
+
