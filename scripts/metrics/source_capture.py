@@ -46,7 +46,7 @@ def _reject_constant(value: str) -> None:
 
 
 def _is_http_url(value: Any) -> bool:
-    if not isinstance(value, str) or value != value.strip() or any(ch.isspace() for ch in value):
+    if not isinstance(value, str) or len(value) > 2048 or value != value.strip() or any(ch.isspace() for ch in value):
         return False
     try:
         parsed = urlsplit(value)
