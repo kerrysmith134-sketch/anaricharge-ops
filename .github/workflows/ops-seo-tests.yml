@@ -43,7 +43,7 @@ concurrency:
 
 jobs:
   regression:
-    name: Python ${{ matrix.python-version }} — growth + workflow + mission contracts
+    name: Python ${{ matrix.python-version }} — growth + workflow + mission + source capture contracts
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
