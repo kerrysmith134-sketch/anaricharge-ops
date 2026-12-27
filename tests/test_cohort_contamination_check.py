@@ -1,0 +1,49 @@
+import importlib.util
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+
+MODULE_PATH = Path(__file__).resolve().parents[1] / "scripts" / "knowledge" / "cohort_contamination_check.py"
+SPEC = importlib.util.spec_from_file_location("anari_cohort_contamination", MODULE_PATH)
+CONTAMINATION = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(CONTAMINATION)
+
+
+class CohortContaminationCheckTests(unittest.TestCase):
+    def test_git_boundaries_use_property_timezone_and_dst(self):
+        winter = CONTAMINATION.git_boundary("2026-12-13")
+        summer = CONTAMINATION.git_boundary("2026-07-13")
+        self.assertTrue(winter.endswith("-08:00"))
+        self.assertTrue(summer.endswith("-07:00"))
+
+    def test_missing_site_workspace_is_unknown_not_clean(self):
+        with tempfile.TemporaryDirectory() as td:
+            cohort = Path(td) / "cohort.json"
+            cohort.write_text(json.dumps({"pages": []}), encoding="utf-8")
+            with (
+                mock.patch.object(CONTAMINATION, "COHORT", str(cohort)),
+                mock.patch.object(CONTAMINATION, "SITE", str(Path(td) / "missing-site")),
+                mock.patch("sys.argv", ["cohort_contamination_check.py"]),
+            ):
+                self.assertEqual(CONTAMINATION.main(), 2)
+
+    def test_non_git_site_directory_is_unknown_not_clean(self):
+        with tempfile.TemporaryDirectory() as td:
+            cohort = Path(td) / "cohort.json"
+            cohort.write_text(
+                json.dumps({"pages": [{"patch": {"file": "index.html"}}]}),
+                encoding="utf-8",
+            )
+            with (
+                mock.patch.object(CONTAMINATION, "COHORT", str(cohort)),
+                mock.patch.object(CONTAMINATION, "SITE", td),
+                mock.patch("sys.argv", ["cohort_contamination_check.py"]),
+            ):
+                self.assertEqual(CONTAMINATION.main(), 2)
+
+
+if __name__ == "__main__":
+    unittest.main()
