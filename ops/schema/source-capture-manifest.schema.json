@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:anari:research:source-capture-manifest:1.0",
+  "$id": "urn:anari:research:source-capture-manifest:1.1",
   "title": "Anari public source capture manifest",
   "type": "object",
   "additionalProperties": false,
@@ -11,7 +11,7 @@
   ],
   "properties": {
     "schema_version": {
-      "const": "1.0"
+      "const": "1.1"
     },
     "pilot_id": {
       "type": "string",
@@ -28,6 +28,64 @@
     }
   },
   "$defs": {
+    "httpUrl": {
+      "type": "string",
+      "pattern": "^https?://",
+      "maxLength": 2048
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claim_id",
+        "start_byte",
+        "end_byte",
+        "excerpt_sha256",
+        "review_status",
+        "reviewer_id",
+        "reviewed_at"
+      ],
+      "properties": {
+        "claim_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "start_byte": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end_byte": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "excerpt_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "review_status": {
+          "enum": [
+            "pending",
+            "verified",
+            "rejected"
+          ]
+        },
+        "reviewer_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 256
+        },
+        "reviewed_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      }
+    },
     "capture": {
       "type": "object",
       "additionalProperties": false,
@@ -45,7 +103,8 @@
         "capture_method",
         "tool_name",
         "tool_version",
-        "redirect_chain"
+        "redirect_chain",
+        "claims"
       ],
       "properties": {
         "capture_id": {
@@ -58,14 +117,10 @@
           "maxLength": 128
         },
         "requested_url": {
-          "type": "string",
-          "format": "uri",
-          "maxLength": 2048
+          "$ref": "#/$defs/httpUrl"
         },
         "final_url": {
-          "type": "string",
-          "format": "uri",
-          "maxLength": 2048
+          "$ref": "#/$defs/httpUrl"
         },
         "captured_at": {
           "type": "string",
@@ -116,9 +171,15 @@
           "type": "array",
           "maxItems": 20,
           "items": {
-            "type": "string",
-            "format": "uri",
-            "maxLength": 2048
+            "$ref": "#/$defs/httpUrl"
+          }
+        },
+        "claims": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 500,
+          "items": {
+            "$ref": "#/$defs/claim"
           }
         }
       }
