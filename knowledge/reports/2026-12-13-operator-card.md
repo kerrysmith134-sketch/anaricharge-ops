@@ -22,8 +22,8 @@ python3 scripts/knowledge/cohort_contamination_check.py --since 2026-12-01 --unt
 
 ```bash
 python3 scripts/knowledge/draft_check.py --selftest                 # 期望：坏草案被拒绝
-python3 scripts/knowledge/cohort_patch_check.py                     # 期望：问题 0 处
-python3 scripts/knowledge/title_consistency_check.py --cohort
+python3 scripts/knowledge/cohort_patch_check.py --strict              # 期望：问题 0 处；否则非零退出
+python3 scripts/knowledge/title_consistency_check.py --cohort --strict # 缺页/不一致均非零退出
 ```
 **背景**：Google 展示标题不一定用 `<title>`，会参考首个 `<h1>`。
 本批已在补丁里给 **5 页加 h1 对齐**（`old_h1`/`new_h1`），门禁问题 0 处。
