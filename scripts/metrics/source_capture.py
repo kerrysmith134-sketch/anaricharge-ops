@@ -96,11 +96,13 @@ def _read_artifact(root: Path, relative: Any) -> bytes | None:
 
     directory_flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
     file_flags = os.O_RDONLY | os.O_NOFOLLOW
+    root_fd: int | None = None
     directory_fd: int | None = None
     opened_fds: list[int] = []
     try:
         absolute_root = Path(os.path.abspath(root))
-        directory_fd = os.open(absolute_root.anchor, directory_flags)
+        root_fd = os.open(absolute_root.anchor, directory_flags)
+        directory_fd = root_fd
         for part in absolute_root.parts[1:]:
             next_fd = os.open(part, directory_flags, dir_fd=directory_fd)
             opened_fds.append(next_fd)
@@ -136,8 +138,8 @@ def _read_artifact(root: Path, relative: Any) -> bytes | None:
                 os.close(fd)
             except OSError:
                 pass
-        if directory_fd is not None and not opened_fds:
-            os.close(directory_fd)
+        if root_fd is not None:
+            os.close(root_fd)
 
 
 def validate_manifest(document: Any, artifact_root: Path) -> list[dict[str, str]]:
