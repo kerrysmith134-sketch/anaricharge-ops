@@ -107,6 +107,24 @@ class SourceCaptureReviewTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "non_symlink"):
             append_review(*self.args)
 
+    def test_symlinked_artifact_root_is_rejected(self):
+        link = self.root / "artifact-root-link"
+        link.symlink_to(self.artifact_root, target_is_directory=True)
+        bad = list(self.args)
+        bad[1] = link
+        with self.assertRaisesRegex(ValueError, "artifact_root_must_be_real_directory"):
+            append_review(*bad)
+
+    def test_symlinked_ledger_parent_is_rejected(self):
+        real_parent = self.root / "real-ledger-dir"
+        real_parent.mkdir()
+        link_parent = self.root / "linked-ledger-dir"
+        link_parent.symlink_to(real_parent, target_is_directory=True)
+        bad = list(self.args)
+        bad[2] = link_parent / "reviews.jsonl"
+        with self.assertRaisesRegex(ValueError, "review_ledger_parent_must_be_real_directory"):
+            append_review(*bad)
+
     def test_review_ledger_chain_is_verified_across_multiple_claims(self):
         append_review(*self.args)
         append_review(
