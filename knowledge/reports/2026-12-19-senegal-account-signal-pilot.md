@@ -212,6 +212,7 @@ Green Mobility, PAPS and CETUD remain watchlist/specifier/fleet hypotheses pendi
 - Source registry: 31 records.
 - Excerpt archives: 15 records in v1 + 8 records in v2 = 23 excerpt records.
 - All SHA-256 values bind exact UTF-8 excerpt strings only.
+- The 8 v2 excerpt hashes were independently recomputed and matched 8/8; structural validation confirms all candidate, dossier and archive source references resolve, with no duplicate source IDs.
 - Exact capture timestamp for this pass was not recorded; v2 records use `captured_at: null` and `captured_on: 2026-12-27`.
 - All 28 candidate statuses remain `unverified`; no `verified_by`, `verified_at`, commercial stage, Mission, CRM/D1 record or outbound action was created.
 
