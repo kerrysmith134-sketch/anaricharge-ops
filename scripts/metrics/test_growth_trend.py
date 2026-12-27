@@ -11,6 +11,25 @@ from scripts.metrics import growth_trend as gt
 
 
 class GrowthTrendTests(unittest.TestCase):
+    def test_workspace_override_is_resolved_from_environment(self):
+        with tempfile.TemporaryDirectory() as td:
+            with patch.dict("os.environ", {"ANARI_WEBSITE_WORKSPACE": td}):
+                self.assertEqual(gt.resolve_workspace(), Path(td))
+
+    def test_workspace_override_rejects_relative_path(self):
+        with tempfile.TemporaryDirectory() as td:
+            with patch.multiple(
+                gt,
+                WS=Path("relative/workspace"),
+                SITE=Path("relative/workspace/06-site/anari-new-site"),
+                COHORT_FILE=Path("relative/workspace/knowledge/cohorts/2026-12.json"),
+                FREEZE_FILE=Path("relative/workspace/ops/FREEZE.json"),
+            ), patch.dict("os.environ", {"ANARI_WEBSITE_WORKSPACE": "relative/workspace"}):
+                with self.assertRaisesRegex(
+                    gt.DataQualityError, "ANARI_WEBSITE_WORKSPACE must be an absolute path"
+                ):
+                    gt.validate_workspace()
+
     def test_workspace_validation_accepts_explicit_linux_workspace_layout(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
