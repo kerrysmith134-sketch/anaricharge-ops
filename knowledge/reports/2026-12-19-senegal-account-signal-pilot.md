@@ -17,7 +17,7 @@
 
 The pool includes direct prospects, channel/integration partners, fleet operators, public project owners and ecosystem stakeholders. It is not 28 qualified buyers. The candidate registry is a research queue, not a sales pipeline.
 
-Candidate registry: `ops/research/senegal/2026-12-19-candidate-pool-v1.json`. The source excerpt archives are `ops/research/senegal/source-excerpts/2026-12-19-excerpt-archive-v1.json` (15 excerpts) and `ops/research/senegal/source-excerpts/2026-12-27-excerpt-archive-v2.json` (7 excerpts), each exact excerpt SHA-256 hashed.
+Candidate registry: `ops/research/senegal/2026-12-19-candidate-pool-v1.json`. The source excerpt archives are `ops/research/senegal/source-excerpts/2026-12-19-excerpt-archive-v1.json` (15 excerpts) and `ops/research/senegal/source-excerpts/2026-12-27-excerpt-archive-v2.json` (8 excerpts; 6 distinct source IDs), each exact excerpt SHA-256 hashed.
 
 Eight review-ready but still unverified dossier drafts: `ops/research/senegal/2026-12-19-review-dossiers-v1.json`. These contain role hypotheses, trigger status, public-route status and explicit evidence gaps; no candidate is marked verified.
 
