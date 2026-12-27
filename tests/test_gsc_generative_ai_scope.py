@@ -38,6 +38,10 @@ class GscGenerativeAiScopeTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "supports only"):
                     GSC.validate_gsc_scope("generativeAi", search_type)
 
+    def test_non_web_search_type_is_rejected_for_overall_scope(self):
+        with self.assertRaisesRegex(ValueError, "only supported with"):
+            GSC.validate_gsc_scope("overall", "discover")
+
     def test_generative_ai_shape_and_totals_do_not_invent_average_position(self):
         rows = [{
             "keys": ["https://www.anaricharge.com/charging"],
@@ -111,6 +115,7 @@ class GscGenerativeAiScopeTests(unittest.TestCase):
                 result = json.load(handle)
 
             self.assertEqual([call[0] for call in calls], [["page"], ["date"]])
+            self.assertEqual(calls[0][1]["row_limit"], GSC.GSC_MAX_ROW_LIMIT)
             for _, kwargs in calls:
                 self.assertEqual(kwargs["scope"], "generativeAi")
                 self.assertEqual(kwargs["search_type"], "web")
@@ -122,6 +127,8 @@ class GscGenerativeAiScopeTests(unittest.TestCase):
             self.assertFalse(result["method"]["query_level_available"])
             self.assertFalse(result["method"]["average_position_available"])
             self.assertEqual(result["generative_ai"]["status"], "rows_returned")
+            self.assertEqual(result["generative_ai"]["page_totals_scope"], "returned_page_rows_only")
+            self.assertFalse(result["generative_ai"]["page_row_limit_reached"])
 
 
 if __name__ == "__main__":
