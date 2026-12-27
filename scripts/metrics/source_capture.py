@@ -2,8 +2,8 @@
 """Read-only validator for byte-backed public-source capture manifests.
 
 This module never fetches URLs. Capture is an explicit, separately governed step.
-It verifies the manifest contract and the exact bytes already present in an
-operator-controlled artifact directory.
+It verifies exact artifact bytes and claim-to-source byte ranges. A verified
+claim requires a named human reviewer and an offset-aware review timestamp.
 """
 from __future__ import annotations
 
@@ -17,16 +17,19 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
 
-RFC3339 = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]+)?(?:Z|[+-][0-9]{2}:[0-9]{2})$")
+RFC3339 = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]+)?(?:Z|[+-][0-9]{2}:[0-9]{2})$")
 SHA256 = re.compile(r"^[a-f0-9]{64}$")
 CAPTURE_ID = re.compile(r"^CAP-[A-Z0-9][A-Z0-9_-]{2,59}$")
 MAX_BYTES = 50 * 1024 * 1024
 REQUIRED = {
     "capture_id", "source_id", "requested_url", "final_url", "captured_at",
     "http_status", "content_type", "artifact_path", "byte_length", "sha256",
-    "capture_method", "tool_name", "tool_version", "redirect_chain",
+    "capture_method", "tool_name", "tool_version", "redirect_chain", "claims",
 }
-ALLOWED = REQUIRED
+CLAIM_REQUIRED = {
+    "claim_id", "start_byte", "end_byte", "excerpt_sha256",
+    "review_status", "reviewer_id", "reviewed_at",
+}
 
 
 def _unique_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -47,7 +50,7 @@ def _is_http_url(value: Any) -> bool:
         return False
     try:
         parsed = urlsplit(value)
-        _ = parsed.port  # Force validation of malformed port syntax.
+        _ = parsed.port
         return parsed.scheme in {"http", "https"} and bool(parsed.hostname) and parsed.username is None and parsed.password is None
     except ValueError:
         return False
@@ -72,7 +75,6 @@ def _safe_artifact(root: Path, relative: Any) -> Path | None:
         return None
     root_resolved = root.resolve()
     candidate = root / rel
-    # Reject symlinks in every path component, including the final artifact.
     current = root
     for part in rel.parts:
         current = current / part
@@ -96,7 +98,7 @@ def validate_manifest(document: Any, artifact_root: Path) -> list[dict[str, str]
         return [{"path": "$", "code": "must_be_object"}]
     if set(document) != {"schema_version", "pilot_id", "captures"}:
         issue("$", "top_level_keys_mismatch")
-    if document.get("schema_version") != "1.0":
+    if document.get("schema_version") != "1.1":
         issue("$.schema_version", "unsupported_schema_version")
     if not isinstance(document.get("pilot_id"), str) or not document["pilot_id"].strip():
         issue("$.pilot_id", "invalid_pilot_id")
@@ -105,6 +107,7 @@ def validate_manifest(document: Any, artifact_root: Path) -> list[dict[str, str]
         return issues + [{"path": "$.captures", "code": "invalid_capture_list"}]
 
     seen: set[str] = set()
+    seen_claims: set[str] = set()
     for index, row in enumerate(captures):
         path = f"$.captures[{index}]"
         if not isinstance(row, dict):
@@ -146,23 +149,78 @@ def validate_manifest(document: Any, artifact_root: Path) -> list[dict[str, str]
         digest = row.get("sha256")
         if not isinstance(digest, str) or not SHA256.fullmatch(digest):
             issue(path + ".sha256", "invalid_sha256")
+        claims = row.get("claims")
+        if not isinstance(claims, list) or not claims or len(claims) > 500:
+            issue(path + ".claims", "invalid_claim_list")
+            claims = []
         artifact = _safe_artifact(artifact_root, row.get("artifact_path"))
+        raw: bytes | None = None
         if artifact is None:
             issue(path + ".artifact_path", "unsafe_or_missing_artifact")
-            continue
-        try:
-            stat_size = artifact.stat().st_size
-            if stat_size > MAX_BYTES:
-                issue(path + ".byte_length", "artifact_exceeds_maximum_size")
+        else:
+            try:
+                if artifact.stat().st_size > MAX_BYTES:
+                    issue(path + ".byte_length", "artifact_exceeds_maximum_size")
+                else:
+                    with artifact.open("rb") as handle:
+                        raw = handle.read(MAX_BYTES + 1)
+                    if len(raw) > MAX_BYTES:
+                        issue(path + ".byte_length", "artifact_exceeds_maximum_size")
+                        raw = None
+            except OSError:
+                issue(path + ".artifact_path", "artifact_unreadable")
+        if raw is not None:
+            if isinstance(length, int) and not isinstance(length, bool) and len(raw) != length:
+                issue(path + ".byte_length", "byte_length_mismatch")
+            if isinstance(digest, str) and SHA256.fullmatch(digest) and hashlib.sha256(raw).hexdigest() != digest:
+                issue(path + ".sha256", "sha256_mismatch")
+
+        for claim_index, claim in enumerate(claims):
+            claim_path = f"{path}.claims[{claim_index}]"
+            if not isinstance(claim, dict):
+                issue(claim_path, "must_be_object")
                 continue
-            raw = artifact.read_bytes()
-        except OSError:
-            issue(path + ".artifact_path", "artifact_unreadable")
-            continue
-        if isinstance(length, int) and not isinstance(length, bool) and len(raw) != length:
-            issue(path + ".byte_length", "byte_length_mismatch")
-        if isinstance(digest, str) and SHA256.fullmatch(digest) and hashlib.sha256(raw).hexdigest() != digest:
-            issue(path + ".sha256", "sha256_mismatch")
+            if set(claim) != CLAIM_REQUIRED:
+                issue(claim_path, "claim_keys_mismatch")
+            claim_id = claim.get("claim_id")
+            if not isinstance(claim_id, str) or not claim_id.strip():
+                issue(claim_path + ".claim_id", "invalid_claim_id")
+            elif claim_id in seen_claims:
+                issue(claim_path + ".claim_id", "duplicate_claim_id")
+            else:
+                seen_claims.add(claim_id)
+            start, end = claim.get("start_byte"), claim.get("end_byte")
+            offsets_valid = (
+                isinstance(start, int) and not isinstance(start, bool)
+                and isinstance(end, int) and not isinstance(end, bool)
+                and start >= 0 and end > start
+            )
+            if not offsets_valid:
+                issue(claim_path, "invalid_byte_range")
+            excerpt_digest = claim.get("excerpt_sha256")
+            if not isinstance(excerpt_digest, str) or not SHA256.fullmatch(excerpt_digest):
+                issue(claim_path + ".excerpt_sha256", "invalid_sha256")
+            elif raw is not None and offsets_valid:
+                if end > len(raw):
+                    issue(claim_path, "byte_range_out_of_bounds")
+                else:
+                    excerpt = raw[start:end]
+                    try:
+                        excerpt.decode("utf-8")
+                    except UnicodeDecodeError:
+                        issue(claim_path, "byte_range_not_utf8_aligned")
+                    if hashlib.sha256(excerpt).hexdigest() != excerpt_digest:
+                        issue(claim_path + ".excerpt_sha256", "claim_excerpt_hash_mismatch")
+            status = claim.get("review_status")
+            reviewer = claim.get("reviewer_id")
+            reviewed_at = claim.get("reviewed_at")
+            if status not in {"pending", "verified", "rejected"}:
+                issue(claim_path + ".review_status", "invalid_review_status")
+            elif status == "pending":
+                if reviewer is not None or reviewed_at is not None:
+                    issue(claim_path, "pending_claim_must_not_have_review_identity")
+            elif not isinstance(reviewer, str) or not reviewer.strip() or not _valid_timestamp(reviewed_at):
+                issue(claim_path, "review_decision_requires_reviewer_and_timestamp")
 
     return sorted(issues, key=lambda item: (item["path"], item["code"]))
 
