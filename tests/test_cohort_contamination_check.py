@@ -19,6 +19,23 @@ class CohortContaminationCheckTests(unittest.TestCase):
         self.assertTrue(winter.endswith("-08:00"))
         self.assertTrue(summer.endswith("-07:00"))
 
+    def test_site_repo_preflight_accepts_expected_ssh_origin(self):
+        with tempfile.TemporaryDirectory() as td, mock.patch.object(
+            CONTAMINATION.subprocess,
+            "run",
+            side_effect=[
+                mock.Mock(returncode=0, stdout="true\n", stderr=""),
+                mock.Mock(
+                    returncode=0,
+                    stdout="git@github.com:kerrysmith134-sketch/anaricharge-website.git\n",
+                    stderr="",
+                ),
+                mock.Mock(returncode=0, stdout="false\n", stderr=""),
+                mock.Mock(returncode=0, stdout="", stderr=""),
+            ],
+        ):
+            self.assertIsNone(CONTAMINATION.site_repo_preflight(td))
+
     def test_site_repo_preflight_rejects_wrong_remote(self):
         with tempfile.TemporaryDirectory() as td, mock.patch.object(
             CONTAMINATION.subprocess,
