@@ -141,6 +141,21 @@ class SourceCaptureIngestTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "metadata_file_exceeds"):
             ingest_capture(self.source, self.metadata, self.artifacts, self.manifest)
 
+    def test_existing_manifest_lock_fails_closed(self):
+        lock = self.manifest.with_name(self.manifest.name + ".lock")
+        lock.write_text("operator-review-required", encoding="ascii")
+        with self.assertRaisesRegex(ValueError, "locked_or_stale_lock"):
+            ingest_capture(self.source, self.metadata, self.artifacts, self.manifest)
+        self.assertTrue(lock.exists())
+        self.assertFalse(self.manifest.exists())
+
+    def test_lock_is_released_after_ingest_validation_error(self):
+        self.meta["captured_at"] = None
+        self.write_metadata()
+        with self.assertRaisesRegex(ValueError, "invalid_rfc3339_capture_timestamp"):
+            ingest_capture(self.source, self.metadata, self.artifacts, self.manifest)
+        self.assertFalse(self.manifest.with_name(self.manifest.name + ".lock").exists())
+
 
 if __name__ == "__main__":
     unittest.main()
