@@ -122,7 +122,7 @@ def _validate_metadata(meta: Any) -> None:
         seen.add(claim_id)
 
 
-def ingest_capture(source_path: Path, metadata_path: Path, artifact_root: Path, manifest_path: Path) -> dict[str, Any]:
+def _ingest_capture_locked(source_path: Path, metadata_path: Path, artifact_root: Path, manifest_path: Path) -> dict[str, Any]:
     if not _regular_file(source_path) or not _regular_file(metadata_path):
         raise ValueError("source_and_metadata_must_be_regular_non_symlink_files")
     source_identity = source_path.resolve()
@@ -235,6 +235,31 @@ def ingest_capture(source_path: Path, metadata_path: Path, artifact_root: Path, 
         "review_status": "pending",
         "manifest_path": str(manifest_path),
     }
+
+
+def ingest_capture(source_path: Path, metadata_path: Path, artifact_root: Path, manifest_path: Path) -> dict[str, Any]:
+    """Serialize writers for a manifest; stale locks intentionally fail closed."""
+    manifest_path.parent.mkdir(parents=True, exist_ok=True)
+    if manifest_path.parent.is_symlink():
+        raise ValueError("manifest_parent_must_not_be_symlinked")
+    lock_path = manifest_path.with_name(manifest_path.name + ".lock")
+    flags = os.O_CREAT | os.O_EXCL | os.O_WRONLY
+    if hasattr(os, "O_NOFOLLOW"):
+        flags |= os.O_NOFOLLOW
+    try:
+        lock_fd = os.open(lock_path, flags, 0o600)
+    except FileExistsError as exc:
+        raise ValueError("manifest_locked_or_stale_lock_requires_operator_review") from exc
+    try:
+        os.write(lock_fd, (str(os.getpid()) + "\n").encode("ascii"))
+        os.fsync(lock_fd)
+        os.close(lock_fd)
+        lock_fd = -1
+        return _ingest_capture_locked(source_path, metadata_path, artifact_root, manifest_path)
+    finally:
+        if "lock_fd" in locals() and lock_fd >= 0:
+            os.close(lock_fd)
+        lock_path.unlink(missing_ok=True)
 
 
 def main(argv: list[str] | None = None) -> int:
