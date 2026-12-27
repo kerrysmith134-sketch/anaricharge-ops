@@ -12,6 +12,7 @@ import datetime as dt
 import hashlib
 import json
 import os
+import re
 import sys
 import uuid
 from pathlib import Path
@@ -72,8 +73,8 @@ def _claim_lookup(document: dict[str, Any]) -> dict[tuple[str, str], tuple[dict[
 
 
 def _read_events(ledger_path: Path) -> list[dict[str, Any]]:
-    if ledger_path.is_symlink():
-        raise ValueError("review_ledger_must_not_be_symlink")
+    if _has_symlink_component(ledger_path.parent) or ledger_path.is_symlink():
+        raise ValueError("review_ledger_path_must_not_contain_symlinks")
     if not ledger_path.exists():
         return []
     if not ledger_path.is_file() or ledger_path.stat().st_size > MAX_LEDGER_BYTES:
@@ -113,12 +114,16 @@ def verify_ledger(manifest_path: Path, artifact_root: Path, ledger_path: Path) -
         if event["previous_event_hash"] != previous:
             raise ValueError("review_event_chain_mismatch_line_" + str(number))
         event_id = event["event_id"]
-        if not isinstance(event_id, str) or not event_id or event_id in seen_event_ids:
+        if not isinstance(event_id, str) or not event_id or len(event_id) > 64 or event_id in seen_event_ids:
             raise ValueError("duplicate_or_invalid_review_event_id_line_" + str(number))
         seen_event_ids.add(event_id)
         for field in ("capture_id", "source_id", "claim_id"):
             if not isinstance(event[field], str) or not event[field]:
                 raise ValueError("invalid_review_reference_" + field + "_line_" + str(number))
+        if not re.fullmatch(r"CAP-[A-Z0-9][A-Z0-9_-]{2,59}", event["capture_id"]):
+            raise ValueError("invalid_review_reference_capture_id_line_" + str(number))
+        if len(event["source_id"]) > 128 or len(event["claim_id"]) > 160:
+            raise ValueError("oversized_review_reference_line_" + str(number))
         key = (event["capture_id"], event["claim_id"])
         if key not in lookup:
             raise ValueError("review_event_unknown_claim_line_" + str(number))
