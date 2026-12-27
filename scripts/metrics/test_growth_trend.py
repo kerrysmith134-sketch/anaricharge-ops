@@ -11,6 +11,12 @@ from scripts.metrics import growth_trend as gt
 
 
 class GrowthTrendTests(unittest.TestCase):
+    def test_default_workspace_is_derived_from_repository_location(self):
+        self.assertEqual(
+            gt.DEFAULT_WORKSPACE,
+            Path(gt.__file__).resolve().parents[2],
+        )
+
     def test_workspace_override_is_resolved_from_environment(self):
         with tempfile.TemporaryDirectory() as td:
             with patch.dict("os.environ", {"ANARI_WEBSITE_WORKSPACE": td}):
