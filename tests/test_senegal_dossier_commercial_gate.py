@@ -16,7 +16,7 @@ class SenegalDossierCommercialGateTests(unittest.TestCase):
 
     def test_review_queue_and_candidate_ids_reconcile(self):
         dossier_ids = [item["candidate_id"] for item in self.dossiers["dossiers"]]
-        candidate_ids = {item["candidate_id"] for item in self.candidates["candidates"]}
+        candidate_ids = {item.get("candidate_id", item.get("id")) for item in self.candidates["candidates"]}
         self.assertEqual(len(dossier_ids), len(set(dossier_ids)))
         self.assertTrue(set(dossier_ids).issubset(candidate_ids))
         self.assertEqual(len(dossier_ids), 8)
