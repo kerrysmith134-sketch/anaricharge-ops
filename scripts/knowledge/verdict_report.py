@@ -13,6 +13,7 @@
 退出码：0
 """
 import argparse, datetime as dt, json, os, subprocess, sys
+from zoneinfo import ZoneInfo
 
 SCRIPT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if SCRIPT_DIR not in sys.path:
@@ -27,7 +28,8 @@ def run(cmd, timeout=300, acceptable_returncodes=(0,)):
     output = (r.stdout or "") + (r.stderr or "")
     if r.returncode not in acceptable_returncodes:
         raise RuntimeError(
-            f"Command failed ({r.returncode}): {' '.join(cmd)}\\n{output[-1200:]}"
+            f"Command failed ({r.returncode}): {' '.join(cmd)}\
+{output[-1200:]}"
         )
     return output
 
@@ -71,7 +73,7 @@ def main():
                 out.append(line.rstrip())
         return "\n".join(out) if out else "（无输出）"
 
-    body = f"""# 队列 14 天判定（{dt.datetime.now(__import__('zoneinfo').ZoneInfo('America/Los_Angeles')).date().isoformat()}）
+    body = f"""# 队列 14 天判定（{dt.datetime.now(ZoneInfo("America/Los_Angeles")).date().isoformat()}）
 
 > 由 `verdict_report.py` 生成骨架；**结论与措辞由人写，脚本不生成结论**。
 
