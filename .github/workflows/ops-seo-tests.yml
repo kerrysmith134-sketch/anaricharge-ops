@@ -62,4 +62,4 @@ jobs:
             scripts.metrics.test_growth_trend \
             scripts.ops.test_workflow_run \
             scripts.metrics.test_mission_contract
-          python -m unittest -v tests.test_senegal_dossier_commercial_gate
+          python -m unittest discover -s tests -p 'test_senegal_dossier_commercial_gate.py' -v
