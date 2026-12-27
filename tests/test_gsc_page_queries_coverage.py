@@ -29,6 +29,22 @@ def valid_cache(**overrides):
 
 
 class GscPageQueryCoverageTests(unittest.TestCase):
+    def test_generative_ai_scope_is_separate_and_has_no_position_or_query(self):
+        body = GSC_PAGES.gsc_pull.build_gsc_request_body(
+            ["page"], "2026-11-01", "2026-11-30",
+            data_state="final", search_type="web", scope="generativeAi",
+        )
+        self.assertEqual(body["type"], "web")
+        self.assertEqual(body["scope"], "generativeAi")
+        rows = [{
+            "keys": ["https://www.anaricharge.com/charging"],
+            "clicks": 2, "impressions": 50, "ctr": 0.04,
+        }]
+        self.assertNotIn("position", GSC_PAGES.gsc_pull.shape(rows, ["page"])[0])
+        self.assertNotIn(
+            "avg_position_weighted", GSC_PAGES.gsc_pull.totals(rows)
+        )
+
     def test_refresh_supports_relative_output_filename(self):
         with tempfile.TemporaryDirectory() as root:
             old_cwd = os.getcwd()
