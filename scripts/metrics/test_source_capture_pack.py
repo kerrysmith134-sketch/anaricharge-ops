@@ -85,6 +85,20 @@ class SourceCapturePackTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "pack_contains_symlink"):
             verify_pack(self.pack_a)
 
+    def test_symlinked_entry_parent_is_rejected_before_read(self):
+        build_pack(self.manifest, self.artifact_root, self.pack_a)
+        captures = self.pack_a / "captures"
+        saved = self.root / "saved-captures"
+        captures.rename(saved)
+        outside = self.root / "outside-captures"
+        outside.mkdir()
+        (outside / "CAP-SEN-E02-001.bin").write_bytes(
+            (saved / "CAP-SEN-E02-001.bin").read_bytes()
+        )
+        captures.symlink_to(outside, target_is_directory=True)
+        with self.assertRaisesRegex(ValueError, "pack_entry_missing_or_not_regular"):
+            verify_pack(self.pack_a)
+
     def test_pack_output_must_not_overwrite_existing_directory(self):
         self.pack_a.mkdir()
         with self.assertRaisesRegex(ValueError, "output_already_exists"):
