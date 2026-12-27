@@ -15,7 +15,7 @@
 用法：
   python3 scripts/knowledge/cohort_contamination_check.py            # 默认窗口
   python3 scripts/knowledge/cohort_contamination_check.py --since 2026-12-13 --until 2026-12-26
-退出码：0 干净 / 1 有污染
+退出码：0 干净 / 1 有污染 / 2 无法验证（路径、远端、浅克隆、脏工作树或 Git 失败）
 """
 import argparse, datetime as dt, json, os, re, subprocess, sys
 
