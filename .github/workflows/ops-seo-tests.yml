@@ -21,6 +21,7 @@ on:
       - "ops/schema/mission.schema.json"
       - "tests/test_senegal_dossier_commercial_gate.py"
       - "ops/research/senegal/2026-12-19-review-dossiers-v1.json"
+      - "ops/research/senegal/2026-12-19-candidate-pool-v1.json"
       - ".github/workflows/ops-seo-tests.yml"
   push:
     branches:
@@ -44,6 +45,7 @@ on:
       - "ops/schema/mission.schema.json"
       - "tests/test_senegal_dossier_commercial_gate.py"
       - "ops/research/senegal/2026-12-19-review-dossiers-v1.json"
+      - "ops/research/senegal/2026-12-19-candidate-pool-v1.json"
       - ".github/workflows/ops-seo-tests.yml"
 
 permissions:
