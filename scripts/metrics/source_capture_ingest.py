@@ -39,6 +39,8 @@ def _unique_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
 
 
 def _read_json(path: Path) -> Any:
+    if path.stat().st_size > 1024 * 1024:
+        raise ValueError("metadata_file_exceeds_1_mib")
     with path.open("r", encoding="utf-8") as handle:
         return json.load(handle, object_pairs_hook=_unique_object)
 
@@ -123,6 +125,11 @@ def _validate_metadata(meta: Any) -> None:
 def ingest_capture(source_path: Path, metadata_path: Path, artifact_root: Path, manifest_path: Path) -> dict[str, Any]:
     if not _regular_file(source_path) or not _regular_file(metadata_path):
         raise ValueError("source_and_metadata_must_be_regular_non_symlink_files")
+    source_identity = source_path.resolve()
+    metadata_identity = metadata_path.resolve()
+    manifest_identity = manifest_path.resolve()
+    if source_identity == metadata_identity or manifest_identity in {source_identity, metadata_identity}:
+        raise ValueError("input_and_manifest_paths_must_be_distinct")
     try:
         source_size = source_path.stat().st_size
     except OSError as exc:
