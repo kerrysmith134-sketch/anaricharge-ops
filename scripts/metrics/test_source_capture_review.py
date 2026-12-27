@@ -146,7 +146,7 @@ class SourceCaptureReviewTests(unittest.TestCase):
         event["event_hash"] = hashlib.sha256(
             json.dumps(unsigned, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
         ).hexdigest()
-        self.ledger.write_text(json.dumps(event) + "\\n", encoding="utf-8")
+        self.ledger.write_text(json.dumps(event) + "\n", encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "duplicate_or_invalid_review_event_id"):
             verify_ledger(self.manifest, self.artifact_root, self.ledger)
 
@@ -165,7 +165,7 @@ class SourceCaptureReviewTests(unittest.TestCase):
         append_review(*self.args)
         event = json.loads(self.ledger.read_text(encoding="utf-8"))
         event["capture_id"] = ["not", "a", "string"]
-        self.ledger.write_text(json.dumps(event) + "\\n", encoding="utf-8")
+        self.ledger.write_text(json.dumps(event) + "\n", encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "invalid_review_reference_capture_id"):
             verify_ledger(self.manifest, self.artifact_root, self.ledger)
 
