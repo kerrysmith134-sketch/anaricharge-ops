@@ -124,6 +124,8 @@ class GscGenerativeAiScopeTests(unittest.TestCase):
             self.assertNotIn("last_day_queries", result)
             self.assertNotIn("avg_position_weighted", result["page_totals"])
             self.assertEqual(result["method"]["first_incomplete_date"], "2026-12-21")
+            self.assertEqual(result["generative_ai"]["historical_data_start"], "2026-05-18")
+            self.assertTrue(result["method"]["overall_scope_includes_generative_ai"])
             self.assertFalse(result["method"]["query_level_available"])
             self.assertFalse(result["method"]["average_position_available"])
             self.assertEqual(result["generative_ai"]["status"], "rows_returned")
