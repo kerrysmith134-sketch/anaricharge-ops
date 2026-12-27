@@ -24,8 +24,8 @@ class CohortContaminationCheckTests(unittest.TestCase):
             CONTAMINATION.subprocess,
             "run",
             side_effect=[
-                mock.Mock(returncode=0, stdout="true\\n", stderr=""),
-                mock.Mock(returncode=0, stdout="https://github.com/other/website.git\\n", stderr=""),
+                mock.Mock(returncode=0, stdout="true\n", stderr=""),
+                mock.Mock(returncode=0, stdout="https://github.com/other/website.git\n", stderr=""),
             ],
         ):
             self.assertIn("origin remote", CONTAMINATION.site_repo_preflight(td))
@@ -33,18 +33,18 @@ class CohortContaminationCheckTests(unittest.TestCase):
     def test_site_repo_preflight_rejects_shallow_or_dirty_checkout(self):
         with tempfile.TemporaryDirectory() as td:
             shallow_results = [
-                mock.Mock(returncode=0, stdout="true\\n", stderr=""),
-                mock.Mock(returncode=0, stdout="https://github.com/kerrysmith134-sketch/anaricharge-website.git\\n", stderr=""),
-                mock.Mock(returncode=0, stdout="true\\n", stderr=""),
+                mock.Mock(returncode=0, stdout="true\n", stderr=""),
+                mock.Mock(returncode=0, stdout="https://github.com/kerrysmith134-sketch/anaricharge-website.git\n", stderr=""),
+                mock.Mock(returncode=0, stdout="true\n", stderr=""),
             ]
             with mock.patch.object(CONTAMINATION.subprocess, "run", side_effect=shallow_results):
                 self.assertIn("shallow", CONTAMINATION.site_repo_preflight(td))
 
             dirty_results = [
-                mock.Mock(returncode=0, stdout="true\\n", stderr=""),
-                mock.Mock(returncode=0, stdout="https://github.com/kerrysmith134-sketch/anaricharge-website.git\\n", stderr=""),
-                mock.Mock(returncode=0, stdout="false\\n", stderr=""),
-                mock.Mock(returncode=0, stdout=" M site/index.html\\n", stderr=""),
+                mock.Mock(returncode=0, stdout="true\n", stderr=""),
+                mock.Mock(returncode=0, stdout="https://github.com/kerrysmith134-sketch/anaricharge-website.git\n", stderr=""),
+                mock.Mock(returncode=0, stdout="false\n", stderr=""),
+                mock.Mock(returncode=0, stdout=" M site/index.html\n", stderr=""),
             ]
             with mock.patch.object(CONTAMINATION.subprocess, "run", side_effect=dirty_results):
                 self.assertIn("dirty", CONTAMINATION.site_repo_preflight(td))
