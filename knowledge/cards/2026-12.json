@@ -3344,7 +3344,7 @@
    "added_at": "2026-12-06",
    "reviewed_at": "2026-12-27",
    "review_note": "2026-12-27 复核 Google AI optimization guide：第 58–60 行说明核心 Search 系统、RAG 与 query fan-out；第 66–80 行强调独特、准确、最新、people-first 内容；第 102–107 行明确 Google Search 不使用 llms.txt，也无微切块或 AI-only rewrite 要求。"
-  }
+  },
   {
    "id": "ai_cites_common_power_classes",
    "domain": "seo_geo",
