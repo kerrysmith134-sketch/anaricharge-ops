@@ -17,6 +17,7 @@ requestIndexing 要 11 天）。W13 已证实：GSC 重提 sitemap 后 Google �
 """
 import argparse
 import datetime
+import json
 import os
 import sys
 import time
