@@ -22,9 +22,14 @@ from workspace_config import resolve_workspace  # noqa: E402
 WS = str(resolve_workspace())
 
 
-def run(cmd, timeout=300):
+def run(cmd, timeout=300, acceptable_returncodes=(0,)):
     r = subprocess.run(cmd, cwd=WS, capture_output=True, text=True, timeout=timeout)
-    return (r.stdout or "") + (r.stderr or "")
+    output = (r.stdout or "") + (r.stderr or "")
+    if r.returncode not in acceptable_returncodes:
+        raise RuntimeError(
+            f"Command failed ({r.returncode}): {' '.join(cmd)}\\n{output[-1200:]}"
+        )
+    return output
 
 
 def main():
@@ -32,6 +37,13 @@ def main():
     ap.add_argument("--gsc", required=True)
     ap.add_argument("--out", default="")
     a = ap.parse_args()
+
+    if not os.path.isfile(os.path.join(WS, "knowledge/cohorts/2026-12.json")):
+        ap.error(f"cohort file missing under workspace {WS}")
+    if not os.path.isabs(a.gsc):
+        a.gsc = os.path.join(WS, a.gsc)
+    if not os.path.isfile(a.gsc):
+        ap.error(f"GSC evidence file does not exist: {a.gsc}")
 
     c = json.load(open(os.path.join(WS, "knowledge/cohorts/2026-12.json"), encoding="utf-8"))
     thr = c["success_criteria"]["cohort_clicks_min"]
@@ -45,7 +57,8 @@ def main():
                        "--exclude", "/products/fora"])
     audit_out = run(["python3", "scripts/knowledge/execution_audit.py"])
     contam_out = run(["python3", "scripts/knowledge/cohort_contamination_check.py",
-                      "--since", win["starts_at"], "--until", win["window_end"]])
+                      "--since", win["starts_at"], "--until", win["window_end"]],
+                     acceptable_returncodes=(0, 1))
     qmix = ""
     if "判定：**FAIL" in verdict_out or "INSUFFICIENT" in verdict_out:
         qmix = run(["python3", "scripts/knowledge/cohort_query_mix.py",
@@ -58,7 +71,7 @@ def main():
                 out.append(line.rstrip())
         return "\n".join(out) if out else "（无输出）"
 
-    body = f"""# 队列 14 天判定（{dt.date.today().isoformat()}）
+    body = f"""# 队列 14 天判定（{dt.datetime.now(__import__('zoneinfo').ZoneInfo('America/Los_Angeles')).date().isoformat()}）
 
 > 由 `verdict_report.py` 生成骨架；**结论与措辞由人写，脚本不生成结论**。
 
