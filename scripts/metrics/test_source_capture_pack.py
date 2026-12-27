@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Offline tests for deterministic source evidence packs."""
+import hashlib
 import json
 import tempfile
 import unittest
 from pathlib import Path
 
 from scripts.metrics.source_capture_ingest import ingest_capture
+from scripts.metrics.source_capture_review import append_review
 from scripts.metrics.source_capture_pack import INDEX_NAME, build_pack, verify_pack
 
 
@@ -18,6 +20,7 @@ class SourceCapturePackTests(unittest.TestCase):
         self.sidecar = self.root / "capture.json"
         self.artifact_root = self.root / "artifacts"
         self.manifest = self.root / "manifest.json"
+        self.ledger = self.root / "reviews.jsonl"
         self.pack_a = self.root / "pack-a"
         self.pack_b = self.root / "pack-b"
         self.source.write_text("DC charger deployment planned for 12 sites.\n", encoding="utf-8")
@@ -51,6 +54,50 @@ class SourceCapturePackTests(unittest.TestCase):
         build_pack(self.manifest, self.artifact_root, self.pack_a)
         build_pack(self.manifest, self.artifact_root, self.pack_b)
         self.assertEqual((self.pack_a / INDEX_NAME).read_bytes(), (self.pack_b / INDEX_NAME).read_bytes())
+
+    def _create_review_ledger(self):
+        append_review(
+            self.manifest, self.artifact_root, self.ledger,
+            "CAP-SEN-E02-001", "CLAIM-SEN-E02-SITES", "verified",
+            "reviewer:alice", "2026-12-27T12:00:00Z",
+            "Confirmed against the original source document.",
+        )
+
+    def test_pack_binds_and_verifies_human_review_ledger(self):
+        self._create_review_ledger()
+        result = build_pack(
+            self.manifest, self.artifact_root, self.pack_a,
+            review_ledger_path=self.ledger,
+        )
+        verified = verify_pack(self.pack_a)
+        self.assertTrue(result["ok"])
+        self.assertTrue(verified["ok"])
+        self.assertEqual(result["entry_count"], 3)
+        self.assertEqual(
+            (self.pack_a / "reviews.jsonl").read_bytes(),
+            self.ledger.read_bytes(),
+        )
+
+    def test_pack_rejects_invalid_review_chain_even_if_index_hash_is_recomputed(self):
+        self._create_review_ledger()
+        build_pack(
+            self.manifest, self.artifact_root, self.pack_a,
+            review_ledger_path=self.ledger,
+        )
+        ledger_path = self.pack_a / "reviews.jsonl"
+        event = json.loads(ledger_path.read_text(encoding="utf-8"))
+        event["reason"] = "tampered review reason"
+        ledger_path.write_text(json.dumps(event, sort_keys=True, separators=(",", ":")) + "\\n", encoding="utf-8")
+        index_path = self.pack_a / INDEX_NAME
+        index = json.loads(index_path.read_text(encoding="utf-8"))
+        for entry in index["entries"]:
+            if entry["path"] == "reviews.jsonl":
+                raw = ledger_path.read_bytes()
+                entry["byte_length"] = len(raw)
+                entry["sha256"] = hashlib.sha256(raw).hexdigest()
+        index_path.write_text(json.dumps(index, sort_keys=True, separators=(",", ":")) + "\\n", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "review_event_hash_mismatch"):
+            verify_pack(self.pack_a)
 
     def test_artifact_tampering_is_detected(self):
         build_pack(self.manifest, self.artifact_root, self.pack_a)
