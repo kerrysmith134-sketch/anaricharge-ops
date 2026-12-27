@@ -109,6 +109,27 @@ class SourceCaptureIngestTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "artifact_already_exists"):
             ingest_capture(self.source, self.metadata, self.artifacts, self.manifest)
 
+    def test_preexisting_artifact_symlink_is_rejected_without_touching_target(self):
+        captures = self.artifacts / "captures"
+        captures.mkdir(parents=True)
+        target = self.root / "outside.bin"
+        target.write_bytes(b"keep-me")
+        (captures / "CAP-SEN-E02-001.bin").symlink_to(target)
+        with self.assertRaisesRegex(ValueError, "artifact_already_exists"):
+            ingest_capture(self.source, self.metadata, self.artifacts, self.manifest)
+        self.assertEqual(target.read_bytes(), b"keep-me")
+        self.assertFalse(self.manifest.exists())
+
+    def test_claim_id_collision_across_captures_fails_and_cleans_new_artifact(self):
+        ingest_capture(self.source, self.metadata, self.artifacts, self.manifest)
+        self.meta["capture_id"] = "CAP-SEN-E02-002"
+        self.meta["source_id"] = "SEN-E02-SECONDARY"
+        self.write_metadata()
+        with self.assertRaisesRegex(ValueError, "duplicate_claim_id"):
+            ingest_capture(self.source, self.metadata, self.artifacts, self.manifest)
+        self.assertFalse((self.artifacts / "captures" / "CAP-SEN-E02-002.bin").exists())
+        self.assertEqual(len(json.loads(self.manifest.read_text(encoding="utf-8"))["captures"]), 1)
+
     def test_manifest_appends_distinct_capture_without_replacing_prior_evidence(self):
         ingest_capture(self.source, self.metadata, self.artifacts, self.manifest)
         first_bytes = (self.artifacts / "captures" / "CAP-SEN-E02-001.bin").read_bytes()
