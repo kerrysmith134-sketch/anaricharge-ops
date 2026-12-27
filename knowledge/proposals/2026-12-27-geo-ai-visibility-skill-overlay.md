@@ -5,7 +5,7 @@
 **Runtime skill update status: `not_verified`. No runtime skill file was changed.**
 
 - The current GitHub `main` tree does not contain `.agents/skills/`; therefore the actual runtime path, runtime file hash, loader method and active cards for `geo-ai-visibility`, `cm-llms-txt` or `cm-aeo-geo-optimizer` cannot be attested from this repository.
-- The archived local snapshot `knowledge/snapshots/skills/2026-12-06/geo-ai-visibility/SKILL.md` has Git blob SHA `b30d93fcaf2e9c6e9e8a59f39c1b0d2f0a8c91e7`. It is a dated snapshot, not proof of the active runtime copy.
+- The archived local snapshot `knowledge/snapshots/skills/2026-12-06/geo-ai-visibility/SKILL.md` has Git blob SHA `b30d93fcaf56550af5addd2d8d8c8bc8413b08a7`. It is a dated snapshot, not proof of the active runtime copy.
 - `01-inventory/skills-inventory.md` lists `cm-aeo-geo-optimizer` and `cm-llms-txt` as active, `ai-seo` as merged and `programmatic-seo` as active. Their actual runtime paths and current hashes remain unverified.
 
 ## Snapshot review findings
