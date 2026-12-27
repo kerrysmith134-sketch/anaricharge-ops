@@ -90,6 +90,67 @@
         "https://sicotame.com/index.php/nos-services",
         "https://sicotame.com/index.php/nos-references"
       ]
+    },
+    {
+      "id": "SEN-CH-04",
+      "name": "Société d'Ingénierie et de Réalisation Electrique (SIREL)",
+      "website": null,
+      "classification": "HTB / HTA / BT electrical engineering, substation protection and commissioning EPC",
+      "public_contact": {
+        "email": null,
+        "phone": null,
+        "address": "Dakar, Senegal",
+        "contact_route": "Request current business contact through SENELEC Guichet Unique; no current official company contact page was verified."
+      },
+      "senelec_reference": "Listed by SENELEC for HTB / HTA / BT works. A definitive SENELEC 2023 procurement audit reports a 2023 contract award to SIREL for control-command and protection cabinets at substations Thiona, Malicounda and Mbao.",
+      "capabilities_evidenced": [
+        "Low-, medium- and high-voltage electrical engineering, studies, installation and maintenance (Coface profile)",
+        "Substation control-command and protection equipment supply/replacement (SENELEC 2023 audited procurement record)"
+      ],
+      "certification": {
+        "provider": "Coface Quality Label",
+        "start_date": "2026-07-21",
+        "end_date": "2027-07-20",
+        "status": "published current-period certificate"
+      },
+      "potential_fit": "Strong high-voltage electrical EPC / protection / commissioning partner hypothesis for charging hubs and depots; not a direct charger buyer.",
+      "ev_charging_evidence": "No EV charger installation or CPO project evidence found in the reviewed sources.",
+      "evidence_status": "unverified",
+      "source_urls": [
+        "https://www.senelec.sn/informations/guichet-unique/",
+        "https://www.coface.ma/entreprises-certifiees-quality-label/societe-d-ingenierie-et-de-realisation-electrique",
+        "https://www.vie-publique.sn/docs/26f7b85b-3f65-47c1-a5cb-1622a60a5184/revue-independante-passation-marches-senelec-gestion-2023-arcop.pdf"
+      ],
+      "next_step": "Obtain current legal-entity and business contact via SENELEC; confirm the provider listing is still valid, request recent HTB/HTA references and verify whether SIREL can design, commission and service EV charging infrastructure."
+    },
+    {
+      "id": "SEN-CH-05",
+      "name": "SODER SARL",
+      "website": "https://www.sodersarl.com/",
+      "classification": "Electrical engineering / telecontrol / SCADA / solar-and-storage / fleet-monitoring system integrator",
+      "public_contact": {
+        "email": "contact@sodersarl.com",
+        "phone": "+221 33 825 80 80",
+        "address": "Ouest Foire, Cité SAGEF, Dakar, Senegal",
+        "hours": "Monday-Friday, 08:00-17:00",
+        "emergency_service": "24/7 on-call (company-stated)"
+      },
+      "capabilities_evidenced": [
+        "Electrical engineering and telecontrol systems",
+        "HTA/BT substation maintenance",
+        "Solar and JANT ENERGY service offering",
+        "Fleet geolocation / GPS platform",
+        "Company-stated field coverage in 12 of Senegal's 14 regions"
+      ],
+      "potential_fit": "Strong systems-integration hypothesis for charging depots combining DC chargers, PV/BESS, telecontrol, fleet monitoring and maintenance; not a proven charger buyer.",
+      "ev_charging_evidence": "No EV charger installation or CPO project evidence found in the reviewed official site.",
+      "evidence_status": "unverified",
+      "source_urls": [
+        "https://www.sodersarl.com/",
+        "https://www.sodersarl.com/solutions",
+        "https://www.sodersarl.com/solaire"
+      ],
+      "next_step": "Human-check EV charging references, charger/OCPP integration, BESS/PCS experience, grid studies, 24/7 SLA and whether SODER will integrate third-party DC chargers."
     }
   ],
   "guardrails": [
