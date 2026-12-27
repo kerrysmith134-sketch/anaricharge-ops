@@ -19,7 +19,12 @@
 """
 import argparse, json, os, re, subprocess, sys
 
-WS = "/Users/kerrychu/anari-charge-website"
+SCRIPT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, SCRIPT_DIR)
+from workspace_config import resolve_workspace  # noqa: E402
+
+WS = str(resolve_workspace())
 SITE = os.path.join(WS, "06-site/anari-new-site")
 COHORT = os.path.join(WS, "knowledge/cohorts/2026-12.json")
 
