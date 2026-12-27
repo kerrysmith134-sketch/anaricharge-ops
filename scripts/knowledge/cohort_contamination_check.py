@@ -9,7 +9,7 @@
 
 ## 检查
 1. 取 window 内（默认 2026-12-13~2026-12-26）站点仓库里**触达 14 个队列文件**的提交
-2. 逐个提交看 diff 是否改到 `<title>` / meta description / h1
+2. 逐个提交看 diff 是否改到 `<title>` / meta description / og:title / h1
 3. 有 → ⛔ 列出来；没有 → ✅
 
 用法：
@@ -17,7 +17,7 @@
   python3 scripts/knowledge/cohort_contamination_check.py --since 2026-12-13 --until 2026-12-26
 退出码：0 干净 / 1 有污染
 """
-import argparse, json, os, re, subprocess, sys
+import argparse, datetime as dt, json, os, re, subprocess, sys
 
 SCRIPT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if SCRIPT_DIR not in sys.path:
