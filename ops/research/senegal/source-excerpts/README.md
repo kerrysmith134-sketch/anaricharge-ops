@@ -145,6 +145,6 @@ python -m scripts.metrics.source_capture_review verify \
   --ledger /path/to/review-events.jsonl
 ```
 
-Each JSONL event binds the capture ID, claim ID, excerpt digest, exact manifest SHA-256, reviewer identity, timestamp, decision, reason, previous event hash, and its own event hash. The writer uses an exclusive lock and refuses an existing lock rather than guessing whether it is stale. A claim can receive only one final decision in a ledger; corrections require an explicitly designed superseding-event protocol, not editing or deleting prior events.
+Each JSONL event binds the capture ID, claim ID, excerpt digest, exact manifest SHA-256, reviewer identity, timestamp, decision, reason, previous event hash, and its own event hash. The single-event contract is defined in `ops/schema/source-capture-review-event.schema.json`. The writer uses an exclusive lock and refuses an existing lock rather than guessing whether it is stale. A claim can receive only one final decision in a ledger; corrections require an explicitly designed superseding-event protocol, not editing or deleting prior events.
 
 The chain is tamper-evident, not a digital signature: reviewer IDs are supplied by the operator and are not authenticated by an identity provider. The ledger should be retained in independently controlled, append-only storage for stronger assurance. A successful review event records a human decision; it does not prove procurement intent or independently establish the truth of a claim.
