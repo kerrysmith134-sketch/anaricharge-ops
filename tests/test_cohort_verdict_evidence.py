@@ -27,6 +27,15 @@ def valid_gsc():
 
 
 class CohortVerdictEvidenceTests(unittest.TestCase):
+    def test_test_bypasses_are_disabled_by_default(self):
+        self.assertFalse(VERDICT.test_bypasses_enabled({}))
+        self.assertFalse(VERDICT.test_bypasses_enabled({"ANARI_ENABLE_TEST_VERDICT_BYPASSES": "true"}))
+
+    def test_test_bypasses_require_exact_explicit_opt_in(self):
+        self.assertTrue(
+            VERDICT.test_bypasses_enabled({"ANARI_ENABLE_TEST_VERDICT_BYPASSES": "1"})
+        )
+
     def test_accepts_exact_preregistered_window_and_property(self):
         self.assertIsNone(
             VERDICT.validate_gsc_evidence(
