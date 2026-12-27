@@ -223,10 +223,10 @@ A separate watchlist is recorded in:
 - `ops/research/senegal/2026-12-27-channel-partner-watchlist-v1.json`
 - `knowledge/reports/2026-12-27-senegal-channel-partner-watchlist.md`
 
-The SENELEC official Guichet Unique page lists LSE, SICOTAME and SAHE SARL among service providers for HTA/BT works. Their own official sites support relevant electrical infrastructure capabilities and public Dakar business contacts. They may be useful local EPC, commissioning or maintenance partners for high-power DC charging sites.
+The SENELEC official Guichet Unique page lists LSE, SICOTAME, SAHE SARL and SIREL among service providers for HTA/BT works. Their own official sites support relevant electrical infrastructure capabilities and public Dakar business contacts. They may be useful local EPC, commissioning or maintenance partners for high-power DC charging sites.
 
 - **LSE**: HTA/BT transformer substations, industrial electrical design/execution, automation and maintenance; part of Sogea-Satom / VINCI Construction according to its company history.
 - **SICOTAME**: industrial electricity, HT/MT networks, transformer substations and maintenance; its own references include SENELEC network projects.
 - **SAHE SARL**: MV/LV lines, transformer substations, electrical cabinets, civil/electromechanical works and solar pumping.
 
-These are **channel-partner candidates, not direct charger buyers**. No EV-charger-specific installation reference was found for any of the three. SENELEC's provider list has no visible publication date; current approval must be reconfirmed. The three are kept outside the 28-candidate CPO/buyer denominator and remain unverified. No outreach, CRM/D1, Mission or outbound action was created.
+These are **channel-partner candidates, not direct charger buyers**. No EV-charger-specific installation reference was found for any of the three. SENELEC's provider list has no visible publication date; current approval must be reconfirmed. The five are kept outside the 28-candidate CPO/buyer denominator and remain unverified. No outreach, CRM/D1, Mission or outbound action was created.
