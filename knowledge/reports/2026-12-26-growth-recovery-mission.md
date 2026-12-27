@@ -126,6 +126,6 @@ New official-source research is recorded in `knowledge/reports/2026-12-27-google
 
 - Official Google core-update and AI Search context is documented in `knowledge/reports/2026-12-27-google-search-update-context.md`.
 - The `genai_features_use_query_fanout` knowledge card and `knowledge/methods/geo-ai-citation.md` are being refreshed in Ops PR #34. It removes unsupported Google-specific `llms.txt` / artificial micro-chunking claims while preserving user-oriented structure and engine-specific caveats.
-- Ops PR #34 tested head `e21e7ac4acd102b38d1bbb755ff1774a5cb38945` passed Python 3.12/3.13 full regression (Actions run `52069667664`); PR remains Draft.
+- Ops PR #34 latest head `1868d4551ae028f39f04f77032773da1c1f217b0` passed Python 3.12/3.13 full regression (Actions run `52069909312`); PR remains Draft.
 - The archived `geo-ai-visibility` snapshot is `knowledge/snapshots/skills/2026-12-06/geo-ai-visibility/SKILL.md`, Git blob SHA `b30d93fcaf56550af5addd2d8d8c8bc8413b08a7`. This is not proof of the runtime copy.
 - The repository's current Git tree has no `.agents/skills/` directory. Runtime path/hash/loader receipt for `geo-ai-visibility`, `cm-llms-txt` and `cm-aeo-geo-optimizer` is therefore `not_verified`; no runtime skill file was changed. A proposal is recorded in `knowledge/proposals/2026-12-27-geo-ai-visibility-skill-overlay.md`.
