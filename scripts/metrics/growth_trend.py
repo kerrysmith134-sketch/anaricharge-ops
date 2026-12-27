@@ -33,7 +33,7 @@ from zoneinfo import ZoneInfo
 # repository). Keep the historical macOS path as a backwards-compatible default,
 # but allow Linux/CI/other operators to provide the workspace explicitly.
 WORKSPACE_ENV = "ANARI_WEBSITE_WORKSPACE"
-DEFAULT_WORKSPACE = Path("/Users/kerrychu/anari-charge-website")
+DEFAULT_WORKSPACE = Path(__file__).resolve().parents[2]
 
 
 def resolve_workspace(environ=None) -> Path:
