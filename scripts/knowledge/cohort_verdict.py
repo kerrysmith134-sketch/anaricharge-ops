@@ -251,6 +251,10 @@ def main():
                 if line.strip().startswith("⛔ 改了 title/meta/og/h1")
             ]
             _dirty = len(_dirty_lines)
+            if (_cc_result.returncode == 1 and _dirty == 0) or (_cc_result.returncode == 0 and _dirty > 0):
+                print("  ⛔ 污染检查退出码与结果内容不一致；污染状态 UNKNOWN")
+                print(_cc[-1000:])
+                return 2
             print("\n  == 窗口内变更登记 ==")
             if _dirty:
                 print(f"   ⛔ 有 {_dirty} 个提交改过 title/meta/og/h1 —— 按预注册需**先评估污染**")
@@ -322,7 +326,8 @@ def main():
         print("   → **数据不足**：点击落在阈值下一档；7 页/396 曝光下假阴 45%，"
               "不能判「公式无效」。若要结论，延长窗口到 21 天（见预注册五之三）")
     if verdict == "FAIL":
-        print("   → 先看分组诊断：known 组动、impressions_only 组不动 ⇒ 措辞问题；两组都不动 ⇒ 公式无效")
+        print("   → 先看分组诊断：known 组动、impressions_only 组不动 ⇒ 措辞问题；两组都不动 ⇒ 本次未测出效果")
+        print("   → 统计力仅约 55%；FAIL 不等于「公式无效」，不得据此宣称因果无效")
         print("   → 回滚前先跑 execution_audit.py 确认「确实执行过」")
     return 0
 
