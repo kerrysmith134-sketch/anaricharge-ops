@@ -33,12 +33,10 @@ class SenegalDossierCommercialGateTests(unittest.TestCase):
                 self.assertIn("Do not create", gate["mission_gate"])
                 self.assertIsNone(gate["verified_by"])
                 self.assertIsNone(gate["verified_at"])
-                self.assertEqual(
-                    dossier["common_controls"]["evidence_verification_status"],
-                    "unverified",
-                )
-                self.assertFalse(dossier["common_controls"]["mission_draft_created"])
-                self.assertFalse(dossier["common_controls"]["external_contact_authorized"])
+                controls = self.dossiers["common_controls"]
+                self.assertEqual(controls["evidence_verification_status"], "unverified")
+                self.assertFalse(controls["mission_draft_created"])
+                self.assertFalse(controls["external_contact_authorized"])
 
     def test_public_influencer_and_expired_tender_are_not_mislabeled_as_hardware_buyers(self):
         by_id = {item["candidate_id"]: item for item in self.dossiers["dossiers"]}
