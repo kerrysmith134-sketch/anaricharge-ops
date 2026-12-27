@@ -12,7 +12,7 @@ The page is especially relevant to high-power charging sites because it requires
 
 ### 1. LSE — Les Spécialistes de l'Energie
 
-<badge color="success">Strongest EPC fit</badge>
+**Partner fit: strong**
 
 - Official website: https://www.lse-energies.com/
 - SENELEC lists L S E for HTA/BT works.
@@ -26,7 +26,7 @@ Sources: [LSE official homepage](https://www.lse-energies.com/), [industrial ele
 
 ### 2. SICOTAME — electrical engineering, construction and maintenance
 
-<badge color="success">Strong local network fit</badge>
+**Partner fit: strong**
 
 - Official website: https://sicotame.com/
 - SENELEC lists SICOTAME for HTA/BT works.
@@ -40,7 +40,7 @@ Sources: [SICOTAME services](https://sicotame.com/index.php/nos-services), [refe
 
 ### 3. SAHE SARL — hydraulic, electrical and electromechanical infrastructure
 
-<badge color="success">Relevant EPC fit</badge>
+**Partner fit: medium–strong**
 
 - Official website: https://sahe.sn/
 - SENELEC lists SAHE SARL for HTA/BT works.
