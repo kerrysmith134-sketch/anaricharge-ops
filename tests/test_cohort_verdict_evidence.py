@@ -36,6 +36,25 @@ class CohortVerdictEvidenceTests(unittest.TestCase):
             VERDICT.test_bypasses_enabled({"ANARI_ENABLE_TEST_VERDICT_BYPASSES": "1"})
         )
 
+    def test_cli_rejects_each_bypass_flag_without_opt_in(self):
+        for flag in ("ignore_contamination", "ignore_execution"):
+            with self.subTest(flag=flag):
+                kwargs = {flag: True}
+                self.assertIn(
+                    "test-only",
+                    VERDICT.validate_test_bypass_flags(**kwargs, environ={}),
+                )
+
+    def test_cli_accepts_bypass_only_with_exact_test_opt_in(self):
+        self.assertIsNone(
+            VERDICT.validate_test_bypass_flags(
+                True, True, {"ANARI_ENABLE_TEST_VERDICT_BYPASSES": "1"}
+            )
+        )
+        self.assertIsNone(
+            VERDICT.validate_test_bypass_flags(False, False, {})
+        )
+
     def test_accepts_exact_preregistered_window_and_property(self):
         self.assertIsNone(
             VERDICT.validate_gsc_evidence(
