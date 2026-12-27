@@ -14,8 +14,8 @@
 - **Ops PR #33**：已关闭，未合并；其 workspace portability / fail-closed 改动已纳入 PR #35。
 - **Ops PR #34**：Google AI Search 方法/知识卡校准，head `1868d4551ae028f39f04f77032773da1c1f217b0`，已 retarget 到 main；Python 3.12/3.13 Actions run `52069909312` 通过。
 - **Ops PR #35**：增长诊断工作区可移植性 + 实验污染检查远端 HEAD 新鲜度校验，head `ad9299118c597cc1b3a77e2d23b051497bcd20e0`；Python 3.12/3.13 完整 Ops CI run `52100648723` 通过。
-- **Ops PR #36**：已关闭，未合并；由 PR #37 取代。
-- **Ops PR #37**：GSC sitemap 重提脚本改为默认只读、显式 `--submit`，并严格核验目标 sitemap 的 Last read；head `544a5c00e1d43ec93b614911a1c9dc86e1747409`，Python 3.12/3.13 完整 Ops CI run `52100609763` 通过。没有实际提交 sitemap。
+- **Ops PR #36/#37**：已关闭，未合并；均由 PR #39 取代。
+- **Ops PR #39**：GSC sitemap 重提脚本默认只读、显式 `--submit`，按精确 URL token 核验目标 sitemap 的 Last read，避免 sitemap.xml / sitemap.xml.gz 前缀误匹配；head `6ef592956b11f6a2b4a3fa067f10a92f4445780f`，最新 head CI 待完成。前一版本 #37 的 Python 3.12/3.13 完整 Ops CI 已通过 run `52100609763`；没有实际提交 sitemap。
 - **Ops PR #38**：修正 GA4 诊断任务截止日期和 consent 验收标准，Draft。
 - PR #31/#32/#34/#35/#37/#38 均未合并；未执行网站部署、发布、D1/CRM 写入、外联或广告支出。
 
