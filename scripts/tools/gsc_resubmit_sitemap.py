@@ -61,7 +61,9 @@ def row_for_sitemap(rows_json, sitemap):
     target = (sitemap or "").strip().rstrip("/")
     for row in rows:
         value = str(row)
-        if target and target.rstrip("/") in value:
+        # GSC renders the sitemap URL as a distinct text token in the row.
+        # Substring matching would let sitemap.xml match sitemap.xml.gz.
+        if target and target in value.split():
             return value
     return ""
 
