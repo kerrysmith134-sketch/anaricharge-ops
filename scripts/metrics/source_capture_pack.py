@@ -39,6 +39,16 @@ def _sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def _has_symlink_component(path: Path) -> bool:
+    absolute = Path(os.path.abspath(path))
+    current = Path(absolute.anchor)
+    for part in absolute.parts[1:]:
+        current = current / part
+        if current.is_symlink():
+            return True
+    return False
+
+
 def _regular_file(path: Path) -> bool:
     try:
         return path.is_file() and not path.is_symlink()
@@ -58,7 +68,7 @@ def _safe_relative(value: Any) -> str:
 
 
 def _read_manifest(manifest_path: Path) -> tuple[bytes, dict[str, Any]]:
-    if not _regular_file(manifest_path):
+    if _has_symlink_component(manifest_path.parent) or not _regular_file(manifest_path):
         raise ValueError("manifest_must_be_regular_non_symlink_file")
     if manifest_path.stat().st_size > MAX_MANIFEST_BYTES:
         raise ValueError("source_manifest_exceeds_16_mib")
@@ -106,10 +116,12 @@ def build_pack(manifest_path: Path, artifact_root: Path, output_path: Path) -> d
     if output_path.exists() or output_path.is_symlink():
         raise ValueError("pack_output_already_exists")
     output_parent = output_path.parent
+    if _has_symlink_component(output_parent):
+        raise ValueError("pack_output_parent_must_not_contain_symlinks")
     output_parent.mkdir(parents=True, exist_ok=True)
-    if output_parent.is_symlink() or not output_parent.is_dir():
+    if _has_symlink_component(output_parent) or not output_parent.is_dir():
         raise ValueError("pack_output_parent_must_be_real_directory")
-    if artifact_root.is_symlink() or not artifact_root.is_dir():
+    if _has_symlink_component(artifact_root) or not artifact_root.is_dir():
         raise ValueError("artifact_root_must_be_real_directory")
 
     manifest_bytes, document = _read_manifest(manifest_path)
@@ -162,7 +174,7 @@ def build_pack(manifest_path: Path, artifact_root: Path, output_path: Path) -> d
 
 
 def verify_pack(pack_path: Path) -> dict[str, Any]:
-    if pack_path.is_symlink() or not pack_path.is_dir():
+    if _has_symlink_component(pack_path) or not pack_path.is_dir():
         raise ValueError("pack_root_must_be_real_directory")
     index_path = pack_path / INDEX_NAME
     if not _regular_file(index_path) or index_path.stat().st_size > MAX_INDEX_BYTES:
