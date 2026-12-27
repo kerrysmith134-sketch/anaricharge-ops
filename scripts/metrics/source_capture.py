@@ -64,7 +64,7 @@ def _valid_timestamp(value: Any) -> bool:
 
 
 def _safe_artifact(root: Path, relative: Any) -> Path | None:
-    if not isinstance(relative, str) or not relative or relative != relative.strip():
+    if not isinstance(relative, str) or not relative or relative != relative.strip() or "\\\\" in relative or "\\x00" in relative:
         return None
     rel = Path(relative)
     if rel.is_absolute() or any(part in {"", ".", ".."} for part in rel.parts):
