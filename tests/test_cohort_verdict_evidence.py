@@ -17,6 +17,7 @@ def valid_gsc():
         "method": {
             "data_state": "all",
             "property_tz": "America/Los_Angeles",
+            "pulled_at_property_tz": "2026-12-28T08:00:00-08:00",
             "scope": "overall",
             "search_type": "web",
             "first_incomplete_date": None,
@@ -96,6 +97,17 @@ class CohortVerdictEvidenceTests(unittest.TestCase):
             "valid ISO date",
             VERDICT.validate_gsc_evidence(data, "2026-12-13", "2026-12-26"),
         )
+
+    def test_rejects_missing_naive_or_early_pull_timestamp(self):
+        for timestamp in (None, "2026-12-28T08:00:00", "2026-12-27T08:00:00-08:00"):
+            with self.subTest(timestamp=timestamp):
+                data = valid_gsc()
+                data["method"]["pulled_at_property_tz"] = timestamp
+                self.assertIsNotNone(
+                    VERDICT.validate_gsc_evidence(
+                        data, "2026-12-13", "2026-12-26"
+                    )
+                )
 
     def test_directional_window_must_start_at_preregistered_start(self):
         data = valid_gsc()
