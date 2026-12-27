@@ -91,6 +91,11 @@ class CohortVerdictEvidenceTests(unittest.TestCase):
             "incomplete data",
             VERDICT.validate_gsc_evidence(data, "2026-12-13", "2026-12-26"),
         )
+        data["method"]["first_incomplete_date"] = "not-a-date"
+        self.assertIn(
+            "valid ISO date",
+            VERDICT.validate_gsc_evidence(data, "2026-12-13", "2026-12-26"),
+        )
 
     def test_directional_window_must_start_at_preregistered_start(self):
         data = valid_gsc()
