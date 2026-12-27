@@ -13,6 +13,7 @@ import hashlib
 import json
 import os
 import re
+import stat
 import sys
 from pathlib import Path
 from typing import Any
@@ -78,30 +79,65 @@ def _has_symlink_component(path: Path) -> bool:
     return False
 
 
-def _safe_artifact(root: Path, relative: Any) -> Path | None:
-    # The artifact root is part of the trust boundary too. Checking only
-    # descendants would allow a caller to redirect the entire root through a
-    # symlink and still pass the resolved-path containment test.
-    if _has_symlink_component(root) or not root.is_dir():
-        return None
+def _read_artifact(root: Path, relative: Any) -> bytes | None:
+    """Read a regular artifact through pinned directory descriptors.
+
+    Every path component is opened relative to an already-open directory with
+    O_NOFOLLOW. This avoids a check-then-open symlink swap between validation
+    and reading. Platforms without the required POSIX flags fail closed.
+    """
     if not isinstance(relative, str) or not relative or len(relative) > 512 or relative != relative.strip() or chr(92) in relative or chr(0) in relative:
         return None
     rel = Path(relative)
     if rel.is_absolute() or any(part in {"", ".", ".."} for part in rel.parts):
         return None
-    root_resolved = root.resolve()
-    candidate = root / rel
-    current = root
-    for part in rel.parts:
-        current = current / part
-        if current.is_symlink():
-            return None
-    try:
-        resolved = candidate.resolve(strict=True)
-        resolved.relative_to(root_resolved)
-    except (OSError, RuntimeError, ValueError):
+    if not hasattr(os, "O_NOFOLLOW") or not hasattr(os, "O_DIRECTORY"):
         return None
-    return resolved if resolved.is_file() else None
+
+    directory_flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+    file_flags = os.O_RDONLY | os.O_NOFOLLOW
+    directory_fd: int | None = None
+    opened_fds: list[int] = []
+    try:
+        absolute_root = Path(os.path.abspath(root))
+        directory_fd = os.open(absolute_root.anchor, directory_flags)
+        for part in absolute_root.parts[1:]:
+            next_fd = os.open(part, directory_flags, dir_fd=directory_fd)
+            opened_fds.append(next_fd)
+            directory_fd = next_fd
+
+        for part in rel.parts[:-1]:
+            next_fd = os.open(part, directory_flags, dir_fd=directory_fd)
+            opened_fds.append(next_fd)
+            directory_fd = next_fd
+
+        artifact_fd = os.open(rel.parts[-1], file_flags, dir_fd=directory_fd)
+        try:
+            metadata = os.fstat(artifact_fd)
+            if not stat.S_ISREG(metadata.st_mode) or metadata.st_size > MAX_BYTES:
+                return b"" if metadata.st_size > MAX_BYTES else None
+            chunks: list[bytes] = []
+            remaining = MAX_BYTES + 1
+            while remaining:
+                chunk = os.read(artifact_fd, min(1024 * 1024, remaining))
+                if not chunk:
+                    break
+                chunks.append(chunk)
+                remaining -= len(chunk)
+            raw = b"".join(chunks)
+            return raw if len(raw) <= MAX_BYTES else b""
+        finally:
+            os.close(artifact_fd)
+    except (OSError, ValueError, TypeError):
+        return None
+    finally:
+        for fd in reversed(opened_fds):
+            try:
+                os.close(fd)
+            except OSError:
+                pass
+        if directory_fd is not None and not opened_fds:
+            os.close(directory_fd)
 
 
 def validate_manifest(document: Any, artifact_root: Path) -> list[dict[str, str]]:
@@ -184,22 +220,14 @@ def validate_manifest(document: Any, artifact_root: Path) -> list[dict[str, str]
                 issue(path + ".artifact_path", "duplicate_artifact_path")
             else:
                 seen_artifact_paths.add(artifact_path)
-        artifact = _safe_artifact(artifact_root, artifact_path)
-        raw: bytes | None = None
-        if artifact is None:
+        raw = _read_artifact(artifact_root, artifact_path)
+        if raw is None:
             issue(path + ".artifact_path", "unsafe_or_missing_artifact")
-        else:
-            try:
-                if artifact.stat().st_size > MAX_BYTES:
-                    issue(path + ".byte_length", "artifact_exceeds_maximum_size")
-                else:
-                    with artifact.open("rb") as handle:
-                        raw = handle.read(MAX_BYTES + 1)
-                    if len(raw) > MAX_BYTES:
-                        issue(path + ".byte_length", "artifact_exceeds_maximum_size")
-                        raw = None
-            except OSError:
-                issue(path + ".artifact_path", "artifact_unreadable")
+        elif len(raw) == 0:
+            # Empty source artifacts are invalid; an oversized file is also
+            # represented by this sentinel so it cannot be hash-validated.
+            issue(path + ".byte_length", "artifact_empty_or_exceeds_maximum_size")
+            raw = None
         if raw is not None:
             if isinstance(length, int) and not isinstance(length, bool) and len(raw) != length:
                 issue(path + ".byte_length", "byte_length_mismatch")
