@@ -9,7 +9,7 @@
 | Measure | Result | Interpretation |
 |---|---:|---|
 | Candidate seeds | **28** | Within the 20–30 seed target |
-| Source records | **30** | Includes official procurement, company and public programme sources |
+| Source records | **31** | Includes official procurement, company and public programme sources |
 | Priority human-review queue | **8** | Proposed first set for business-owner review |
 | Human-verified dossiers | **0** | No evidence has been marked verified |
 | Mission v1 drafts | **0** | Correctly held until human verification and evidence archiving |
@@ -111,7 +111,7 @@ All 28 candidates currently have:
 - `verified_at = null`
 - `commercial_stage = unknown`
 
-The research now stores 15 short verbatim source excerpts with individual SHA-256 digests in `ops/research/senegal/source-excerpts/2026-12-19-excerpt-archive-v1.json`. **The digest scope is only the exact UTF-8 excerpt string, not the full source page.** It is a reproducible excerpt archive, not a full-page capture and not proof of factual accuracy. For each dossier approved for human review, a complete source capture or controlled evidence extract must still be frozen, timestamped in RFC3339, hashed and linked to the resolved legal entity. Grade C award/MoU records require primary-source corroboration. Only then may the business owner set `verified_by` / `verified_at`.
+The research stores 15 short verbatim source excerpts in `ops/research/senegal/source-excerpts/2026-12-19-excerpt-archive-v1.json` and 7 additional excerpts in `ops/research/senegal/source-excerpts/2026-12-27-excerpt-archive-v2.json` (22 total). Each record has an individual SHA-256 digest. **The digest scope is only the exact UTF-8 excerpt string, not the full source page.** These are reproducible excerpt archives, not full-page captures and not proof of factual accuracy. For each dossier approved for human review, a complete source capture or controlled evidence extract must still be frozen, timestamped in RFC3339, hashed and linked to the resolved legal entity. Grade C award/MoU records require primary-source corroboration. Only then may the business owner set `verified_by` / `verified_at`.
 
 No Mission drafts have been created. Once 5–8 dossiers pass human verification, create at most three `status: draft` Missions, with only research / account-qualification / opportunity-brief / email-draft tasks. Keep commercial stage `unknown` and the six qualification flags `null`. Run the Mission v1 validator against every draft. No `email_send`, CRM write, D1 write or provider action is included.
 
@@ -176,6 +176,41 @@ One additional ecosystem entity is recorded outside the eight-account review que
 - No new independent corroboration was found for Arco's self-reported beta metrics or for the actual ownership, OEM and power rating of its stations.
 
 ### Updated evidence ledger
-- 28 candidate seeds / 30 source records / 8 human-review dossiers / 0 human-verified dossiers / 0 Mission drafts.
+- 28 candidate seeds / 31 source records / 8 human-review dossiers / 0 human-verified dossiers / 0 Mission drafts.
 - 15 short excerpt strings are archived and SHA-256 hashed. Hash scope remains the exact excerpt only, not the full page. New excerpts are date-stamped 2026-12-19; no precise capture time was recorded for this second pass.
 - All candidate and dossier states remain `unverified`; `verified_by`, `verified_at` and `commercial_stage` remain null/unknown as required. No outreach, CRM/D1 write, public publishing, spend, website edit or provider execution occurred.
+
+
+## 10. Public-source revalidation — 2026-12-27
+
+This pass adds one official SENELEC source record (SEN-E31) and seven dated excerpt records. The candidate registry remains 28; no account was promoted to verified.
+
+### Revalidated account facts
+
+- **Arco Mobility (SEN-E05):** its public LinkedIn launch post is accessible. It self-reports six beta weeks, over 6,000 charging sessions, nearly 100,000 kWh, 200+ EVs and 180+ drivers, and says public charging is the next step. The post links `arco.sn` and `contact@arco.sn`; the website's `/bornes` page did not load in this research environment. This strengthens the CPO launch signal but remains self-reported; no station inventory, charger rating, ownership or public rollout date is verified.
+- **JIWO / CHARJE (SEN-E04):** the current official JIWO/CHARJE page confirms the platform positioning for businesses, institutions and municipalities, gives a Dakar address and public contacts including `charje@jiwo.sn`, `contact@jiwo.sn` and a public phone route. This is a more actionable public route than the archived snapshot alone, but does not prove installed base, charger ownership or buying authority.
+- **AGT E-MOTORS (SEN-E06):** the current official site positions Sen E-CHARGE as charger-network management for operators and lists fast charging, EVs, PV, EMS and BESS. It lists a Dakar address and public business contacts. These support an integrator / potential competitor / channel-partner classification; they do not establish a commissioned site inventory, power mix or hardware procurement.
+- **SENELEC (SEN-E31):** its official website exposes a `Guichet Unique / Département Grands Comptes` route for grid-connection inquiries, approval, work acceptance and commissioning. This is a public utility/project interface, not a charger purchase signal. The candidate remains a strategic utility / grid partner account.
+- **Senegal Green Mobility / CONECT (SEN-E07):** the current official site still displays a three-year charging-station deployment counter of `+0`. Keep it as a pre-deployment watchlist until a commissioned station is evidenced.
+- **LOXEA / CFAO (SEN-E08/E14):** the official CFAO 2024 announcement documents BYD EV sales/rental, charging-station installation and a TotalEnergies partnership; the current LOXEA network page lists three Senegal agencies and a BYD site. This supports channel presence, not current charger procurement authority.
+- **PAPS (SEN-E10/E25):** the official site confirms an operating logistics business and public Senegal contact route. The Bako van MoU remains supported by secondary reporting only; no official delivery, depot or charging requirement was found. DC suitability remains unknown; overnight AC may suffice.
+- **CETUD (SEN-E24):** the official PDF confirms the standards consultancy scope includes building and parking EV-charging prescriptions and training. The 13 November 2026 deadline is expired; this is a specifier/programme role, not an equipment tender.
+
+### Review-queue guidance
+
+Keep the eight dossiers unverified. For the first human review, prioritize:
+1. Arco Mobility — direct CPO launch, but validate station ownership, live locations, power and public opening.
+2. JIWO / CHARJE — clear local platform and public institutional/company route; establish who buys hardware and whether third-party OEM supply is accepted.
+3. AGT E-MOTORS — clear charging/energy portfolio; establish whether it is an integrator, competitor, reseller or actual hardware buyer.
+4. SENELEC — strategic utility and grid partner; map the asset owner and procurement route separately from the Guichet Unique.
+5. LOXEA / CFAO — channel/fleet route; identify who actually procures chargers today.
+
+Green Mobility, PAPS and CETUD remain watchlist/specifier/fleet hypotheses pending deployment, fleet and procurement evidence. Do not inflate the queue with expired tenders or public-sector influencers as if they were direct buyers.
+
+### Evidence state
+
+- Source registry: 31 records.
+- Excerpt archives: 15 records in v1 + 7 records in v2 = 22 excerpt records.
+- All SHA-256 values bind exact UTF-8 excerpt strings only.
+- Exact capture timestamp for this pass was not recorded; v2 records use `captured_at: null` and `captured_on: 2026-12-27`.
+- All 28 candidate statuses remain `unverified`; no `verified_by`, `verified_at`, commercial stage, Mission, CRM/D1 record or outbound action was created.
