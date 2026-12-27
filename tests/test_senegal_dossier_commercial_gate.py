@@ -43,7 +43,10 @@ class SenegalDossierCommercialGateTests(unittest.TestCase):
         pista = sources["SEN-E32"]
         self.assertEqual(pista["grade"], "A")
         self.assertEqual(pista["procurement_type"], "consulting_services_not_charger_hardware")
+        self.assertEqual(pista["deadline_metadata"], "2027-01-11T11:10:00-04:00")
         self.assertIn("deadline", pista["status"])
+        self.assertEqual(pista["deadline_amendment_signal"]["grade"], "C")
+        self.assertIn("formal corrigendum", pista["deadline_amendment_signal"]["limitation"])
         self.assertIn("SEN-E32", next(
             item for item in self.candidates["candidates"] if item["id"] == "SEN-002"
         )["source_ids"])
