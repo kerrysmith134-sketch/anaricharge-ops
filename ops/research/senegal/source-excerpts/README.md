@@ -38,3 +38,50 @@ The validator is read-only and performs no network access. It must be run agains
 - Do not store content where source terms, copyright, privacy, or data-handling rules prohibit retention. Prefer permitted official exports or response bodies; redact personal data where appropriate.
 - Keep the existing Senegal excerpt archives unchanged. Their excerpt-only hashes are not upgraded by this schema.
 - No Mission, CRM write, external contact, or pipeline qualification follows automatically from a valid capture. Human commercial review remains a separate gate.
+
+
+## Offline ingest adapter
+
+`scripts.metrics.source_capture_ingest` packages an operator-saved response/export. It is intentionally **not a crawler** and does not make network requests. The sidecar must preserve the original capture metadata; the adapter does not invent or attest to the truth of those values.
+
+Example sidecar:
+
+```json
+{
+  "pilot_id": "SEN-PUBLIC-DC-FAST-2026-12",
+  "capture_id": "CAP-SEN-E02-001",
+  "source_id": "SEN-E02",
+  "requested_url": "https://example.org/tender",
+  "final_url": "https://example.org/archive/tender",
+  "captured_at": "2026-12-27T10:00:00Z",
+  "http_status": 200,
+  "content_type": "text/plain; charset=utf-8",
+  "capture_method": "browser_saved_response",
+  "tool_name": "operator-browser-export",
+  "tool_version": "1.0",
+  "redirect_chain": [
+    "https://example.org/tender",
+    "https://example.org/archive/tender"
+  ],
+  "claims": [
+    {
+      "claim_id": "CLAIM-SEN-E02-PROCUREMENT",
+      "excerpt": "deployment of DC charging stations across 12 sites"
+    }
+  ]
+}
+```
+
+Run from the repository root:
+
+```bash
+python -m scripts.metrics.source_capture_ingest \
+  --source /path/to/saved-response.txt \
+  --metadata /path/to/capture-sidecar.json \
+  --artifact-root /path/to/evidence-root \
+  --manifest /path/to/manifest.json
+```
+
+The input must be a regular, non-symlink file of UTF-8 text no larger than 50 MiB. Claim excerpts are matched as exact UTF-8 byte sequences. If an excerpt occurs more than once, provide `occurrence_index` (zero-based) in that claim entry; otherwise ingest fails closed. The adapter calculates artifact and excerpt hashes, writes claim state as `pending`, and appends the capture to the manifest without overwriting prior evidence. Existing IDs, artifact paths, or claim IDs cannot be reused.
+
+The adapter validates the generated manifest before atomically replacing the manifest file. Keep the saved response and sidecar under the applicable source terms and privacy rules. The sidecar is operator-supplied provenance, not a cryptographically authenticated browser/network receipt; independently retain upstream export receipts when available.
