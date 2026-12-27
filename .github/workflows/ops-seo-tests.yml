@@ -30,6 +30,8 @@ on:
       - "scripts/metrics/test_mission_contract.py"
       - "scripts/metrics/source_capture.py"
       - "scripts/metrics/test_source_capture.py"
+      - "scripts/metrics/source_capture_ingest.py"
+      - "scripts/metrics/test_source_capture_ingest.py"
       - "ops/schema/source-capture-manifest.schema.json"
       - "ops/schema/mission.schema.json"
       - "tests/test_senegal_dossier_commercial_gate.py"
