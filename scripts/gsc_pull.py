@@ -4,6 +4,10 @@
 凭证只读引用 ANARICHARGE_GSC_OAUTH_FILE；未设置时使用仓库根目录 .secrets/gsc-oauth.json。不复制、不回写、不打印密钥。
 用法:
   python3 scripts/gsc_pull.py --start 2026-10-10 --end 2026-11-06 --out 08-execution/gsc-20261107.json
+  python3 scripts/gsc_pull.py --start 2026-11-01 --end 2026-11-30 --scope generativeAi --search-type web --out 08-execution/gsc-ai-202611.json
+
+generativeAi scope 只返回 AI 功能的 clicks / impressions / CTR，不提供 query 维度或平均排名；
+无匹配展示时 API 可合法返回空 rows。普通 overall 查询保持原有默认行为。
 """
 import argparse
 import datetime as dt
