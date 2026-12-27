@@ -72,6 +72,7 @@ jobs:
             scripts/metrics/mission_contract.py \
             scripts/metrics/source_capture.py \
             scripts/metrics/source_capture_ingest.py
+            scripts/metrics/source_capture_pack.py
       - name: Run regression tests
         run: |
           python -m unittest -v \
