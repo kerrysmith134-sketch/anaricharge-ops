@@ -92,6 +92,24 @@ class SourceCaptureReviewTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "reason_must_be_nonempty"):
             append_review(*bad)
 
+    def test_malformed_review_input_types_fail_with_value_error(self):
+        for index, value, error in (
+            (3, ["not-a-capture-id"], "invalid_capture_id"),
+            (4, ["not-a-claim-id"], "invalid_claim_id"),
+            (5, ["verified"], "decision_must_be_verified_or_rejected"),
+        ):
+            with self.subTest(index=index):
+                bad = list(self.args)
+                bad[index] = value
+                with self.assertRaisesRegex(ValueError, error):
+                    append_review(*bad)
+
+    def test_oversized_claim_id_is_rejected_before_lookup(self):
+        bad = list(self.args)
+        bad[4] = "x" * 161
+        with self.assertRaisesRegex(ValueError, "invalid_claim_id"):
+            append_review(*bad)
+
     def test_existing_lock_fails_closed_and_is_preserved(self):
         lock = self.ledger.with_name(self.ledger.name + ".lock")
         lock.write_text("operator-review-required", encoding="ascii")
