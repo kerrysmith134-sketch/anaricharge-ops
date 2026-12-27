@@ -47,6 +47,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--strict", action="store_true")
     a = ap.parse_args()
+    if not os.path.isdir(SITE):
+        print(f"  ⛔ 站点目录不存在：{SITE}；不能验证队列补丁")
+        return 2
     d = json.load(open(os.path.join(WS, "knowledge/cohorts/2026-12.json"), encoding="utf-8"))
     pages_all = d.get("pages") or []
     # 2026-12-06：excluded_pages 里的页是并行团队已改过的（old_title 必然不匹配）→ 跳过
