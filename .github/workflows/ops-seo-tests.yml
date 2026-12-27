@@ -26,10 +26,10 @@ on:
       - "scripts/ops/test_workflow_run.py"
       - "scripts/metrics/mission_contract.py"
       - "scripts/metrics/test_mission_contract.py"
-      - "ops/schema/mission.schema.json"
       - "scripts/metrics/source_capture.py"
       - "scripts/metrics/test_source_capture.py"
       - "ops/schema/source-capture-manifest.schema.json"
+      - "ops/schema/mission.schema.json"
       - "tests/test_senegal_dossier_commercial_gate.py"
       - "ops/research/senegal/2026-12-19-review-dossiers-v1.json"
       - ".github/workflows/ops-seo-tests.yml"
@@ -43,7 +43,7 @@ concurrency:
 
 jobs:
   regression:
-    name: Python ${{ matrix.python-version }} — growth + workflow + mission + source capture contracts
+    name: Python ${{ matrix.python-version }} — growth + workflow + mission contracts
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
