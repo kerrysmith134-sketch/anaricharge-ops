@@ -156,7 +156,7 @@ def _ingest_capture_locked(source_path: Path, metadata_path: Path, artifact_root
     if destination.exists() or destination.is_symlink():
         raise ValueError("artifact_already_exists")
     destination.parent.mkdir(parents=True, exist_ok=True)
-    if destination.parent.is_symlink():
+    if destination.parent.is_symlink() or not destination.parent.is_dir():
         raise ValueError("artifact_directory_must_not_be_symlinked")
 
     claim_rows = []
@@ -203,8 +203,17 @@ def _ingest_capture_locked(source_path: Path, metadata_path: Path, artifact_root
         document = {"schema_version": "1.1", "pilot_id": meta["pilot_id"], "captures": []}
 
     document["captures"].append(capture)
-    destination.write_bytes(raw)
+    artifact_fd = None
     try:
+        artifact_flags = os.O_CREAT | os.O_EXCL | os.O_WRONLY
+        if hasattr(os, "O_NOFOLLOW"):
+            artifact_flags |= os.O_NOFOLLOW
+        artifact_fd = os.open(destination, artifact_flags, 0o600)
+        with os.fdopen(artifact_fd, "wb") as artifact_handle:
+            artifact_fd = None
+            artifact_handle.write(raw)
+            artifact_handle.flush()
+            os.fsync(artifact_handle.fileno())
         issues = validate_manifest(document, artifact_root)
         if issues:
             raise ValueError("generated_manifest_failed_validation:" + ",".join(item["code"] for item in issues))
@@ -223,6 +232,8 @@ def _ingest_capture_locked(source_path: Path, metadata_path: Path, artifact_root
             if os.path.exists(temporary_name):
                 os.unlink(temporary_name)
     except Exception:
+        if artifact_fd is not None:
+            os.close(artifact_fd)
         destination.unlink(missing_ok=True)
         raise
 
