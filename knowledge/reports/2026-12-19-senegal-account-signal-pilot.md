@@ -111,7 +111,7 @@ All 28 candidates currently have:
 - `verified_at = null`
 - `commercial_stage = unknown`
 
-The research stores 15 short verbatim source excerpts in `ops/research/senegal/source-excerpts/2026-12-19-excerpt-archive-v1.json` and 7 additional excerpts in `ops/research/senegal/source-excerpts/2026-12-27-excerpt-archive-v2.json` (22 total). Each record has an individual SHA-256 digest. **The digest scope is only the exact UTF-8 excerpt string, not the full source page.** These are reproducible excerpt archives, not full-page captures and not proof of factual accuracy. For each dossier approved for human review, a complete source capture or controlled evidence extract must still be frozen, timestamped in RFC3339, hashed and linked to the resolved legal entity. Grade C award/MoU records require primary-source corroboration. Only then may the business owner set `verified_by` / `verified_at`.
+The research stores 15 short verbatim source excerpts in `ops/research/senegal/source-excerpts/2026-12-19-excerpt-archive-v1.json` and 8 additional excerpts in `ops/research/senegal/source-excerpts/2026-12-27-excerpt-archive-v2.json` (23 total). Each record has an individual SHA-256 digest. **The digest scope is only the exact UTF-8 excerpt string, not the full source page.** These are reproducible excerpt archives, not full-page captures and not proof of factual accuracy. For each dossier approved for human review, a complete source capture or controlled evidence extract must still be frozen, timestamped in RFC3339, hashed and linked to the resolved legal entity. Grade C award/MoU records require primary-source corroboration. Only then may the business owner set `verified_by` / `verified_at`.
 
 No Mission drafts have been created. Once 5–8 dossiers pass human verification, create at most three `status: draft` Missions, with only research / account-qualification / opportunity-brief / email-draft tasks. Keep commercial stage `unknown` and the six qualification flags `null`. Run the Mission v1 validator against every draft. No `email_send`, CRM write, D1 write or provider action is included.
 
@@ -183,7 +183,7 @@ One additional ecosystem entity is recorded outside the eight-account review que
 
 ## 10. Public-source revalidation — 2026-12-27
 
-This pass adds one official SENELEC source record (SEN-E31) and seven dated excerpt records. The candidate registry remains 28; no account was promoted to verified.
+This pass adds one official SENELEC source record (SEN-E31) and eight dated excerpt records. The candidate registry remains 28; no account was promoted to verified.
 
 ### Revalidated account facts
 
@@ -210,7 +210,7 @@ Green Mobility, PAPS and CETUD remain watchlist/specifier/fleet hypotheses pendi
 ### Evidence state
 
 - Source registry: 31 records.
-- Excerpt archives: 15 records in v1 + 7 records in v2 = 22 excerpt records.
+- Excerpt archives: 15 records in v1 + 8 records in v2 = 23 excerpt records.
 - All SHA-256 values bind exact UTF-8 excerpt strings only.
 - Exact capture timestamp for this pass was not recorded; v2 records use `captured_at: null` and `captured_on: 2026-12-27`.
 - All 28 candidate statuses remain `unverified`; no `verified_by`, `verified_at`, commercial stage, Mission, CRM/D1 record or outbound action was created.
