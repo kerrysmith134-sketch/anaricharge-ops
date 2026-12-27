@@ -3,7 +3,7 @@
   "pilot_id": "senegal-account-signal-pilot-v1",
   "captured_at": null,
   "captured_on": "2026-12-27",
-  "count": 7,
+  "count": 8,
   "records": [
     {
       "source_id": "SEN-E05",
@@ -109,6 +109,21 @@
       "hash_algorithm": "sha256",
       "hash_scope": "exact UTF-8 excerpt string only; not the complete source page",
       "excerpt_sha256": "111a2d75f8f3d0f7d181a349010ecb18050c2f95c4c94ec753ab575f3d4e8a4c"
+    },
+    {
+      "source_id": "SEN-E31",
+      "title": "SENELEC official Guichet Unique approval-response process",
+      "url": "https://www.senelec.sn/informations/guichet-unique/",
+      "grade": "A",
+      "excerpt": "Etude et réponse à une demande d'approbation en 7 jours.",
+      "capture_basis": "Verbatim excerpt from SENELEC's official Guichet Unique page, reviewed 2026-12-27.",
+      "fact_supported": "SENELEC states a seven-day study and response period for an approval request in its Guichet Unique process.",
+      "limitations": "This is the published process description, not a guaranteed SLA for every project; confirm current processing time and applicability directly with SENELEC.",
+      "captured_at": null,
+      "captured_on": "2026-12-27",
+      "hash_algorithm": "sha256",
+      "hash_scope": "exact UTF-8 excerpt string only; not the complete source page",
+      "excerpt_sha256": "e85350703bd388a8680bb7f88d075a9fc4595e97369eb018066091d7d169bd84"
     }
   ],
   "last_updated_on": "2026-12-27",
