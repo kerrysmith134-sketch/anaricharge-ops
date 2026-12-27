@@ -9,7 +9,7 @@
 - **官网 canonical contact**：当前网站 main 的 `site/data/company-facts.json`（version `2026-11-22`）列出 `kerry@anaricharge.com`；Ops `AGENTS.md` 中的 `sales@anarienergy.com` 未得到当前 canonical facts 佐证，标记为 `not_verified`，在负责人确认前不得用于新外联。
 - **Website PR #56**：已于 2026-12-15 合并；旧附录中“Draft/open、未合并”的说法已过期。
 - **Website PR #63**：Draft，head `7ef5a7d4f82131b8ebd07aeb35d4cd8331e17f36`，未合并、未部署。用户报告该 head 的 Ubuntu/macOS Worker 专项测试 43/43 通过；GitHub Site Gates / Browser Audit 仍因 runner 未分配（runner_id=0、steps=[]、日志 BlobNotFound）而没有真实运行；Cloudflare 对应 head 的生产构建证据仍未核实。
-- **Ops PR #21**：Draft，塞内加尔 28 个候选 / 30 个来源 / 8 个 dossier；0 人工核验、0 Mission。15 条 excerpt-only SHA-256 记录；完整来源页归档仍未完成。
+- **Ops PR #21**：Draft，塞内加尔 28 个候选 / 31 个来源 / 8 个 dossier；0 人工核验、0 Mission。22 条 excerpt-only SHA-256 记录（v1 15 + v2 7）；完整来源页归档仍未完成。
 - **Ops PR #22**：Draft，增长恢复任务报告与外部算法研究。
 - **Ops PR #31**：Draft，growth trend workspace portability；最新 branch head `87b2bd52a4c44bdf1437f5940b8d71cef777b779`，Python 3.12/3.13 Actions run `52069723381` 通过。
 - **Ops PR #32**：Draft，GSC generative-AI scope 报告；最新 branch head `ff71b1355e25c0334dc8564c44816b89fb506c34`，Python 3.12/3.13 Actions run `52069727639` 通过；尚未执行认证 GSC API 拉取。
