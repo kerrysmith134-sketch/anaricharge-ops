@@ -67,3 +67,24 @@ ANARI 现状（对照 `knowledge/cards` 与 `north_star`）：
 | 被引次数 | `geo_audit` 20 条目标问题中出现的次数 | 从 1 → ≥3（30 天） |
 | 归因正确率 | 被引时是否点名 ANARI + 正确型号 | 100% |
 | 品牌搜索量 | GSC 品牌词展示 | 观察趋势，不设硬目标 |
+
+
+## 2026-12-27 官方 Google 指引校准（优先于旧版 GEO 战术）
+
+Google Search Central 于 2026-12-02 更新的生成式 AI 搜索指引明确说明：AI Overviews / AI Mode 建立在核心 Search 排名与质量系统之上，并使用 RAG 与 query fan-out。应把以下边界应用到本方法及引用它的 GEO 技能：
+
+1. **不把 llms.txt 当作 Google 搜索杠杆。** Google Search 不使用 `llms.txt` 作为收录、排名或 AI 引用信号。它是否对其他引擎有用必须逐引擎验证，不能泛化为 Google 结论。
+2. **不做人工微切块。** 内容应按用户任务组织成清晰、易读、能独立理解的章节；这与为了模型而强制拆成短块不是一回事。不要把 chunk 数量、固定 H2 数或首 200 字模板当成 Google 规则。
+3. **不做 AI-only rewrite 或特殊 schema 堆叠。** 现有结构化数据只按搜索结果功能和数据语义使用；不得声称它能保证 AI Overview/AI Mode 引用。
+4. **把原创专家证据放在中心。** 优先真实、准确、最新、非商品化的经验与资料；对 AnariCharge，应以经批准的 DC 充电设备规格、工程约束、调试/运维证据和可核验项目结果为内容资产，不能虚构客户或性能数据。
+5. **技术资格仍是前提，不是保证。** 页面必须可抓取、可索引、可生成合格摘要并有良好页面体验；满足条件不等于保证被 AI 引用。
+6. **度量分层。** Google Search Console generative-AI scope 是 overall 的子集，单独报告，不与 overall 相加；当前 Search Analytics API 的 generative-AI 查询不提供 query 维度或平均排名。Bing AI Performance 的 citation activity 是抽样/聚合的引用观测，不是排名、流量或询盘。
+
+**停止使用的过度表述：** “llms.txt 对 Google 高可控”“微切块提高 Google AI 引用”“每个 H2 必须有结论句”“AI 引用可直接转化为流量”。这些只能在特定引擎/实验有可复核证据时作为局部假设，不能写成通用规则。
+
+来源：
+- Google Search generative AI optimization guide（更新 2026-12-02）：https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+- Google December 2026 core update（2026-12-02 至 2026-12-18）：https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X
+- Google January 2027 core update preannouncement（2026-12-16，计划 2027 年 1 月发布）：https://status.search.google.com/incidents/fU879N8NogSGvAqh2dqp
+- Bing AI Performance methodology：https://www.bing.com/webmasters/help/ai-performance-9f8e7d6c
+
