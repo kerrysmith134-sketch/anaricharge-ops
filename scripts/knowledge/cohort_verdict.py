@@ -237,7 +237,7 @@ def main():
         _wen = (c.get("window") or {}).get("window_end")
         if _wst and _wen:
             _cc_result = _sp2.run(
-                ["python3", "scripts/knowledge/cohort_contamination_check.py",
+                ["python3", os.path.join(SCRIPT_DIR, "knowledge/cohort_contamination_check.py"),
                  "--since", _wst, "--until", _wen],
                 cwd=WS, capture_output=True, text=True, timeout=180,
             )
@@ -271,7 +271,7 @@ def main():
     try:
         import subprocess as _sp
         _ea_result = _sp.run(
-            ["python3", "scripts/knowledge/execution_audit.py"],
+            ["python3", os.path.join(SCRIPT_DIR, "knowledge/execution_audit.py")],
             cwd=WS, capture_output=True, text=True, timeout=180,
         )
         _ea = (_ea_result.stdout or "") + (_ea_result.stderr or "")
