@@ -146,9 +146,7 @@
       "ev_charging_evidence": "No EV charger installation or CPO project evidence found in the reviewed official site.",
       "evidence_status": "unverified",
       "source_urls": [
-        "https://www.sodersarl.com/",
-        "https://www.sodersarl.com/solutions",
-        "https://www.sodersarl.com/solaire"
+        "https://www.sodersarl.com/"
       ],
       "next_step": "Human-check EV charging references, charger/OCPP integration, BESS/PCS experience, grid studies, 24/7 SLA and whether SODER will integrate third-party DC chargers."
     }
