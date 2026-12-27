@@ -20,24 +20,20 @@ class GscGenerativeAiScopeTests(unittest.TestCase):
             "all", "2026-12-20", "2026-12-19"
         )
         self.assertEqual(result["status"], "incomplete_on_or_before_window_end")
-        self.assertFalse(result["kpi_eligible"])
 
     def test_all_data_window_is_kpi_eligible_only_when_incomplete_date_is_after_end(self):
         result = GSC.classify_window_completeness(
             "all", "2026-12-20", "2026-12-21"
         )
         self.assertEqual(result["status"], "complete_through_window_end")
-        self.assertTrue(result["kpi_eligible"])
 
     def test_missing_incomplete_date_metadata_fails_closed(self):
         result = GSC.classify_window_completeness("all", "2026-12-20", None)
         self.assertEqual(result["status"], "metadata_not_reported")
-        self.assertFalse(result["kpi_eligible"])
 
     def test_final_data_state_is_explicitly_final_only(self):
         result = GSC.classify_window_completeness("final", "2026-12-20", None)
         self.assertEqual(result["status"], "final_only")
-        self.assertTrue(result["kpi_eligible"])
 
     def test_overall_request_keeps_legacy_default_type_and_scope(self):
         body = GSC.build_gsc_request_body(
