@@ -83,11 +83,17 @@ def validate_gsc_evidence(data, expected_start, expected_end, directional=False)
             f"received {start}~{end}"
         )
     first_incomplete = method.get("first_incomplete_date")
-    if first_incomplete and first_incomplete <= end:
-        return (
-            f"GSC contains incomplete data from {first_incomplete}, "
-            f"which overlaps the requested end date {end}"
-        )
+    if first_incomplete:
+        try:
+            first_incomplete_date = dt.date.fromisoformat(first_incomplete)
+            requested_end_date = dt.date.fromisoformat(end)
+        except (TypeError, ValueError):
+            return "GSC first_incomplete_date is not a valid ISO date"
+        if first_incomplete_date <= requested_end_date:
+            return (
+                f"GSC contains incomplete data from {first_incomplete}, "
+                f"which overlaps the requested end date {end}"
+            )
     return None
 
 
