@@ -18,7 +18,12 @@
 """
 import argparse, html, json, os, re, sys
 
-WS = "/Users/kerrychu/anari-charge-website"
+SCRIPT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, SCRIPT_DIR)
+from workspace_config import resolve_workspace  # noqa: E402
+
+WS = str(resolve_workspace())
 SITE = os.path.join(WS, "06-site/anari-new-site/site")
 TITLE_MIN, TITLE_MAX = 47, 60   # 站点 tests/site.test.js 实际要求 47–60（不是 30–60）
 META_MIN, META_MAX = 140, 160
