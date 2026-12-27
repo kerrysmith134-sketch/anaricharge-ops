@@ -46,7 +46,7 @@ class SenegalDossierCommercialGateTests(unittest.TestCase):
         self.assertEqual(pista["deadline_metadata"], "2027-01-11T11:10:00-04:00")
         self.assertIn("deadline", pista["status"])
         self.assertEqual(pista["deadline_amendment_signal"]["grade"], "C")
-        self.assertIn("formal corrigendum", pista["deadline_amendment_signal"]["limitation"])
+        self.assertIn("signed corrigendum", pista["deadline_amendment_signal"]["limitation"].lower())
         self.assertIn("SEN-E32", next(
             item for item in self.candidates["candidates"] if item["id"] == "SEN-002"
         )["source_ids"])
@@ -77,7 +77,7 @@ class SenegalDossierCommercialGateTests(unittest.TestCase):
             by_id["SEN-002"]["commercial_qualification_gate"]["hardware_purchase_signal"],
             "expired_hardware_tender_plus_consultancy_not_current_hardware_buy",
         )
-        self.assertIn("deadline", by_id["SEN-002"]["primary_unknowns"][0].lower())
+        self.assertIn("close timestamp", by_id["SEN-002"]["primary_unknowns"][0].lower())
 
 
 if __name__ == "__main__":
