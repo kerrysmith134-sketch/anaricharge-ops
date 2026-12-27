@@ -125,6 +125,31 @@ class SourceCaptureReviewTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "review_ledger_parent_must_be_real_directory"):
             append_review(*bad)
 
+    def test_verifier_rejects_symlinked_ledger_parent(self):
+        append_review(*self.args)
+        real_parent = self.root / "real-ledger-dir"
+        real_parent.mkdir()
+        target = real_parent / "reviews.jsonl"
+        target.write_bytes(self.ledger.read_bytes())
+        link_parent = self.root / "linked-ledger-dir"
+        link_parent.symlink_to(real_parent, target_is_directory=True)
+        with self.assertRaisesRegex(ValueError, "review_ledger_path_must_not_contain_symlinks"):
+            verify_ledger(self.manifest, self.artifact_root, link_parent / "reviews.jsonl")
+
+    def test_verifier_rejects_overlong_event_id(self):
+        append_review(*self.args)
+        event = json.loads(self.ledger.read_text(encoding="utf-8"))
+        event["event_id"] = "x" * 65
+        unsigned = dict(event)
+        unsigned.pop("event_hash")
+        import hashlib
+        event["event_hash"] = hashlib.sha256(
+            json.dumps(unsigned, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+        ).hexdigest()
+        self.ledger.write_text(json.dumps(event) + "\\n", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "duplicate_or_invalid_review_event_id"):
+            verify_ledger(self.manifest, self.artifact_root, self.ledger)
+
     def test_review_ledger_chain_is_verified_across_multiple_claims(self):
         append_review(*self.args)
         append_review(
