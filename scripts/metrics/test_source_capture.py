@@ -181,6 +181,37 @@ class SourceCaptureTests(unittest.TestCase):
         self.claim["reviewer_id"] = "reviewer-01"
         self.assertIn("pending_claim_must_not_have_review_identity", self.codes())
 
+    def test_manifest_string_lengths_match_schema_bounds(self):
+        cases = [
+            ("pilot_id", "p" * 129, "invalid_pilot_id"),
+            ("source_id", "s" * 129, "invalid_source_id"),
+            ("content_type", "x" * 257, "invalid_content_type"),
+            ("artifact_path", "a" * 513, "unsafe_or_missing_artifact"),
+        ]
+        for field, value, expected in cases:
+            with self.subTest(field=field):
+                original = self.document["pilot_id"] if field == "pilot_id" else self.row[field]
+                if field == "pilot_id":
+                    self.document[field] = value
+                else:
+                    self.row[field] = value
+                self.assertIn(expected, self.codes())
+                if field == "pilot_id":
+                    self.document[field] = original
+                else:
+                    self.row[field] = original
+
+    def test_claim_and_reviewer_identifiers_respect_schema_max_lengths(self):
+        self.claim["claim_id"] = "c" * 161
+        self.assertIn("invalid_claim_id", self.codes())
+        self.claim["claim_id"] = "CLAIM-SEN-E02-SPEC"
+        self.claim.update({
+            "review_status": "verified",
+            "reviewer_id": "r" * 257,
+            "reviewed_at": "2026-12-27T10:30:00Z",
+        })
+        self.assertIn("review_decision_requires_reviewer_and_timestamp", self.codes())
+
 
 if __name__ == "__main__":
     unittest.main()
