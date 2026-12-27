@@ -83,6 +83,7 @@ jobs:
           python -m py_compile \
             scripts/preflight_daily.py \
             scripts/gsc_pull.py \
+            scripts/gsc_pull.py \
             scripts/metrics/growth_trend.py \
             scripts/ops/workflow_run.py \
             scripts/metrics/brevo_crm.py \
