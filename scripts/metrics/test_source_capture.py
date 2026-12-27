@@ -96,6 +96,20 @@ class SourceCaptureTests(unittest.TestCase):
         self.document["captures"].append(dict(self.row))
         self.assertIn("duplicate_capture_id", self.codes())
 
+    def test_duplicate_artifact_path_is_rejected(self):
+        duplicate = dict(self.row)
+        duplicate["capture_id"] = "CAP-SEN-E02-002"
+        self.document["captures"].append(duplicate)
+        self.assertIn("duplicate_artifact_path", self.codes())
+
+    def test_redirect_chain_must_match_requested_and_final_urls(self):
+        self.row["redirect_chain"] = ["https://example.org/other", self.row["final_url"]]
+        self.assertIn("redirect_endpoints_mismatch", self.codes())
+
+    def test_missing_redirect_chain_is_rejected_when_urls_differ(self):
+        self.row["redirect_chain"] = []
+        self.assertIn("missing_redirect_chain", self.codes())
+
     def test_urls_with_whitespace_or_invalid_ports_are_rejected(self):
         for value in ("https://example.org/a b", "https://example.org:bad/tender"):
             with self.subTest(value=value):
