@@ -98,6 +98,25 @@ class SourceCapturePackTests(unittest.TestCase):
         self.assertTrue(lock.exists())
         self.assertFalse(self.pack_a.exists())
 
+    def test_symlinked_artifact_root_parent_is_rejected(self):
+        link = self.root / "artifact-parent-link"
+        link.symlink_to(self.root, target_is_directory=True)
+        with self.assertRaisesRegex(ValueError, "artifact_root_must_be_real_directory"):
+            build_pack(self.manifest, link / "artifacts", self.pack_a)
+
+    def test_symlinked_output_parent_is_rejected(self):
+        link = self.root / "output-parent-link"
+        link.symlink_to(self.root, target_is_directory=True)
+        with self.assertRaisesRegex(ValueError, "pack_output_parent_must_not_contain_symlinks"):
+            build_pack(self.manifest, self.artifact_root, link / "pack-a")
+        self.assertFalse(self.pack_a.exists())
+
+    def test_symlinked_manifest_parent_is_rejected(self):
+        link = self.root / "manifest-parent-link"
+        link.symlink_to(self.root, target_is_directory=True)
+        with self.assertRaisesRegex(ValueError, "manifest_must_be_regular_non_symlink_file"):
+            build_pack(link / "manifest.json", self.artifact_root, self.pack_a)
+
     def test_oversized_source_manifest_is_rejected_before_json_parse(self):
         oversized = self.root / "oversized-manifest.json"
         with oversized.open("wb") as handle:
