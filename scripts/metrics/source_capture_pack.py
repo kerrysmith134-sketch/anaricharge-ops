@@ -215,7 +215,9 @@ def verify_pack(pack_path: Path) -> dict[str, Any]:
                 raise ValueError("pack_contains_symlink")
         for filename in files:
             child = root_path / filename
-            if child.is_symlink() or not child.is_file():
+            if child.is_symlink():
+                raise ValueError("pack_contains_symlink")
+            if not child.is_file():
                 raise ValueError("pack_contains_nonregular_file")
             actual.add(child.relative_to(pack_path).as_posix())
     if actual != expected:
