@@ -87,15 +87,14 @@ def validate_gsc_scope(scope, search_type):
 def classify_window_completeness(data_state, end_date, first_incomplete_date):
     """Fail closed when an all-data window may include unfinalized GSC dates."""
     if data_state == "final":
-        return {"status": "final_only", "kpi_eligible": True}
+        return {"status": "final_only"}
     if not first_incomplete_date:
-        return {"status": "metadata_not_reported", "kpi_eligible": False}
+        return {"status": "metadata_not_reported"}
     if first_incomplete_date <= end_date:
         return {
             "status": "incomplete_on_or_before_window_end",
-            "kpi_eligible": False,
         }
-    return {"status": "complete_through_window_end", "kpi_eligible": True}
+    return {"status": "complete_through_window_end"}
 
 
 def gsc(dimensions, start, end, row_limit=1000, at=None, filters=None, data_state="all",
