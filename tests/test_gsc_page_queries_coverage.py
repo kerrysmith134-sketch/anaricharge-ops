@@ -45,6 +45,25 @@ class GscPageQueryCoverageTests(unittest.TestCase):
             "avg_position_weighted", GSC_PAGES.gsc_pull.totals(rows)
         )
 
+    def test_gsc_window_finality_fails_closed_for_incomplete_or_missing_metadata(self):
+        classify = GSC_PAGES.gsc_pull.classify_window_completeness
+        self.assertEqual(
+            classify("all", "2026-12-20", "2026-12-19")["status"],
+            "incomplete_on_or_before_window_end",
+        )
+        self.assertEqual(
+            classify("all", "2026-12-20", None)["status"],
+            "metadata_not_reported",
+        )
+        self.assertEqual(
+            classify("all", "2026-12-20", "2026-12-21")["status"],
+            "complete_through_window_end",
+        )
+        self.assertEqual(
+            classify("final", "2026-12-20", None)["status"],
+            "final_only",
+        )
+
     def test_refresh_supports_relative_output_filename(self):
         with tempfile.TemporaryDirectory() as root:
             old_cwd = os.getcwd()
