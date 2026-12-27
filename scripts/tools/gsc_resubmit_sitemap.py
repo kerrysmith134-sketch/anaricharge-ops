@@ -13,13 +13,16 @@ requestIndexing 要 11 天）。W13 已证实：GSC 重提 sitemap 后 Google �
 用法：
   python3 scripts/tools/gsc_resubmit_sitemap.py                # 提交 https://www.anaricharge.com/sitemap.xml
   python3 scripts/tools/gsc_resubmit_sitemap.py --wait 120     # 最多等 120 秒看 Last read 是否更新
-退出码：0 提交成功且（若等到）Last read 更新 / 1 失败
+默认只读。只有显式传入 --submit 才会提交；退出码 0 仅表示目标 sitemap 的 Last read 日期确实发生变化，2 表示已提交但未能核实，1 表示失败。
 """
 import argparse
 import datetime
 import os
 import sys
 import time
+from zoneinfo import ZoneInfo
+
+PROPERTY_TZ = ZoneInfo("America/Los_Angeles")
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gsc_request_indexing as g  # 复用 call / ev / js / activate_chrome
@@ -40,6 +43,41 @@ def rows_text():
     return t or "[]"
 
 
+def property_today(now=None):
+    """Use the Search Console property's timezone, not the operator host timezone."""
+    now = now or datetime.datetime.now(PROPERTY_TZ)
+    return now.astimezone(PROPERTY_TZ).date()
+
+
+def row_for_sitemap(rows_json, sitemap):
+    """Return the exact sitemap row from the UI's JSON-encoded row list."""
+    try:
+        rows = json.loads(rows_json or "[]")
+    except (TypeError, ValueError):
+        return ""
+    if not isinstance(rows, list):
+        return ""
+    target = (sitemap or "").strip().rstrip("/")
+    for row in rows:
+        value = str(row)
+        if target and target.rstrip("/") in value:
+            return value
+    return ""
+
+
+def classify_submission(before, after, body, sitemap, today_str):
+    """Only a changed Last read value on the requested sitemap proves re-fetch."""
+    before_row = row_for_sitemap(before, sitemap)
+    after_row = row_for_sitemap(after, sitemap)
+    if today_str in after_row and today_str not in before_row:
+        return "last_read_updated"
+    if today_str in before_row and today_str in after_row:
+        return "last_read_already_today"
+    if "already submitted" in (body or "").lower():
+        return "submission_accepted_unverified"
+    return "unknown"
+
+
 def wait_input(timeout=60):
     end = time.time() + timeout
     while time.time() < end:
@@ -58,7 +96,10 @@ def main():
     ap.add_argument("--sitemap", default="https://www.anaricharge.com/sitemap.xml")
     ap.add_argument("--wait", type=int, default=90, help="等 Last read 更新的最长秒数")
     ap.add_argument("--verify-only", action="store_true", help="只读：打印 sitemap 行（Last read / Status / Discovered），不提交")
+    ap.add_argument("--submit", action="store_true", help="明确授权：向 Google Search Console 提交 sitemap")
     a = ap.parse_args()
+    if a.verify_only and a.submit:
+        ap.error("--verify-only and --submit cannot be used together")
 
     g.activate_chrome()
     try:
@@ -71,8 +112,8 @@ def main():
 
     before = rows_text()
     print("提交前：", before[:300])
-    if a.verify_only:
-        print("（--verify-only：不提交）")
+    if not a.submit:
+        print("（只读模式：未提交。需要明确操作时才传入 --submit。）")
         return 0
 
     # 填 URL（GSC 接受相对路径或完整 URL；用完整 URL 与已有行一致）
@@ -87,7 +128,7 @@ def main():
         return 1
 
     # 等 Google 接收：先看是否出现成功提示/列表变化，再看 Last read 是否变成今天
-    today = datetime.date.today()
+    today = property_today()
     months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
     today_str = "%s %d, %d" % (months[today.month - 1], today.day, today.year)
     status, waited = "unknown", 0
@@ -97,19 +138,15 @@ def main():
         waited += 6
         txt = g.js("""({txt:(document.body.innerText||'').slice(0,1500)})""") or {}
         body = txt.get("txt") or ""
-        if "/sitemap already submitted/i.test(body)" or "already submitted" in body.lower():
-            cur = rows_text()
-            print("Google 提示 sitemap 已存在（会重新抓取）。等待 Last read…")
+        if "already submitted" in body.lower():
+            print("Google 提示 sitemap 已存在；继续等待目标 sitemap 的 Last read 变化。")
         cur = rows_text()
-        if today_str in cur:
-            status = "last_read_updated"
+        status = classify_submission(before, cur, body, a.sitemap, today_str)
+        if status == "last_read_updated":
             break
-        if "success" in body.lower() and waited >= 12:
-            status = "submitted_success_text"
     cur = rows_text()
     print("提交后：", cur[:400])
-    if today_str in cur:
-        status = "last_read_updated"
+    status = classify_submission(before, cur, body, a.sitemap, today_str)
 
     shot = os.path.join(OUT, "sitemap-resubmit-%s.jpg" % today.isoformat())
     try:
@@ -129,7 +166,12 @@ def main():
         g.call("close_tab", {}, timeout=20)
     except Exception:  # noqa: BLE001
         pass
-    return 0 if status != "unknown" else 1
+    if status == "last_read_updated":
+        return 0
+    if status in ("last_read_already_today", "submission_accepted_unverified"):
+        print("⚠️ 提交可能已被接受，但目标 sitemap 的 Last read 未证明发生变化；需人工复核。")
+        return 2
+    return 1
 
 
 if __name__ == "__main__":
