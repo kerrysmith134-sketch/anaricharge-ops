@@ -11,6 +11,7 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -67,7 +68,22 @@ def _valid_timestamp(value: Any) -> bool:
         return False
 
 
+def _has_symlink_component(path: Path) -> bool:
+    absolute = Path(os.path.abspath(path))
+    current = Path(absolute.anchor)
+    for part in absolute.parts[1:]:
+        current = current / part
+        if current.is_symlink():
+            return True
+    return False
+
+
 def _safe_artifact(root: Path, relative: Any) -> Path | None:
+    # The artifact root is part of the trust boundary too. Checking only
+    # descendants would allow a caller to redirect the entire root through a
+    # symlink and still pass the resolved-path containment test.
+    if _has_symlink_component(root) or not root.is_dir():
+        return None
     if not isinstance(relative, str) or not relative or len(relative) > 512 or relative != relative.strip() or chr(92) in relative or chr(0) in relative:
         return None
     rel = Path(relative)
