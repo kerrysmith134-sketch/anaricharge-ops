@@ -21,6 +21,21 @@ export ANARI_WEBSITE_WORKSPACE="/absolute/path/to/anari-workspace"
 
 污染检查会核对 origin 仓库、完整 Git 历史和干净工作树；缺任一项都会返回 UNKNOWN，不会报告“0 个污染提交”。
 
+## 0.1 生成八周网站增长趋势基线
+
+在 Ops PR #31 的 workspace-portable 代码进入工作区后，先运行：
+
+```bash
+python3 scripts/metrics/growth_trend.py --weeks 8 --json
+```
+
+输出：
+- `08-execution/tech/trend/growth-trend.md`
+- `08-execution/tech/trend/growth-trend.json`
+- `ops/page-age.json`（页面年龄缓存）
+
+该流程拉取完整周 GSC 快照并读取站点 Git 变更、实验 hold 与 R16 freeze；它不修改网站内容。它会写入上述 Ops 本地诊断产物。若 OAuth、工作区或任一数据窗口校验失败，必须保留失败状态，不得手工补造数据。报告重点检查展示损失、点击损失、平均排名、页面/查询覆盖、页面年龄和窗口内站点变更；不要只看全站 CTR。
+
 ## 1. 拉取只读 GSC 数据
 
 在判定日 2026-12-28 拉取预注册的精确窗口：
