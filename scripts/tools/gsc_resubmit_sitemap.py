@@ -12,7 +12,6 @@ requestIndexing 要 11 天）。W13 已证实：GSC 重提 sitemap 后 Google �
 
 用法：
   python3 scripts/tools/gsc_resubmit_sitemap.py                # 只读检查，不提交
-  python3 scripts/tools/gsc_resubmit_sitemap.py --wait 120     # 只读检查（等待参数仅用于提交后的验证）
   python3 scripts/tools/gsc_resubmit_sitemap.py --submit --wait 120  # 明确提交并最多等待 120 秒验证
 默认只读。只有显式传入 --submit 才会提交；退出码 0 仅表示目标 sitemap 的 Last read 日期确实发生变化，2 表示已提交但未能核实，1 表示失败。
 """
