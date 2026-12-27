@@ -129,3 +129,15 @@ New official-source research is recorded in `knowledge/reports/2026-12-27-google
 - Ops PR #34 latest head `1868d4551ae028f39f04f77032773da1c1f217b0` passed Python 3.12/3.13 full regression (Actions run `52069909312`); PR remains Draft.
 - The archived `geo-ai-visibility` snapshot is `knowledge/snapshots/skills/2026-12-06/geo-ai-visibility/SKILL.md`, Git blob SHA `b30d93fcaf56550af5addd2d8d8c8bc8413b08a7`. This is not proof of the runtime copy.
 - The repository's current Git tree has no `.agents/skills/` directory. Runtime path/hash/loader receipt for `geo-ai-visibility`, `cm-llms-txt` and `cm-aeo-geo-optimizer` is therefore `not_verified`; no runtime skill file was changed. A proposal is recorded in `knowledge/proposals/2026-12-27-geo-ai-visibility-skill-overlay.md`.
+
+
+## Website technical source audit — 2026-12-27
+
+Read-only audit of website main `8fde47d0dd628c90fcc3020d2450d61ff309177b` is recorded in `knowledge/reports/2026-12-27-site-technical-source-audit.md`.
+
+- Sitemap has 313 unique URLs; all 313 map to tracked source files.
+- 861 hreflang links were checked; no missing targets or non-reciprocal pairs.
+- Main commercial pages checked have self-canonicals and index/follow; the `/lp/turnkey-cpo/` noindex landing page is correctly absent from the sitemap.
+- Robots policy allows search/retrieval crawlers and blocks the listed training crawlers.
+- No obvious source-level sitemap/hreflang/robots/canonical blocker was found. This is not proof of production parity or Google indexing.
+- The website canonical contact in `site/data/company-facts.json` is `kerry@anaricharge.com`; legacy `sales@anarienergy.com` in Ops `AGENTS.md` remains `not_verified` and should not be used for outbound until confirmed.
