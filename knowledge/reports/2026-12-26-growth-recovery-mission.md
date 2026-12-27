@@ -87,12 +87,12 @@
 
 ## Post-review correction — 2026-12-27
 
-This addendum supersedes the runtime-logging statement above where it describes the current main branch. The original statement is retained as a snapshot of the 2026-12-26 review, not as the current code state.
+The original runtime-logging statement above was **accurate for the 2026-12-26 daily run time** (06:47:30Z). Ops PR #27, which introduced `--skills` and `--methods`, merged later that day at 11:10:56Z. The following describes the current main state and must not be retroactively applied to the earlier run.
 
-- Current Ops `main` `scripts/metrics/run_log.py` (blob `2f7769b6d953e7e4b1211be8ae14c9eac68eccb4`) **does expose `--skills` and `--methods`** in addition to `--cards`.
+- Current Ops `main` `scripts/metrics/run_log.py` (blob `2f7769b6d953e7e4b1211be8ae14c9eac68eccb4`) exposes `--skills` and `--methods` in addition to `--cards`.
 - The implementation includes `resolve_skill_file_evidence()` and `resolve_method_file_evidence()`; it records evidence for runtime `.agents/skills/<skill>/SKILL.md` and `knowledge/methods/*` inputs. Method paths are constrained beneath `knowledge/methods`; skill resolution supports an explicit `ANARI_SKILLS_ROOT`.
 - This is a source-capability attestation only. It does **not** prove that the scheduled agent actually loaded a given skill or method on a particular run. For that, inspect the exact run record and require a resolved path, SHA-256, status and method evidence. Missing files must remain `skill_unavailable / not_verified`.
-- The growth trend monitor's workspace path was also found hardcoded to a single macOS location. Ops PR #31 adds `ANARI_WEBSITE_WORKSPACE`, fail-fast workspace validation and regression tests. Latest head `350fd2ed986c1d8a322b13f5427df27c2e7ec6f5`; Python 3.12/3.13 Ops SEO regression matrix passed (Actions run `52066533962`). PR #31 remains Draft and unmerged.
+- The growth trend monitor's workspace path was found hardcoded to a single macOS location. Ops PR #31 adds `ANARI_WEBSITE_WORKSPACE`, fail-fast workspace validation and regression tests. Latest head `350fd2ed986c1d8a322b13f5427df27c2e7ec6f5`; Python 3.12/3.13 Ops SEO regression matrix passed (Actions run `52066533962`). PR #31 remains Draft and unmerged.
 - The stored GSC window remains 2026-12-14..20. This review did not produce a fresh authenticated GSC export or D1 production query; therefore it does not establish a current recovery trend or lead-conversion rate.
 - No runtime skill was marked loaded merely because the logger supports recording it; no production write, website edit, outbound, spend, schedule change or deployment was performed.
 
