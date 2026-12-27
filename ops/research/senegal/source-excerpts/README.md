@@ -91,7 +91,7 @@ The adapter validates the generated manifest before atomically replacing the man
 
 `scripts.metrics.source_capture_pack` creates a self-contained directory pack from a validated manifest and its referenced artifact bytes. It does not fetch or modify source material.
 
-Build:
+Build a source-only pack:
 
 ```bash
 python -m scripts.metrics.source_capture_pack build \
@@ -99,6 +99,18 @@ python -m scripts.metrics.source_capture_pack build \
   --artifact-root /path/to/evidence-root \
   --output /path/to/review-pack
 ```
+
+To include the separately recorded human decisions, supply the verified review ledger:
+
+```bash
+python -m scripts.metrics.source_capture_pack build \
+  --manifest /path/to/manifest.json \
+  --artifact-root /path/to/evidence-root \
+  --review-ledger /path/to/review-events.jsonl \
+  --output /path/to/review-pack
+```
+
+When supplied, the builder verifies the ledger against the exact manifest and artifacts, requires at least one valid final review event, and includes it as `reviews.jsonl`. Pack verification rechecks the event hash chain after checking the packed file inventory and digests. The review ledger is optional; a source-only pack contains no claim decisions.
 
 Verify independently after copying or transferring the pack:
 
@@ -110,11 +122,12 @@ Pack layout:
 
 - `manifest.json`: byte-for-byte copy of the validated source manifest;
 - `captures/**`: exact referenced artifact bytes;
-- `PACK-MANIFEST.json`: deterministic, sorted inventory with each file's byte length and SHA-256.
+- `PACK-MANIFEST.json`: deterministic, sorted inventory with each file's byte length and SHA-256;
+- `reviews.jsonl`: included only when `--review-ledger` is supplied, containing the append-only human review events bound to the exact manifest.
 
 The pack index intentionally contains no build timestamp, host path, or operator identity, so identical inputs produce identical index bytes. Verification checks every listed file, rejects missing/extra files and symlinks, validates the embedded source manifest against the copied artifact bytes, and checks that the artifact inventory matches the manifest. The index does not hash itself; retain the returned index SHA-256 in the review record or a separate trusted channel if pack identity must be anchored externally.
 
-A successful pack verification proves internal byte consistency, not source authenticity, truth of claims, freshness, legal procurement intent, or reviewer independence. Claim decisions remain pending until separately reviewed by an identified human.
+A successful pack verification proves internal byte consistency, not source authenticity, truth of claims, freshness, legal procurement intent, or reviewer independence. When a review ledger is included, its hash chain and binding to the manifest and claim excerpts are also checked. The source manifest itself remains unchanged and its claim states remain `pending`; downstream consumers must explicitly consume the verified ledger to interpret the separate human decisions.
 
 
 ## Append-only Claim Review Ledger
