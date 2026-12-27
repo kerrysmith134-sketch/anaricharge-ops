@@ -3,6 +3,8 @@
 > 打印/贴屏用。细节见 `HANDOFF-DATES.md` 第二节。
 > **用户已在 2026-12-03 授权「冻结结束后直接执行并发布」，无需再次确认。**
 
+> **2026-12-27 状态覆盖**：本卡是 12-13 历史执行记录。卡片中的 2026-12-03 授权不代表当前可写入或发布。R16 网站冻结期延长至 **2027-01-05**；12-28 仅执行只读 GSC 拉数、执行证据/污染核验和统计判读。不得运行本卡中的 `execute_cohort.sh --apply`，不得改网站页面、push 网站提交或部署。当前判定以 `knowledge/reports/2026-12-28-readonly-verdict-runbook.md` 为准。
+
 ## 一条命令
 ```bash
 cd /Users/kerrychu/anari-charge-website
