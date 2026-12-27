@@ -108,6 +108,22 @@ class SourceCaptureTests(unittest.TestCase):
             {item["code"] for item in S.validate_manifest(self.document, linked_root)},
         )
 
+    def test_symlinked_intermediate_artifact_directory_is_rejected(self):
+        real_dir = Path(self.temp.name) / "real-dir"
+        real_dir.mkdir()
+        (real_dir / "capture.txt").write_bytes(self.payload)
+        link_dir = self.root / "linked-dir"
+        link_dir.symlink_to(real_dir, target_is_directory=True)
+        self.row["artifact_path"] = "linked-dir/capture.txt"
+        self.assertIn("unsafe_or_missing_artifact", self.codes())
+
+    def test_nested_regular_artifact_is_read_through_directory_descriptors(self):
+        nested = self.root / "nested"
+        nested.mkdir()
+        (nested / "capture.txt").write_bytes(self.payload)
+        self.row["artifact_path"] = "nested/capture.txt"
+        self.assertEqual(S.validate_manifest(self.document, self.root), [])
+
     def test_symlink_artifacts_are_rejected(self):
         target = Path(self.temp.name) / "outside.txt"
         target.write_bytes(self.payload)
