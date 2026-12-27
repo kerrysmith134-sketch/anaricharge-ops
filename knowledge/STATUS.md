@@ -32,6 +32,9 @@
 - `ops/board-history.jsonl` 的 12-27 行是看板记录，不是本轮独立 D1 读取回执；询盘数不得仅凭该行升级为已验证的当前 D1 真值。
 - D1 `submissions` 与 lifecycle 是询盘真值；GA4 consent 受限数据不能代替询盘或计算可信转化率。无 D1/CRM 回执时，新增 SAL/SAQO/Pipeline 必须标 UNKNOWN，不得写成 0 或推算。
 - 2026-12-27 自动化回执明确说明当前运行环境没有挂载仓库或 GSC OAuth、Cloudflare D1、Brevo CRM 凭证；本轮没有执行这些生产数据读取。
+- 直接读取的 live `Anari 每日增长运营` 自动化仍为 Active，默认时区 `Africa/Johannesburg`，下一次运行 `2026-12-28 08:00 +02:00`，换算为 `2026-12-28 00:00 America/Los_Angeles` / `16:00 中国时间`；最近一次 12-27 运行仍为 `OBSERVATION_ONLY`。
+- 仓库 `ops/schedule-ids.json` 中的 12-28 一次性判定 ID `schedule-9125b72a-7d51-4a93-a9f1-f114fde4acb5` 在当前可访问的 live automation lookup 中未找到，不能据此声称一次性判定任务仍 Active。未修改任何自动化 ID、时区、频率、目标会话或排期。
+- 12-26 结束的 GSC 实验窗口只有在 `America/Los_Angeles` 日期达到 12-28 且 `first_incomplete_date` 通过完整性检查后才能判读；中国时间 12-28 上午仍是洛杉矶 12-27，不能作为 T+2。
 
 ## 实验与网站冻结
 
