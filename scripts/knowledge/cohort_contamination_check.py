@@ -73,6 +73,37 @@ def site_repo_preflight(site):
     return None
 
 
+def remote_default_branch_preflight(site):
+    """Require the local checkout to contain the remote default-branch tip.
+
+    A clean, full-history clone can still be stale. Without this check, a scan
+    could report zero commits while missing newer commits already on GitHub.
+    """
+    remote_head = subprocess.run(
+        ["git", "-C", site, "ls-remote", "origin", "HEAD"],
+        capture_output=True, text=True, timeout=30,
+    )
+    if remote_head.returncode != 0:
+        return "cannot verify remote default-branch HEAD: " + (remote_head.stderr or "").strip()[:240]
+    fields = (remote_head.stdout or "").strip().split()
+    if len(fields) < 2 or fields[1] != "HEAD" or not re.fullmatch(r"[0-9a-fA-F]{40}", fields[0]):
+        return "remote default-branch HEAD response is missing or malformed"
+    sha = fields[0].lower()
+    present = subprocess.run(
+        ["git", "-C", site, "cat-file", "-e", f"{sha}^{{commit}}"],
+        capture_output=True, text=True, timeout=30,
+    )
+    if present.returncode != 0:
+        return "remote default-branch HEAD is absent from the local object database; fetch the website repository"
+    ancestor = subprocess.run(
+        ["git", "-C", site, "merge-base", "--is-ancestor", sha, "HEAD"],
+        capture_output=True, text=True, timeout=30,
+    )
+    if ancestor.returncode != 0:
+        return "local HEAD does not contain the current remote default-branch HEAD"
+    return None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--since", default="2026-12-13")
@@ -85,6 +116,10 @@ def main():
     preflight_error = site_repo_preflight(SITE)
     if preflight_error:
         print(f"  ⛔ {preflight_error}；污染状态 UNKNOWN")
+        return 2
+    freshness_error = remote_default_branch_preflight(SITE)
+    if freshness_error:
+        print(f"  ⛔ {freshness_error}；污染状态 UNKNOWN")
         return 2
     try:
         if dt.date.fromisoformat(a.since) > dt.date.fromisoformat(a.until):
