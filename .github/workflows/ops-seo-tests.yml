@@ -10,6 +10,8 @@ on:
       - "scripts/metrics/mission_contract.py"
       - "scripts/metrics/test_mission_contract.py"
       - "ops/schema/mission.schema.json"
+      - "tests/test_senegal_dossier_commercial_gate.py"
+      - "ops/research/senegal/2026-12-19-review-dossiers-v1.json"
       - ".github/workflows/ops-seo-tests.yml"
   push:
     branches:
@@ -22,6 +24,8 @@ on:
       - "scripts/metrics/mission_contract.py"
       - "scripts/metrics/test_mission_contract.py"
       - "ops/schema/mission.schema.json"
+      - "tests/test_senegal_dossier_commercial_gate.py"
+      - "ops/research/senegal/2026-12-19-review-dossiers-v1.json"
       - ".github/workflows/ops-seo-tests.yml"
 
 permissions:
@@ -58,3 +62,4 @@ jobs:
             scripts.metrics.test_growth_trend \
             scripts.ops.test_workflow_run \
             scripts.metrics.test_mission_contract
+          python -m unittest -v tests.test_senegal_dossier_commercial_gate
