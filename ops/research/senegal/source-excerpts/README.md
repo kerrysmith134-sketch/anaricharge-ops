@@ -85,3 +85,33 @@ python -m scripts.metrics.source_capture_ingest \
 The input must be a regular, non-symlink file of UTF-8 text no larger than 50 MiB. Claim excerpts are matched as exact UTF-8 byte sequences. If an excerpt occurs more than once, provide `occurrence_index` (zero-based) in that claim entry; otherwise ingest fails closed. The adapter calculates artifact and excerpt hashes, writes claim state as `pending`, and appends the capture to the manifest without overwriting prior evidence. Existing IDs, artifact paths, or claim IDs cannot be reused. Manifest writers are serialized with an exclusive lock file; if a previous process leaves a stale lock, the next ingest fails closed and requires an operator to confirm no writer is active before removing it.
 
 The adapter validates the generated manifest before atomically replacing the manifest file. Keep the saved response and sidecar under the applicable source terms and privacy rules. The sidecar is operator-supplied provenance, not a cryptographically authenticated browser/network receipt; independently retain upstream export receipts when available.
+
+
+## Deterministic Evidence Pack
+
+`scripts.metrics.source_capture_pack` creates a self-contained directory pack from a validated manifest and its referenced artifact bytes. It does not fetch or modify source material.
+
+Build:
+
+```bash
+python -m scripts.metrics.source_capture_pack build \
+  --manifest /path/to/manifest.json \
+  --artifact-root /path/to/evidence-root \
+  --output /path/to/review-pack
+```
+
+Verify independently after copying or transferring the pack:
+
+```bash
+python -m scripts.metrics.source_capture_pack verify --pack /path/to/review-pack
+```
+
+Pack layout:
+
+- `manifest.json`: byte-for-byte copy of the validated source manifest;
+- `captures/**`: exact referenced artifact bytes;
+- `PACK-MANIFEST.json`: deterministic, sorted inventory with each file's byte length and SHA-256.
+
+The pack index intentionally contains no build timestamp, host path, or operator identity, so identical inputs produce identical index bytes. Verification checks every listed file, rejects missing/extra files and symlinks, validates the embedded source manifest against the copied artifact bytes, and checks that the artifact inventory matches the manifest. The index does not hash itself; retain the returned index SHA-256 in the review record or a separate trusted channel if pack identity must be anchored externally.
+
+A successful pack verification proves internal byte consistency, not source authenticity, truth of claims, freshness, legal procurement intent, or reviewer independence. Claim decisions remain pending until separately reviewed by an identified human.
