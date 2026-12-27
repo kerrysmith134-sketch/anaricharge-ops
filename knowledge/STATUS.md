@@ -13,7 +13,7 @@
 - **Ops PR #32**：GSC generative-AI scope 报告，head `ff71b1355e25c0334dc8564c44816b89fb506c34`，已 retarget 到 main；Python 3.12/3.13 Actions run `52069727639` 通过；尚未执行认证 GSC API 拉取。
 - **Ops PR #33**：已关闭，未合并；其 workspace portability / fail-closed 改动已纳入 PR #35。
 - **Ops PR #34**：Google AI Search 方法/知识卡校准，head `1868d4551ae028f39f04f77032773da1c1f217b0`，已 retarget 到 main；Python 3.12/3.13 Actions run `52069909312` 通过。
-- **Ops PR #35**：增长诊断工作区可移植性 + 实验污染检查远端 HEAD 新鲜度校验，head `ad9299118c597cc1b3a77e2d23b051497bcd20e0`；Python 3.12/3.13 完整 Ops CI run `52100648723` 通过。
+- **Ops PR #35**：增长诊断工作区可移植性 + 实验污染检查远端 HEAD 新鲜度校验，并将 `--ignore-execution` / `--ignore-contamination` 测试绕过参数改为默认禁用，只有显式 `ANARI_ENABLE_TEST_VERDICT_BYPASSES=1` 才能用于合成测试；head `d036808e2fe24f1c440ba770a24edae4ca4db4c4`，Python 3.12/3.13 完整 Ops CI run `52101533612` 通过。
 - **Ops PR #36/#37**：已关闭，未合并；均由 PR #39 取代。
 - **Ops PR #39**：GSC sitemap 重提脚本默认只读、显式 `--submit`，按精确 URL token 核验目标 sitemap 的 Last read，避免 sitemap.xml / sitemap.xml.gz 前缀误匹配；head `6ef592956b11f6a2b4a3fa067f10a92f4445780f`，最新 head CI 待完成。前一版本 #37 的 Python 3.12/3.13 完整 Ops CI 已通过 run `52100609763`；没有实际提交 sitemap。
 - **Ops PR #38**：修正 GA4 诊断任务截止日期和 consent 验收标准，Draft。
