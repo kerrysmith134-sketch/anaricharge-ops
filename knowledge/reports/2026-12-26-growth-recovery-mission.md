@@ -83,3 +83,16 @@
 - Read-only page fetch of https://www.anaricharge.com/inquiry succeeded. The form asks for name, work email, country/region and project type first, then optional budget, target power, number of sites, timeline and grid capacity. It provides email and WhatsApp alternatives and states 24-hour response on business days.
 - These are public HTML observations only. No browser interaction, test submission, D1 receipt, notification delivery, page-speed measurement or deployment SHA verification was performed.
 - The web retrieval interface could not read production /sitemap.xml, /robots.txt or /llms.txt. Their production state is UNKNOWN, not failed. No inference about indexing or crawlability is made from those retrieval errors.
+
+
+## Post-review correction — 2026-12-27
+
+This addendum supersedes the runtime-logging statement above where it describes the current main branch. The original statement is retained as a snapshot of the 2026-12-26 review, not as the current code state.
+
+- Current Ops `main` `scripts/metrics/run_log.py` (blob `2f7769b6d953e7e4b1211be8ae14c9eac68eccb4`) **does expose `--skills` and `--methods`** in addition to `--cards`.
+- The implementation includes `resolve_skill_file_evidence()` and `resolve_method_file_evidence()`; it records evidence for runtime `.agents/skills/<skill>/SKILL.md` and `knowledge/methods/*` inputs. Method paths are constrained beneath `knowledge/methods`; skill resolution supports an explicit `ANARI_SKILLS_ROOT`.
+- This is a source-capability attestation only. It does **not** prove that the scheduled agent actually loaded a given skill or method on a particular run. For that, inspect the exact run record and require a resolved path, SHA-256, status and method evidence. Missing files must remain `skill_unavailable / not_verified`.
+- The growth trend monitor's workspace path was also found hardcoded to a single macOS location. Ops PR #31 adds `ANARI_WEBSITE_WORKSPACE`, fail-fast workspace validation and regression tests. Latest head `350fd2ed986c1d8a322b13f5427df27c2e7ec6f5`; Python 3.12/3.13 Ops SEO regression matrix passed (Actions run `52066533962`). PR #31 remains Draft and unmerged.
+- The stored GSC window remains 2026-12-14..20. This review did not produce a fresh authenticated GSC export or D1 production query; therefore it does not establish a current recovery trend or lead-conversion rate.
+- No runtime skill was marked loaded merely because the logger supports recording it; no production write, website edit, outbound, spend, schedule change or deployment was performed.
+
