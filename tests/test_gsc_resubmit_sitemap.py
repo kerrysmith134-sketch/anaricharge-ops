@@ -35,6 +35,13 @@ class GscResubmitSitemapTests(unittest.TestCase):
             "unknown",
         )
 
+    def test_sitemap_url_prefix_does_not_match_a_different_sitemap(self):
+        rows = json.dumps(["https://www.anaricharge.com/sitemap.xml.gz Success Dec 27, 2026"])
+        self.assertEqual(
+            MODULE.row_for_sitemap(rows, "https://www.anaricharge.com/sitemap.xml"),
+            "",
+        )
+
     def test_already_today_before_submit_is_not_a_new_refresh(self):
         rows = json.dumps(["https://www.anaricharge.com/sitemap.xml Success Dec 27, 2026"])
         self.assertEqual(
