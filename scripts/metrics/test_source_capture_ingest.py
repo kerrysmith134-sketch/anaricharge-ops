@@ -114,6 +114,7 @@ class SourceCaptureIngestTests(unittest.TestCase):
         first_bytes = (self.artifacts / "captures" / "CAP-SEN-E02-001.bin").read_bytes()
         self.meta["capture_id"] = "CAP-SEN-E02-002"
         self.meta["source_id"] = "SEN-E02-SECONDARY"
+        self.meta["claims"][0]["claim_id"] = "CLAIM-SEN-E02-SECONDARY-SITES"
         self.write_metadata()
         ingest_capture(self.source, self.metadata, self.artifacts, self.manifest)
         document = json.loads(self.manifest.read_text(encoding="utf-8"))
