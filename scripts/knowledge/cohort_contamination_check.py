@@ -101,14 +101,14 @@ def main():
             print(f"  ⛔ git show {h} 失败；污染状态 UNKNOWN：{show.stderr.strip()[:300]}")
             return 2
         diff = show.stdout
-        changes_title = bool(re.search(r"^[+-].*<title\\b", diff, re.M | re.I))
+        changes_title = bool(re.search(r"^[+-].*<title\b", diff, re.M | re.I))
         changes_meta = bool(re.search(
-            r'^[+-].*<meta\\b[^>]*name=["\\']description["\\']', diff, re.M | re.I
+            r"""^[+-].*<meta\b[^>]*name=["']description["']""", diff, re.M | re.I
         ))
         changes_og = bool(re.search(
-            r'^[+-].*<meta\\b[^>]*property=["\\']og:title["\\']', diff, re.M | re.I
+            r"""^[+-].*<meta\b[^>]*property=["']og:title["']""", diff, re.M | re.I
         ))
-        changes_h1 = bool(re.search(r"^[+-].*<h1\\b", diff, re.M | re.I))
+        changes_h1 = bool(re.search(r"^[+-].*<h1\b", diff, re.M | re.I))
         contaminated = changes_title or changes_meta or changes_og or changes_h1
         flag = "⛔ 改了 title/meta/og/h1" if contaminated else "· 仅其它改动"
         dirty += int(contaminated)
