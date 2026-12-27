@@ -115,3 +115,36 @@ Pack layout:
 The pack index intentionally contains no build timestamp, host path, or operator identity, so identical inputs produce identical index bytes. Verification checks every listed file, rejects missing/extra files and symlinks, validates the embedded source manifest against the copied artifact bytes, and checks that the artifact inventory matches the manifest. The index does not hash itself; retain the returned index SHA-256 in the review record or a separate trusted channel if pack identity must be anchored externally.
 
 A successful pack verification proves internal byte consistency, not source authenticity, truth of claims, freshness, legal procurement intent, or reviewer independence. Claim decisions remain pending until separately reviewed by an identified human.
+
+
+## Append-only Claim Review Ledger
+
+Human review decisions are stored separately from the source manifest. The review command never rewrites the manifest or evidence artifact. It requires an explicit reviewer identifier, offset-aware review timestamp, final decision, and reason.
+
+Example:
+
+```bash
+python -m scripts.metrics.source_capture_review review \
+  --manifest /path/to/manifest.json \
+  --artifact-root /path/to/evidence-root \
+  --ledger /path/to/review-events.jsonl \
+  --capture-id CAP-SEN-E02-001 \
+  --claim-id CLAIM-SEN-E02-SITES \
+  --decision verified \
+  --reviewer-id reviewer:alice \
+  --reviewed-at 2026-12-27T12:00:00Z \
+  --reason "Confirmed against the source tender document."
+```
+
+Verify the full append-only ledger against the exact current manifest and evidence bytes:
+
+```bash
+python -m scripts.metrics.source_capture_review verify \
+  --manifest /path/to/manifest.json \
+  --artifact-root /path/to/evidence-root \
+  --ledger /path/to/review-events.jsonl
+```
+
+Each JSONL event binds the capture ID, claim ID, excerpt digest, exact manifest SHA-256, reviewer identity, timestamp, decision, reason, previous event hash, and its own event hash. The writer uses an exclusive lock and refuses an existing lock rather than guessing whether it is stale. A claim can receive only one final decision in a ledger; corrections require an explicitly designed superseding-event protocol, not editing or deleting prior events.
+
+The chain is tamper-evident, not a digital signature: reviewer IDs are supplied by the operator and are not authenticated by an identity provider. The ledger should be retained in independently controlled, append-only storage for stronger assurance. A successful review event records a human decision; it does not prove procurement intent or independently establish the truth of a claim.
