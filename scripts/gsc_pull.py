@@ -194,6 +194,7 @@ def main():
             result["generative_ai"] = {
                 "status": "rows_returned" if rp else "no_rows_returned",
                 "page_row_count": len(rp),
+                "historical_data_start": "2026-05-18",
                 "page_row_limit": GSC_MAX_ROW_LIMIT,
                 "page_row_limit_reached": len(rp) >= GSC_MAX_ROW_LIMIT,
                 "page_totals_scope": "returned_page_rows_only",
@@ -262,6 +263,8 @@ def main():
             "property_today": pt_today,
             "search_type": a.search_type if is_ai else "web",
             "scope": a.scope,
+            "overall_scope_includes_generative_ai": True,
+            "generative_ai_historical_data_start": "2026-05-18",
             "query_level_available": not is_ai,
             "average_position_available": not is_ai,
             "first_incomplete_date": (date_response.get("metadata") or {}).get("first_incomplete_date"),
