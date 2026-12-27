@@ -11,8 +11,9 @@ requestIndexing 要 11 天）。W13 已证实：GSC 重提 sitemap 后 Google �
 `Last read` 是否变成今天（Google 抓到后会更新）。
 
 用法：
-  python3 scripts/tools/gsc_resubmit_sitemap.py                # 提交 https://www.anaricharge.com/sitemap.xml
-  python3 scripts/tools/gsc_resubmit_sitemap.py --wait 120     # 最多等 120 秒看 Last read 是否更新
+  python3 scripts/tools/gsc_resubmit_sitemap.py                # 只读检查，不提交
+  python3 scripts/tools/gsc_resubmit_sitemap.py --wait 120     # 只读检查（等待参数仅用于提交后的验证）
+  python3 scripts/tools/gsc_resubmit_sitemap.py --submit --wait 120  # 明确提交并最多等待 120 秒验证
 默认只读。只有显式传入 --submit 才会提交；退出码 0 仅表示目标 sitemap 的 Last read 日期确实发生变化，2 表示已提交但未能核实，1 表示失败。
 """
 import argparse
@@ -154,6 +155,7 @@ def main():
     print("提交后：", cur[:400])
     status = classify_submission(before, cur, body, a.sitemap, today_str)
 
+    os.makedirs(OUT, exist_ok=True)
     shot = os.path.join(OUT, "sitemap-resubmit-%s.jpg" % today.isoformat())
     try:
         g.call("screenshot", {"format": "jpeg", "quality": 70, "path": shot})
@@ -161,7 +163,6 @@ def main():
         print("截图失败（不影响结论）：", e)
         shot = ""
 
-    os.makedirs(OUT, exist_ok=True)
     log = os.path.join(OUT, "sitemap-resubmits.log")
     with open(log, "a", encoding="utf-8") as f:
         f.write("%s\tsubmit=%s\tstatus=%s\twaited=%ss\ttoday=%s\tbefore=%s\tafter=%s\n" % (
