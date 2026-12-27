@@ -74,17 +74,6 @@ def validate_gsc_evidence(data, expected_start, expected_end, directional=False)
         requested_end_date = dt.date.fromisoformat(end)
     except ValueError:
         return "GSC window end date is invalid"
-    pulled_at = method.get("pulled_at_property_tz")
-    if not pulled_at:
-        return "GSC pull timestamp in property timezone is missing"
-    try:
-        pulled_at_dt = dt.datetime.fromisoformat(pulled_at)
-    except (TypeError, ValueError):
-        return "GSC pull timestamp is invalid"
-    if pulled_at_dt.tzinfo is None or pulled_at_dt.utcoffset() is None:
-        return "GSC pull timestamp must be timezone-aware"
-    if pulled_at_dt.date() < requested_end_date + dt.timedelta(days=2):
-        return "GSC pull must occur at least T+2 after the requested end date"
     if directional:
         try:
             days = (requested_end_date - dt.date.fromisoformat(start)).days + 1
@@ -97,6 +86,17 @@ def validate_gsc_evidence(data, expected_start, expected_end, directional=False)
             f"GSC window must exactly match {expected_start}~{expected_end}; "
             f"received {start}~{end}"
         )
+    pulled_at = method.get("pulled_at_property_tz")
+    if not pulled_at:
+        return "GSC pull timestamp in property timezone is missing"
+    try:
+        pulled_at_dt = dt.datetime.fromisoformat(pulled_at)
+    except (TypeError, ValueError):
+        return "GSC pull timestamp is invalid"
+    if pulled_at_dt.tzinfo is None or pulled_at_dt.utcoffset() is None:
+        return "GSC pull timestamp must be timezone-aware"
+    if pulled_at_dt.date() < requested_end_date + dt.timedelta(days=2):
+        return "GSC pull must occur at least T+2 after the requested end date"
     first_incomplete = method.get("first_incomplete_date")
     if first_incomplete:
         try:
