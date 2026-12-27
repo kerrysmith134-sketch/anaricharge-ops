@@ -98,6 +98,8 @@ def main():
     ap.add_argument("--verify-only", action="store_true", help="只读：打印 sitemap 行（Last read / Status / Discovered），不提交")
     ap.add_argument("--submit", action="store_true", help="明确授权：向 Google Search Console 提交 sitemap")
     a = ap.parse_args()
+    if a.wait < 0:
+        ap.error("--wait must be zero or greater")
     if a.verify_only and a.submit:
         ap.error("--verify-only and --submit cannot be used together")
 
@@ -132,6 +134,7 @@ def main():
     months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
     today_str = "%s %d, %d" % (months[today.month - 1], today.day, today.year)
     status, waited = "unknown", 0
+    body = ""
     end = time.time() + a.wait
     while time.time() < end:
         time.sleep(6)
