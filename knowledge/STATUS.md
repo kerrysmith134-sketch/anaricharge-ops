@@ -6,6 +6,7 @@
 
 - **Ops main HEAD**：`3afd87b65f924e507340914bbbff847529b958a7`（仅为 GEO 技能覆盖提案文档提交；不是生产代码发布）。
 - **Website main HEAD**：`8fde47d0dd628c90fcc3020d2450d61ff309177b`。
+- **官网 canonical contact**：当前网站 main 的 `site/data/company-facts.json`（version `2026-11-22`）列出 `kerry@anaricharge.com`；Ops `AGENTS.md` 中的 `sales@anarienergy.com` 未得到当前 canonical facts 佐证，标记为 `not_verified`，在负责人确认前不得用于新外联。
 - **Website PR #56**：已于 2026-12-15 合并；旧附录中“Draft/open、未合并”的说法已过期。
 - **Website PR #63**：Draft，head `7ef5a7d4f82131b8ebd07aeb35d4cd8331e17f36`，未合并、未部署。用户报告该 head 的 Ubuntu/macOS Worker 专项测试 43/43 通过；GitHub Site Gates / Browser Audit 仍因 runner 未分配（runner_id=0、steps=[]、日志 BlobNotFound）而没有真实运行；Cloudflare 对应 head 的生产构建证据仍未核实。
 - **Ops PR #21**：Draft，塞内加尔 28 个候选 / 30 个来源 / 8 个 dossier；0 人工核验、0 Mission。15 条 excerpt-only SHA-256 记录；完整来源页归档仍未完成。
