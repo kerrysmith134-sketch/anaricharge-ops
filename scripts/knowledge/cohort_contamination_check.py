@@ -51,8 +51,10 @@ def site_repo_preflight(site):
         ["git", "-C", site, "remote", "get-url", "origin"],
         capture_output=True, text=True,
     )
-    remote_url = (remote.stdout or "").strip().lower()
-    if remote.returncode != 0 or "kerrysmith134-sketch" not in remote_url or "anaricharge-website" not in remote_url:
+    remote_url = (remote.stdout or "").strip().lower().replace(":", "/").rstrip("/")
+    if remote_url.endswith(".git"):
+        remote_url = remote_url[:-4]
+    if remote.returncode != 0 or not remote_url.endswith("/kerrysmith134-sketch/anaricharge-website"):
         return f"origin remote is not the expected AnariCharge website repository: {remote_url[:180]}"
     shallow = subprocess.run(
         ["git", "-C", site, "rev-parse", "--is-shallow-repository"],
