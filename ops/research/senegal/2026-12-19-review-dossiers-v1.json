@@ -134,7 +134,17 @@
       "evidence_status": "unverified",
       "verified_by": null,
       "verified_at": null,
-      "commercial_stage": "unknown"
+      "commercial_stage": "unknown",
+      "commercial_qualification_gate": {
+        "role": "strategic_utility_grid_partner_and_public_specifier",
+        "hardware_purchase_signal": "no_current_hardware_procurement_evidenced",
+        "basis": "Both UNDP hub tenders are expired; the SENELEC master-plan procurement is consultancy and its provisional award is not official confirmation.",
+        "next_evidence": "Identify the hub asset owner/operator and awarded suppliers; locate a live budgeted charger procurement or an approved future rollout package with procurement authority.",
+        "mission_gate": "Do not create a qualified sales Mission or assign pipeline value until a human reviewer validates the legal entity, a current buyer/procurement owner, a funded or formally approved project, technical fit and auditable primary evidence.",
+        "review_status": "research_hypothesis_only",
+        "verified_by": null,
+        "verified_at": null
+      }
     },
     {
       "candidate_id": "SEN-004",
@@ -202,7 +212,17 @@
       "evidence_status": "unverified",
       "verified_by": null,
       "verified_at": null,
-      "commercial_stage": "unknown"
+      "commercial_stage": "unknown",
+      "commercial_qualification_gate": {
+        "role": "cpo_network_operator_candidate",
+        "hardware_purchase_signal": "self_reported_expansion_signal_only",
+        "basis": "Arco reports beta charging activity and says public access is the next step; no live site inventory, capex approval, procurement package or external OEM requirement is evidenced.",
+        "next_evidence": "Verify legal entity, operating sites, charger models/power, public launch status, funded expansion sites, capex owner and openness to third-party DC OEMs.",
+        "mission_gate": "Do not create a qualified sales Mission or assign pipeline value until a human reviewer validates the legal entity, a current buyer/procurement owner, a funded or formally approved project, technical fit and auditable primary evidence.",
+        "review_status": "research_hypothesis_only",
+        "verified_by": null,
+        "verified_at": null
+      }
     },
     {
       "candidate_id": "SEN-003",
@@ -320,7 +340,17 @@
       "evidence_status": "unverified",
       "verified_by": null,
       "verified_at": null,
-      "commercial_stage": "unknown"
+      "commercial_stage": "unknown",
+      "commercial_qualification_gate": {
+        "role": "cpo_or_charging_platform_integrator_candidate",
+        "hardware_purchase_signal": "historical_rollout_and_unverified_network_claims_only",
+        "basis": "Historical rollout statements and a current 50+ station claim are company-reported; no current procurement trigger is identified and dashboard counters conflict with the featured station card.",
+        "next_evidence": "Obtain dated site inventory, owner/operator and AC/DC nameplate data, verify live utilization and establish who owns capex and selects hardware/OEM.",
+        "mission_gate": "Do not create a qualified sales Mission or assign pipeline value until a human reviewer validates the legal entity, a current buyer/procurement owner, a funded or formally approved project, technical fit and auditable primary evidence.",
+        "review_status": "research_hypothesis_only",
+        "verified_by": null,
+        "verified_at": null
+      }
     },
     {
       "candidate_id": "SEN-005",
@@ -415,7 +445,17 @@
       "evidence_status": "unverified",
       "verified_by": null,
       "verified_at": null,
-      "commercial_stage": "unknown"
+      "commercial_stage": "unknown",
+      "commercial_qualification_gate": {
+        "role": "charging_integrator_project_developer_or_competitor",
+        "hardware_purchase_signal": "project_development_signal_unverified",
+        "basis": "An investor-reported 2024 protocol and company charging/energy portfolio do not prove funding close, commissioned projects or current external hardware procurement.",
+        "next_evidence": "Confirm legal entity and ownership, investment close/disbursement, funded sites, procurement package, supplier strategy and whether AGT buys third-party hardware or competes as an OEM/integrator.",
+        "mission_gate": "Do not create a qualified sales Mission or assign pipeline value until a human reviewer validates the legal entity, a current buyer/procurement owner, a funded or formally approved project, technical fit and auditable primary evidence.",
+        "review_status": "research_hypothesis_only",
+        "verified_by": null,
+        "verified_at": null
+      }
     },
     {
       "candidate_id": "SEN-006",
@@ -485,7 +525,17 @@
       "evidence_status": "unverified",
       "verified_by": null,
       "verified_at": null,
-      "commercial_stage": "unknown"
+      "commercial_stage": "unknown",
+      "commercial_qualification_gate": {
+        "role": "pre_deployment_cpo_candidate",
+        "hardware_purchase_signal": "rollout_ambition_without_deployment_evidence",
+        "basis": "The company describes a charging rollout, but its displayed three-year station counter reads +0 and no commissioned DC site or funded procurement is evidenced.",
+        "next_evidence": "Verify legal entity, first commissioned site, grid/site approvals, funding, capex authority, charger specification and procurement timetable.",
+        "mission_gate": "Do not create a qualified sales Mission or assign pipeline value until a human reviewer validates the legal entity, a current buyer/procurement owner, a funded or formally approved project, technical fit and auditable primary evidence.",
+        "review_status": "research_hypothesis_only",
+        "verified_by": null,
+        "verified_at": null
+      }
     },
     {
       "candidate_id": "SEN-007",
@@ -559,7 +609,17 @@
       "evidence_status": "unverified",
       "verified_by": null,
       "verified_at": null,
-      "commercial_stage": "unknown"
+      "commercial_stage": "unknown",
+      "commercial_qualification_gate": {
+        "role": "vehicle_distribution_and_customer_site_channel",
+        "hardware_purchase_signal": "historical_installation_signal_current_procurement_unknown",
+        "basis": "CFAO documented a 2024 EV and charging/solar offer and two station installations with TotalEnergies; current charger buyer, supplier and new procurement pipeline are unknown.",
+        "next_evidence": "Identify the present asset owner and charger procurer, validate current station status and EV sales/lease pipeline, and determine whether customer-site charger packages use external OEMs.",
+        "mission_gate": "Do not create a qualified sales Mission or assign pipeline value until a human reviewer validates the legal entity, a current buyer/procurement owner, a funded or formally approved project, technical fit and auditable primary evidence.",
+        "review_status": "research_hypothesis_only",
+        "verified_by": null,
+        "verified_at": null
+      }
     },
     {
       "candidate_id": "SEN-010",
@@ -629,7 +689,17 @@
       "evidence_status": "unverified",
       "verified_by": null,
       "verified_at": null,
-      "commercial_stage": "unknown"
+      "commercial_stage": "unknown",
+      "commercial_qualification_gate": {
+        "role": "fleet_operator_candidate",
+        "hardware_purchase_signal": "fleet_execution_and_dc_suitability_unverified",
+        "basis": "A reported MoU for electric vans does not prove delivery, depot location, fleet scale or a charger purchase; overnight AC may be sufficient.",
+        "next_evidence": "Verify MoU execution and delivered vehicles, depot and dwell profile, daily energy demand, charging curve, grid capacity and fleet capex/procurement owner before proposing DC.",
+        "mission_gate": "Do not create a qualified sales Mission or assign pipeline value until a human reviewer validates the legal entity, a current buyer/procurement owner, a funded or formally approved project, technical fit and auditable primary evidence.",
+        "review_status": "research_hypothesis_only",
+        "verified_by": null,
+        "verified_at": null
+      }
     },
     {
       "candidate_id": "SEN-012",
@@ -712,7 +782,17 @@
       "evidence_status": "unverified",
       "verified_by": null,
       "verified_at": null,
-      "commercial_stage": "unknown"
+      "commercial_stage": "unknown",
+      "commercial_qualification_gate": {
+        "role": "public_transport_programme_and_technical_specification_influencer",
+        "hardware_purchase_signal": "expired_standards_consultancy_not_hardware_procurement",
+        "basis": "CETUD's standards-development AMI is expired and the wider e-mobility programme is not a charger equipment tender or proof of CETUD hardware-buying authority.",
+        "next_evidence": "Identify the programme's purchasing entity, awarded consultant, funded fleet/depot packages, budget holder and any live equipment procurement.",
+        "mission_gate": "Do not create a qualified sales Mission or assign pipeline value until a human reviewer validates the legal entity, a current buyer/procurement owner, a funded or formally approved project, technical fit and auditable primary evidence.",
+        "review_status": "research_hypothesis_only",
+        "verified_by": null,
+        "verified_at": null
+      }
     }
   ],
   "ecosystem_watchlist": [
