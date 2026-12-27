@@ -246,13 +246,16 @@ def main():
                 print("  ⛔ 污染检查不可验证；本次不出 PASS/FAIL。")
                 print(_cc[-1000:])
                 return 2
-            _dirty = _cc.count("改了 title/meta/og/h1")
+            _dirty_lines = [
+                line for line in _cc.splitlines()
+                if line.strip().startswith("⛔ 改了 title/meta/og/h1")
+            ]
+            _dirty = len(_dirty_lines)
             print("\n  == 窗口内变更登记 ==")
             if _dirty:
                 print(f"   ⛔ 有 {_dirty} 个提交改过 title/meta/og/h1 —— 按预注册需**先评估污染**")
-                for _l in _cc.splitlines():
-                    if "改了 title/meta/og/h1" in _l:
-                        print("     " + _l.strip()[:110])
+                for _l in _dirty_lines:
+                    print("     " + _l.strip()[:110])
                 if not getattr(a, "acknowledge_contamination", False):
                     print("     未提供 --acknowledge-contamination；本次不出 PASS/FAIL")
                     return 0
