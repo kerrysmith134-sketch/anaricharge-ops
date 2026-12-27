@@ -167,8 +167,12 @@ def append_review(
     reviewed_at: str,
     reason: str,
 ) -> dict[str, Any]:
-    if decision not in {"verified", "rejected"}:
+    if not isinstance(decision, str) or decision not in {"verified", "rejected"}:
         raise ValueError("decision_must_be_verified_or_rejected")
+    if not isinstance(capture_id, str) or not re.fullmatch(r"CAP-[A-Z0-9][A-Z0-9_-]{2,59}", capture_id):
+        raise ValueError("invalid_capture_id")
+    if not isinstance(claim_id, str) or not claim_id.strip() or len(claim_id) > 160:
+        raise ValueError("invalid_claim_id")
     if not isinstance(reviewer_id, str) or not reviewer_id.strip() or len(reviewer_id) > 256:
         raise ValueError("invalid_reviewer_id")
     if not _valid_timestamp(reviewed_at):
