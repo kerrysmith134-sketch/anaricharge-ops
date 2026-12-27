@@ -135,7 +135,8 @@ def validate_manifest(document: Any, artifact_root: Path) -> list[dict[str, str]
         content_type = row.get("content_type")
         if not isinstance(content_type, str) or "/" not in content_type or len(content_type) > 256:
             issue(path + ".content_type", "invalid_content_type")
-        if row.get("capture_method") not in {"http_response_body", "browser_saved_response", "manual_export"}:
+        capture_method = row.get("capture_method")
+        if not isinstance(capture_method, str) or capture_method not in {"http_response_body", "browser_saved_response", "manual_export"}:
             issue(path + ".capture_method", "invalid_capture_method")
         for field in ("tool_name", "tool_version"):
             if not isinstance(row.get(field), str) or not row[field].strip() or len(row[field]) > 128:
@@ -214,7 +215,7 @@ def validate_manifest(document: Any, artifact_root: Path) -> list[dict[str, str]
             status = claim.get("review_status")
             reviewer = claim.get("reviewer_id")
             reviewed_at = claim.get("reviewed_at")
-            if status not in {"pending", "verified", "rejected"}:
+            if not isinstance(status, str) or status not in {"pending", "verified", "rejected"}:
                 issue(claim_path + ".review_status", "invalid_review_status")
             elif status == "pending":
                 if reviewer is not None or reviewed_at is not None:
