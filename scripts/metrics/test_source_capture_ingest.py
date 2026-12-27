@@ -148,6 +148,34 @@ class SourceCaptureIngestTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "regular_non_symlink"):
             ingest_capture(link, self.metadata, self.artifacts, self.manifest)
 
+    def test_symlinked_source_parent_is_rejected(self):
+        real_parent = self.root / "real-source-dir"
+        real_parent.mkdir()
+        nested_source = real_parent / "saved.txt"
+        nested_source.write_bytes(self.payload)
+        link_parent = self.root / "linked-source-dir"
+        link_parent.symlink_to(real_parent, target_is_directory=True)
+        with self.assertRaisesRegex(ValueError, "regular_non_symlink"):
+            ingest_capture(link_parent / "saved.txt", self.metadata, self.artifacts, self.manifest)
+
+    def test_symlinked_artifact_root_ancestor_is_rejected(self):
+        real_parent = self.root / "real-artifacts-parent"
+        real_parent.mkdir()
+        link_parent = self.root / "linked-artifacts-parent"
+        link_parent.symlink_to(real_parent, target_is_directory=True)
+        with self.assertRaisesRegex(ValueError, "artifact_root_must_be_a_real_directory"):
+            ingest_capture(self.source, self.metadata, link_parent / "evidence", self.manifest)
+        self.assertFalse((real_parent / "evidence").exists())
+
+    def test_symlinked_manifest_parent_ancestor_is_rejected(self):
+        real_parent = self.root / "real-manifest-parent"
+        real_parent.mkdir()
+        link_parent = self.root / "linked-manifest-parent"
+        link_parent.symlink_to(real_parent, target_is_directory=True)
+        with self.assertRaisesRegex(ValueError, "manifest_parent_must_not_contain_symlinks"):
+            ingest_capture(self.source, self.metadata, self.artifacts, link_parent / "manifest.json")
+        self.assertFalse((real_parent / "manifest.json").exists())
+
     def test_manifest_cannot_overwrite_original_source(self):
         with self.assertRaisesRegex(ValueError, "paths_must_be_distinct"):
             ingest_capture(self.source, self.metadata, self.artifacts, self.source)
