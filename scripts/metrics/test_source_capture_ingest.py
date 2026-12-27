@@ -126,6 +126,20 @@ class SourceCaptureIngestTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "regular_non_symlink"):
             ingest_capture(link, self.metadata, self.artifacts, self.manifest)
 
+    def test_manifest_cannot_overwrite_original_source(self):
+        with self.assertRaisesRegex(ValueError, "paths_must_be_distinct"):
+            ingest_capture(self.source, self.metadata, self.artifacts, self.source)
+
+    def test_manifest_cannot_overwrite_metadata_sidecar(self):
+        with self.assertRaisesRegex(ValueError, "paths_must_be_distinct"):
+            ingest_capture(self.source, self.metadata, self.artifacts, self.metadata)
+
+    def test_oversized_sidecar_is_rejected(self):
+        with self.metadata.open("wb") as handle:
+            handle.truncate(1024 * 1024 + 1)
+        with self.assertRaisesRegex(ValueError, "metadata_file_exceeds"):
+            ingest_capture(self.source, self.metadata, self.artifacts, self.manifest)
+
 
 if __name__ == "__main__":
     unittest.main()
