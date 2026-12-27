@@ -59,7 +59,9 @@ python3 scripts/gsc_pull.py \
 - `method.property_tz == "America/Los_Angeles"`
 - 若存在 `first_incomplete_date`，它必须晚于 2026-12-26
 
-12-28 拉取 12-26 结束的窗口是 T-2。当前 main 版 GSC puller 尚未暴露 `first_incomplete_date`；缺少该字段不能解释为“已确认没有未定稿数据”。PR #32 为此增加了元数据捕获，仍需独立审查/合并。若使用旧版 puller，必须记录该字段 unavailable，不能伪造值。
+T+2 必须按 GSC property timezone `America/Los_Angeles` 计算，不按中国时间或自动化默认时区计算。对 2026-12-26 结束的窗口，最早日期门槛是 **2026-12-28 00:00 America/Los_Angeles**；这对应 **2026-12-28 08:00 Africa/Johannesburg / 16:00 中国时间**。因此，12-28 中国时间上午执行仍是洛杉矶 12-27，必须判为 T+1 并拒绝正式判定。即使到达午夜门槛，也必须检查 `first_incomplete_date`：若其仍为 2026-12-26 或更早，继续等待；不得因日期达到 T+2 就跳过 API 完整性元数据。
+
+当前 main 版 GSC puller 尚未暴露 `first_incomplete_date`；缺少该字段不能解释为“已确认没有未定稿数据”。PR #32 为此增加了元数据捕获，仍需独立审查/合并。若使用旧版 puller，必须记录该字段 unavailable，不能伪造值。
 
 ## 2. 生成只读判定报告
 
