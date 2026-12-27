@@ -70,9 +70,24 @@ def validate_gsc_evidence(data, expected_start, expected_end, directional=False)
     start, end = window.get("start"), window.get("end")
     if not start or not end:
         return "GSC window metadata is missing"
+    try:
+        requested_end_date = dt.date.fromisoformat(end)
+    except ValueError:
+        return "GSC window end date is invalid"
+    pulled_at = method.get("pulled_at_property_tz")
+    if not pulled_at:
+        return "GSC pull timestamp in property timezone is missing"
+    try:
+        pulled_at_dt = dt.datetime.fromisoformat(pulled_at)
+    except (TypeError, ValueError):
+        return "GSC pull timestamp is invalid"
+    if pulled_at_dt.tzinfo is None or pulled_at_dt.utcoffset() is None:
+        return "GSC pull timestamp must be timezone-aware"
+    if pulled_at_dt.date() < requested_end_date + dt.timedelta(days=2):
+        return "GSC pull must occur at least T+2 after the requested end date"
     if directional:
         try:
-            days = (dt.date.fromisoformat(end) - dt.date.fromisoformat(start)).days + 1
+            days = (requested_end_date - dt.date.fromisoformat(start)).days + 1
         except ValueError:
             return "GSC window dates are invalid"
         if start != expected_start or end > expected_end or days < 5:
@@ -86,7 +101,6 @@ def validate_gsc_evidence(data, expected_start, expected_end, directional=False)
     if first_incomplete:
         try:
             first_incomplete_date = dt.date.fromisoformat(first_incomplete)
-            requested_end_date = dt.date.fromisoformat(end)
         except (TypeError, ValueError):
             return "GSC first_incomplete_date is not a valid ISO date"
         if first_incomplete_date <= requested_end_date:
