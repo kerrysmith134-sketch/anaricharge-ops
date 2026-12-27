@@ -18,9 +18,11 @@ from pathlib import Path, PurePosixPath
 from typing import Any
 
 from scripts.metrics.source_capture import validate_manifest
+from scripts.metrics.source_capture_review import verify_ledger
 
 INDEX_NAME = "PACK-MANIFEST.json"
 MANIFEST_NAME = "manifest.json"
+REVIEW_LEDGER_NAME = "reviews.jsonl"
 MAX_INDEX_BYTES = 4 * 1024 * 1024
 MAX_MANIFEST_BYTES = 16 * 1024 * 1024
 MAX_PACK_TOTAL_BYTES = 1024 * 1024 * 1024
@@ -112,7 +114,7 @@ def _index_bytes(entries: list[dict[str, Any]]) -> bytes:
     return (json.dumps(index, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n").encode("utf-8")
 
 
-def build_pack(manifest_path: Path, artifact_root: Path, output_path: Path) -> dict[str, Any]:
+def build_pack(manifest_path: Path, artifact_root: Path, output_path: Path, review_ledger_path: Path | None = None) -> dict[str, Any]:
     if output_path.exists() or output_path.is_symlink():
         raise ValueError("pack_output_already_exists")
     output_parent = output_path.parent
@@ -126,6 +128,20 @@ def build_pack(manifest_path: Path, artifact_root: Path, output_path: Path) -> d
 
     manifest_bytes, document = _read_manifest(manifest_path)
     entries = _entries_for(manifest_bytes, document, artifact_root)
+    review_ledger_bytes: bytes | None = None
+    if review_ledger_path is not None:
+        if _has_symlink_component(review_ledger_path.parent) or not _regular_file(review_ledger_path):
+            raise ValueError("review_ledger_must_be_regular_non_symlink_file")
+        review_result = verify_ledger(manifest_path, artifact_root, review_ledger_path)
+        if review_result["event_count"] < 1:
+            raise ValueError("review_ledger_must_contain_at_least_one_verified_event")
+        review_ledger_bytes = review_ledger_path.read_bytes()
+        entries.append({
+            "path": REVIEW_LEDGER_NAME,
+            "byte_length": len(review_ledger_bytes),
+            "sha256": _sha256(review_ledger_bytes),
+        })
+        entries.sort(key=lambda row: row["path"])
     lock_path = output_path.with_name(output_path.name + ".lock")
     lock_flags = os.O_CREAT | os.O_EXCL | os.O_WRONLY
     if hasattr(os, "O_NOFOLLOW"):
@@ -143,13 +159,17 @@ def build_pack(manifest_path: Path, artifact_root: Path, output_path: Path) -> d
         lock_fd = -1
         staging = Path(tempfile.mkdtemp(prefix=output_path.name + ".", suffix=".tmp", dir=output_parent))
         (staging / MANIFEST_NAME).write_bytes(manifest_bytes)
+        if review_ledger_bytes is not None:
+            (staging / REVIEW_LEDGER_NAME).write_bytes(review_ledger_bytes)
         for entry in entries:
-            if entry["path"] == MANIFEST_NAME:
+            if entry["path"] in {MANIFEST_NAME, REVIEW_LEDGER_NAME}:
                 continue
             rel = PurePosixPath(entry["path"])
             destination = staging.joinpath(*rel.parts)
             destination.parent.mkdir(parents=True, exist_ok=True)
             source = artifact_root.joinpath(*rel.parts)
+            if _has_symlink_component(source.parent):
+                raise ValueError("artifact_must_be_regular_non_symlink_file")
             shutil.copyfile(source, destination, follow_symlinks=False)
         (staging / INDEX_NAME).write_bytes(_index_bytes(entries))
         verify_pack(staging)
@@ -244,8 +264,16 @@ def verify_pack(pack_path: Path) -> dict[str, Any]:
     if issues:
         raise ValueError("packed_source_manifest_invalid:" + ",".join(item["code"] for item in issues))
     expected_capture_paths = {capture["artifact_path"] for capture in document["captures"]}
-    if expected_capture_paths != (seen - {MANIFEST_NAME}):
+    if expected_capture_paths != (seen - {MANIFEST_NAME, REVIEW_LEDGER_NAME}):
         raise ValueError("pack_artifacts_do_not_match_manifest")
+    if REVIEW_LEDGER_NAME in seen:
+        review_result = verify_ledger(
+            pack_path / MANIFEST_NAME,
+            pack_path,
+            pack_path / REVIEW_LEDGER_NAME,
+        )
+        if review_result["event_count"] < 1:
+            raise ValueError("packed_review_ledger_must_contain_at_least_one_event")
     return {
         "ok": True,
         "entry_count": len(entries),
@@ -261,11 +289,12 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("--manifest", type=Path, required=True)
     build.add_argument("--artifact-root", type=Path, required=True)
     build.add_argument("--output", type=Path, required=True)
+    build.add_argument("--review-ledger", type=Path, help="optional hash-chained human review ledger to bind into the pack")
     verify = sub.add_parser("verify")
     verify.add_argument("--pack", type=Path, required=True)
     args = parser.parse_args(argv)
     try:
-        result = build_pack(args.manifest, args.artifact_root, args.output) if args.command == "build" else verify_pack(args.pack)
+        result = build_pack(args.manifest, args.artifact_root, args.output, args.review_ledger) if args.command == "build" else verify_pack(args.pack)
     except (OSError, UnicodeError, json.JSONDecodeError, ValueError) as exc:
         print(json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False))
         return 2
