@@ -14,7 +14,12 @@ Google 展示的 title link 不一定是 `<title>`：它会参考首个 `<h1>`�
 """
 import argparse, html, json, os, re, sys
 
-WS = "/Users/kerrychu/anari-charge-website"
+SCRIPT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, SCRIPT_DIR)
+from workspace_config import resolve_workspace  # noqa: E402
+
+WS = str(resolve_workspace())
 SITE = os.path.join(WS, "06-site/anari-new-site/site")
 STOP = set("a an the for and or of to in on with your our is are be at by from how what why 2026".split())
 
