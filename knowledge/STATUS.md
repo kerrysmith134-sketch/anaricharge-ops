@@ -17,6 +17,12 @@
 - **Ops PR #34**：Draft，Google AI Search 方法/知识卡校准；latest head `1868d4551ae028f39f04f77032773da1c1f217b0`，Python 3.12/3.13 Actions run `52069909312` 通过。
 - 上述 PR 均未合并；未执行网站部署、发布、D1/CRM 写入、外联或广告支出。
 
+## 网站技术源代码审计
+
+- Website main `8fde47d0dd628c90fcc3020d2450d61ff309177b` 的只读源代码审计见 `knowledge/reports/2026-12-27-site-technical-source-audit.md`：313/313 sitemap URL 对应源码文件，861 条 hreflang 均有目标且互相返回；主要商业页 self-canonical/index-follow；未发现明显 sitemap/hreflang/robots 源码级阻塞。
+- 该结论不等于生产部署一致或 Google 已索引；仍需 GSC URL Inspection 和生产响应核验。
+- 当前 canonical 网站联系邮箱为 `kerry@anaricharge.com`；旧 `sales@anarienergy.com` 未验证，外联前需负责人确认。
+
 ## 增长与数据真值
 
 - **当前增长恢复状态：未验证恢复。** 2026-12-27 每日自动化 run `b9c2c6f2-285c-8326-95da-bb9264514573` 已完成，状态 `OBSERVATION_ONLY`；本次无 GSC API receipt、无 D1/Lifecycle 读取、无 CRM 对账。
