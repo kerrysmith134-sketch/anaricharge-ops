@@ -19,7 +19,7 @@ on:
       - "scripts/knowledge/cohort_query_mix.py"
       - "scripts/knowledge/cohort_patch_check.py"
       - "scripts/knowledge/title_consistency_check.py"
-      - "scripts/knowledge/batch2_report.py"
+            scripts/knowledge/batch2_report.py \
       - "tests/test_website_workspace.py"
       - "tests/test_cohort_verdict_evidence.py"
       - "tests/test_cohort_contamination_check.py"
