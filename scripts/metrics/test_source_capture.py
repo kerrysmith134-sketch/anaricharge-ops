@@ -125,8 +125,10 @@ class SourceCaptureTests(unittest.TestCase):
         self.assertIn("byte_range_out_of_bounds", self.codes())
 
     def test_claim_range_must_align_to_utf8_boundaries(self):
-        self.claim["start_byte"] += 1
-        self.claim["end_byte"] += 1
+        start = self.payload.index("—".encode("utf-8")) + 1
+        self.claim["start_byte"] = start
+        self.claim["end_byte"] = start + 1
+        self.claim["excerpt_sha256"] = hashlib.sha256(self.payload[start:start + 1]).hexdigest()
         self.assertIn("byte_range_not_utf8_aligned", self.codes())
 
     def test_verified_claim_requires_human_reviewer_and_timestamp(self):
