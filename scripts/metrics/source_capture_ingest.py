@@ -94,7 +94,7 @@ def _validate_metadata(meta: Any) -> None:
     content_type = meta["content_type"]
     if not isinstance(content_type, str) or "/" not in content_type or len(content_type) > 256:
         raise ValueError("invalid_content_type")
-    if meta["capture_method"] not in METHODS:
+    if not isinstance(meta["capture_method"], str) or meta["capture_method"] not in METHODS:
         raise ValueError("invalid_capture_method")
     for key in ("tool_name", "tool_version"):
         if not isinstance(meta[key], str) or not meta[key].strip() or len(meta[key]) > 128:
@@ -123,7 +123,15 @@ def _validate_metadata(meta: Any) -> None:
 def ingest_capture(source_path: Path, metadata_path: Path, artifact_root: Path, manifest_path: Path) -> dict[str, Any]:
     if not _regular_file(source_path) or not _regular_file(metadata_path):
         raise ValueError("source_and_metadata_must_be_regular_non_symlink_files")
+    try:
+        source_size = source_path.stat().st_size
+    except OSError as exc:
+        raise ValueError("source_stat_failed") from exc
+    if source_size < 1 or source_size > MAX_BYTES:
+        raise ValueError("capture_size_out_of_range")
     raw = source_path.read_bytes()
+    if len(raw) != source_size:
+        raise ValueError("source_changed_during_ingest")
     if not raw or len(raw) > MAX_BYTES:
         raise ValueError("capture_size_out_of_range")
     meta = _read_json(metadata_path)
