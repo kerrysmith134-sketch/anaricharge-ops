@@ -19,7 +19,7 @@ class SenegalDossierCommercialGateTests(unittest.TestCase):
         candidate_ids = {item.get("candidate_id", item.get("id")) for item in self.candidates["candidates"]}
         self.assertEqual(len(dossier_ids), len(set(dossier_ids)))
         self.assertTrue(set(dossier_ids).issubset(candidate_ids))
-        self.assertEqual(len(dossier_ids), 8)
+        self.assertEqual(len(dossier_ids), 9)
 
     def test_every_dossier_has_explicit_non_verified_commercial_gate(self):
         for dossier in self.dossiers["dossiers"]:
@@ -48,6 +48,11 @@ class SenegalDossierCommercialGateTests(unittest.TestCase):
             by_id["SEN-001"]["commercial_qualification_gate"]["hardware_purchase_signal"],
             "no_current_hardware_procurement_evidenced",
         )
+        self.assertEqual(
+            by_id["SEN-002"]["commercial_qualification_gate"]["hardware_purchase_signal"],
+            "expired_hardware_tender_plus_consultancy_not_current_hardware_buy",
+        )
+        self.assertIn("deadline", by_id["SEN-002"]["primary_unknowns"][0].lower())
 
 
 if __name__ == "__main__":
