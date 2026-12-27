@@ -66,6 +66,53 @@ class CohortContaminationCheckTests(unittest.TestCase):
             with mock.patch.object(CONTAMINATION.subprocess, "run", side_effect=dirty_results):
                 self.assertIn("dirty", CONTAMINATION.site_repo_preflight(td))
 
+    def test_remote_default_branch_tip_must_be_present_and_ancestor(self):
+        with tempfile.TemporaryDirectory() as td:
+            sha = "a" * 40
+            with mock.patch.object(
+                CONTAMINATION.subprocess,
+                "run",
+                side_effect=[
+                    mock.Mock(returncode=0, stdout=f"{sha}\\tHEAD\\n", stderr=""),
+                    mock.Mock(returncode=0, stdout="", stderr=""),
+                    mock.Mock(returncode=0, stdout="", stderr=""),
+                ],
+            ):
+                self.assertIsNone(CONTAMINATION.remote_default_branch_preflight(td))
+
+    def test_missing_remote_tip_object_returns_unknown(self):
+        with tempfile.TemporaryDirectory() as td:
+            sha = "b" * 40
+            with mock.patch.object(
+                CONTAMINATION.subprocess,
+                "run",
+                side_effect=[
+                    mock.Mock(returncode=0, stdout=f"{sha}\\tHEAD\\n", stderr=""),
+                    mock.Mock(returncode=1, stdout="", stderr="missing"),
+                ],
+            ):
+                self.assertIn(
+                    "absent from the local object database",
+                    CONTAMINATION.remote_default_branch_preflight(td),
+                )
+
+    def test_stale_local_head_returns_unknown(self):
+        with tempfile.TemporaryDirectory() as td:
+            sha = "c" * 40
+            with mock.patch.object(
+                CONTAMINATION.subprocess,
+                "run",
+                side_effect=[
+                    mock.Mock(returncode=0, stdout=f"{sha}\\tHEAD\\n", stderr=""),
+                    mock.Mock(returncode=0, stdout="", stderr=""),
+                    mock.Mock(returncode=1, stdout="", stderr="not ancestor"),
+                ],
+            ):
+                self.assertIn(
+                    "does not contain",
+                    CONTAMINATION.remote_default_branch_preflight(td),
+                )
+
     def test_missing_site_workspace_is_unknown_not_clean(self):
         with tempfile.TemporaryDirectory() as td:
             cohort = Path(td) / "cohort.json"
