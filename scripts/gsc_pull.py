@@ -83,6 +83,21 @@ def validate_gsc_scope(scope, search_type):
         raise ValueError("--search-type is only supported with --scope generativeAi")
 
 
+
+def classify_window_completeness(data_state, end_date, first_incomplete_date):
+    """Fail closed when an all-data window may include unfinalized GSC dates."""
+    if data_state == "final":
+        return {"status": "final_only", "kpi_eligible": True}
+    if not first_incomplete_date:
+        return {"status": "metadata_not_reported", "kpi_eligible": False}
+    if first_incomplete_date <= end_date:
+        return {
+            "status": "incomplete_on_or_before_window_end",
+            "kpi_eligible": False,
+        }
+    return {"status": "complete_through_window_end", "kpi_eligible": True}
+
+
 def gsc(dimensions, start, end, row_limit=1000, at=None, filters=None, data_state="all",
         search_type=None, scope=None, return_response=False):
     at = at or access_token()
@@ -256,8 +271,12 @@ def main():
         from zoneinfo import ZoneInfo
         import datetime as _dt
         pt_today = _dt.datetime.now(ZoneInfo(a.tz)).date().isoformat()
+        first_incomplete_date = (date_response.get("metadata") or {}).get("first_incomplete_date")
         result["method"] = {
             "data_state": ds,
+            "window_completeness": classify_window_completeness(
+                ds, a.end, first_incomplete_date
+            ),
             "property_tz": a.tz,
             "pulled_at_property_tz": _dt.datetime.now(ZoneInfo(a.tz)).isoformat(timespec="seconds"),
             "property_today": pt_today,
@@ -267,7 +286,7 @@ def main():
             "generative_ai_historical_data_start": "2026-05-18",
             "query_level_available": not is_ai,
             "average_position_available": not is_ai,
-            "first_incomplete_date": (date_response.get("metadata") or {}).get("first_incomplete_date"),
+            "first_incomplete_date": first_incomplete_date,
             "note": (
                 "GSC 日期边界按属性时区；网页默认区间是最近 3 个月且含 fresh 数据，"
                 "与任意自定义区间不可直接对比；同一区间隔几天再拉会因回溯定稿而变大。"
