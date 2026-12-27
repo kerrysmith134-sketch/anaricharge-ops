@@ -64,6 +64,11 @@ class SourceCaptureTests(unittest.TestCase):
         codes = {item["code"] for item in S.validate_manifest(self.document, self.root)}
         self.assertIn("unsafe_or_missing_artifact", codes)
 
+    def test_windows_style_paths_are_rejected(self):
+        self.row["artifact_path"] = "..\\\\outside.json"
+        codes = {item["code"] for item in S.validate_manifest(self.document, self.root)}
+        self.assertIn("unsafe_or_missing_artifact", codes)
+
     def test_absolute_paths_are_rejected(self):
         self.row["artifact_path"] = str((self.root / "capture.json").resolve())
         codes = {item["code"] for item in S.validate_manifest(self.document, self.root)}
