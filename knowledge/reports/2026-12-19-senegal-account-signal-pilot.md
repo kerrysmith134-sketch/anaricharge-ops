@@ -9,7 +9,7 @@
 | Measure | Result | Interpretation |
 |---|---:|---|
 | Candidate seeds | **28** | Within the 20–30 seed target |
-| Source records | **26** | Includes official procurement, company and public programme sources |
+| Source records | **30** | Includes official procurement, company and public programme sources |
 | Priority human-review queue | **8** | Proposed first set for business-owner review |
 | Human-verified dossiers | **0** | No evidence has been marked verified |
 | Mission v1 drafts | **0** | Correctly held until human verification and evidence archiving |
@@ -17,7 +17,7 @@
 
 The pool includes direct prospects, channel/integration partners, fleet operators, public project owners and ecosystem stakeholders. It is not 28 qualified buyers. The candidate registry is a research queue, not a sales pipeline.
 
-Candidate registry: `ops/research/senegal/2026-12-19-candidate-pool-v1.json`. The source excerpt archive is `ops/research/senegal/source-excerpts/2026-12-19-excerpt-archive-v1.json` (11 exact excerpts, each SHA-256 hashed).
+Candidate registry: `ops/research/senegal/2026-12-19-candidate-pool-v1.json`. The source excerpt archive is `ops/research/senegal/source-excerpts/2026-12-19-excerpt-archive-v1.json` (15 exact excerpts, each SHA-256 hashed).
 
 Eight review-ready but still unverified dossier drafts: `ops/research/senegal/2026-12-19-review-dossiers-v1.json`. These contain role hypotheses, trigger status, public-route status and explicit evidence gaps; no candidate is marked verified.
 
