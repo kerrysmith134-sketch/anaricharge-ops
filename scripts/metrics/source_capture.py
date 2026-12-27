@@ -108,6 +108,7 @@ def validate_manifest(document: Any, artifact_root: Path) -> list[dict[str, str]
 
     seen: set[str] = set()
     seen_claims: set[str] = set()
+    seen_artifact_paths: set[str] = set()
     for index, row in enumerate(captures):
         path = f"$.captures[{index}]"
         if not isinstance(row, dict):
@@ -124,6 +125,8 @@ def validate_manifest(document: Any, artifact_root: Path) -> list[dict[str, str]
             seen.add(capture_id)
         if not isinstance(row.get("source_id"), str) or not row["source_id"].strip():
             issue(path + ".source_id", "invalid_source_id")
+        requested_url = row.get("requested_url")
+        final_url = row.get("final_url")
         for field in ("requested_url", "final_url"):
             if not _is_http_url(row.get(field)):
                 issue(path + "." + field, "invalid_http_url")
@@ -144,6 +147,11 @@ def validate_manifest(document: Any, artifact_root: Path) -> list[dict[str, str]
         redirects = row.get("redirect_chain")
         if not isinstance(redirects, list) or len(redirects) > 20 or any(not _is_http_url(item) for item in redirects):
             issue(path + ".redirect_chain", "invalid_redirect_chain")
+        elif redirects:
+            if redirects[0] != requested_url or redirects[-1] != final_url:
+                issue(path + ".redirect_chain", "redirect_endpoints_mismatch")
+        elif requested_url != final_url:
+            issue(path + ".redirect_chain", "missing_redirect_chain")
         length = row.get("byte_length")
         if isinstance(length, bool) or not isinstance(length, int) or not 1 <= length <= MAX_BYTES:
             issue(path + ".byte_length", "invalid_byte_length")
@@ -154,7 +162,13 @@ def validate_manifest(document: Any, artifact_root: Path) -> list[dict[str, str]
         if not isinstance(claims, list) or not claims or len(claims) > 500:
             issue(path + ".claims", "invalid_claim_list")
             claims = []
-        artifact = _safe_artifact(artifact_root, row.get("artifact_path"))
+        artifact_path = row.get("artifact_path")
+        if isinstance(artifact_path, str):
+            if artifact_path in seen_artifact_paths:
+                issue(path + ".artifact_path", "duplicate_artifact_path")
+            else:
+                seen_artifact_paths.add(artifact_path)
+        artifact = _safe_artifact(artifact_root, artifact_path)
         raw: bytes | None = None
         if artifact is None:
             issue(path + ".artifact_path", "unsafe_or_missing_artifact")
