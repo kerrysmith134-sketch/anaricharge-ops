@@ -40,9 +40,21 @@ def _regular_or_missing(path: Path) -> bool:
     return not path.is_symlink() and (not path.exists() or path.is_file())
 
 
+def _has_symlink_component(path: Path) -> bool:
+    absolute = Path(os.path.abspath(path))
+    current = Path(absolute.anchor)
+    for part in absolute.parts[1:]:
+        current = current / part
+        if current.is_symlink():
+            return True
+    return False
+
+
 def _load_manifest(path: Path, artifact_root: Path) -> tuple[bytes, dict[str, Any]]:
-    if path.is_symlink() or not path.is_file():
+    if path.is_symlink() or _has_symlink_component(path.parent) or not path.is_file():
         raise ValueError("manifest_must_be_regular_non_symlink_file")
+    if artifact_root.is_symlink() or _has_symlink_component(artifact_root) or not artifact_root.is_dir():
+        raise ValueError("artifact_root_must_be_real_directory")
     raw = path.read_bytes()
     document = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique_object)
     issues = validate_manifest(document, artifact_root)
@@ -158,7 +170,7 @@ def append_review(
         raise ValueError("reviewed_at_must_be_offset_aware_rfc3339")
     if not isinstance(reason, str) or not reason.strip() or len(reason) > 4000:
         raise ValueError("reason_must_be_nonempty_and_at_most_4000_chars")
-    if ledger_path.parent.is_symlink() or not ledger_path.parent.is_dir():
+    if _has_symlink_component(ledger_path.parent) or not ledger_path.parent.is_dir():
         raise ValueError("review_ledger_parent_must_be_real_directory")
     if not _regular_or_missing(ledger_path):
         raise ValueError("review_ledger_must_be_regular_non_symlink_file")
