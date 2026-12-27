@@ -24,7 +24,14 @@
       "potential_fit": "Potential local EPC / commissioning / service partner for DC charger deployments, not a proven charger buyer.",
       "ev_charging_evidence": "No EV charger installation or CPO project evidence found in the reviewed official pages.",
       "evidence_status": "unverified",
-      "next_step": "Human-check SENELEC provider-list currency, EV charger references, site commissioning capacity, warranty/service coverage, and willingness to represent or install Anari equipment."
+      "next_step": "Human-check SENELEC provider-list currency, EV charger references, site commissioning capacity, warranty/service coverage, and willingness to represent or install Anari equipment.",
+      "source_urls": [
+        "https://www.senelec.sn/informations/guichet-unique/",
+        "https://www.lse-energies.com/",
+        "https://www.lse-energies.com/savoir-faire/electricite-industrielle/",
+        "https://www.lse-energies.com/contact/",
+        "https://www.lse-energies.com/qui-sommes-nous/historique/"
+      ]
     },
     {
       "id": "SEN-CH-02",
@@ -47,7 +54,13 @@
       "potential_fit": "Potential local EPC / civil-electrical partner for charging-site infrastructure, not a proven charger buyer.",
       "ev_charging_evidence": "No EV charger installation or CPO project evidence found in the reviewed official pages.",
       "evidence_status": "unverified",
-      "next_step": "Human-check references for high-power electrical sites, EV charger experience, HTA/BT commissioning capability, and after-sales service capacity."
+      "next_step": "Human-check references for high-power electrical sites, EV charger experience, HTA/BT commissioning capability, and after-sales service capacity.",
+      "source_urls": [
+        "https://www.senelec.sn/informations/guichet-unique/",
+        "https://sahe.sn/",
+        "https://sahe.sn/about/",
+        "https://sahe.sn/contact-us/"
+      ]
     },
     {
       "id": "SEN-CH-03",
@@ -70,7 +83,13 @@
       "potential_fit": "Potential local EPC / installation / maintenance partner; public references suggest relevant grid-infrastructure experience, not EV charger buying authority.",
       "ev_charging_evidence": "No EV charger installation or CPO project evidence found in the reviewed official pages.",
       "evidence_status": "unverified",
-      "next_step": "Human-check recent SENELEC references, EV charging project history, procurement relationships, engineering capacity and willingness to install/service third-party DC chargers."
+      "next_step": "Human-check recent SENELEC references, EV charging project history, procurement relationships, engineering capacity and willingness to install/service third-party DC chargers.",
+      "source_urls": [
+        "https://www.senelec.sn/informations/guichet-unique/",
+        "https://sicotame.com/",
+        "https://sicotame.com/index.php/nos-services",
+        "https://sicotame.com/index.php/nos-references"
+      ]
     }
   ],
   "guardrails": [
