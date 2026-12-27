@@ -120,3 +120,11 @@ New official-source research is recorded in `knowledge/reports/2026-12-27-google
 - Google's current AI Search guidance says generative features rely on core Search ranking/quality systems and emphasizes original expert-led content, accuracy, technical eligibility, crawlability and page experience. It rejects the need for Google-specific `llms.txt`, artificial chunking, exact long-tail phrase coverage or separate AI-only rewrites.
 - Bing AI Performance remains citation activity, not ranking or traffic, and its data is sampled/aggregated.
 - This supports maintaining the R16 freeze and avoiding scaled page generation or GEO hacks. Prepare evidence-led improvements for after 2027-01-05, but do not publish during the freeze.
+
+
+## GEO skill and official-guidance follow-up — 2026-12-27
+
+- Official Google core-update and AI Search context is documented in `knowledge/reports/2026-12-27-google-search-update-context.md`.
+- The `genai_features_use_query_fanout` knowledge card and `knowledge/methods/geo-ai-citation.md` are being refreshed in Ops PR #34. It removes unsupported Google-specific `llms.txt` / artificial micro-chunking claims while preserving user-oriented structure and engine-specific caveats.
+- The archived `geo-ai-visibility` snapshot is `knowledge/snapshots/skills/2026-12-06/geo-ai-visibility/SKILL.md`, Git blob SHA `b30d93fcaf56550af5addd2d8d8c8bc8413b08a7`. This is not proof of the runtime copy.
+- The repository's current Git tree has no `.agents/skills/` directory. Runtime path/hash/loader receipt for `geo-ai-visibility`, `cm-llms-txt` and `cm-aeo-geo-optimizer` is therefore `not_verified`; no runtime skill file was changed. A proposal is recorded in `knowledge/proposals/2026-12-27-geo-ai-visibility-skill-overlay.md`.
