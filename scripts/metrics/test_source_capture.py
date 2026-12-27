@@ -116,6 +116,14 @@ class SourceCaptureTests(unittest.TestCase):
         self.row["http_status"] = 404
         self.assertIn("non_success_http_status", self.codes())
 
+    def test_unhashable_capture_method_is_reported_without_crashing(self):
+        self.row["capture_method"] = ["http_response_body"]
+        self.assertIn("invalid_capture_method", self.codes())
+
+    def test_unhashable_review_status_is_reported_without_crashing(self):
+        self.claim["review_status"] = ["verified"]
+        self.assertIn("invalid_review_status", self.codes())
+
     def test_duplicate_json_keys_are_rejected(self):
         with self.assertRaisesRegex(ValueError, "duplicate_json_key"):
             json.loads('{"schema_version":"1.1","schema_version":"2.0"}', object_pairs_hook=S._unique_object)
