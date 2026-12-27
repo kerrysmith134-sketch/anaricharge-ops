@@ -17,7 +17,7 @@
 
 The pool includes direct prospects, channel/integration partners, fleet operators, public project owners and ecosystem stakeholders. It is not 28 qualified buyers. The candidate registry is a research queue, not a sales pipeline.
 
-Candidate registry: `ops/research/senegal/2026-12-19-candidate-pool-v1.json`. The source excerpt archive is `ops/research/senegal/source-excerpts/2026-12-19-excerpt-archive-v1.json` (15 exact excerpts, each SHA-256 hashed).
+Candidate registry: `ops/research/senegal/2026-12-19-candidate-pool-v1.json`. The source excerpt archives are `ops/research/senegal/source-excerpts/2026-12-19-excerpt-archive-v1.json` (15 excerpts) and `ops/research/senegal/source-excerpts/2026-12-27-excerpt-archive-v2.json` (7 excerpts), each exact excerpt SHA-256 hashed.
 
 Eight review-ready but still unverified dossier drafts: `ops/research/senegal/2026-12-19-review-dossiers-v1.json`. These contain role hypotheses, trigger status, public-route status and explicit evidence gaps; no candidate is marked verified.
 
@@ -177,7 +177,7 @@ One additional ecosystem entity is recorded outside the eight-account review que
 
 ### Updated evidence ledger
 - 28 candidate seeds / 31 source records / 8 human-review dossiers / 0 human-verified dossiers / 0 Mission drafts.
-- 15 short excerpt strings are archived and SHA-256 hashed. Hash scope remains the exact excerpt only, not the full page. New excerpts are date-stamped 2026-12-19; no precise capture time was recorded for this second pass.
+- 22 short excerpt strings are archived across v1 (15, captured_on 2026-12-19) and v2 (7, captured_on 2026-12-27). Hash scope remains the exact excerpt only, not the full page; exact capture timestamps were not recorded.
 - All candidate and dossier states remain `unverified`; `verified_by`, `verified_at` and `commercial_stage` remain null/unknown as required. No outreach, CRM/D1 write, public publishing, spend, website edit or provider execution occurred.
 
 
