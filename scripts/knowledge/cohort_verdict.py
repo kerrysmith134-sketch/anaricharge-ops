@@ -307,11 +307,13 @@ def main():
         verdict = "INSUFFICIENT"
     else:
         verdict = "FAIL"
-    if verdict_day and dt.date.today() < dt.date.fromisoformat(verdict_day):
-        if getattr(a, "directional", False):
-            print(f"\n  📐 方向读数（非判定；判定日 {verdict_day}）：primary 点击 {s_pri['clicks']} / 阈值 {thr}")
-            return 0
-        print(f"\n  ⚠️ 预览模式（未到 {verdict_day}）：下面结论**不可作为判定**")
+    if getattr(a, "directional", False):
+        print(f"\n  📐 方向读数（非判定；正式判定日 {verdict_day}）：primary 点击 {s_pri['clicks']} / 阈值 {thr}")
+        return 0
+    from zoneinfo import ZoneInfo
+    property_today = dt.datetime.now(ZoneInfo("America/Los_Angeles")).date()
+    if verdict_day and property_today < dt.date.fromisoformat(verdict_day):
+        print(f"\n  ⚠️ 预览模式（未到 {verdict_day}，属性日期 {property_today}）：下面结论**不可作为判定**")
     print(f"\n  判定：**{verdict}**（primary 点击 {s_pri['clicks']} / 阈值 {thr}）")
     if verdict == "INSUFFICIENT":
         print("   → **数据不足**：点击落在阈值下一档；7 页/396 曝光下假阴 45%，"
