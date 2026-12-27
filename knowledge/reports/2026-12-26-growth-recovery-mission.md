@@ -109,3 +109,14 @@ The original runtime-logging statement above was **accurate for the 2026-12-26 d
 - Current business recovery status remains **unverified**. No new authenticated GSC export, D1 production query, SAL/SAQO validation or deployment SHA check was performed in this environment.
 
 No PR above was merged or deployed in this update. No website content, experiment pages, automation schedule, credentials, D1 data, CRM data, outbound or budget were changed.
+
+
+## External ranking-update context — 2026-12-27
+
+New official-source research is recorded in `knowledge/reports/2026-12-27-google-search-update-context.md`.
+
+- Google's December 2026 core update ran from 2026-12-02 through 2026-12-18. The observed 2026-12-14–20 decline overlaps its final rollout period; this is a plausible confounder, not proof of causality.
+- Google preannounced a January 2027 core update on 2026-12-16, scheduled for release in January and focused partly on freshness and longer/complex queries. Do not describe it as an already completed January rollout.
+- Google's current AI Search guidance says generative features rely on core Search ranking/quality systems and emphasizes original expert-led content, accuracy, technical eligibility, crawlability and page experience. It rejects the need for Google-specific `llms.txt`, artificial chunking, exact long-tail phrase coverage or separate AI-only rewrites.
+- Bing AI Performance remains citation activity, not ranking or traffic, and its data is sampled/aggregated.
+- This supports maintaining the R16 freeze and avoiding scaled page generation or GEO hacks. Prepare evidence-led improvements for after 2027-01-05, but do not publish during the freeze.
