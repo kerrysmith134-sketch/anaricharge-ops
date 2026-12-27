@@ -68,7 +68,7 @@ def _valid_timestamp(value: Any) -> bool:
 
 
 def _safe_artifact(root: Path, relative: Any) -> Path | None:
-    if not isinstance(relative, str) or not relative or relative != relative.strip() or chr(92) in relative or chr(0) in relative:
+    if not isinstance(relative, str) or not relative or len(relative) > 512 or relative != relative.strip() or chr(92) in relative or chr(0) in relative:
         return None
     rel = Path(relative)
     if rel.is_absolute() or any(part in {"", ".", ".."} for part in rel.parts):
@@ -100,7 +100,7 @@ def validate_manifest(document: Any, artifact_root: Path) -> list[dict[str, str]
         issue("$", "top_level_keys_mismatch")
     if document.get("schema_version") != "1.1":
         issue("$.schema_version", "unsupported_schema_version")
-    if not isinstance(document.get("pilot_id"), str) or not document["pilot_id"].strip():
+    if not isinstance(document.get("pilot_id"), str) or not document["pilot_id"].strip() or len(document["pilot_id"]) > 128:
         issue("$.pilot_id", "invalid_pilot_id")
     captures = document.get("captures")
     if not isinstance(captures, list) or not captures or len(captures) > 10000:
@@ -123,7 +123,7 @@ def validate_manifest(document: Any, artifact_root: Path) -> list[dict[str, str]
             issue(path + ".capture_id", "duplicate_capture_id")
         else:
             seen.add(capture_id)
-        if not isinstance(row.get("source_id"), str) or not row["source_id"].strip():
+        if not isinstance(row.get("source_id"), str) or not row["source_id"].strip() or len(row["source_id"]) > 128:
             issue(path + ".source_id", "invalid_source_id")
         requested_url = row.get("requested_url")
         final_url = row.get("final_url")
@@ -136,7 +136,7 @@ def validate_manifest(document: Any, artifact_root: Path) -> list[dict[str, str]
         if isinstance(status, bool) or not isinstance(status, int) or not 200 <= status <= 299:
             issue(path + ".http_status", "non_success_http_status")
         content_type = row.get("content_type")
-        if not isinstance(content_type, str) or "/" not in content_type or len(content_type) > 256:
+        if not isinstance(content_type, str) or len(content_type) < 3 or "/" not in content_type or len(content_type) > 256:
             issue(path + ".content_type", "invalid_content_type")
         capture_method = row.get("capture_method")
         if not isinstance(capture_method, str) or capture_method not in {"http_response_body", "browser_saved_response", "manual_export"}:
@@ -198,7 +198,7 @@ def validate_manifest(document: Any, artifact_root: Path) -> list[dict[str, str]
             if set(claim) != CLAIM_REQUIRED:
                 issue(claim_path, "claim_keys_mismatch")
             claim_id = claim.get("claim_id")
-            if not isinstance(claim_id, str) or not claim_id.strip():
+            if not isinstance(claim_id, str) or not claim_id.strip() or len(claim_id) > 160:
                 issue(claim_path + ".claim_id", "invalid_claim_id")
             elif claim_id in seen_claims:
                 issue(claim_path + ".claim_id", "duplicate_claim_id")
@@ -234,7 +234,7 @@ def validate_manifest(document: Any, artifact_root: Path) -> list[dict[str, str]
             elif status == "pending":
                 if reviewer is not None or reviewed_at is not None:
                     issue(claim_path, "pending_claim_must_not_have_review_identity")
-            elif not isinstance(reviewer, str) or not reviewer.strip() or not _valid_timestamp(reviewed_at):
+            elif not isinstance(reviewer, str) or not reviewer.strip() or len(reviewer) > 256 or not _valid_timestamp(reviewed_at):
                 issue(claim_path, "review_decision_requires_reviewer_and_timestamp")
 
     return sorted(issues, key=lambda item: (item["path"], item["code"]))
