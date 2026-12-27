@@ -39,6 +39,8 @@ def _unique_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
 
 
 def _read_json(path: Path) -> Any:
+    if _has_symlink_component(path.parent) or not _regular_file(path):
+        raise ValueError("metadata_must_be_regular_non_symlink_file")
     if path.stat().st_size > 1024 * 1024:
         raise ValueError("metadata_file_exceeds_1_mib")
     with path.open("r", encoding="utf-8") as handle:
@@ -50,6 +52,17 @@ def _regular_file(path: Path) -> bool:
         return path.is_file() and not path.is_symlink()
     except OSError:
         return False
+
+
+def _has_symlink_component(path: Path) -> bool:
+    """Reject symlinks in every existing path component, not only the leaf."""
+    absolute = Path(os.path.abspath(path))
+    current = Path(absolute.anchor)
+    for part in absolute.parts[1:]:
+        current = current / part
+        if current.is_symlink():
+            return True
+    return False
 
 
 def _find_excerpt(raw: bytes, excerpt: str, occurrence_index: Any) -> tuple[int, int]:
@@ -123,8 +136,15 @@ def _validate_metadata(meta: Any) -> None:
 
 
 def _ingest_capture_locked(source_path: Path, metadata_path: Path, artifact_root: Path, manifest_path: Path) -> dict[str, Any]:
-    if not _regular_file(source_path) or not _regular_file(metadata_path):
+    if (
+        _has_symlink_component(source_path.parent)
+        or _has_symlink_component(metadata_path.parent)
+        or not _regular_file(source_path)
+        or not _regular_file(metadata_path)
+    ):
         raise ValueError("source_and_metadata_must_be_regular_non_symlink_files")
+    if _has_symlink_component(manifest_path.parent):
+        raise ValueError("manifest_parent_must_not_contain_symlinks")
     source_identity = source_path.resolve()
     metadata_identity = metadata_path.resolve()
     manifest_identity = manifest_path.resolve()
@@ -148,15 +168,19 @@ def _ingest_capture_locked(source_path: Path, metadata_path: Path, artifact_root
     except UnicodeDecodeError as exc:
         raise ValueError("capture_must_be_utf8_text_for_claim_byte_binding") from exc
 
+    if _has_symlink_component(artifact_root):
+        raise ValueError("artifact_root_must_be_a_real_directory")
     artifact_root.mkdir(parents=True, exist_ok=True)
-    if artifact_root.is_symlink() or not artifact_root.is_dir():
+    if _has_symlink_component(artifact_root) or not artifact_root.is_dir():
         raise ValueError("artifact_root_must_be_a_real_directory")
     relative_artifact = Path("captures") / (meta["capture_id"] + ".bin")
     destination = artifact_root / relative_artifact
     if destination.exists() or destination.is_symlink():
         raise ValueError("artifact_already_exists")
+    if _has_symlink_component(destination.parent):
+        raise ValueError("artifact_directory_must_not_be_symlinked")
     destination.parent.mkdir(parents=True, exist_ok=True)
-    if destination.parent.is_symlink() or not destination.parent.is_dir():
+    if _has_symlink_component(destination.parent) or not destination.parent.is_dir():
         raise ValueError("artifact_directory_must_not_be_symlinked")
 
     claim_rows = []
@@ -217,9 +241,11 @@ def _ingest_capture_locked(source_path: Path, metadata_path: Path, artifact_root
         issues = validate_manifest(document, artifact_root)
         if issues:
             raise ValueError("generated_manifest_failed_validation:" + ",".join(item["code"] for item in issues))
+        if _has_symlink_component(manifest_path.parent):
+            raise ValueError("manifest_parent_must_not_contain_symlinks")
         manifest_path.parent.mkdir(parents=True, exist_ok=True)
-        if manifest_path.parent.is_symlink():
-            raise ValueError("manifest_parent_must_not_be_symlinked")
+        if _has_symlink_component(manifest_path.parent):
+            raise ValueError("manifest_parent_must_not_contain_symlinks")
         fd, temporary_name = tempfile.mkstemp(prefix=manifest_path.name + ".", suffix=".tmp", dir=manifest_path.parent)
         try:
             with os.fdopen(fd, "w", encoding="utf-8") as handle:
@@ -250,9 +276,11 @@ def _ingest_capture_locked(source_path: Path, metadata_path: Path, artifact_root
 
 def ingest_capture(source_path: Path, metadata_path: Path, artifact_root: Path, manifest_path: Path) -> dict[str, Any]:
     """Serialize writers for a manifest; stale locks intentionally fail closed."""
+    if _has_symlink_component(manifest_path.parent):
+        raise ValueError("manifest_parent_must_not_contain_symlinks")
     manifest_path.parent.mkdir(parents=True, exist_ok=True)
-    if manifest_path.parent.is_symlink():
-        raise ValueError("manifest_parent_must_not_be_symlinked")
+    if _has_symlink_component(manifest_path.parent):
+        raise ValueError("manifest_parent_must_not_contain_symlinks")
     lock_path = manifest_path.with_name(manifest_path.name + ".lock")
     flags = os.O_CREAT | os.O_EXCL | os.O_WRONLY
     if hasattr(os, "O_NOFOLLOW"):
