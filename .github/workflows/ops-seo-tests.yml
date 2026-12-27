@@ -90,6 +90,6 @@ jobs:
             scripts.metrics.test_mission_contract \
             scripts.metrics.test_source_capture \
             scripts.metrics.test_source_capture_ingest \
-            scripts.metrics.test_source_capture_pack
+            scripts.metrics.test_source_capture_pack \
             scripts.metrics.test_source_capture_review
           python -m unittest discover -s tests -p 'test_senegal_dossier_commercial_gate.py' -v
