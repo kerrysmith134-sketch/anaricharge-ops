@@ -98,9 +98,11 @@ class GscGenerativeAiScopeTests(unittest.TestCase):
                     "gsc_pull.py", "--start", "2026-12-01", "--end", "2026-12-20",
                     "--out", output, "--scope", "generativeAi", "--search-type", "web",
                 ]
-                with mock.patch.object(GSC, "access_token", return_value="test-token"), \\
-                     mock.patch.object(GSC, "gsc", side_effect=fake_gsc), \\
-                     mock.patch.object(GSC, "ga4", return_value={"rows": []}):
+                with (
+                    mock.patch.object(GSC, "access_token", return_value="test-token"),
+                    mock.patch.object(GSC, "gsc", side_effect=fake_gsc),
+                    mock.patch.object(GSC, "ga4", return_value={"rows": []}),
+                ):
                     self.assertEqual(GSC.main(), 0)
             finally:
                 sys.argv = old_argv
