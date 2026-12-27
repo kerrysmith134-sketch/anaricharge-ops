@@ -39,7 +39,8 @@ class CohortVerdictEvidenceTests(unittest.TestCase):
     def test_cli_rejects_each_bypass_flag_without_opt_in(self):
         for flag in ("ignore_contamination", "ignore_execution"):
             with self.subTest(flag=flag):
-                kwargs = {flag: True}
+                kwargs = {"ignore_contamination": False, "ignore_execution": False}
+                kwargs[flag] = True
                 self.assertIn(
                     "test-only",
                     VERDICT.validate_test_bypass_flags(**kwargs, environ={}),
