@@ -47,6 +47,8 @@ def main():
         ap.error(f"GSC evidence file does not exist: {a.gsc}")
 
     c = json.load(open(os.path.join(WS, "knowledge/cohorts/2026-12.json"), encoding="utf-8"))
+    gsc_data = json.load(open(a.gsc, encoding="utf-8"))
+    gsc_method = gsc_data.get("method") or {}
     thr = c["success_criteria"]["cohort_clicks_min"]
     prim = c["primary_group"]["pages"]
     pages = [p for p in c["pages"] if p.get("patch") and not p.get("excluded")]
@@ -79,12 +81,14 @@ def main():
 ## 1. 判定输入
 - 数据文件：`{a.gsc}`
 - 窗口：{win['starts_at']} ~ {win['window_end']}
+- GSC 属性：`{gsc_data.get('property', 'UNKNOWN')}` · dataState：`{gsc_method.get('data_state', 'UNKNOWN')}` · 属性时区：`{gsc_method.get('property_tz', 'UNKNOWN')}`
+- 首个未定稿日期：`{gsc_method.get('first_incomplete_date', 'not exposed by puller')}`
 - 主判 **{len(prim)} 页队列 / {len(prim)-1} 页可判**（排除 `/products/fora`：top 查询是我们自己的功率区间串、无购买意图）· 可执行 {len(pages)} 页 · 阈值 **≥{thr} 点击**
 - 判定日：{c['verdict_schedule']['verdict_14d']}
 
 ## 2. 执行证据
 ```
-{pick(audit_out, ['队列补丁', '判读'])}
+{pick(audit_out, ['队列补丁', '判读', 'run log'])}
 ```
 
 ## 3. 窗口内变更登记
