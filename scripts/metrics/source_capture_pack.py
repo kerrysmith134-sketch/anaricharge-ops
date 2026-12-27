@@ -22,6 +22,8 @@ from scripts.metrics.source_capture import validate_manifest
 INDEX_NAME = "PACK-MANIFEST.json"
 MANIFEST_NAME = "manifest.json"
 MAX_INDEX_BYTES = 4 * 1024 * 1024
+MAX_MANIFEST_BYTES = 16 * 1024 * 1024
+MAX_PACK_TOTAL_BYTES = 1024 * 1024 * 1024
 
 
 def _unique_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -58,7 +60,11 @@ def _safe_relative(value: Any) -> str:
 def _read_manifest(manifest_path: Path) -> tuple[bytes, dict[str, Any]]:
     if not _regular_file(manifest_path):
         raise ValueError("manifest_must_be_regular_non_symlink_file")
+    if manifest_path.stat().st_size > MAX_MANIFEST_BYTES:
+        raise ValueError("source_manifest_exceeds_16_mib")
     raw = manifest_path.read_bytes()
+    if len(raw) > MAX_MANIFEST_BYTES:
+        raise ValueError("source_manifest_exceeds_16_mib")
     document = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique_object)
     if not isinstance(document, dict):
         raise ValueError("manifest_must_be_object")
@@ -81,6 +87,9 @@ def _entries_for(manifest_bytes: bytes, document: dict[str, Any], artifact_root:
             raise ValueError("artifact_must_be_regular_non_symlink_file")
         raw = artifact.read_bytes()
         entries.append({"path": rel, "byte_length": len(raw), "sha256": _sha256(raw)})
+    total = sum(row["byte_length"] for row in entries)
+    if total > MAX_PACK_TOTAL_BYTES:
+        raise ValueError("evidence_pack_exceeds_1_gib")
     return sorted(entries, key=lambda row: row["path"])
 
 
@@ -167,6 +176,9 @@ def verify_pack(pack_path: Path) -> dict[str, Any]:
     entries = index["entries"]
     if not isinstance(entries, list) or not entries or len(entries) > 10001:
         raise ValueError("pack_entries_invalid")
+    if (pack_path / MANIFEST_NAME).stat().st_size > MAX_MANIFEST_BYTES:
+        raise ValueError("packed_manifest_exceeds_16_mib")
+    total_bytes = 0
     expected: set[str] = {INDEX_NAME}
     seen: set[str] = set()
     for entry in entries:
@@ -186,6 +198,9 @@ def verify_pack(pack_path: Path) -> dict[str, Any]:
         if not _regular_file(file_path):
             raise ValueError("pack_entry_missing_or_not_regular")
         raw = file_path.read_bytes()
+        total_bytes += len(raw)
+        if total_bytes > MAX_PACK_TOTAL_BYTES:
+            raise ValueError("evidence_pack_exceeds_1_gib")
         if len(raw) != length or _sha256(raw) != digest:
             raise ValueError("pack_entry_integrity_mismatch")
 
