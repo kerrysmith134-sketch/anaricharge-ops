@@ -172,8 +172,8 @@
         "type": "two_public_charging_hub_hardware_tenders_plus_e_taxi_scale_up_study",
         "date": "2026-12-02",
         "date_basis": "Official UNDP notice publication date for UNDP-SEN-00644; Site #2 hardware notice published 2026-11-06",
-        "status": "site_2_hardware_tender_expired; PISTA_consultancy_deadline_conflict_requires_portal_confirmation",
-        "summary": "UNDP's Site #2 RFQ specified four 100kW DC chargers plus AC charging, turnkey installation, UAT, commissioning, SENELEC integration, maintenance and training. A separate PISTA RFP concerns an integrated technical and impact study for scaling e-taxis, not charger supply."
+        "status": "site_2_hardware_tender_expired; PISTA_consultancy_metadata_deadline_2027_01_11_body_text_stale_formal_corrigendum_pending",
+        "summary": "UNDP's Site #2 RFQ specified four 100kW DC chargers plus AC charging, turnkey installation, UAT, commissioning, SENELEC integration, maintenance and training. A separate PISTA RFP concerns an integrated technical and impact study for scaling e-taxis, not charger supply. The current UNGM listing metadata shows 11-Jan-2027; the French body retains 21-Dec-2026 and third-party trackers report a 11-Dec amendment."
       },
       "buyer_need_hypotheses": [
         "Future replication of public DC charging hubs after Site #1 and Site #2",
@@ -187,8 +187,7 @@
         "note": "Use institutional procurement channels only. No personal contact or outreach is authorized."
       },
       "primary_unknowns": [
-        "Whether the PISTA RFP deadline is 2026-12-21 or 2027-01-11; official notice metadata and body conflict",
-        "Current live status and amendments in UNDP Quantum",
+        "Obtain the formal corrigendum and verify the live PISTA negotiation status and close timestamp in UNDP Quantum",
         "Awarded supplier and commissioning status of Site #2",
         "Who owns and operates the completed hub assets",
         "Whether PISTA outputs lead to funded charger equipment packages and who controls their procurement",
@@ -226,8 +225,8 @@
       "commercial_qualification_gate": {
         "role": "public_project_owner_and_development_agency_procurement_issuer",
         "hardware_purchase_signal": "expired_hardware_tender_plus_consultancy_not_current_hardware_buy",
-        "basis": "UNDP Site #2 was a direct DC charger procurement but closed on 2026-11-20. PISTA UNDP-SEN-00644 is a study/consultancy RFP; the official notice gives conflicting deadline fields (11-Jan-2027 metadata vs 21-Dec-2026 body).",
-        "next_evidence": "Verify the PISTA live negotiation and amendments in Quantum; identify Site #2 awardee and asset operator; locate a funded future charger equipment procurement and responsible procurement owner.",
+        "basis": "UNDP Site #2 was a direct DC charger procurement but closed on 2026-11-20. PISTA UNDP-SEN-00644 is a study/consultancy RFP, not equipment procurement. Current UNGM listing metadata shows 11-Jan-2027; the notice body retains 21-Dec-2026 and third-party trackers report a 11-Dec amendment. Formal corrigendum/live Quantum status remain unverified.",
+        "next_evidence": "Obtain the formal PISTA corrigendum and live Quantum status; identify Site #2 awardee and asset operator; locate a funded future charger equipment procurement and responsible procurement owner.",
         "mission_gate": "Do not create a qualified sales Mission or assign pipeline value until a human reviewer confirms an active or formally approved hardware package, buyer authority, budget/funding, technical specifications, local implementation route and auditable primary source capture.",
         "review_status": "research_hypothesis_only",
         "verified_by": null,
