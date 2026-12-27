@@ -87,7 +87,7 @@ class SourceCapturePackTests(unittest.TestCase):
         ledger_path = self.pack_a / "reviews.jsonl"
         event = json.loads(ledger_path.read_text(encoding="utf-8"))
         event["reason"] = "tampered review reason"
-        ledger_path.write_text(json.dumps(event, sort_keys=True, separators=(",", ":")) + "\\n", encoding="utf-8")
+        ledger_path.write_text(json.dumps(event, sort_keys=True, separators=(",", ":")) + "\n", encoding="utf-8")
         index_path = self.pack_a / INDEX_NAME
         index = json.loads(index_path.read_text(encoding="utf-8"))
         for entry in index["entries"]:
@@ -95,7 +95,7 @@ class SourceCapturePackTests(unittest.TestCase):
                 raw = ledger_path.read_bytes()
                 entry["byte_length"] = len(raw)
                 entry["sha256"] = hashlib.sha256(raw).hexdigest()
-        index_path.write_text(json.dumps(index, sort_keys=True, separators=(",", ":")) + "\\n", encoding="utf-8")
+        index_path.write_text(json.dumps(index, sort_keys=True, separators=(",", ":")) + "\n", encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "review_event_hash_mismatch"):
             verify_pack(self.pack_a)
 
