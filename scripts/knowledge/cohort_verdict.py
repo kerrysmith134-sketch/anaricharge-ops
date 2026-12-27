@@ -41,6 +41,16 @@ def test_bypasses_enabled(environ=None):
     return env.get("ANARI_ENABLE_TEST_VERDICT_BYPASSES") == "1"
 
 
+def validate_test_bypass_flags(ignore_contamination, ignore_execution, environ=None):
+    """Return a CLI error when synthetic-data bypasses are requested without opt-in."""
+    if (ignore_contamination or ignore_execution) and not test_bypasses_enabled(environ):
+        return (
+            "--ignore-contamination/--ignore-execution are test-only; "
+            "set ANARI_ENABLE_TEST_VERDICT_BYPASSES=1 only for synthetic test data"
+        )
+    return None
+
+
 def ctr(clicks, imp):
     return (clicks / imp) if imp else 0.0
 
@@ -134,11 +144,11 @@ def main():
                     help="人工确认并在报告披露窗口内的 title/meta/og/h1 污染")
     a = ap.parse_args()
 
-    if (a.ignore_contamination or a.ignore_execution) and not test_bypasses_enabled():
-        ap.error(
-            "--ignore-contamination/--ignore-execution are test-only; "
-            "set ANARI_ENABLE_TEST_VERDICT_BYPASSES=1 only for synthetic test data"
-        )
+    bypass_error = validate_test_bypass_flags(
+        a.ignore_contamination, a.ignore_execution
+    )
+    if bypass_error:
+        ap.error(bypass_error)
 
     if not os.path.isfile(COHORT):
         print(f"  ⛔ 队列文件不存在：{COHORT}；不能判定")
