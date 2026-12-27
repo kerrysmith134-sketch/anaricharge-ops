@@ -29,7 +29,12 @@ from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
 
-WS = Path("/Users/kerrychu/anari-charge-website")
+# The growth monitor reads the AnariCharge website workspace (not this Ops
+# repository). Keep the historical macOS path as a backwards-compatible default,
+# but allow Linux/CI/other operators to provide the workspace explicitly.
+WORKSPACE_ENV = "ANARI_WEBSITE_WORKSPACE"
+DEFAULT_WORKSPACE = Path("/Users/kerrychu/anari-charge-website")
+WS = Path(os.environ.get(WORKSPACE_ENV, str(DEFAULT_WORKSPACE))).expanduser()
 SITE = WS / "06-site/anari-new-site"
 DAILY = WS / "08-execution/daily"
 OUT_MD = WS / "08-execution/tech/trend/growth-trend.md"
@@ -53,6 +58,29 @@ LOW_CTR_PCT = 2.0
 
 class DataQualityError(RuntimeError):
     """The requested GSC window is missing, incomplete, or untrustworthy."""
+
+
+def validate_workspace() -> None:
+    """Fail early when the configured website workspace is absent or incomplete."""
+    required = {
+        "scripts/gsc_pull.py": WS / "scripts/gsc_pull.py",
+        "06-site/anari-new-site/site": SITE / "site",
+        "knowledge/cohorts/2026-12.json": COHORT_FILE,
+        "ops/FREEZE.json": FREEZE_FILE,
+    }
+    missing = [
+        label for label, path in required.items()
+        if not (path.is_file() if label.endswith(".py") or label.endswith(".json") else path.is_dir())
+    ]
+    if missing:
+        configured = os.environ.get(WORKSPACE_ENV, "").strip()
+        hint = (
+            f" Set {WORKSPACE_ENV} to the absolute path of the AnariCharge website workspace."
+            if not configured else ""
+        )
+        raise DataQualityError(
+            f"Website workspace is incomplete at {WS}: missing {', '.join(missing)}.{hint}"
+        )
 
 
 def pt_today() -> dt.date:
@@ -734,6 +762,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
     try:
+        validate_workspace()
         windows = week_windows(args.weeks)
         weeks = []
         previous_pages = None
