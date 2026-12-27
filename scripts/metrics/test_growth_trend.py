@@ -21,20 +21,25 @@ class GrowthTrendTests(unittest.TestCase):
             (root / "knowledge/cohorts/2026-12.json").write_text("{}", encoding="utf-8")
             (root / "ops").mkdir()
             (root / "ops/FREEZE.json").write_text("{}", encoding="utf-8")
-            with patch.object(gt, "WS", root), \\
-                 patch.object(gt, "SITE", root / "06-site/anari-new-site"), \\
-                 patch.object(gt, "COHORT_FILE", root / "knowledge/cohorts/2026-12.json"), \\
-                 patch.object(gt, "FREEZE_FILE", root / "ops/FREEZE.json"):
+            with patch.multiple(
+                gt,
+                WS=root,
+                SITE=root / "06-site/anari-new-site",
+                COHORT_FILE=root / "knowledge/cohorts/2026-12.json",
+                FREEZE_FILE=root / "ops/FREEZE.json",
+            ):
                 gt.validate_workspace()
 
     def test_workspace_validation_fails_with_actionable_missing_paths(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            with patch.object(gt, "WS", root), \\
-                 patch.object(gt, "SITE", root / "06-site/anari-new-site"), \\
-                 patch.object(gt, "COHORT_FILE", root / "knowledge/cohorts/2026-12.json"), \\
-                 patch.object(gt, "FREEZE_FILE", root / "ops/FREEZE.json"), \\
-                 patch.dict("os.environ", {"ANARI_WEBSITE_WORKSPACE": ""}, clear=False):
+            with patch.multiple(
+                gt,
+                WS=root,
+                SITE=root / "06-site/anari-new-site",
+                COHORT_FILE=root / "knowledge/cohorts/2026-12.json",
+                FREEZE_FILE=root / "ops/FREEZE.json",
+            ), patch.dict("os.environ", {"ANARI_WEBSITE_WORKSPACE": ""}, clear=False):
                 with self.assertRaisesRegex(
                     gt.DataQualityError,
                     "ANARI_WEBSITE_WORKSPACE.*absolute path",
