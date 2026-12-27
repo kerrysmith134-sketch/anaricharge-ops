@@ -13,6 +13,8 @@ on:
       - "scripts/metrics/test_source_capture.py"
       - "scripts/metrics/source_capture_ingest.py"
       - "scripts/metrics/test_source_capture_ingest.py"
+      - "scripts/metrics/source_capture_pack.py"
+      - "scripts/metrics/test_source_capture_pack.py"
       - "ops/schema/source-capture-manifest.schema.json"
       - "ops/schema/mission.schema.json"
       - "tests/test_senegal_dossier_commercial_gate.py"
@@ -32,6 +34,8 @@ on:
       - "scripts/metrics/test_source_capture.py"
       - "scripts/metrics/source_capture_ingest.py"
       - "scripts/metrics/test_source_capture_ingest.py"
+      - "scripts/metrics/source_capture_pack.py"
+      - "scripts/metrics/test_source_capture_pack.py"
       - "ops/schema/source-capture-manifest.schema.json"
       - "ops/schema/mission.schema.json"
       - "tests/test_senegal_dossier_commercial_gate.py"
@@ -75,5 +79,6 @@ jobs:
             scripts.ops.test_workflow_run \
             scripts.metrics.test_mission_contract \
             scripts.metrics.test_source_capture \
-            scripts.metrics.test_source_capture_ingest
+            scripts.metrics.test_source_capture_ingest \
+            scripts.metrics.test_source_capture_pack
           python -m unittest discover -s tests -p 'test_senegal_dossier_commercial_gate.py' -v
