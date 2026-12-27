@@ -93,7 +93,7 @@ def _entries_for(manifest_bytes: bytes, document: dict[str, Any], artifact_root:
             raise ValueError("duplicate_pack_path")
         seen.add(rel)
         artifact = artifact_root / Path(*PurePosixPath(rel).parts)
-        if not _regular_file(artifact):
+        if _has_symlink_component(artifact.parent) or not _regular_file(artifact):
             raise ValueError("artifact_must_be_regular_non_symlink_file")
         raw = artifact.read_bytes()
         entries.append({"path": rel, "byte_length": len(raw), "sha256": _sha256(raw)})
@@ -207,7 +207,9 @@ def verify_pack(pack_path: Path) -> dict[str, Any]:
         if not isinstance(digest, str) or len(digest) != 64 or any(ch not in "0123456789abcdef" for ch in digest):
             raise ValueError("pack_entry_sha256_invalid")
         file_path = pack_path.joinpath(*PurePosixPath(rel).parts)
-        if not _regular_file(file_path):
+        # Reject linked parent directories before opening the entry; the later
+        # inventory walk is too late to prevent reading through a symlink.
+        if _has_symlink_component(file_path.parent) or not _regular_file(file_path):
             raise ValueError("pack_entry_missing_or_not_regular")
         raw = file_path.read_bytes()
         total_bytes += len(raw)
