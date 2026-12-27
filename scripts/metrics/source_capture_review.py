@@ -92,6 +92,10 @@ def verify_ledger(manifest_path: Path, artifact_root: Path, ledger_path: Path) -
     for number, event in enumerate(events, start=1):
         if event["event_version"] != "1.0":
             raise ValueError("unsupported_review_event_version_line_" + str(number))
+        for field in ("manifest_sha256", "previous_event_hash", "event_hash", "excerpt_sha256"):
+            value = event[field]
+            if not isinstance(value, str) or len(value) != 64 or any(ch not in "0123456789abcdef" for ch in value):
+                raise ValueError("invalid_review_digest_" + field + "_line_" + str(number))
         if event["manifest_sha256"] != manifest_hash:
             raise ValueError("review_event_manifest_digest_mismatch_line_" + str(number))
         if event["previous_event_hash"] != previous:
@@ -100,6 +104,9 @@ def verify_ledger(manifest_path: Path, artifact_root: Path, ledger_path: Path) -
         if not isinstance(event_id, str) or not event_id or event_id in seen_event_ids:
             raise ValueError("duplicate_or_invalid_review_event_id_line_" + str(number))
         seen_event_ids.add(event_id)
+        for field in ("capture_id", "source_id", "claim_id"):
+            if not isinstance(event[field], str) or not event[field]:
+                raise ValueError("invalid_review_reference_" + field + "_line_" + str(number))
         key = (event["capture_id"], event["claim_id"])
         if key not in lookup:
             raise ValueError("review_event_unknown_claim_line_" + str(number))
@@ -109,7 +116,7 @@ def verify_ledger(manifest_path: Path, artifact_root: Path, ledger_path: Path) -
         capture, claim = lookup[key]
         if event["source_id"] != capture["source_id"] or event["excerpt_sha256"] != claim["excerpt_sha256"]:
             raise ValueError("review_event_claim_binding_mismatch_line_" + str(number))
-        if event["decision"] not in {"verified", "rejected"}:
+        if not isinstance(event["decision"], str) or event["decision"] not in {"verified", "rejected"}:
             raise ValueError("invalid_review_decision_line_" + str(number))
         if not isinstance(event["reviewer_id"], str) or not event["reviewer_id"].strip() or len(event["reviewer_id"]) > 256:
             raise ValueError("invalid_review_identity_line_" + str(number))
