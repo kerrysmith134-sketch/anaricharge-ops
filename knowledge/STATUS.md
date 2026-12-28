@@ -278,3 +278,8 @@ docs_links 全存在 · date_consistency 52 文件 0 漂移 · 周检 **45 项**
 - ⚠️ 发现口径 bug：`gsc_page_queries.py` 覆盖率警告分母窗口不一致 → 报 177%（不采信）。
 - **P1 接线**：run_log 已含 `skill_file_evidence` 2 条 verified + `method_file_evidence` 3 条 verified（sha256）。
 - 报告：`08-execution/reports/2026-12-26-p0-p2-replay.md`
+
+## 2026-12-28 · P1 source-capture 栈合并（Lead 验收）
+- 发现 #40→#41→#42 栈 base 是 12-23 `bd71000`（behind main 103）→ 合并 main 进 #42 head，解决 `.github/workflows/ops-seo-tests.yml` 冲突，本地 ops CI 全绿（含 supplemental tests）。
+- #42 重定向到 main、CI 4/4 pass → 合并 `b1e2631`（含 #40/#41/#42 全部改动）；#40/#41 以 superseded 关闭；#43 ADR retarget main（1 file, draft）。
+- 合并事故与修复：首次冲突“并集”把 workflow steps 拼坏 → main run workflow file issue；已用 PR #44 重建 workflow（main 结构 + source_capture 路径/编译/测试），并补 `lead_chain_audit.py` 后的续行符 → main push CI **success**（`fabc031`）。
