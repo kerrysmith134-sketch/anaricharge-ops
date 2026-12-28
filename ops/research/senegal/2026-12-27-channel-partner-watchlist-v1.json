@@ -1,0 +1,191 @@
+{
+  "schema_version": "senegal-channel-partner-watchlist-v1",
+  "created_on": "2026-12-27",
+  "scope": "Adjacent local EPC / electrical-installation partner watchlist; separate from the 28-candidate CPO / buyer pilot denominator.",
+  "candidates": [
+    {
+      "id": "SEN-CH-01",
+      "name": "Les Spécialistes de l'Energie (LSE)",
+      "website": "https://www.lse-energies.com/",
+      "classification": "EPC / electrical-network installation / industrial electrical partner",
+      "public_contact": {
+        "email": "lse@vinci-construction.com",
+        "phone": "+221 33 865 22 22",
+        "address": "Km 6.5 Boulevard du Centenaire de la Commune de Dakar, BP 968, Dakar, Senegal"
+      },
+      "senelec_reference": "Listed as L S E for HTA / BT works on SENELEC's Guichet Unique provider list; list date not stated.",
+      "capabilities_evidenced": [
+        "Electrical design and execution studies",
+        "HTA / BT transformer-substation installation",
+        "TGBT and distribution cabinets",
+        "Industrial electrical systems, automation and supervision",
+        "Maintenance and operation"
+      ],
+      "potential_fit": "Potential local EPC / commissioning / service partner for DC charger deployments, not a proven charger buyer.",
+      "ev_charging_evidence": "No EV charger installation or CPO project evidence found in the reviewed official pages.",
+      "evidence_status": "unverified",
+      "next_step": "Human-check SENELEC provider-list currency, EV charger references, site commissioning capacity, warranty/service coverage, and willingness to represent or install Anari equipment.",
+      "source_urls": [
+        "https://www.senelec.sn/informations/guichet-unique/",
+        "https://www.lse-energies.com/",
+        "https://www.lse-energies.com/savoir-faire/electricite-industrielle/",
+        "https://www.lse-energies.com/contact/",
+        "https://www.lse-energies.com/qui-sommes-nous/historique/"
+      ]
+    },
+    {
+      "id": "SEN-CH-02",
+      "name": "Société Africaine d'Hydraulique et d'Électricité (SAHE SARL)",
+      "website": "https://sahe.sn/",
+      "classification": "EPC / electrical and electromechanical infrastructure partner",
+      "public_contact": {
+        "email": "sahe@sahe.sn",
+        "phone": "+221 33 853 19 99",
+        "address": "Km 12 Route de Rufisque, Thiaroye, Dakar, Senegal"
+      },
+      "senelec_reference": "Listed as SAHE SARL for HTA / BT works on SENELEC's Guichet Unique provider list; list date not stated.",
+      "capabilities_evidenced": [
+        "Medium- and low-voltage lines",
+        "Transformer substations and electrical cabinets",
+        "Civil works and electromechanical installation",
+        "Automation / remote supervision",
+        "Solar pumping and energy systems"
+      ],
+      "potential_fit": "Potential local EPC / civil-electrical partner for charging-site infrastructure, not a proven charger buyer.",
+      "ev_charging_evidence": "No EV charger installation or CPO project evidence found in the reviewed official pages.",
+      "evidence_status": "unverified",
+      "next_step": "Human-check references for high-power electrical sites, EV charger experience, HTA/BT commissioning capability, and after-sales service capacity.",
+      "source_urls": [
+        "https://www.senelec.sn/informations/guichet-unique/",
+        "https://sahe.sn/",
+        "https://sahe.sn/about/",
+        "https://sahe.sn/contact-us/"
+      ]
+    },
+    {
+      "id": "SEN-CH-03",
+      "name": "Société d'Ingénierie de Construction Travaux & Maintenance Électriques (SICOTAME)",
+      "website": "https://sicotame.com/",
+      "classification": "EPC / industrial electrical / HT-MT-BT network partner",
+      "public_contact": {
+        "email": "sicotame@orange.sn",
+        "phone": "+221 33 855 69 41",
+        "address": "Cité Fadia N°32, BP 1140 RP Dakar, Senegal"
+      },
+      "senelec_reference": "Listed as SICOTAME for HTA / BT works on SENELEC's Guichet Unique provider list; list date not stated.",
+      "capabilities_evidenced": [
+        "Industrial electrical systems",
+        "HT / MT lines and HT / MT / BT transformer substations",
+        "Electrical engineering office and energy management",
+        "Industrial maintenance",
+        "Published project references include SENELEC distribution-network works"
+      ],
+      "potential_fit": "Potential local EPC / installation / maintenance partner; public references suggest relevant grid-infrastructure experience, not EV charger buying authority.",
+      "ev_charging_evidence": "No EV charger installation or CPO project evidence found in the reviewed official pages.",
+      "evidence_status": "unverified",
+      "next_step": "Human-check recent SENELEC references, EV charging project history, procurement relationships, engineering capacity and willingness to install/service third-party DC chargers.",
+      "source_urls": [
+        "https://www.senelec.sn/informations/guichet-unique/",
+        "https://sicotame.com/",
+        "https://sicotame.com/index.php/nos-services",
+        "https://sicotame.com/index.php/nos-references"
+      ]
+    },
+    {
+      "id": "SEN-CH-04",
+      "name": "Société d'Ingénierie et de Réalisation Electrique (SIREL)",
+      "website": null,
+      "classification": "HTB / HTA / BT electrical engineering, substation protection and commissioning EPC",
+      "public_contact": {
+        "email": null,
+        "phone": null,
+        "address": "Dakar, Senegal",
+        "contact_route": "Request current business contact through SENELEC Guichet Unique; no current official company contact page was verified."
+      },
+      "senelec_reference": "Listed by SENELEC for HTB / HTA / BT works. A definitive SENELEC 2023 procurement audit reports a 2023 contract award to SIREL for control-command and protection cabinets at substations Thiona, Malicounda and Mbao.",
+      "capabilities_evidenced": [
+        "Low-, medium- and high-voltage electrical engineering, studies, installation and maintenance (Coface profile)",
+        "Substation control-command and protection equipment supply/replacement (SENELEC 2023 audited procurement record)"
+      ],
+      "certification": {
+        "provider": "Coface Quality Label",
+        "start_date": "2026-07-21",
+        "end_date": "2027-07-20",
+        "status": "published current-period certificate"
+      },
+      "potential_fit": "Strong high-voltage electrical EPC / protection / commissioning partner hypothesis for charging hubs and depots; not a direct charger buyer.",
+      "ev_charging_evidence": "No EV charger installation or CPO project evidence found in the reviewed sources.",
+      "evidence_status": "unverified",
+      "source_urls": [
+        "https://www.senelec.sn/informations/guichet-unique/",
+        "https://www.coface.ma/entreprises-certifiees-quality-label/societe-d-ingenierie-et-de-realisation-electrique",
+        "https://www.vie-publique.sn/docs/26f7b85b-3f65-47c1-a5cb-1622a60a5184/revue-independante-passation-marches-senelec-gestion-2023-arcop.pdf"
+      ],
+      "next_step": "Obtain current legal-entity and business contact via SENELEC; confirm the provider listing is still valid, request recent HTB/HTA references and verify whether SIREL can design, commission and service EV charging infrastructure."
+    },
+    {
+      "id": "SEN-CH-05",
+      "name": "SODER SARL",
+      "website": "https://www.sodersarl.com/",
+      "classification": "Electrical engineering / telecontrol / SCADA / solar-and-storage / fleet-monitoring system integrator",
+      "public_contact": {
+        "email": "contact@sodersarl.com",
+        "phone": "+221 33 825 80 80",
+        "address": "Ouest Foire, Cité SAGEF, Dakar, Senegal",
+        "hours": "Monday-Friday, 08:00-17:00",
+        "emergency_service": "24/7 on-call (company-stated)"
+      },
+      "capabilities_evidenced": [
+        "Electrical engineering and telecontrol systems",
+        "HTA/BT substation maintenance",
+        "Solar and JANT ENERGY service offering",
+        "Fleet geolocation / GPS platform",
+        "Company-stated field coverage in 12 of Senegal's 14 regions"
+      ],
+      "potential_fit": "Strong systems-integration hypothesis for charging depots combining DC chargers, PV/BESS, telecontrol, fleet monitoring and maintenance; not a proven charger buyer.",
+      "ev_charging_evidence": "No EV charger installation or CPO project evidence found in the reviewed official site.",
+      "evidence_status": "unverified",
+      "source_urls": [
+        "https://www.sodersarl.com/"
+      ],
+      "next_step": "Human-check EV charging references, charger/OCPP integration, BESS/PCS experience, grid studies, 24/7 SLA and whether SODER will integrate third-party DC chargers."
+    }
+  ],
+  "guardrails": [
+    "These three partner candidates are not added to the 28-candidate Senegal CPO / buyer pilot denominator.",
+    "All three remain unverified; no verified_by or verified_at fields are set.",
+    "SENELEC's provider list has no visible publication date; current approval status must be reconfirmed.",
+    "No EV charger project evidence was found for any of the three in the reviewed official pages.",
+    "Do not classify them as direct charger buyers; treat them as possible EPC / installer / maintenance channels.",
+    "No outreach, CRM record, Mission or outbound action has been created."
+  ],
+  "senelec_guichet_unique": {
+    "source_url": "https://www.senelec.sn/informations/guichet-unique/",
+    "public_contact": {
+      "email": "guichetunique@senelec.sn",
+      "phone": "+221 33 865 01 12",
+      "hours": "Monday-Friday, 08:00-15:30",
+      "address": "Département Grands Comptes, Sacré-Cœur Pyrotechnique, vers la Boulangerie Jaune, Ancienne Piste Dakar, Senegal"
+    },
+    "published_process": {
+      "stated_approval_response": "7 days",
+      "committee_schedule": "Every Wednesday",
+      "result_timing": "For a file submitted in week S, the page states responses are available Thursday of week S+1.",
+      "required_technical_documents": [
+        "Five copies of the technical dossier",
+        "Project location plan",
+        "HTB/HTA/BT/EP supply plan",
+        "Electrical and mechanical calculation notes",
+        "Civil engineering plans for the substation",
+        "Electrical equipment plans",
+        "Protection and control plans",
+        "Datasheets for proposed equipment"
+      ]
+    },
+    "limitations": [
+      "Published process statement; not a guaranteed SLA for every project.",
+      "Confirm current processing time, fees and applicability directly with SENELEC.",
+      "Grid-connection route does not establish EV charger procurement or buyer authority."
+    ]
+  }
+}
