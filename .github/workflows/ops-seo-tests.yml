@@ -115,7 +115,7 @@ jobs:
             scripts/metrics/keyword_commercial_bridge.py \
             scripts/metrics/response_evidence.py \
             scripts/metrics/lead_response_sla.py \
-            scripts/metrics/lead_chain_audit.py
+            scripts/metrics/lead_chain_audit.py \
               scripts/metrics/source_capture.py \
               scripts/metrics/source_capture_ingest.py \
               scripts/metrics/source_capture_pack.py \
