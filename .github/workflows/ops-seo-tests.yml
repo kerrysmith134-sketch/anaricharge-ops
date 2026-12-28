@@ -9,6 +9,7 @@ on:
       - "scripts/ops/test_workflow_run.py"
       - "scripts/metrics/mission_contract.py"
       - "scripts/metrics/test_mission_contract.py"
+      - "ops/schema/mission.schema.json"
       - "scripts/metrics/source_capture.py"
       - "scripts/metrics/test_source_capture.py"
       - "scripts/metrics/source_capture_ingest.py"
@@ -19,7 +20,6 @@ on:
       - "scripts/metrics/test_source_capture_review.py"
       - "ops/schema/source-capture-manifest.schema.json"
       - "ops/schema/source-capture-review-event.schema.json"
-      - "ops/schema/mission.schema.json"
       - "tests/test_senegal_dossier_commercial_gate.py"
       - "ops/research/senegal/2026-12-19-review-dossiers-v1.json"
       - "ops/research/senegal/2026-12-19-candidate-pool-v1.json"
@@ -48,6 +48,7 @@ on:
       - "scripts/ops/test_workflow_run.py"
       - "scripts/metrics/mission_contract.py"
       - "scripts/metrics/test_mission_contract.py"
+      - "ops/schema/mission.schema.json"
       - "scripts/metrics/source_capture.py"
       - "scripts/metrics/test_source_capture.py"
       - "scripts/metrics/source_capture_ingest.py"
@@ -58,7 +59,6 @@ on:
       - "scripts/metrics/test_source_capture_review.py"
       - "ops/schema/source-capture-manifest.schema.json"
       - "ops/schema/source-capture-review-event.schema.json"
-      - "ops/schema/mission.schema.json"
       - "tests/test_senegal_dossier_commercial_gate.py"
       - "ops/research/senegal/2026-12-19-review-dossiers-v1.json"
       - "ops/research/senegal/2026-12-19-candidate-pool-v1.json"
@@ -107,12 +107,6 @@ jobs:
             scripts/gsc_pull.py \
             scripts/metrics/growth_trend.py \
             scripts/ops/workflow_run.py \
-            scripts/metrics/mission_contract.py \
-            scripts/metrics/source_capture.py \
-            scripts/metrics/source_capture_ingest.py \
-            scripts/metrics/source_capture_pack.py \
-            scripts/metrics/source_capture_review.py
-      - name: Run regression tests
             scripts/metrics/brevo_crm.py \
             scripts/metrics/lead_lifecycle.py \
             scripts/metrics/mission_contract.py \
@@ -121,19 +115,21 @@ jobs:
             scripts/metrics/keyword_commercial_bridge.py \
             scripts/metrics/response_evidence.py \
             scripts/metrics/lead_response_sla.py \
-            scripts/metrics/lead_chain_audit.py
+            scripts/metrics/lead_chain_audit.py \
+              scripts/metrics/source_capture.py \
+              scripts/metrics/source_capture_ingest.py \
+              scripts/metrics/source_capture_pack.py \
+              scripts/metrics/source_capture_review.py
       - name: Run full Ops regression suite
         run: |
           python -m unittest -v \
             scripts.metrics.test_growth_trend \
             scripts.ops.test_workflow_run \
-            scripts.metrics.test_mission_contract \
-            scripts.metrics.test_source_capture \
-            scripts.metrics.test_source_capture_ingest \
-            scripts.metrics.test_source_capture_pack \
-            scripts.metrics.test_source_capture_review
-          python -m unittest discover -s tests -p 'test_senegal_dossier_commercial_gate.py' -v
             scripts.metrics.test_brevo_crm \
             scripts.metrics.test_lead_lifecycle \
-            scripts.metrics.test_mission_contract
+            scripts.metrics.test_mission_contract \
+              scripts.metrics.test_source_capture \
+              scripts.metrics.test_source_capture_ingest \
+              scripts.metrics.test_source_capture_pack \
+              scripts.metrics.test_source_capture_review
           python -m unittest discover -s tests -p 'test_*.py' -v
