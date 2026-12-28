@@ -12,7 +12,12 @@
 """
 import argparse, json, os, sys
 
-WS = "/Users/kerrychu/anari-charge-website"
+SCRIPT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, SCRIPT_DIR)
+from workspace_config import resolve_workspace  # noqa: E402
+
+WS = str(resolve_workspace())
 PAGES = [
     "/blog/ev-charging-station-maintenance",
     # 2026-12-12 修正案 A：该页在 12-14 执行前已被存量刷新档位改过 title → 剔除主判
@@ -34,6 +39,11 @@ def main():
     ap.add_argument("--out", default="")
     ap.add_argument("--prereg", default="knowledge/preregistration-batch2-2026-12.md")
     a = ap.parse_args()
+
+    if not os.path.isabs(a.gsc):
+        a.gsc = os.path.join(WS, a.gsc)
+    if not os.path.isfile(a.gsc):
+        ap.error(f"GSC evidence file does not exist: {a.gsc}")
 
     d = json.load(open(a.gsc, encoding="utf-8"))
     rows = {r["page"].replace("https://www.anaricharge.com", ""): r for r in (d.get("pages") or [])}

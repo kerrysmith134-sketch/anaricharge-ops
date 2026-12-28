@@ -3,6 +3,8 @@
 > 打印/贴屏用。细节见 `HANDOFF-DATES.md` 第二节。
 > **用户已在 2026-12-03 授权「冻结结束后直接执行并发布」，无需再次确认。**
 
+> **2026-12-27 状态覆盖**：本卡是 12-13 历史执行记录。卡片中的 2026-12-03 授权不代表当前可写入或发布。R16 网站冻结期延长至 **2027-01-05**；12-28 仅执行只读 GSC 拉数、执行证据/污染核验和统计判读。不得运行本卡中的 `execute_cohort.sh --apply`，不得改网站页面、push 网站提交或部署。当前判定以 `knowledge/reports/2026-12-28-readonly-verdict-runbook.md` 为准。
+
 ## 一条命令
 ```bash
 cd /Users/kerrychu/anari-charge-website
@@ -22,8 +24,8 @@ python3 scripts/knowledge/cohort_contamination_check.py --since 2026-12-01 --unt
 
 ```bash
 python3 scripts/knowledge/draft_check.py --selftest                 # 期望：坏草案被拒绝
-python3 scripts/knowledge/cohort_patch_check.py                     # 期望：问题 0 处
-python3 scripts/knowledge/title_consistency_check.py --cohort
+python3 scripts/knowledge/cohort_patch_check.py --strict              # 期望：问题 0 处；否则非零退出
+python3 scripts/knowledge/title_consistency_check.py --cohort --strict # 缺页/不一致均非零退出
 ```
 **背景**：Google 展示标题不一定用 `<title>`，会参考首个 `<h1>`。
 本批已在补丁里给 **5 页加 h1 对齐**（`old_h1`/`new_h1`），门禁问题 0 处。

@@ -17,8 +17,12 @@
 """
 import argparse, json, os, re, sys
 
-WS = "/Users/kerrychu/anari-charge-website"
-sys.path.insert(0, os.path.join(WS, "scripts"))
+SCRIPT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, SCRIPT_DIR)
+from workspace_config import resolve_workspace  # noqa: E402
+
+WS = str(resolve_workspace())
 import gsc_pull as gp  # noqa: E402
 
 BRAND = ("anari", "安纳瑞", "anariev")

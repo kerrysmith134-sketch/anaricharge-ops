@@ -15,7 +15,12 @@
 """
 import json, os, re, sys
 
-WS = "/Users/kerrychu/anari-charge-website"
+SCRIPT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, SCRIPT_DIR)
+from workspace_config import resolve_workspace  # noqa: E402
+
+WS = str(resolve_workspace())
 SKILL_ROOTS = [os.path.join(WS, ".agents/skills"), os.path.join(WS, "02-skills")]
 DOMAINS = {"site_building","seo_geo","online_marketing","keyword_strategy","ads","link_building","social"}
 

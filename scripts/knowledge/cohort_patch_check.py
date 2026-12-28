@@ -18,7 +18,12 @@
 """
 import argparse, html, json, os, re, sys
 
-WS = "/Users/kerrychu/anari-charge-website"
+SCRIPT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, SCRIPT_DIR)
+from workspace_config import resolve_workspace  # noqa: E402
+
+WS = str(resolve_workspace())
 SITE = os.path.join(WS, "06-site/anari-new-site/site")
 TITLE_MIN, TITLE_MAX = 47, 60   # 站点 tests/site.test.js 实际要求 47–60（不是 30–60）
 META_MIN, META_MAX = 140, 160
@@ -42,6 +47,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--strict", action="store_true")
     a = ap.parse_args()
+    if not os.path.isdir(SITE):
+        print(f"  ⛔ 站点目录不存在：{SITE}；不能验证队列补丁")
+        return 2
     d = json.load(open(os.path.join(WS, "knowledge/cohorts/2026-12.json"), encoding="utf-8"))
     pages_all = d.get("pages") or []
     # 2026-12-06：excluded_pages 里的页是并行团队已改过的（old_title 必然不匹配）→ 跳过

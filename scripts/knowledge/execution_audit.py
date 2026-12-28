@@ -23,7 +23,12 @@
 """
 import glob, json, os, re, sys
 
-WS = "/Users/kerrychu/anari-charge-website"
+SCRIPT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, SCRIPT_DIR)
+from workspace_config import resolve_workspace  # noqa: E402
+
+WS = str(resolve_workspace())
 KB = os.path.join(WS, "knowledge")
 RUN_LOG = os.path.join(WS, "08-execution/run-log.jsonl")
 
@@ -90,31 +95,34 @@ def main():
                 card_hits += ids
                 method_hits += ms
 
-    runs = 0
-    if os.path.exists(RUN_LOG):
-        for line in open(RUN_LOG, encoding="utf-8"):
-            if not line.strip():
-                continue
-            try:
-                r = json.loads(line)
-            except Exception:
-                continue
-            if (r.get("at") or "")[:10] >= bdate:
-                task = str(r.get("task") or "")
-                if "知识循环" in task or "knowledge" in task.lower():
-                    continue          # 机制自建不算业务执行
-                runs += 1
+    run_log_status = "present" if os.path.isfile(RUN_LOG) else "missing"
+    runs = 0 if run_log_status == "present" else None
+    if run_log_status == "present":
+        with open(RUN_LOG, encoding="utf-8") as handle:
+            for line in handle:
+                if not line.strip():
+                    continue
+                try:
+                    r = json.loads(line)
+                except Exception:
+                    continue
+                if (r.get("at") or "")[:10] >= bdate:
+                    task = str(r.get("task") or "")
+                    if "知识循环" in task or "knowledge" in task.lower():
+                        continue          # 机制自建不算业务执行
+                    runs += 1
 
     ce = cohort_evidence()
     rec = {"baseline_date": bdate,
            "cohort_executed": len(ce["executed_pages"]), "cohort_total": ce["cohort_pages"],
            "executed_files": len(files),
            "card_id_references": len(set(card_hits)), "method_references": len(set(method_hits)),
+           "run_log_status": run_log_status,
            "run_log_since_baseline": runs,
            "verdict_hint": ("队列已执行" if len(ce["executed_pages"]) >= ce["cohort_pages"] > 0
                             else "队列未执行" if not ce["executed_pages"]
                             else f"队列部分执行({len(ce['executed_pages'])}/{ce['cohort_pages']})"),
-           "other_evidence": (len(set(card_hits)) + len(set(method_hits)) + runs) > 0}
+           "other_evidence": (len(set(card_hits)) + len(set(method_hits)) + (runs or 0)) > 0}
     if "--json" in sys.argv:
         print(json.dumps(rec, ensure_ascii=False, indent=1))
         return 0
@@ -122,7 +130,10 @@ def main():
     print(f"  引用具体卡片的产物：{len(files)} 个文件 · 涉及 {len(set(card_hits))} 张卡")
     print(f"  引用方法论的产物：{len(set(method_hits))} 个方法论 / {len(set(files))} 个文件")
     print(f"  队列补丁已落地：{len(ce['executed_pages'])}/{ce['cohort_pages']} 页")
-    print(f"  run log 新增条数：{runs}")
+    if run_log_status == "present":
+        print(f"  run log 新增条数：{runs}")
+    else:
+        print("  run log：UNKNOWN（文件缺失，不按 0 条处理）")
     print(f"  判读：{rec['verdict_hint']}")
     if rec["verdict_hint"] == "队列未执行":
         print("  ⚠️ 队列补丁 0 页落地 → **12-28 不出 PASS/FAIL**；先查 12-13 是否真跑过。")
