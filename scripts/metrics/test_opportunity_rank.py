@@ -6,6 +6,8 @@ from pathlib import Path
 
 from scripts.metrics import opportunity_rank as O
 
+NOW = dt.datetime(2026, 12, 16, 12, tzinfo=dt.timezone.utc)
+
 
 class OpportunityRankTests(unittest.TestCase):
     def _snapshot(self, root, path, end, impressions):
@@ -28,7 +30,7 @@ class OpportunityRankTests(unittest.TestCase):
             root = Path(td)
             self._snapshot(root, "08-execution/gsc-20261220.json", "2026-12-14", 10)
             new = self._snapshot(root, "08-execution/daily/gsc-20261219.json", "2026-12-15", 20)
-            data, source = O.latest_gsc(root)
+            data, source = O.latest_gsc(root, now=NOW)
             self.assertEqual(data["pages"][0]["impressions"], 20)
             self.assertEqual(source, str(new))
 
@@ -39,7 +41,7 @@ class OpportunityRankTests(unittest.TestCase):
             bad.parent.mkdir(parents=True)
             bad.write_text("{bad", encoding="utf-8")
             with self.assertRaises(SystemExit):
-                O.latest_gsc(root)
+                O.latest_gsc(root, now=NOW)
 
     def test_failed_or_incomplete_newer_snapshot_is_not_selected(self):
         with tempfile.TemporaryDirectory() as td:
@@ -49,7 +51,7 @@ class OpportunityRankTests(unittest.TestCase):
             payload = json.loads(newer.read_text(encoding="utf-8"))
             payload["method"]["warning"] = "last 2 days incomplete"
             newer.write_text(json.dumps(payload), encoding="utf-8")
-            selected, source = O.latest_gsc(root)
+            selected, source = O.latest_gsc(root, now=NOW)
             self.assertEqual(selected["pages"][0]["impressions"], 10)
             self.assertEqual(source, str(valid))
 
@@ -61,7 +63,7 @@ class OpportunityRankTests(unittest.TestCase):
             payload["auth"] = "failed: expired token"
             target.write_text(json.dumps(payload), encoding="utf-8")
             with self.assertRaises(SystemExit):
-                O.latest_gsc(root)
+                O.latest_gsc(root, now=NOW)
 
     def test_missing_auth_or_data_state_is_rejected(self):
         with tempfile.TemporaryDirectory() as td:
@@ -71,7 +73,7 @@ class OpportunityRankTests(unittest.TestCase):
             payload.pop("auth")
             target.write_text(json.dumps(payload), encoding="utf-8")
             with self.assertRaises(SystemExit):
-                O.latest_gsc(root)
+                O.latest_gsc(root, now=NOW)
 
     def test_gsc_api_error_is_rejected(self):
         with tempfile.TemporaryDirectory() as td:
@@ -81,7 +83,7 @@ class OpportunityRankTests(unittest.TestCase):
             payload["gsc_error"] = "HTTP 429: quota exceeded"
             target.write_text(json.dumps(payload), encoding="utf-8")
             with self.assertRaises(SystemExit):
-                O.latest_gsc(root)
+                O.latest_gsc(root, now=NOW)
 
     def test_non_object_snapshot_is_ignored(self):
         with tempfile.TemporaryDirectory() as td:
@@ -90,7 +92,7 @@ class OpportunityRankTests(unittest.TestCase):
             target.parent.mkdir(parents=True)
             target.write_text("[]", encoding="utf-8")
             with self.assertRaises(SystemExit):
-                O.latest_gsc(root)
+                O.latest_gsc(root, now=NOW)
 
     def test_wrong_property_and_stale_data_are_never_selected(self):
         with tempfile.TemporaryDirectory() as td:

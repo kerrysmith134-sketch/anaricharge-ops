@@ -21,18 +21,30 @@
 退出码：有阻塞（FAIL）返回 1；只有警告返回 0。
 """
 import argparse
+import datetime as dt
 import json
 import os
 import subprocess
 import sys
+import tempfile
 import urllib.request
+from zoneinfo import ZoneInfo
 
-WS = "/Users/kerrychu/anari-charge-website"
-UA = {"User-Agent": "Mozilla/5.0 (Macintosh) anari-preflight"}
+WS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE_WS_ENV = "ANARICHARGE_SITE_WORKSPACE"
 
 
-def sh(cmd, timeout=180):
-    r = subprocess.run(cmd, shell=True, cwd=WS, capture_output=True, text=True, timeout=timeout)
+def site_workspace_from_env(environ=None):
+    environ = os.environ if environ is None else environ
+    value = (environ.get(SITE_WS_ENV) or "").strip()
+    return os.path.abspath(os.path.expanduser(value)) if value else None
+
+
+UA = {"User-Agent": "AnariGrowthOps-Preflight/1.0"}
+
+
+def sh(cmd, timeout=180, env=None):
+    r = subprocess.run(cmd, shell=True, cwd=WS, env=env, capture_output=True, text=True, timeout=timeout)
     return r.returncode, (r.stdout or "") + (r.stderr or "")
 
 
@@ -47,6 +59,31 @@ def http(url, timeout=25, method="GET"):
         return 0
 
 
+def worker_public_health_state(status):
+    """Classify unauthenticated probe results without treating auth as health."""
+    if status == 200:
+        return "healthy"
+    if status in (401, 403):
+        return "unverified"
+    return "unhealthy"
+
+
+def gsc_preflight_window(now=None, property_tz="America/Los_Angeles"):
+    """Return seven complete GSC days ending three days before property-local today."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    if now.tzinfo is None:
+        now = now.replace(tzinfo=dt.timezone.utc)
+    property_today = now.astimezone(ZoneInfo(property_tz)).date()
+    end_date = property_today - dt.timedelta(days=3)
+    return end_date - dt.timedelta(days=6), end_date
+
+
+def gsc_result_is_healthy(return_code, payload):
+    """Reject stale, auth-failed, and partial GSC outputs as a successful preflight."""
+    return (return_code == 0 and isinstance(payload, dict)
+            and payload.get("auth") == "ok" and not payload.get("gsc_error"))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-browser", action="store_true")
@@ -57,12 +94,28 @@ def main():
         rows.append({"name": name, "ok": ok, "detail": detail,
                      "blocking": blocking})
 
-    # 1) 看板刷新：GSC 拉数
-    code, out = sh("python3 scripts/gsc_pull.py --start 2026-10-11 --end 2026-11-06 "
-                   "--out /tmp/preflight-gsc.json", timeout=240)
-    ok = code == 0 and os.path.exists("/tmp/preflight-gsc.json")
+    # 1) 看板刷新：按 GSC 属性时区取 T-3，避免跨 UTC/属性时区日期边界错位。
+    start_date, end_date = gsc_preflight_window()
+    fd, gsc_out = tempfile.mkstemp(prefix="preflight-gsc-", suffix=".json")
+    os.close(fd)
+    gsc_cmd = ("python3 scripts/gsc_pull.py --start %s --end %s --out %s"
+               % (start_date.isoformat(), end_date.isoformat(), gsc_out))
+    code, out = sh(gsc_cmd, timeout=240)
+    payload = None
+    try:
+        with open(gsc_out, encoding="utf-8") as handle:
+            payload = json.load(handle)
+    except (OSError, ValueError):
+        pass
+    ok = gsc_result_is_healthy(code, payload)
     tail = [l for l in out.splitlines() if l.strip()][-1][:70] if out.strip() else ""
-    add("08:53 看板刷新 · GSC API", ok, tail or "无输出")
+    if not ok and isinstance(payload, dict):
+        tail = str(payload.get("gsc_error") or payload.get("auth") or tail)[:70]
+    add("08:53 看板刷新 · GSC API", ok, tail or "无有效 GSC 结果")
+    try:
+        os.unlink(gsc_out)
+    except OSError:
+        pass
 
     # 2) 每日总结：north-star 可生成
     code, out = sh("python3 scripts/metrics/north_star.py", timeout=240)
@@ -84,22 +137,44 @@ def main():
     add("21:30 每日总结 · 审批队列", code == 0, (out.strip().splitlines() or [""])[-1][:60])
 
     # 4) 表单监控：D1 + Worker + 三语页面
-    code, out = sh("python3 scripts/metrics/d1_query.py counts", timeout=120)
-    add("22:17 表单监控 · D1 计数", code == 0, (out.strip().splitlines() or [""])[-1][:60])
+    site_ws = site_workspace_from_env()
+    if site_ws and os.path.isdir(site_ws):
+        d1_env = os.environ.copy()
+        d1_env[SITE_WS_ENV] = site_ws
+        code, out = sh("python3 scripts/metrics/d1_query.py counts", timeout=120, env=d1_env)
+        add("22:17 表单监控 · D1 计数", code == 0,
+            (out.strip().splitlines() or [""])[-1][:60])
+    else:
+        add("22:17 表单监控 · D1 计数", False,
+            "未配置有效的 ANARICHARGE_SITE_WORKSPACE；D1 状态未验证", blocking=False)
     wh = http("https://api.anaricharge.com/health")
-    add("22:17 表单监控 · Worker", wh == 403, "HTTP %s（403=正常）" % wh)
+    # An unauthenticated 403 proves only that access is restricted, not that the
+    # Worker is healthy. Auth responses are unverified/non-blocking until an
+    # authenticated probe exists; network and server failures remain blocking.
+    worker_state = worker_public_health_state(wh)
+    worker_detail = {
+        "healthy": "HTTP 200（公开健康探测通过）",
+        "unverified": "HTTP %s（鉴权响应，健康状态未知）" % wh,
+        "unhealthy": "HTTP %s（公开探测失败）" % wh,
+    }[worker_state]
+    add("22:17 表单监控 · Worker", worker_state == "healthy", worker_detail,
+        blocking=worker_state == "unhealthy")
     bad = [u for u in ("/inquiry", "/ru/inquiry", "/es/inquiry")
            if http("https://www.anaricharge.com" + u) != 200]
     add("22:17 表单监控 · 三语询盘页", not bad, "全部 200" if not bad else "异常: " + ", ".join(bad))
 
     # 5) 社媒内容源
-    base = os.path.join(WS, "06-site", "anari-new-site", "site")
-    counts = {}
-    for d in ("blog", "cases", "data"):
-        p = os.path.join(base, d)
-        counts[d] = len([f for f in os.listdir(p) if f.endswith(".html")]) if os.path.isdir(p) else 0
-    add("16:30 社媒 P6 · 内容源", sum(counts.values()) >= 30,
-        "blog %d / cases %d / data %d" % (counts["blog"], counts["cases"], counts["data"]))
+    base = (os.path.join(site_ws, "06-site", "anari-new-site", "site") if site_ws else "")
+    if base and os.path.isdir(base):
+        counts = {}
+        for d in ("blog", "cases", "data"):
+            p = os.path.join(base, d)
+            counts[d] = len([f for f in os.listdir(p) if f.endswith(".html")]) if os.path.isdir(p) else 0
+        add("16:30 社媒 P6 · 内容源", sum(counts.values()) >= 30,
+            "blog %d / cases %d / data %d" % (counts["blog"], counts["cases"], counts["data"]))
+    else:
+        add("16:30 社媒 P6 · 内容源", False,
+            "网站工作区未配置或目录不存在；内容源状态未验证", blocking=False)
 
     # 6) 社区档位：浏览器搜索（可选）
     if a.no_browser:

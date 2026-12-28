@@ -20,10 +20,26 @@
   python3 scripts/knowledge/attribution_ledger.py update --experiment cohort-2026-12-titles \
       --result pass --evidence "12-28 判定：7 点击 ≥6"
 """
-import argparse, datetime as dt, json, os, sys
+import argparse
+import datetime as dt
+import json
+import os
+import sys
+import tempfile
 
-WS = "/Users/kerrychu/anari-charge-website"
-LEDGER = os.path.join(WS, "knowledge/attribution/ledger.jsonl")
+OPS_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+WORKSPACE_ENV = "ANARICHARGE_OPS_WORKSPACE"
+
+
+def workspace_from_env(environ=None):
+    environ = os.environ if environ is None else environ
+    value = (environ.get(WORKSPACE_ENV) or "").strip()
+    return os.path.abspath(os.path.expanduser(value)) if value else OPS_ROOT
+
+
+WS = workspace_from_env()
+LEDGER = os.path.join(WS, "knowledge", "attribution", "ledger.jsonl")
+REGISTRY = os.path.join(WS, "knowledge", "experiments", "registry.json")
 FIELDS = ("at", "skill", "card_ids", "action", "expect", "baseline",
           "result", "evidence", "experiment")
 
@@ -35,10 +51,19 @@ def read():
 
 
 def write(rows):
-    os.makedirs(os.path.dirname(LEDGER), exist_ok=True)
-    with open(LEDGER, "w", encoding="utf-8") as f:
-        for r in rows:
-            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    directory = os.path.dirname(LEDGER)
+    os.makedirs(directory, exist_ok=True)
+    fd, temporary = tempfile.mkstemp(prefix=".ledger-", suffix=".tmp", dir=directory)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            for row in rows:
+                handle.write(json.dumps(row, ensure_ascii=False) + "\n")
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temporary, LEDGER)
+    finally:
+        if os.path.exists(temporary):
+            os.unlink(temporary)
 
 
 def main():
@@ -84,10 +109,10 @@ def main():
         return 0 if hit else 1
 
     if args.cmd == "check":
-        reg_p = os.path.join(WS, "knowledge/experiments/registry.json")
         reg = {}
-        if os.path.exists(reg_p):
-            reg = {e["id"]: e for e in (json.load(open(reg_p, encoding="utf-8")).get("experiments") or [])}
+        if os.path.exists(REGISTRY):
+            with open(REGISTRY, encoding="utf-8") as handle:
+                reg = {e["id"]: e for e in (json.load(handle).get("experiments") or [])}
         bad = []
         for r in rows:
             eid = r.get("experiment") or ""

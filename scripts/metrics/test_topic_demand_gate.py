@@ -7,6 +7,8 @@ from pathlib import Path
 
 from scripts.metrics import topic_demand_gate as G
 
+NOW = dt.datetime(2026, 12, 16, 12, tzinfo=dt.timezone.utc)
+
 
 class TopicDemandGateSourceQualityTests(unittest.TestCase):
     def _write(self, payload):
@@ -63,7 +65,7 @@ class TopicDemandGateSourceQualityTests(unittest.TestCase):
             self.assertEqual(selected, str(valid_path))
 
     def test_authenticated_complete_snapshot_loads(self):
-        _, queries, pages = G.load_gsc(self._write(self.valid()))
+        _, queries, pages = G.load_gsc(self._write(self.valid()), now=NOW)
         self.assertEqual(len(queries), 1)
         self.assertEqual(pages["/solutions/cpo"]["imp"], 10)
 
@@ -71,7 +73,7 @@ class TopicDemandGateSourceQualityTests(unittest.TestCase):
         data = self.valid()
         data["property"] = "sc-domain:another-site.example"
         with self.assertRaisesRegex(ValueError, "cross-property"):
-            G.load_gsc(self._write(data))
+            G.load_gsc(self._write(data), now=NOW)
 
     def test_stale_or_future_gsc_windows_are_rejected(self):
         data = self.valid()
@@ -96,25 +98,25 @@ class TopicDemandGateSourceQualityTests(unittest.TestCase):
         data = self.valid()
         data["auth"] = "failed: token expired"
         with self.assertRaisesRegex(ValueError, "auth is not confirmed"):
-            G.load_gsc(self._write(data))
+            G.load_gsc(self._write(data), now=NOW)
 
     def test_api_error_is_not_interpreted_as_empty_queries(self):
         data = self.valid()
         data["gsc_error"] = "HTTP 429: quota exceeded"
         with self.assertRaisesRegex(ValueError, "GSC API error"):
-            G.load_gsc(self._write(data))
+            G.load_gsc(self._write(data), now=NOW)
 
     def test_incomplete_window_is_not_interpreted_as_zero_demand(self):
         data = self.valid()
         data["method"]["warning"] = "last days incomplete"
         with self.assertRaisesRegex(ValueError, "window is incomplete"):
-            G.load_gsc(self._write(data))
+            G.load_gsc(self._write(data), now=NOW)
 
     def test_missing_query_or_page_arrays_fail_closed(self):
         data = self.valid()
         data.pop("pages")
         with self.assertRaisesRegex(ValueError, "query and page arrays"):
-            G.load_gsc(self._write(data))
+            G.load_gsc(self._write(data), now=NOW)
 
     def test_invalid_query_and_page_metrics_fail_closed(self):
         cases = [
@@ -128,19 +130,19 @@ class TopicDemandGateSourceQualityTests(unittest.TestCase):
                 data = self.valid()
                 data[collection][0][field] = value
                 with self.assertRaises(ValueError):
-                    G.load_gsc(self._write(data))
+                    G.load_gsc(self._write(data), now=NOW)
 
     def test_external_page_url_cannot_enter_demand_coverage(self):
         data = self.valid()
         data["pages"][0]["page"] = "https://evil.example/solutions/cpo"
         with self.assertRaisesRegex(ValueError, "must belong"):
-            G.load_gsc(self._write(data))
+            G.load_gsc(self._write(data), now=NOW)
 
     def test_empty_but_authenticated_arrays_are_valid_observation(self):
         data = self.valid()
         data["queries"] = []
         data["pages"] = []
-        _, queries, pages = G.load_gsc(self._write(data))
+        _, queries, pages = G.load_gsc(self._write(data), now=NOW)
         self.assertEqual(queries, [])
         self.assertEqual(pages, {})
 

@@ -36,14 +36,16 @@ def main():
     for r in rows:
         a = agg[r["page"]]
         a["query"] = r.get("query") or a["query"]
-        if r["verdict"] in ("cited", "not_cited"):
+        if r.get("low_retrieval"):
+            a["rl"] += 1          # 少检索模式：只记数，不计入被引率分母
+        elif r["verdict"] in ("cited", "not_cited"):
             a["n"] += 1; a["k"] += r["verdict"] == "cited"
         else:
             a["rl"] += 1
 
     lines = ["# GEO 被引率（重复采样 · Wilson 95% CI）\n",
              "> 由 `geo_citation_rates.py` 生成。**n<8 时不要下结论**（区间太宽）。\n",
-             "| 页面 | 查询 | 被引 k/n | 被引率 | 95% CI | 限流 | 判读 |",
+             "| 页面 | 查询 | 被引 k/n | 被引率 | 95% CI | 限流/低检索 | 判读 |",
              "|---|---|---|---|---|---|---|"]
     for page, a in sorted(agg.items(), key=lambda x: -(x[1]["n"])):
         lo, hi = wilson(a["k"], a["n"])

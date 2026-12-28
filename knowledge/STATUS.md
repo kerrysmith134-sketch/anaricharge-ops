@@ -60,7 +60,11 @@ product-messaging / copy-anatomy）在后排保留 1 条带标注卡（它们各
 
 **12-28 判定用机械脚本**：`python3 scripts/knowledge/cohort_verdict.py --gsc <新数据>`（规则读 cohort JSON，不临场改口径）。
 
-## ③ 真实数据验证：未完成（时间闸门）
+## ③ 真实数据验证：已完成（2026-12-28 判定 → **未测出（统计力 55%）**）
+
+- 2026-12-28 14 天判定（窗口 12-13~12-26）：主判 6 页 / 211 展示 / **1 点击** / CTR 0.47% < 6 点击阈值 → **未测出**；2/7 页位次恶化>3 位；可见查询以 intent_or_question 为主（AI 概览点击天花板）；补丁执行 11/11。报告 `knowledge/reports/2026-12-28-verdict.md`。
+- 下一步：延长到 21 天（~01-04 数据）二次确认；若仍 ≤4 → 停该假设、转内链/参数页，不回滚。
+
 | 时间 | 动作 | 判定性 |
 |---|---|---|
 | ~~12-08~~ | ~~GEO 第 8 次采样~~ **已完成（12-05，8/8；累计被引 4 次）** | 数据点 |
@@ -257,3 +261,20 @@ docs_links 全存在 · date_consistency 52 文件 0 漂移 · 周检 **45 项**
 - 提案：信号 → 证据账户档案 → Mission draft 校验 → 人审 → 才执行；v1 只读
 - 试点建议 A：Sénégal public DC fast charging（唯一 SAQO $80k）；备选 B：Uruguay fleet（1 SAL via /products/aquila）
 - 待用户确认：试点 A/B、手动 vs 脚本、公开来源范围、verified_by 人选
+
+## 2026-12-25 · rollout 后复核（21:00）
+- Google Status Dashboard：December 2026 core update **ended 2026-12-18 02:10 PST**（rollout 已结束）。
+- 7d vs 7d（12-09~15 → 12-16~22）：点击 8→**10** · 展示 2,887→**2,528（−12.4%）** · CTR 0.28→**0.40%** · 位次 26.07→**17.51**（改善）
+- post-rollout 5 天（12-19~23）：11 点击 / 1,888 展示 / 0.58% / 16.54 → 7 天化曝光 ≈2,643（中间区）
+- v8：12-14~12-20 周 1,999 展示 <2,500 止损线 → O1/O2/O4 breached（但该周跨 rollout）
+- **结论：止跌未确认（数据不足）→ 继续观察 01-05；暂不执行 quality sprint；暂不按止损线转渠道**；/blog 回升（点击 2→9，位次 22.5→17.1）。
+- 报告：`08-execution/growth/2026-12-25-post-rollout-review.md`
+
+## 2026-12-26 · P0–P2 代码线合并 + 真实数据回放（Lead）
+- **PR #23–#28 全部验收合并**（另 #29 测试时钟修复）：#29 (test clock) → #24 (preflight portable) → #23 (run_log QA) → #25 (P0 lead chain audit) → #27 (P1 skill hash) → #26 (P2 keyword bridge) → #28 (P0 human first response)。main `081f213`。
+- **PR #28 CI 失败根因**：非功能回归 — 3 个测试模块用 12-16 的 GSC fixture 但 build_report/latest_gsc/load_gsc 未传 as_of/now，12-26 被判 stale。已 pin 时钟（#29）+ 修 #28 的 LEADS.load 缩进（3 errors）。CI 3.12/3.13 全绿，145 tests OK。
+- **P0 对账（30d）**：D1 1 · lifecycle 缺漏 0 · outbox notify:sent 3/brevo:sent 1 · notify_dead 2=测试（test+cro1224*，turnstile_rejected，不在 D1）· 唯一真实询盘 a65affb2 无 outbox notify（turnstile_failed）、**无首响证据（coverage 0%）**。
+- **P2 回放（2026-11-01~11-30）**：894 行 page×query → 848 机会；仅 `/inquiry` 有页面商业证据（2 询盘 / sal 1 / saqo 1 / $80k）；其余 847 行 0 → 搜索→页面→询盘归因仍断链（首触 content_path 空）。
+- ⚠️ 发现口径 bug：`gsc_page_queries.py` 覆盖率警告分母窗口不一致 → 报 177%（不采信）。
+- **P1 接线**：run_log 已含 `skill_file_evidence` 2 条 verified + `method_file_evidence` 3 条 verified（sha256）。
+- 报告：`08-execution/reports/2026-12-26-p0-p2-replay.md`

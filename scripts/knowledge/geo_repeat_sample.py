@@ -50,6 +50,8 @@ def one(query, idx, wait=120):
             if len(txt or "") > 300 and links:
                 return {"verdict": "cited" if ours else "not_cited",
                         "chars": len(txt), "sources": len(links), "ours": len(ours),
+                        # 2026-12-25：来源 ≤1 是“少检索模式”，不是页面被击败；标注后不计入分母
+                        "low_retrieval": len(links) <= 1,
                         "attempt": attempt}
             if attempt < 3:
                 time.sleep(30)      # 被限流 → 等更久再试同一条
