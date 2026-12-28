@@ -11,6 +11,66 @@ from scripts.metrics import growth_trend as gt
 
 
 class GrowthTrendTests(unittest.TestCase):
+    def test_default_workspace_is_derived_from_repository_location(self):
+        self.assertEqual(
+            gt.DEFAULT_WORKSPACE,
+            Path(gt.__file__).resolve().parents[2],
+        )
+
+    def test_workspace_override_is_resolved_from_environment(self):
+        with tempfile.TemporaryDirectory() as td:
+            with patch.dict("os.environ", {"ANARI_WEBSITE_WORKSPACE": td}):
+                self.assertEqual(gt.resolve_workspace(), Path(td))
+
+    def test_workspace_override_rejects_relative_path(self):
+        with tempfile.TemporaryDirectory() as td:
+            with patch.multiple(
+                gt,
+                WS=Path("relative/workspace"),
+                SITE=Path("relative/workspace/06-site/anari-new-site"),
+                COHORT_FILE=Path("relative/workspace/knowledge/cohorts/2026-12.json"),
+                FREEZE_FILE=Path("relative/workspace/ops/FREEZE.json"),
+            ), patch.dict("os.environ", {"ANARI_WEBSITE_WORKSPACE": "relative/workspace"}):
+                with self.assertRaisesRegex(
+                    gt.DataQualityError, "ANARI_WEBSITE_WORKSPACE must be an absolute path"
+                ):
+                    gt.validate_workspace()
+
+    def test_workspace_validation_accepts_explicit_linux_workspace_layout(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "scripts").mkdir()
+            (root / "scripts/gsc_pull.py").write_text("# fixture\\n", encoding="utf-8")
+            (root / "06-site/anari-new-site/site").mkdir(parents=True)
+            (root / "knowledge/cohorts").mkdir(parents=True)
+            (root / "knowledge/cohorts/2026-12.json").write_text("{}", encoding="utf-8")
+            (root / "ops").mkdir()
+            (root / "ops/FREEZE.json").write_text("{}", encoding="utf-8")
+            with patch.multiple(
+                gt,
+                WS=root,
+                SITE=root / "06-site/anari-new-site",
+                COHORT_FILE=root / "knowledge/cohorts/2026-12.json",
+                FREEZE_FILE=root / "ops/FREEZE.json",
+            ):
+                gt.validate_workspace()
+
+    def test_workspace_validation_fails_with_actionable_missing_paths(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            with patch.multiple(
+                gt,
+                WS=root,
+                SITE=root / "06-site/anari-new-site",
+                COHORT_FILE=root / "knowledge/cohorts/2026-12.json",
+                FREEZE_FILE=root / "ops/FREEZE.json",
+            ), patch.dict("os.environ", {"ANARI_WEBSITE_WORKSPACE": ""}, clear=False):
+                with self.assertRaisesRegex(
+                    gt.DataQualityError,
+                    "ANARI_WEBSITE_WORKSPACE.*absolute path",
+                ):
+                    gt.validate_workspace()
+
     def test_week_windows_uses_last_complete_monday_sunday_week(self):
         windows = gt.week_windows(2, dt.date(2026, 12, 15))
         self.assertEqual(
