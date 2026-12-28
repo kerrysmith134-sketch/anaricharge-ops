@@ -1,0 +1,20 @@
+{
+ "date": "2026-12-28",
+ "head": "8fde47d0dd628c90fcc3020d2450d61ff309177b",
+ "gsc": {
+  "window": "2026-11-29~2026-12-26",
+  "clicks": 60,
+  "impressions": 12795,
+  "ctr": 0.47,
+  "position": 20.91
+ },
+ "inquiries": 3,
+ "d1_raw": [
+  "  {\"status\": \"stored\", \"n\": 2}",
+  "  {\"status\": \"turnstile_failed\", \"n\": 1}"
+ ],
+ "sal": "0",
+ "saqo": "0",
+ "mql": "0",
+ "pipeline": "0"
+}

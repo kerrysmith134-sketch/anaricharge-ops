@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-15",
+ "updated_at": "2026-12-28",
  "experiments": [
   {
    "id": "cohort-2026-12-titles",
@@ -116,9 +116,12 @@
     "end": "2026-12-28"
    },
    "judge_on": "2026-12-28",
-   "status": "running",
+   "status": "judged",
    "judge_tool": "python3 scripts/knowledge/verify.py --baseline knowledge/baselines/2026-12-01.json --current-window 2026-11-30~2026-12-27 --confounds \"...\"",
-   "status_note": "12-01 月度学习循环（131 卡 → 21 skill / 218 绑定）的 KPI 验证；interim 12-15：数字过线但窗口重叠 14 天 → INCONCLUSIVE_OVERLAP"
+   "status_note": "12-01 月度学习循环（131 卡 → 21 skill / 218 绑定）的 KPI 验证；interim 12-15：数字过线但窗口重叠 14 天 → INCONCLUSIVE_OVERLAP",
+   "verdict": "fail",
+   "judged_on": "2026-12-28",
+   "verdict_evidence": "verify.py 12-28 FAIL：点击 62→57 (−8.1%, 需 +15%)；SAQO 0；位次 20.2→20.8；overlap 0；报告 08-execution/knowledge/2026-12-28-skill-verification.md"
   }
  ]
 }
