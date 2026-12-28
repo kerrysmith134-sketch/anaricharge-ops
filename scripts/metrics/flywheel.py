@@ -1254,6 +1254,8 @@ FIX = {
     "O2.weekly_clicks": ("strengthen", "周点击崩 → 先查品牌词与站点级可见性（品牌词 −78%），不靠加内容；内容侧只做商业意图页的质量修复"),
     "O3.ctr_pct": ("strengthen", "CTR 掉 → 标题/描述批量改动在冻结期内禁止；只对单页做修复并留前后基线"),
     "O4.avg_position": ("strengthen", "位次退 → 只读跟踪 12-13 队列页与品牌词；解冻后先修位次 10–20 的商业意图页"),
+    "B.inquiry_alert_latency_h": ("strengthen", "询盘告警延迟破线 → 守夜班次漏跑/通知通道故障（a65 turnstile_failed 已在 Worker 补 notify）；"
+                                                "每班须实跑并记录，恢复 ≤4h"),
     "C.outreach_actions": ("strengthen", "外联有效动作：把『等授权』的队列压成一条可回答清单（本周哪几封发/不发）；"
                                          "已授权未发的 5 封媒体收尾 + 3 封引用包跟进 + 1 封拒报价按优先级发出；每周新增 3 个首触"),
     "C.geo_cited": ("strengthen", "GEO 按 v2 判据继续：按查询多次采样报命中率（panel 中位 1/3，Q16 单查询 40%），"
@@ -1333,6 +1335,9 @@ ROUTE["O3.ctr_pct"] = (
 ROUTE["O4.avg_position"] = (
     "schedule-74e5b711-4869-4674-83eb-ce4c2f2280e6", "技术 SEO（R2）", 7,
     "下个完整周 O4 不再变差（≤23.19）")
+ROUTE["B.inquiry_alert_latency_h"] = (
+    "schedule-48b5bcf4-027a-45e2-93aa-109be6be2558", "表单询盘守夜（R6，L2）", 7,
+    "inquiry_alert 均值 ≤4h（近 7 天）；每班 monitor 文件齐全")
 ROUTE_DEFAULT = ("schedule-64b5e246-e09c-401f-8219-e5e20906f41a", "数据飞轮复盘（L3）", 7,
                  "下轮复盘可见该 KPI 的处置记录，否则算未执行")
 
