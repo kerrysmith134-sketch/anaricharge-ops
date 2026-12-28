@@ -283,3 +283,8 @@ docs_links 全存在 · date_consistency 52 文件 0 漂移 · 周检 **45 项**
 - 发现 #40→#41→#42 栈 base 是 12-23 `bd71000`（behind main 103）→ 合并 main 进 #42 head，解决 `.github/workflows/ops-seo-tests.yml` 冲突，本地 ops CI 全绿（含 supplemental tests）。
 - #42 重定向到 main、CI 4/4 pass → 合并 `b1e2631`（含 #40/#41/#42 全部改动）；#40/#41 以 superseded 关闭；#43 ADR retarget main（1 file, draft）。
 - 合并事故与修复：首次冲突“并集”把 workflow steps 拼坏 → main run workflow file issue；已用 PR #44 重建 workflow（main 结构 + source_capture 路径/编译/测试），并补 `lead_chain_audit.py` 后的续行符 → main push CI **success**（`fabc031`）。
+
+## 2026-12-28 · a65affb2 漏通知：Worker 部署核实 + 补发
+- 线上 Worker（最新部署 12-24T03:03Z，version 2a93df8b）**已含** `turnstile_failed → enqueueOutbox(notify)` 修复（wrangler OAuth 拉线上脚本确认）。
+- D1 漏通知审计：唯一缺 notify outbox 的 submission = a65affb2；已补 outbox id 21 → cron sent @ 09:40:08Z，audit `lead_notified`。现在 **missing-notify = 0**。
+- 注：admin tick token 与线上不一致（403）；靠 cron 排空。建议 lead_chain_audit 加 missing-notify 字段。
