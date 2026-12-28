@@ -47,3 +47,18 @@ This update records public-source discovery metadata and exact source URLs. It d
 3. Identify Site #2 awardee, asset owner/operator and commissioning status.
 4. Determine whether PISTA produces funded charging-equipment work packages, who owns procurement, and the local implementation model.
 5. Only then consider a human-reviewed sales Mission.
+
+
+## 2026-12-28 follow-up: official SENELEC procurement portal reconnaissance
+
+- Official portal: https://senelec.sn/marches/passation/?tab=attributions
+- Observed on: 2026-12-28 (web-rendered public listing; original response bytes not captured).
+- The current public call-for-tenders table includes several notices with deadlines in late December 2026 and January 2027, including safety signage, laboratory minicars, inter-datacenter links, telecom equipment, power transformers, plant equipment, site rehabilitation, and electrical-network extension.
+- The same page's published 2026 award list includes recent electrical/grid and solar-storage projects. The visible entries include a 500 MWp solar PV + 100 MW/400 MWh storage EPC award dated 2026-12-07; this is an adjacent energy-infrastructure signal, not an EV charger procurement.
+- No EV charging equipment, charging hub, EV charger, or e-taxi charging procurement appears in the visible current notice/award entries inspected. This is a bounded page-level observation, not proof that no such procurement exists elsewhere or in non-public Quantum/APPEL records.
+- The portal links to the 2026 procurement plan and general 2027 procurement notice. Those underlying documents and the electronic APPEL portal have not yet been downloaded or checked for EV charging-related line items.
+- Commercial treatment: keep SENELEC as a strategic utility/grid integration and public-project stakeholder hypothesis; do not upgrade to an active hardware buyer based on the adjacent PV/BESS award.
+
+## Evidence boundary and next action
+
+This is public-web reconnaissance only. It is **not** a source-capture manifest entry: no original response body, byte length, SHA-256, or authenticated capture timestamp has been recorded. Do not create a `CAP-` ID or reviewer event from this search result. The next operator action is to save the official SENELEC page and linked 2027 procurement plan/2026 PPM using a permitted browser/export method, preserve the original bytes and capture metadata, then run the offline ingest and validator. For PISTA, obtain the formal corrigendum and confirm the live Quantum negotiation status; the UNGM page still displays a 2027-01-11 deadline in metadata while its French body still says 2026-12-21 (https://www.ungm.org/Public/Notice/324538).
