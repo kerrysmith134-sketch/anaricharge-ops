@@ -1,3 +1,57 @@
+# 2026-12-27 当前状态覆盖（优先于下方历史附录）
+
+> 本节只记录截至 2026-12-27 从 GitHub、Actions、PR 记录和自动化回执核实的状态。下方 2026-12-14 及更早附录保留为历史记录；若与本节冲突，以本节为准。
+
+## 仓库与发布状态
+
+- **Ops main HEAD**：`145c89c670769e6c2d83ad5810da849128748540`（12-27 团队看板/历史记录更新；不是生产代码发布）。
+- **Website main HEAD**：`8fde47d0dd628c90fcc3020d2450d61ff309177b`。
+- **Website PR #63**：Draft，head `7ef5a7d4f82131b8ebd07aeb35d4cd8331e17f36`，未合并、未部署。用户报告该 head 的 Ubuntu/macOS Worker 专项测试 43/43 通过；GitHub Site Gates / Browser Audit 仍因 runner 未分配、日志 BlobNotFound 而没有真实运行；Cloudflare 对应 head 的构建证据仍未核实。
+- **Ops PR #21**：Draft，塞内加尔 28 个候选 / 31 个来源 / 8 个 dossier；0 人工核验、0 Mission。来源档案为 excerpt-only SHA-256，不能替代完整页面存档或独立核验。
+- **Ops PR #22**：本增长恢复任务报告与算法研究，Draft。
+- **Ops PR #31**：growth trend workspace portability，head `87b2bd52a4c44bdf1437f5940b8d71cef777b779`，已 retarget 到 main；Python 3.12/3.13 Actions run `52069723381` 通过。
+- **Ops PR #32**：GSC generative-AI scope 报告，head `ff71b1355e25c0334dc8564c44816b89fb506c34`，已 retarget 到 main；Python 3.12/3.13 Actions run `52069727639` 通过；尚未执行认证 GSC API 拉取。
+- **Ops PR #33**：已关闭，未合并；其 workspace portability / fail-closed 改动已纳入 PR #35。
+- **Ops PR #34**：Google AI Search 方法/知识卡校准，head `1868d4551ae028f39f04f77032773da1c1f217b0`，已 retarget 到 main；Python 3.12/3.13 Actions run `52069909312` 通过。
+- **Ops PR #35**：增长诊断工作区可移植性 + 实验污染检查远端 HEAD 新鲜度校验，并将 `--ignore-execution` / `--ignore-contamination` 测试绕过参数改为默认禁用，只有显式 `ANARI_ENABLE_TEST_VERDICT_BYPASSES=1` 才能用于合成测试；head `2679ded9286ceca9e5ef0687e7fa4c13c2a73413`，Python 3.12/3.13 完整 Ops CI run `52101898805` 通过；新增逐项测试确认两个 bypass flag 默认均被拒绝。
+- **Ops PR #36/#37**：已关闭，未合并；均由 PR #39 取代。
+- **Ops PR #39**：GSC sitemap 重提脚本默认只读、显式 `--submit`，按精确 URL token 核验目标 sitemap 的 Last read，避免 sitemap.xml / sitemap.xml.gz 前缀误匹配；head `6ef592956b11f6a2b4a3fa067f10a92f4445780f`，最新 head CI 待完成。前一版本 #37 的 Python 3.12/3.13 完整 Ops CI 已通过 run `52100609763`；没有实际提交 sitemap。
+- **Ops PR #38**：修正 GA4 诊断任务截止日期和 consent 验收标准，Draft。
+- PR #31/#32/#34/#35/#37/#38 均未合并；未执行网站部署、发布、D1/CRM 写入、外联或广告支出。
+
+## 网站技术源代码审计
+
+- Website main `8fde47d0dd628c90fcc3020d2450d61ff309177b` 的只读源代码审计见 `knowledge/reports/2026-12-27-site-technical-source-audit.md`：313/313 sitemap URL 对应源码文件，861 条 hreflang 均有目标且互相返回；主要商业页 self-canonical/index-follow；未发现明显源码级 sitemap/hreflang/robots 阻塞。
+- 该结论不等于生产部署一致或 Google 已索引；仍需 GSC URL Inspection 和生产响应核验。
+
+## 增长与数据真值
+
+- **当前增长恢复状态：未验证恢复。** 2026-12-27 每日自动化 run `b9c2c6f2-285c-8326-95da-bb9264514573` 已完成，状态 `OBSERVATION_ONLY`；本次无 GSC API receipt、无 D1/Lifecycle 读取、无 CRM 对账。
+- 最近可引用的官方仓库 GSC 基线仍是 2026-11-05 至 2026-12-02：69 clicks / 10,076 impressions / CTR 0.68% / weighted position 20.16。它不是今天的数据。
+- 12-14 至 12-20 的下降对比记录在 `knowledge/reports/2026-12-26-growth-recovery-mission.md`；原始新鲜 GSC 导出尚未归档，不可据此声称已经恢复。
+- `ops/board-history.jsonl` 的 12-27 行是看板记录，不是本轮独立 D1 读取回执；询盘数不得仅凭该行升级为已验证的当前 D1 真值。
+- D1 `submissions` 与 lifecycle 是询盘真值；GA4 consent 受限数据不能代替询盘或计算可信转化率。无 D1/CRM 回执时，新增 SAL/SAQO/Pipeline 必须标 UNKNOWN，不得写成 0 或推算。
+- 2026-12-27 自动化回执明确说明当前运行环境没有挂载仓库或 GSC OAuth、Cloudflare D1、Brevo CRM 凭证；本轮没有执行这些生产数据读取。
+- 直接读取的 live `Anari 每日增长运营` 自动化仍为 Active，默认时区 `Africa/Johannesburg`，下一次运行 `2026-12-28 08:00 +02:00`，换算为 `2026-12-28 00:00 America/Los_Angeles` / `16:00 中国时间`；最近一次 12-27 运行仍为 `OBSERVATION_ONLY`。
+- 仓库 `ops/schedule-ids.json` 中的 12-28 一次性判定 ID `schedule-9125b72a-7d51-4a93-a9f1-f114fde4acb5` 在当前可访问的 live automation lookup 中未找到，不能据此声称一次性判定任务仍 Active。未修改任何自动化 ID、时区、频率、目标会话或排期。
+- 12-26 结束的 GSC 实验窗口只有在 `America/Los_Angeles` 日期达到 12-28 且 `first_incomplete_date` 通过完整性检查后才能判读；中国时间 12-28 上午仍是洛杉矶 12-27，不能作为 T+2。
+
+## 实验与网站冻结
+
+- 第一批 11 页预注册窗口为 2026-12-13 至 2026-12-26，计划 2026-12-28 判读。最终判读必须使用精确窗口、T+2 GSC 数据、执行证据和污染核验；不能用方向读数代替正式判定。
+- R16 网站内容冻结仍有效，**至 2027-01-05**：不新增页面、不批量改 title/meta、不改模板、不迁移、不发布 SEO 实验；只允许符合既定范围的关键可靠性/安全修复和只读诊断。
+- PR #35 将污染检查扩展为远端 HEAD 新鲜度校验；如果远端不可访问、对象缺失或本地 checkout 落后，必须返回 UNKNOWN，不得声称“无污染”。
+- Google December 2026 core update 已于 2026-12-18 完成 rollout；12-14 至 12-20 的下降与其时间重叠，但因果关系未证实。January 2027 core update 是预告将在 2027 年 1 月发布，不能说已经完成 rollout。详见 `knowledge/reports/2026-12-27-google-search-update-context.md`。
+
+## 技能运行状态
+
+- 归档的 `geo-ai-visibility` snapshot 不等于 runtime skill。当前 GitHub main tree 未包含 `.agents/skills/`；运行时路径、SHA-256、loader receipt 与 active cards 为 `not_verified`。
+- Google AI Search 官方指引校准见 PR #34；PR #34 未合并，不能声称 runtime skill 已更新。
+- 对技能状态统一使用 `skill_unavailable / not_verified`，直到有实际 runtime path/hash/load receipt。
+
+
+---
+
 # 2026-12-14 最新状态附录（覆盖旧状态叙述）
 
 > 本文件主体最初更新于 2026-12-06。以下附录按 2026-12-14 当前仓库证据追加；与下方旧计划/旧状态矛盾时，以本附录和具体实验登记表为准。
