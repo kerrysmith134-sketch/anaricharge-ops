@@ -104,6 +104,8 @@ python3 scripts/gsc_pull.py --start 2026-10-10 --end 2026-11-06 \
 - **口径铁律**：KPI 用**页面维度或无维度总量**。查询词维度在低流量站会因 GSC 匿名化丢 60% 展示，只可用于选题参考。
 
 ### 浏览器自动化（WebBridge）—— 已恢复
+> **本机浏览器是 Microsoft Edge（不是 Chrome）**：WebBridge 扩展装在 Edge 里；查前台/窗口/排障时用 Microsoft Edge，不要查 Google Chrome。
+
 ```bash
 python3 scripts/browser/wb.py health      # 守护进程 + 扩展
 python3 scripts/browser/wb.py status      # 各平台登录态（Quora/Reddit/Brevo 已登录）
