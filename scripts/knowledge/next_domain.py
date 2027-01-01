@@ -34,7 +34,11 @@ def main():
     # 2026-12-06：LEDGER 只记录了部分域（历史缺口），只看它会误判厚薄。
     # 同时打印「卡片分布」，用来判断该域是否真的薄（卡片数才是实际积累）。
     try:
-        cards = json.load(open(os.path.join(WS, "knowledge/cards/2026-12.json"), encoding="utf-8"))["cards"]
+        cards = []
+        cdir = os.path.join(WS, "knowledge/cards")
+        for fn in sorted(os.listdir(cdir)):
+            if fn.endswith(".json") and len(fn) == 12:
+                cards.extend(json.load(open(os.path.join(cdir, fn), encoding="utf-8")).get("cards", []))
         from collections import Counter
         c = Counter(x.get("domain") for x in cards)
         print("  各域卡片数（实际积累）：" + " · ".join(f"{k} {c.get(k,0)}" for k in ORDER))

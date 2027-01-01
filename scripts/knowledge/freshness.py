@@ -21,8 +21,8 @@ import datetime as dt, json, os, re, sys
 from collections import Counter
 
 WS = "/Users/kerrychu/anari-charge-website"
-CARDS = os.path.join(WS, "knowledge/cards/2026-12.json")
-TODAY = dt.date(2026, 12, 2)
+CARDS_DIR = os.path.join(WS, "knowledge/cards")
+TODAY = dt.date.today()
 
 
 def year_of(pub):
@@ -33,7 +33,10 @@ def year_of(pub):
 
 
 def main():
-    cards = json.load(open(CARDS, encoding="utf-8"))["cards"]
+    cards = []
+    for fn in sorted(os.listdir(CARDS_DIR)):
+        if fn.endswith(".json") and re.match(r"^\d{4}-\d{2}$", fn[:-5]):
+            cards.extend(json.load(open(os.path.join(CARDS_DIR, fn), encoding="utf-8")).get("cards", []))
     rows = []
     for c in cards:
         dur = c.get("durability", "time_sensitive")

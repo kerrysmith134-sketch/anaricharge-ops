@@ -1,0 +1,52 @@
+[
+ {
+  "domain": "link_building",
+  "tier": "A",
+  "name": "Google Spam Policies (link spam)",
+  "url": "https://developers.google.com/search/docs/essentials/spam-policies",
+  "http": 200,
+  "chars": 41645,
+  "content_hash": "0e789227b8d870f0",
+  "fetched_at": "2027-01-01T02:00:14+00:00",
+  "status": "ok",
+  "dup": true
+ },
+ {
+  "domain": "link_building",
+  "tier": "A",
+  "name": "Google Link Best Practices",
+  "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable",
+  "http": 200,
+  "chars": 17270,
+  "content_hash": "9df11b23915a0e3c",
+  "fetched_at": "2027-01-01T02:00:15+00:00",
+  "status": "ok",
+  "dup": true
+ },
+ {
+  "domain": "link_building",
+  "tier": "B",
+  "name": "Ahrefs Link Building Guides",
+  "url": "https://ahrefs.com/blog/link-building/",
+  "http": 200,
+  "chars": 38721,
+  "content_hash": "8dbdf4cf72d462be",
+  "fetched_at": "2027-01-01T02:00:18+00:00",
+  "status": "ok",
+  "dup": false,
+  "path": "knowledge/raw/2027-01-01/ahrefs-com-blog-link-building.md"
+ },
+ {
+  "domain": "link_building",
+  "tier": "B",
+  "name": "Authority Hacker",
+  "url": "https://www.authorityhacker.com/blog/",
+  "http": 200,
+  "chars": 1643,
+  "content_hash": "28b49dccca77e5e4",
+  "fetched_at": "2027-01-01T02:00:19+00:00",
+  "status": "ok",
+  "dup": false,
+  "path": "knowledge/raw/2027-01-01/www-authorityhacker-com-blog.md"
+ }
+]

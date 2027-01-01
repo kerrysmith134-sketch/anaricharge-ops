@@ -98,7 +98,7 @@ def main():
 
     cards_path = os.path.join(KB, "cards", f"{a.month}.json")
     os.environ["CARDS_ENFORCE_LAYERS"] = "1"   # 完整卡库校验时强制分层规则
-    code, out = run(["python3", "scripts/knowledge/cards.py", "validate", cards_path])
+    code, out = run(["python3", "scripts/knowledge/cards.py", "validate", cards_path, "--merged-layers"])
     rec["steps"]["cards_valid"] = (code == 0)
     rec["steps"]["cards"] = len(json.load(open(cards_path, encoding="utf-8")).get("cards", [])) if os.path.exists(cards_path) else 0
     print(f"  cards 校验：{'通过' if code == 0 else '失败'}（{rec['steps']['cards']} 张）")
@@ -140,7 +140,7 @@ def main():
         "人工审阅 knowledge/proposals/<日期>/ 下的提案",
         "批准后：python3 scripts/knowledge/propose.py --apply knowledge/proposals/<日期>",
         "14 天后：python3 scripts/knowledge/cycle.py --verify + growth_trend.py 对比",
-        "无改善 → 删除 SKILL.md 末尾“2026-12 知识更新”章节回滚",
+        f"无改善 → 删除 SKILL.md 中“{a.month} 知识更新”章节回滚",
     ]
     with open(LEDGER, "a", encoding="utf-8") as f:
         f.write(json.dumps(rec, ensure_ascii=False) + "\n")

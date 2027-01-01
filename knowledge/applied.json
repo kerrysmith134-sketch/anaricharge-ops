@@ -101,17 +101,25 @@
  ],
  "team/internal-linking": [
   "anchor_text_descriptive_for_internal_links",
+  "anchor_text_over_control_penalty",
   "anchor_text_precision",
   "brand_query_contamination",
+  "broken_link_building",
   "crawlable_anchors",
   "digital_pr_not_link_building",
+  "guest_posting_boundaries",
+  "link_building_four_buckets",
   "link_relevance_over_volume",
   "link_spam_boundaries",
   "link_spam_definition",
+  "linkable_assets_pass_authority",
   "links_must_be_a_href",
+  "manual_link_placement_weak",
   "nofollow_usage",
   "rel_values_sponsored_ugc_nofollow",
+  "replicate_competitor_backlinks",
   "site_reputation_abuse",
+  "skyscraper_technique",
   "wiki_link_editorial_rules"
  ],
  "team/lifecycle-marketing-campaigns": [
@@ -178,11 +186,16 @@
   "bounce_rate_redline_3pct",
   "deliverability_needs_two_signals",
   "digital_pr_not_link_building",
+  "guest_posting_boundaries",
   "link_relevance_over_volume",
   "link_spam_boundaries",
   "links_from_assets",
+  "outreach_effectiveness_deserves_attention",
+  "outreach_success_rate_benchmark",
   "rel_values_sponsored_ugc_nofollow",
-  "reply_count_needs_triage"
+  "reply_count_needs_triage",
+  "target_relevance_for_outreach",
+  "unlinked_mentions_to_links"
  ],
  "team/product-messaging": [
   "incomparable_offer",

@@ -19,18 +19,27 @@ WS = "/Users/kerrychu/anari-charge-website"
 KB = os.path.join(WS, "knowledge")
 ROOTS = [(".agents/skills", "team"), ("02-skills", "legacy")]
 DOMAINS = ["site_building","seo_geo","online_marketing","keyword_strategy","ads","link_building","social"]
+KNOW_RE = re.compile(r"^## (\d{4}-\d{2}) 知识更新.*$", re.M)
+
+
+def knowledge_sections(tt):
+    """返回 [(month, section_text)]；每段到下一个二级标题或文末。"""
+    out = []
+    for m in KNOW_RE.finditer(tt):
+        nxt = re.search(r"^## ", tt[m.end():], re.M)
+        end = m.end() + (nxt.start() if nxt else len(tt) - m.end())
+        out.append((m.group(1), tt[m.start():end]))
+    return out
 
 
 def card_ids(path):
     if not os.path.exists(path):
         return []
     tt = open(path, encoding="utf-8").read()
-    i = tt.find("## 2026-12 知识更新")
-    if i < 0:
-        return []
-    sec = tt[i:]
-    ids = re.findall(r"^### ([a-z0-9_]+)", sec, re.M)
-    ids += re.findall(r"\*\*([a-z0-9_]+)\*\*", sec)   # 兼容紧凑索引（含同行多 id）
+    ids = []
+    for _month, sec in knowledge_sections(tt):
+        ids += re.findall(r"^### ([a-z0-9_]+)", sec, re.M)
+        ids += re.findall(r"\*\*([a-z0-9_]+)\*\*", sec)   # 兼容紧凑索引（含同行多 id）
     return ids
 
 def load(p):
@@ -43,7 +52,11 @@ def skill_exists(name):
 
 def main():
     issues = []
-    cards = load(os.path.join(KB, "cards/2026-12.json"))["cards"]
+    cards = []
+    cdir = os.path.join(KB, "cards")
+    for fn in sorted(os.listdir(cdir)):
+        if fn.endswith(".json") and re.match(r"^\d{4}-\d{2}$", fn[:-5]):
+            cards.extend(load(os.path.join(cdir, fn))["cards"])
 
     # 1) 字段与分层（复用 cards.py 的校验）
     sys.path.insert(0, os.path.join(WS, "scripts/knowledge"))
@@ -95,8 +108,7 @@ def main():
             if not os.path.exists(p):
                 continue
             t = open(p, encoding="utf-8").read()
-            i = t.find("## 2026-12 知识更新")
-            if i < 0:
+            if not KNOW_RE.search(t):
                 continue
             ids = card_ids(p)
             if ids:
@@ -123,9 +135,10 @@ def main():
             if not os.path.exists(sp):
                 continue
             tt = open(sp, encoding="utf-8").read()
-            j = tt.find("## 2026-12 知识更新")
-            if j < 0:
+            _m = KNOW_RE.search(tt)
+            if not _m:
                 continue
+            j = _m.start()
             ratio = len(tt[j:].encode()) / max(len(tt.encode()), 1)
             # 卡片多的技能（≥10 张）索引本身需要更多空间，阈值放宽到 45%（见 knowledge/INDEX.md）
             n_ids = len(card_ids(sp))
@@ -142,7 +155,7 @@ def main():
             if not os.path.exists(sp):
                 continue
             tt = open(sp, encoding="utf-8").read()
-            if "## 2026-12 知识更新" in tt:
+            if KNOW_RE.search(tt):
                 legacy_kb.append(name)
     if legacy_kb:
         issues.append(f"知识写在运行时加载不到的技能里（02-skills）: {legacy_kb}")
@@ -153,8 +166,10 @@ def main():
         if not os.path.exists(sp):
             continue
         tt = open(sp, encoding="utf-8").read()
-        if tt.count("## 2026-12 知识更新") > 1:
-            issues.append(f"重复知识段: {name}")
+        _mh = re.findall(r"^## (\d{4}-\d{2}) 知识更新", tt, re.M)
+        _dups = sorted({m for m in _mh if _mh.count(m) > 1})
+        if _dups:
+            issues.append(f"重复知识段: {name} ({','.join(_dups)})")
         if tt.count("## 方法论索引") > 1:
             issues.append(f"重复方法论段: {name}")
         if "- **主张**：" in tt:

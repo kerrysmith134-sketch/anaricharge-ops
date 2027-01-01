@@ -1,0 +1,330 @@
+{
+ "cards": [
+  {
+   "id": "link_building_four_buckets",
+   "domain": "link_building",
+   "claim": "主流外链获取策略可归为四类：Adding links（手动添加）、Asking for links（邮件请求）、Buying links（付费购买）、Earning links（打造值得被自然链接的内容）。",
+   "conditions": "外链渠道立项或预算分配时；用于判断一个外链方案属于哪一类、是否符合 Google 政策",
+   "falsifier": "若某外链动作无法归入四类之一（例如纯站内内链、技术性链接转移），则该分类不适用；若四类之间无法区分，分类失效",
+   "source": {
+    "tier": "B",
+    "publisher": "Ahrefs",
+    "url": "https://ahrefs.com/blog/link-building/",
+    "published": "unknown",
+    "accessed": "2027-01-01",
+    "role": "tactical_supplement"
+   },
+   "action": "外链立项先归类：优先「Earning links」（可被引用资产），次选「Asking links」（定向外联）；「Buying links」违反 Google link spam 政策，不做",
+   "metric": "referring_domains",
+   "skill_target": [
+    "internal-linking"
+   ],
+   "risk": "medium",
+   "added_at": "2027-01-01",
+   "durability": "foundational",
+   "review_due": "2027-12-01",
+   "needs_review": false,
+   "reviewed_at": "2027-01-01",
+   "review_note": "2027-01-01 原文核对（ahrefs link-building）：『most popular link building strategies fall into one of the following four buckets: 1 Adding links … 2 Asking for links … 3 Buying links … 4 Earning links …』— 与卡片一致"
+  },
+  {
+   "id": "manual_link_placement_weak",
+   "domain": "link_building",
+   "claim": "可手动自助添加的链接（个人资料页/目录/论坛签名等）要么是 nofollow、要么非常弱，几乎不动排名，且竞争对手同样做得到。",
+   "conditions": "评估 directory/profile/论坛签名类外链价值时；适用于任何开放自助提交链接的站点",
+   "falsifier": "若该站是真实编辑引用/推荐而非任何人可自助提交，则不属此类；若实测该来源带来可归因的排名或询盘提升，则本判断被推翻",
+   "source": {
+    "tier": "B",
+    "publisher": "Ahrefs",
+    "url": "https://ahrefs.com/blog/link-building/",
+    "published": "unknown",
+    "accessed": "2027-01-01",
+    "role": "tactical_supplement"
+   },
+   "action": "不把 profile/目录/论坛签名外链计入有效 referring domains；外链 KPI 只统计编辑性、可被引用的链接",
+   "metric": "referring_domains（编辑性）",
+   "skill_target": [
+    "internal-linking"
+   ],
+   "risk": "low",
+   "added_at": "2027-01-01",
+   "durability": "time_sensitive",
+   "review_due": "2027-06-01",
+   "needs_review": false,
+   "reviewed_at": "2027-01-01",
+   "review_note": "2027-01-01 原文核对：『If you can go to a website and manually place your link there, so can your competitors.』+『these kinds of links are either nofollow or very, very weak.』— 与卡片一致"
+  },
+  {
+   "id": "outreach_success_rate_benchmark",
+   "domain": "link_building",
+   "claim": "冷邮件外联成功率很低：100 封定向外联邮件拿到约 5 条链接（5%）即属可接受水平。",
+   "conditions": "用冷邮件做 link outreach 时用于设定团队 KPI；不适用于已建立关系的定向人脉或强新闻性内容",
+   "falsifier": "若外联对象是已建立关系的行业人脉，或内容本身有强新闻性导致回复率明显更高，则 5% 基准不适用；若本站实测长期显著高于/低于 5%，以实测为准",
+   "source": {
+    "tier": "B",
+    "publisher": "Ahrefs",
+    "url": "https://ahrefs.com/blog/link-building/",
+    "published": "unknown",
+    "accessed": "2027-01-01",
+    "role": "tactical_supplement"
+   },
+   "action": "外联 KPI 不按「发信数」考核，按「获得的编辑链接数」；以 5% 作为冷外联基准并记录分母（发信数）",
+   "metric": "编辑外链数 / 外联邮件数",
+   "skill_target": [
+    "press-release"
+   ],
+   "risk": "low",
+   "added_at": "2027-01-01",
+   "durability": "time_sensitive",
+   "review_due": "2027-06-01",
+   "needs_review": false,
+   "reviewed_at": "2027-01-01",
+   "review_note": "2027-01-01 原文核对：『if you manage to get five links out of a hundred outreach emails, you can be proud of yourself.』— 与卡片一致"
+  },
+  {
+   "id": "target_relevance_for_outreach",
+   "domain": "link_building",
+   "claim": "外联必须先选相关站点：不能向不相关站点的编辑请求链接（如同向数据科学站要曲奇食谱的链接）；相关网站才更可能考虑请求。",
+   "conditions": "所有 link outreach 名单筛选时",
+   "falsifier": "若目标页与目标站点的具体页面主题有直接语义关联（站点整体主题宽泛），则仍可外联；若无关站点实测带来自然链接，则该筛失效",
+   "source": {
+    "tier": "B",
+    "publisher": "Ahrefs",
+    "url": "https://ahrefs.com/blog/link-building/",
+    "published": "unknown",
+    "accessed": "2027-01-01",
+    "role": "tactical_supplement"
+   },
+   "action": "外联名单第一道筛：目标页是否与目标站主题相关；不相关直接剔除，不做群发",
+   "metric": "外联回复率",
+   "skill_target": [
+    "press-release"
+   ],
+   "risk": "medium",
+   "added_at": "2027-01-01",
+   "durability": "foundational",
+   "review_due": "2027-12-01",
+   "needs_review": false,
+   "reviewed_at": "2027-01-01",
+   "review_note": "2027-01-01 原文核对：『you can't possibly reach out to the folks at datasciencecentral.com and ask them to link to your page with cookie recipes, right? You need to pick websites that are somehow related to your page』— 与卡片一致"
+  },
+  {
+   "id": "anchor_text_over_control_penalty",
+   "domain": "link_building",
+   "claim": "过度控制外链锚文本（给不同页面塞进所有「正确词」）会提高 Google 判定为操纵并惩罚的概率；让链接页作者自然措辞更安全。",
+   "conditions": "发外联请求或审核外链锚文本时；适用于所有外链获取",
+   "falsifier": "若链接来自站内（自己可控）或来自自然引用，则不受此限制；若 Google 官方调整锚文本相关政策，以官方为准",
+   "source": {
+    "tier": "B",
+    "publisher": "Ahrefs",
+    "url": "https://ahrefs.com/blog/link-building/",
+    "published": "unknown",
+    "accessed": "2027-01-01",
+    "role": "tactical_supplement"
+   },
+   "action": "外联请求不指定精确匹配锚文本；接受自然锚文本（品牌词/URL/泛词）；禁止批量精确匹配锚文本",
+   "metric": "外链锚文本分布（精确匹配占比）",
+   "skill_target": [
+    "internal-linking"
+   ],
+   "risk": "high",
+   "added_at": "2027-01-01",
+   "durability": "time_sensitive",
+   "review_due": "2027-06-01",
+   "needs_review": false,
+   "reviewed_at": "2027-01-01",
+   "review_note": "2027-01-01 原文核对：『The more you try to control how different pages link to you and shoehorn all the \"right words\" into the anchor text of your backlinks, the higher the chance that Google will suspect manipulation and penalize you for that.』— 与卡片一致"
+  },
+  {
+   "id": "linkable_assets_pass_authority",
+   "domain": "link_building",
+   "claim": "给「可被链接的资产」获取高质量链接，再通过内链把链接权重转移到需要排名的「money pages」，是给难获链的商业页建外链的常见路径。",
+   "conditions": "当 money page 本身难以直接获得链接、且站内已有可被引用的资产页（数据/工具/指南）时",
+   "falsifier": "若 money page 本身可直接获得相关编辑链接，则无需绕道资产页；若内链传递后 money page 位次无变化，则该路径在本站未验证",
+   "source": {
+    "tier": "B",
+    "publisher": "Ahrefs",
+    "url": "https://ahrefs.com/blog/link-building/",
+    "published": "unknown",
+    "accessed": "2027-01-01",
+    "role": "tactical_supplement"
+   },
+   "action": "优先为工具/数据/指南等 linkable asset 获取外链，再在资产页用描述性内链指向对应产品/成本页（每页 ≥1 条）",
+   "metric": "money page 的 referring domains + 位次",
+   "skill_target": [
+    "internal-linking"
+   ],
+   "risk": "medium",
+   "added_at": "2027-01-01",
+   "durability": "foundational",
+   "review_due": "2027-12-01",
+   "needs_review": false,
+   "reviewed_at": "2027-01-01",
+   "review_note": "2027-01-01 原文核对：『get lots of high quality links to your \"linkable assets,\" and then transfer some of that \"link authority\" to your \"money pages\"』— 与卡片一致"
+  },
+  {
+   "id": "replicate_competitor_backlinks",
+   "domain": "link_building",
+   "claim": "复刻竞争对手的外链：既然有人链向你竞争对手，也可能愿意链向你；先从谁链接了竞争对手首页开始研究。",
+   "conditions": "当竞品外链可观察、且你的页面/内容质量不低于被链接的竞品时",
+   "falsifier": "若目标链接是竞品独有资源（独家数据/付费合作/个人关系），则难以复刻；若同一页面只容单一链接位且竞品已占位，则可能无法同时收录",
+   "source": {
+    "tier": "B",
+    "publisher": "Ahrefs",
+    "url": "https://ahrefs.com/blog/link-building/",
+    "published": "unknown",
+    "accessed": "2027-01-01",
+    "role": "tactical_supplement"
+   },
+   "action": "每月导出竞品首页与被链最多页面的外链源，筛出可复刻的相关来源，做定向外联",
+   "metric": "新增 referring domains",
+   "skill_target": [
+    "internal-linking"
+   ],
+   "risk": "medium",
+   "added_at": "2027-01-01",
+   "durability": "time_sensitive",
+   "review_due": "2027-06-01",
+   "needs_review": false,
+   "reviewed_at": "2027-01-01",
+   "review_note": "2027-01-01 原文核对：『If someone is linking to your competitor, there's a good chance that they might be open to linking to you too.』+『A good way to kick off this strategy is to study who links to the actual homepages of your competitor's websites.』— 与卡片一致"
+  },
+  {
+   "id": "skyscraper_technique",
+   "domain": "link_building",
+   "claim": "摩天楼技术：找到被大量网站链接的过时/劣质页面，在自己站点做出明显更好的版本，再展示给所有链接了原页面的人。",
+   "conditions": "当某主题已存在多个被链接的旧页面、且我们能做出实质更优内容时",
+   "falsifier": "若原始页面仍持续更新且质量已优，或无法制作显著更好的版本，则该技术不适用",
+   "source": {
+    "tier": "B",
+    "publisher": "Ahrefs",
+    "url": "https://ahrefs.com/blog/link-building/",
+    "published": "unknown",
+    "accessed": "2027-01-01",
+    "role": "tactical_supplement"
+   },
+   "action": "选题前查目标关键词「被链接最多的旧文」；仅在能做出可证明更优的版本时启动，并以外链更新为 KPI",
+   "metric": "替换后的 referring domains",
+   "skill_target": [
+    "internal-linking"
+   ],
+   "risk": "medium",
+   "added_at": "2027-01-01",
+   "durability": "time_sensitive",
+   "review_due": "2027-06-01",
+   "needs_review": false,
+   "reviewed_at": "2027-01-01",
+   "review_note": "2027-01-01 原文核对：『Find an outdated (or somehow inferior) page that lots of websites are linking to. Create a much better one on your own website. Then show it to all the \"linkers.\"』— 与卡片一致"
+  },
+  {
+   "id": "broken_link_building",
+   "domain": "link_building",
+   "claim": "断链重建：找到外链很多但已失效的页面，在自己网站做替代内容，再通知所有原链接者。",
+   "conditions": "当存在大量外链指向已 404/失效且我们有对应内容时",
+   "falsifier": "若失效页无实质外链，或替代页只是泛泛相关，则不应投入；若通知后原链接者无回应/转换率极低，则性价比不成立",
+   "source": {
+    "tier": "B",
+    "publisher": "Ahrefs",
+    "url": "https://ahrefs.com/blog/link-building/",
+    "published": "unknown",
+    "accessed": "2027-01-01",
+    "role": "tactical_supplement"
+   },
+   "action": "用外链报告筛失效页 → 只挑 10+ referring domains 的失效页 → 做等价替代 → 逐个通知原链接者（不发群发）",
+   "metric": "新增 referring domains / 通知数",
+   "skill_target": [
+    "internal-linking"
+   ],
+   "risk": "medium",
+   "added_at": "2027-01-01",
+   "durability": "time_sensitive",
+   "review_due": "2027-06-01",
+   "needs_review": false,
+   "reviewed_at": "2027-01-01",
+   "review_note": "2027-01-01 原文核对：『Find a dead page that has lots of links. Create an alternative on your own website and ping all the linkers about it.』— 与卡片一致"
+  },
+  {
+   "id": "unlinked_mentions_to_links",
+   "domain": "link_building",
+   "claim": "未链接提及：当品牌已被提及但未带链时，直接请对方把提及改成链接是公平请求。",
+   "conditions": "已有真实品牌提及/被报道/被列为工具对比时",
+   "falsifier": "若对方明确只做付费链接或政策禁止，则放弃；若提及上下文明显负面/不相关，则不应请求",
+   "source": {
+    "tier": "B",
+    "publisher": "Ahrefs",
+    "url": "https://ahrefs.com/blog/link-building/",
+    "published": "unknown",
+    "accessed": "2027-01-01",
+    "role": "tactical_supplement"
+   },
+   "action": "每月扫描品牌未链接提及，对相关来源发一封只请求补链的短邮件；不付费补链",
+   "metric": "补链成功数",
+   "skill_target": [
+    "press-release"
+   ],
+   "risk": "low",
+   "added_at": "2027-01-01",
+   "durability": "time_sensitive",
+   "review_due": "2027-06-01",
+   "needs_review": false,
+   "reviewed_at": "2027-01-01",
+   "review_note": "2027-01-01 原文核对：『Unlinked mentions – Ask to turn the mention of your brand into a link.』— 与卡片一致"
+  },
+  {
+   "id": "outreach_effectiveness_deserves_attention",
+   "domain": "link_building",
+   "claim": "外联效果取决于被推广的东西是否真的值得关注：内容值得注意，邮件外联才会大幅更有效。",
+   "conditions": "任何 cold outreach 之前；尤其是邮件回复率低时",
+   "falsifier": "若内容有独家数据/新闻性/实用性但仍无回复，则需检查名单质量或邮件文案，而不是内容本身",
+   "source": {
+    "tier": "B",
+    "publisher": "Ahrefs",
+    "url": "https://ahrefs.com/blog/link-building/",
+    "published": "unknown",
+    "accessed": "2027-01-01",
+    "role": "tactical_supplement"
+   },
+   "action": "外联启动前先过「是否值得被报道」自检（独家数据/可引用结论/真实案例）；不过关的先改内容，不加大发信量",
+   "metric": "外联回复率 / 获得的编辑链接数",
+   "skill_target": [
+    "press-release"
+   ],
+   "risk": "medium",
+   "added_at": "2027-01-01",
+   "durability": "foundational",
+   "review_due": "2027-12-01",
+   "needs_review": false,
+   "reviewed_at": "2027-01-01",
+   "review_note": "2027-01-01 原文核对：『your email outreach will be massively more effective if what you're working on actually deserves people's attention.』— 与卡片一致"
+  },
+  {
+   "id": "guest_posting_boundaries",
+   "domain": "link_building",
+   "claim": "客座投稿本身可有效，但被部分 SEO 视为 spammy，因为有人做到过火；只要与主题相关，客座作者链接到自己资源仍属合法。",
+   "conditions": "做 guest post 投稿或接受客座作者投稿时",
+   "falsifier": "若客座文章只为换链、内容低质或与站点不相关，则属 spam；若站点要求付费或强制带链，则按 link spam/sponsored 处理",
+   "source": {
+    "tier": "B",
+    "publisher": "Ahrefs",
+    "url": "https://ahrefs.com/blog/link-building/",
+    "published": "unknown",
+    "accessed": "2027-01-01",
+    "role": "tactical_supplement"
+   },
+   "action": "客座投稿只投同主题站、内容独立有价值；不为换链而写，不要求精确锚文本；付费/强制带链一律拒绝或按 sponsored 标注",
+   "metric": "客座投稿带来的编辑链接数",
+   "skill_target": [
+    "press-release",
+    "internal-linking"
+   ],
+   "risk": "medium",
+   "added_at": "2027-01-01",
+   "durability": "time_sensitive",
+   "review_due": "2027-06-01",
+   "needs_review": false,
+   "reviewed_at": "2027-01-01",
+   "review_note": "2027-01-01 原文核对：『This link building tactic is actually frowned upon by some SEO professionals. Mainly because some people tend to overdo it to the point of being spammy.』+『our guest authors might link to some of their own resources, as long as they're relevant to the topic of their post.』— 与卡片一致"
+  }
+ ],
+ "updated_at": "2027-01-01"
+}

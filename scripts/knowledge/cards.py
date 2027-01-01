@@ -86,7 +86,27 @@ def main():
             bad.append((c.get("id"), ["同文件内 id 重复"]))
         ids[c.get("id")] = 1
     if cmd == "validate":
-        layer_bad = check_layers(cards) if ("--layers" in sys.argv or os.environ.get("CARDS_ENFORCE_LAYERS") == "1") else []
+        layer_bad = []
+        if "--layers" in sys.argv or os.environ.get("CARDS_ENFORCE_LAYERS") == "1":
+            layer_cards = list(cards)
+            # 单文件校验保持原语义（缺 core_frame 必须失败，自检有反例）。
+            # 月度增量文件本身不含历史 core_frame → cycle.py 用 --merged-layers
+            # 按「全部月份合并后的库」判分层。
+            if "--merged-layers" in sys.argv or os.environ.get("CARDS_LAYERS_MERGED") == "1":
+                cur = os.path.abspath(path)
+                cdir = os.path.join(WS, "knowledge/cards")
+                if os.path.isdir(cdir):
+                    for fn in sorted(os.listdir(cdir)):
+                        if not fn.endswith(".json"):
+                            continue
+                        fp = os.path.join(cdir, fn)
+                        if os.path.abspath(fp) == cur:
+                            continue
+                        try:
+                            layer_cards.extend(json.load(open(fp, encoding="utf-8")).get("cards", []))
+                        except Exception:
+                            pass
+            layer_bad = check_layers(layer_cards)
         print(f"  卡片 {len(cards)} 张 · 有问题 {len(bad)} 张")
         if layer_bad:
             print("  ❌ 分层规则不满足：")

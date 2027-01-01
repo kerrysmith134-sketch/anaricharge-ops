@@ -36,15 +36,9 @@ def main():
             if not os.path.exists(p):
                 continue
             t = open(p, encoding="utf-8").read()
-            # 只跳过本机制写的「知识更新」索引段（到下一个二级标题为止），
+            # 跳过本机制写的所有月份「知识更新」索引段（各自到下一个二级标题为止），
             # 不能把索引段之后的正文也跳过 —— 那样会漏掉文件末尾的旧指令
-            i = t.find("## 2026-12 知识更新")
-            if i >= 0:
-                m = re.search(r"^## ", t[i + 5:], re.M)
-                end = (i + 5 + m.start()) if m else len(t)
-                body = t[:i] + t[end:]
-            else:
-                body = t
+            body = re.sub(r"^## \d{4}-\d{2} 知识更新[\s\S]*?(?=^## |\Z)", "", t, flags=re.M)
             # 带更正标记的行不算冲突（否则写「见 2026-12 更正」也会被自己抓到）
             ALLOW_MARKERS = ("更正", "起改为", "不可当", "已作废", "不再成立", "错误口径")
             lines = body.split("\n")

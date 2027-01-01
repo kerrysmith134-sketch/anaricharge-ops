@@ -25,7 +25,9 @@ def main():
     truth = {
         "cards": len(cards),
         "a": sum(1 for c in cards if c["source"]["tier"] == "A"),
-        "bindings": sum(len(v) for v in applied.values()),
+        # 绑定数按「本文档对应月份的卡」统计：HANDOVER-2026-12-02 是 12 月快照，
+        # 2027-01 起新增的卡/绑定不应让它变成「计数不符」。
+        "bindings": sum(1 for v in applied.values() for x in v if x in {c["id"] for c in cards}),
     }
     print(f"  真值：卡片 {truth['cards']} · A 级 {truth['a']} · 绑定 {truth['bindings']}")
     bad = []

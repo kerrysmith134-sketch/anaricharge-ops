@@ -40,8 +40,8 @@ def load_cards(month):
     return json.load(open(p, encoding="utf-8")).get("cards", [])
 
 
-def section_for(cards):
-    lines = ["", "## 2026-12 知识更新（由 knowledge/propose.py 提案）", ""]
+def section_for(cards, month):
+    lines = ["", f"## {month} 知识更新（由 knowledge/propose.py 提案）", ""]
     for c in cards:
         lines.append(f"### {c['id']} · {c['domain']}")
         lines.append(f"- **主张**：{c['claim']}")
@@ -65,6 +65,9 @@ def main():
         applied_path = os.path.join(WS, "knowledge/applied.json")
         applied = json.load(open(applied_path, encoding="utf-8")) if os.path.exists(applied_path) else {}
         applied_n = 0
+        month = os.path.basename(os.path.normpath(d))[:7]
+        if not _re.match(r"^\d{4}-\d{2}$", month):
+            month = a.month
         for f in sorted(os.listdir(d)):
             if not f.endswith(".md"):
                 continue
@@ -91,9 +94,9 @@ def main():
                 print(f"  · 已是最新: {skill}")
                 continue
             body = open(target, encoding="utf-8").read()
-            header = "## 2026-12 知识更新（索引，全文见 knowledge/cards/2026-12.json）"
+            header = f"## {month} 知识更新（索引，全文见 knowledge/cards/{month}.json）"
             # 紧凑追加：每条只写「卡片 id + 一行动作」，全文留在卡片库
-            cards_db = {c["id"]: c for c in load_cards("2026-12")}
+            cards_db = {c["id"]: c for c in load_cards(month)}
             lines = []
             for cid, _ in todo:
                 c = cards_db.get(cid)
@@ -107,7 +110,7 @@ def main():
                 fh.write(add)
             # 自愈：追加后对知识更新段做一次去重，保证重复追加不会堆积
             body2 = open(target, encoding="utf-8").read()
-            idx = body2.find("## 2026-12 知识更新")
+            idx = body2.find(f"## {month} 知识更新")
             if idx >= 0:
                 h2, sec2 = body2[:idx], body2[idx:]
                 blocks2 = _re.split(r"(?=^### )", sec2, flags=_re.M)
@@ -159,7 +162,7 @@ def main():
     for skill, cs in sorted(by_skill.items()):
         if not resolve_skill(skill):
             print(f"  ⚠️ skill 不存在，跳过: {skill}"); continue
-        body = section_for(cs)
+        body = section_for(cs, a.month)
         head = (f"<!-- 提案：{skill} · {dt.date.today().isoformat()} · 由 knowledge/propose.py 生成 -->\n"
                 f"<!-- 依据卡片：{', '.join(c['id'] for c in cs)} -->\n")
         # 2026-12-02：无待应用卡时删除旧提案文件，避免目录里残留「看起来待办」的旧文件
